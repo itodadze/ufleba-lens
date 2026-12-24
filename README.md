@@ -1,2 +1,10 @@
-# ufleba-lens
-A Georgian NLP system for analyzing scientific and legal texts focused on consumer rights and e-commerce. Features morphological analysis, grammar correction, document retrieval, summarization, and multi-hop question answering.
+# Ufleba Lens
+
+A Georgian NLP university project focused on consumer rights and e-commerce.
+
+Python 3.11+ · Streamlit · pytest
+
+```sh
+python -m pip install -e '.[dev]'
+streamlit run app.py
+```
