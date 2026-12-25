@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "annotation_conventions": {
-    "features": "Feature names and values use full English names. Inapplicable features are omitted. Bound postpositions and copulas are separate components. Enclitic -ც stays on its surface host and is omitted from its lemma. Emphatic noun-final -ა remains part of the noun; it is not a copula. Underdetermined feature values are omitted and explained in the component review note. Linking hyphens in inflected names and percentages, and range hyphens in year ranges, remain inside their tokens.",
+    "features": "Feature names and values use full English names. Inapplicable features are omitted. Bound postpositions and copulas are separate components. Enclitic -ც stays on its surface host and is omitted from its lemma. Emphatic noun-final -ა remains part of the noun; it is not a copula. Underdetermined feature values are omitted and explained in the component review note. Linking hyphens in inflected names and percentages, and range hyphens in year ranges, remain inside their tokens. The optional screeve feature currently records selected reviewed examples of future, aorist, and first_perfect; omission does not mean a verb lacks a screeve.",
     "person_and_number": "For finite verbs and auxiliaries, person and number describe the subject agreement, including dative ability-holder subjects. Indirect-object features describe a distinct grammatical indirect object, including a recipient or other indirect complement; dative case alone does not determine this role. Grammatical plural may express polite address or organizational we, without fixing real-world headcount. For possessive pronouns, person describes the possessor.",
     "lemmas": "Nominals use nominative singular citation forms. Finite verbs and auxiliaries use verbal-noun citation forms where available; invariant modal უნდა retains its own citation form. Proper names retain their capitalization; digit numerals retain their written digits. Inflected percentage lemmas retain the percent sign; foreign-name lemmas omit Georgian case suffixes. Unambiguous abbreviations use expanded citation lemmas. Clearly identifiable source typos may use standard citation lemmas, with the correction explained in the review note and original forms preserved.",
     "participles": "Attributive participles use adjective with verb_form=participle. Number describes the modifier form and is not copied from the head noun."
@@ -3373,11 +3373,12 @@
                 "verb_form": "finite",
                 "indirect_object_number": "plural",
                 "person": 1,
-                "indirect_object_person": 2
+                "indirect_object_person": 2,
+                "screeve": "future"
               },
               "review": {
                 "status": "context_checked",
-                "note": "Future indicative. Context selects first-person singular subject: the same customer coordinates this action with unambiguous first-person singular მოვითხოვ. Recipient has indirect_object_person=2 and grammatical indirect_object_number=plural (თქვენ); this may address several people or be polite singular, so referential headcount is not asserted. Photo is the third-person singular direct object. In isolation the form permits first-person singular subject / second-person plural recipient, first-person plural subject / second-person singular recipient and first-person plural subject / second-person plural recipient readings; retain that ambiguity for future morphological analysis. Lemma preserves directional გამო-: გამოგზავნა. Basic person/number columns refer to the subject.",
+                "note": "Future indicative. Context selects first-person singular subject: the same customer coordinates this action with unambiguous first-person singular მოვითხოვ. Recipient has indirect_object_person=2 and grammatical indirect_object_number=plural (თქვენ); this may address several people or be polite singular, so referential headcount is not asserted. Photo is the third-person singular direct object. In isolation the form permits first-person singular subject / second-person plural recipient, first-person plural subject / second-person singular recipient and first-person plural subject / second-person plural recipient readings; retain that ambiguity for future morphological analysis. Lemma preserves directional გამო-: გამოგზავნა. Basic person/number columns refer to the subject. Screeve: future (მყოფადი).",
                 "references": [
                   "https://lingua.ge/verbs/მოთხოვნა/",
                   "https://itka.dict.ge/ka/word/4556/ve%2BI/",
@@ -19571,11 +19572,12 @@
                 "number": "singular",
                 "verb_form": "finite",
                 "indirect_object_person": 2,
-                "indirect_object_number": "plural"
+                "indirect_object_number": "plural",
+                "screeve": "aorist"
               },
               "review": {
                 "status": "context_checked",
-                "note": "Customer is first-person singular, confirmed by co-referential ველოდები and the authored I-speaker context. Final -თ is compatible with the second-person plural/polite recipient and does not establish subject plural.",
+                "note": "Customer is first-person singular, confirmed by co-referential ველოდები and the authored I-speaker context. Final -თ is compatible with the second-person plural/polite recipient and does not establish subject plural. Screeve: aorist (წყვეტილი).",
                 "references": [
                   "https://universaldependencies.org/ka/"
                 ]
@@ -19924,11 +19926,12 @@
                 "number": "plural",
                 "verb_form": "finite",
                 "indirect_object_person": 2,
-                "indirect_object_number": "plural"
+                "indirect_object_number": "plural",
+                "screeve": "future"
               },
               "review": {
                 "status": "context_checked",
-                "note": "Explicit institutional ჩვენ fixes first-person plural subject. The customer is second-person plural/polite recipient. This differs from singular-subject C03 despite identical surface verb.",
+                "note": "Explicit institutional ჩვენ fixes first-person plural subject. The customer is second-person plural/polite recipient. This differs from singular-subject C03 despite identical surface verb. Screeve: future (მყოფადი).",
                 "references": [
                   "https://universaldependencies.org/ka/"
                 ]
@@ -27490,11 +27493,12 @@
               "features": {
                 "person": 1,
                 "number": "singular",
-                "verb_form": "finite"
+                "verb_form": "finite",
+                "screeve": "first_perfect"
               },
               "review": {
                 "status": "context_checked",
-                "note": "Whole finite perfect-series verb with first-person singular customer subject under the corpus subject convention. The მ- agreement identifies the inverted subject; final -ა is part of the perfect form, not a separately segmented nominal copula. Item ნივთი is the nominative direct object.",
+                "note": "Whole finite perfect-series verb with first-person singular customer subject under the corpus subject convention. The მ- agreement identifies the inverted subject; final -ა is part of the perfect form, not a separately segmented nominal copula. Item ნივთი is the nominative direct object. Screeve: first_perfect (I თურმეობითი).",
                 "references": [
                   "https://universaldependencies.org/ka/"
                 ]
@@ -28541,11 +28545,12 @@
                 "number": "singular",
                 "verb_form": "finite",
                 "indirect_object_person": 2,
-                "indirect_object_number": "plural"
+                "indirect_object_number": "plural",
+                "screeve": "aorist"
               },
               "review": {
                 "status": "context_checked",
-                "note": "Single customer I-speaker in the authored context; first-person singular is also confirmed by შევასრულე later in the same sentence. Polite recipient is second-person plural.",
+                "note": "Single customer I-speaker in the authored context; first-person singular is also confirmed by შევასრულე later in the same sentence. Polite recipient is second-person plural. Screeve: aorist (წყვეტილი).",
                 "references": [
                   "https://universaldependencies.org/ka/"
                 ]
@@ -35650,11 +35655,12 @@
                 "number": "plural",
                 "verb_form": "finite",
                 "indirect_object_person": 2,
-                "indirect_object_number": "plural"
+                "indirect_object_number": "plural",
+                "screeve": "future"
               },
               "review": {
                 "status": "context_checked",
-                "note": "Explicit institutional ჩვენ fixes first-person plural sender; customer is a second-person plural/polite recipient. Not singular sender despite the identical surface form in C03.",
+                "note": "Explicit institutional ჩვენ fixes first-person plural sender; customer is a second-person plural/polite recipient. Not singular sender despite the identical surface form in C03. Screeve: future (მყოფადი).",
                 "references": [
                   "https://universaldependencies.org/ka/"
                 ]
@@ -43886,11 +43892,12 @@
                 "number": "singular",
                 "verb_form": "finite",
                 "indirect_object_person": 2,
-                "indirect_object_number": "plural"
+                "indirect_object_number": "plural",
+                "screeve": "aorist"
               },
               "review": {
                 "status": "context_checked",
-                "note": "Single customer I-speaker is fixed in the authored context; first-person singular sender and second-person plural/polite seller recipient.",
+                "note": "Single customer I-speaker is fixed in the authored context; first-person singular sender and second-person plural/polite seller recipient. Screeve: aorist (წყვეტილი).",
                 "references": [
                   "https://universaldependencies.org/ka/"
                 ]
@@ -44303,11 +44310,12 @@
                 "number": "plural",
                 "verb_form": "finite",
                 "indirect_object_person": 2,
-                "indirect_object_number": "plural"
+                "indirect_object_number": "plural",
+                "screeve": "future"
               },
               "review": {
                 "status": "context_checked",
-                "note": "Explicit institutional ჩვენ fixes first-person plural sender; customer is the second-person plural/polite recipient.",
+                "note": "Explicit institutional ჩვენ fixes first-person plural sender; customer is the second-person plural/polite recipient. Screeve: future (მყოფადი).",
                 "references": [
                   "https://universaldependencies.org/ka/"
                 ]
@@ -52296,11 +52304,12 @@
                 "number": "singular",
                 "verb_form": "finite",
                 "indirect_object_person": 1,
-                "indirect_object_number": "singular"
+                "indirect_object_number": "singular",
+                "screeve": "aorist"
               },
               "review": {
                 "status": "context_checked",
-                "note": "Third-person singular passive subject is თანხა; first-person singular customer is the separately marked affected indirect object. The prefix მ- does not make the grammatical subject first-person here.",
+                "note": "Third-person singular passive subject is თანხა; first-person singular customer is the separately marked affected indirect object. The prefix მ- does not make the grammatical subject first-person here. Screeve: aorist (წყვეტილი).",
                 "references": [
                   "https://universaldependencies.org/ka/"
                 ]
@@ -52786,11 +52795,12 @@
                 "number": "singular",
                 "verb_form": "finite",
                 "indirect_object_person": 2,
-                "indirect_object_number": "plural"
+                "indirect_object_number": "plural",
+                "screeve": "future"
               },
               "review": {
                 "status": "context_checked",
-                "note": "First-person singular customer sender from the authored I context, reinforced by მიმიცია later in this sentence; second-person plural/polite seller recipient.",
+                "note": "First-person singular customer sender from the authored I context, reinforced by მიმიცია later in this sentence; second-person plural/polite seller recipient. Screeve: future (მყოფადი).",
                 "references": [
                   "https://universaldependencies.org/ka/"
                 ]

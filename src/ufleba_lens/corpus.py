@@ -51,6 +51,11 @@ _FEATURE_VALUES = {
         "participle",  # მიმღეობა
         "verbal_noun",  # საწყისი (მასდარი)
     },
+    "screeve": {  # მწკრივი; საწყის ეტაპზე შერჩეული სამი მწკრივი
+        "future",  # მყოფადი
+        "aorist",  # წყვეტილი
+        "first_perfect",  # I თურმეობითი
+    },
 }
 _PERSON_FEATURES = {
     "person",  # გრამატიკული პირი
@@ -225,6 +230,8 @@ def _features(value: Any, path: str) -> None:
             path,
             "indirect_object_person and indirect_object_number must appear together",
         )
+    if "screeve" in features and features.get("verb_form") != "finite":
+        _fail(f"{path}.screeve", "requires verb_form=finite")
 
 
 def _object(

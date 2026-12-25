@@ -582,6 +582,34 @@ def test_unknown_feature_is_rejected(corpus):
         validate_corpus(corpus)
 
 
+@pytest.mark.parametrize("screeve", ["future", "aorist", "first_perfect"])
+def test_optional_screeve_is_valid_for_finite_forms(corpus, screeve):
+    # Shape/vocabulary validation is independent of linguistic correctness.
+    features = corpus["sentences"][0]["tokens"][1]["components"][1]["features"]
+    features["screeve"] = screeve
+    validate_corpus(corpus)
+
+
+@pytest.mark.parametrize("screeve", ["Fut", "", None, 1])
+def test_screeve_rejects_invalid_labels(corpus, screeve):
+    features = corpus["sentences"][0]["tokens"][1]["components"][1]["features"]
+    features["screeve"] = screeve
+    with pytest.raises(CorpusError, match=r"features\.screeve"):
+        validate_corpus(corpus)
+
+
+@pytest.mark.parametrize("verb_form", [None, "participle"])
+def test_screeve_requires_a_finite_form(corpus, verb_form):
+    features = corpus["sentences"][0]["tokens"][1]["components"][1]["features"]
+    features["screeve"] = "future"
+    if verb_form is None:
+        features.pop("verb_form")
+    else:
+        features["verb_form"] = verb_form
+    with pytest.raises(CorpusError, match="requires verb_form=finite"):
+        validate_corpus(corpus)
+
+
 def test_recipient_features_must_be_paired(corpus):
     corpus["sentences"][0]["tokens"][1]["components"][1]["features"][
         "indirect_object_person"
