@@ -1,0 +1,13 @@
+lemma,stem,alternate_stem,inflection_class,corpus_sentence_id,corpus_token_id,corpus_component_id,attested_form,attested_case,attested_number
+ნივთი,ნივთ,ნივთ,consonant_stable,C03,2,1,ნივთის,genitive,singular
+ფასი,ფას,ფას,consonant_stable,L03,2,1,ფასის,genitive,singular
+ხარჯი,ხარჯ,ხარჯ,consonant_stable,I09,20,1,ხარჯის,genitive,singular
+მომხმარებელი,მომხმარებელ,მომხმარებლ,consonant_syncopating,I01,6,1,მომხმარებლის,genitive,singular
+საქონელი,საქონელ,საქონლ,consonant_syncopating,I07,11,1,საქონლის,genitive,singular
+ხელშეკრულება,ხელშეკრულება,ხელშეკრულებ,vowel_a_truncating,L02,5,1,ხელშეკრულებით,instrumental,singular
+შეკვეთა,შეკვეთა,შეკვეთ,vowel_a_truncating,C07,3,1,შეკვეთის,genitive,singular
+ვადა,ვადა,ვად,vowel_a_truncating,I10,2,1,ვადის,genitive,singular
+თანხა,თანხა,თანხ,vowel_a_truncating,C11,7,1,თანხის,genitive,singular
+მოვაჭრე,მოვაჭრე,მოვაჭრ,vowel_e_truncating,I09,11,1,მოვაჭრემ,ergative,singular
+მხარე,მხარე,მხარ,vowel_e_truncating,I19,15,1,მხარეები,nominative,plural
+ფოტო,ფოტო,ფოტო,vowel_o_stable,C03,3,1,ფოტოს,dative,singular

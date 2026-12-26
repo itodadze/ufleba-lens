@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.2",
+  "purpose": "Curated seed and configuration for the common-noun morphology component; the expanded lexicon distinguishes source support from rule inference.",
+  "lexicon_file": "nouns.csv",
+  "corpus_file": "data/annotation_trial.json",
+  "expanded_lexicon": "data/fst/expanded/nouns.csv",
+  "expansion_reviews": "data/fst/reviews.csv",
+  "expansion_command": "python -m ufleba_lens.morphology.nouns.lexicon data/raw data/fst/nouns.csv data/fst/reviews.csv data/fst/expanded",
+  "grammar_reference": "https://georgian.se/kartuli/GeoGrammar/01Nouns/Nouns.html",
+  "combined_pattern_reference": "https://test.geofl.ge/newSaitWorkMy/pages/methodology-grammar/?article=797",
+  "fields": {
+    "stem": "Stem before case/number endings; final nominative -ი is excluded for the selected consonant stems.",
+    "alternate_stem": "Changed stem used in the environments specified by inflection_class; equals stem when unchanged.",
+    "variants": "Optional JSON list of additional case/number/form objects; absence means no lexical variants. Listed forms add to the shared paradigm and apply only to that entry.",
+    "corpus_sentence_id/corpus_token_id/corpus_component_id": "Exact location of the attested noun component.",
+    "attested_form/attested_case/attested_number": "One existing corpus example, not a complete paradigm.",
+    "decision/evidence": "Expanded CSV decision is exposed as NounAnalysis.evidence: source_supported; rule_inferred; manual_review; seed_review; source_spelling_variant. Inference is not attestation."
+  },
+  "inflection_classes": {
+    "consonant_stable": "Unchanged consonant stem: უცვლელი თანხმოვანფუძიანი.",
+    "consonant_syncopating": "კუმშვა: alternate stem in singular genitive, instrumental, adverbial and throughout modern -ებ plural.",
+    "vowel_a_truncating": "კვეცა: alternate stem in singular genitive/instrumental and throughout modern -ებ plural.",
+    "vowel_a_syncopating_truncating": "კუმშვა და კვეცა: alternate stem in singular genitive/instrumental/adverbial and throughout modern -ებ plural; singular adverbial takes -ად.",
+    "vowel_e_truncating": "კვეცა: alternate stem in singular genitive/instrumental; retain -ე throughout modern -ებ plural.",
+    "vowel_o_stable": "Unchanged -ო stem: უკვეცელი ხმოვანფუძიანი.",
+    "vowel_o_truncating": "Exceptional -ო truncation: alternate stem only in singular genitive/instrumental; keep -ო in the adverbial and all modern plural forms.",
+    "consonant_alternating": "Source-evidenced irregular consonant stem, including ო→ვ and combined consonant/vowel loss; changed stem in singular genitive/instrumental/adverbial and modern plural.",
+    "vowel_u_stable": "უკვეცელი უ: retain final უ in singular and plural.",
+    "vowel_i_truncating_plural": "Borrowed ი-stem: retain ი in singular; remove it before modern plural -ებ; bare singular vocative.",
+    "vowel_a_stable_singular": "Nontruncating singular ა-stem; remove ა before modern plural -ებ.",
+    "vowel_e_stable": "Nontruncating borrowed ე-stem; retain ე in singular and plural.",
+    "vowel_e_syncopating_truncating": "კუმშვა და კვეცა in ე-stems; changed stem in singular genitive/instrumental/adverbial and modern plural.",
+    "plural_only": "Plural citation in -ები; supports plural forms only and never invents a singular.",
+    "foreign_abbreviation": "ASCII abbreviation with hyphenated Georgian endings, such as ISP-ის."
+  },
+  "notes": [
+    "Classes are reviewed assignments for these entries, not predictions from their final letters.",
+    "მოვაჭრე is a noun in the selected corpus context; original KATAG adjective analyses remain unchanged in the combined resource.",
+    "These corpus examples guided the seed; they are development checks, not held-out evaluation.",
+    "Fifteen paradigms. Analysis includes emphatic forms; literary -ნი/-ნო and genitive -თა plurals; additive -ც; and temporal -ისას forms of regular ა-nominals. generate(include_extensions=True) emits these forms; the default returns basic forms and explicit lexical variants.",
+    "The builder applies productive defaults only when consistent with available forms; remaining suffix backoff requires at least eight examples and 95% training agreement. Source spelling variants remain flagged. Proper names and multiword lexical entries are outside the common-noun scope.",
+    "Corpus evaluation is a development check. The separate source-derived genitive check withholds whole lemmas and their inflected forms from prediction; it is not independent expert gold.",
+    "Builders refuse existing output directories. Build a new snapshot, validate it, then replace the generated directory; keep review inputs and raw provenance."
+  ],
+  "evaluation_command": "python -m ufleba_lens.evaluation.nouns data/fst/expanded/nouns.csv data/annotation_trial.json data/fst/expanded/proposals.jsonl.gz --output data/fst/expanded/evaluation.json",
+  "components": {
+    "verb": {
+      "reviews": "data/fst/verbs",
+      "generated": "data/fst/verbs/expanded",
+      "build_command": "python -m ufleba_lens.morphology.verbs.lexicon data/raw data/fst/verbs NEW_OUTPUT_DIRECTORY",
+      "scope": "Eleven source screeves; shared v-set endings and selected polypersonal patterns; irregular lexical paths. Canonical masdar mappings distinguish review, source support, inference and unresolved source citations."
+    },
+    "lexical": {
+      "generated": "data/fst/lexical",
+      "build_command": "python -m ufleba_lens.morphology.lexical data/raw NEW_OUTPUT_DIRECTORY",
+      "scope": "Source forms for other word classes, shared attributive adjective case rules, verbal-noun attributes and source/evidence-checked participial derivation."
+    },
+    "combined": {
+      "api": "ufleba_lens.morphology.analyzer.MorphologyAnalyzer",
+      "evaluation_command": "python -m ufleba_lens.evaluation.morphology . --output data/fst/evaluation.json",
+      "scope": "Common candidate schema; evidence-gated postpositions, copula and additive-clitic composition; numeric forms; offset-preserving text analysis. Contextual disambiguation is a later component."
+    }
+  }
+}

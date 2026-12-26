@@ -1,0 +1,16 @@
+{
+  "source": "Sophiko Daraselia / KATAG Georgian tagging lexicon",
+  "source_url": "https://raw.githubusercontent.com/SophikoComp/TreeTagger-for-Georgian/05c9846e4ea701f08f6215806aa4daadc69c8074/fullform_lexicon.txt",
+  "repository": "https://github.com/SophikoComp/TreeTagger-for-Georgian",
+  "revision": "05c9846e4ea701f08f6215806aa4daadc69c8074",
+  "raw_file": "fullform_lexicon.tsv.gz",
+  "source_sha256": "740b09cf8b907d083af3411dc8cfc76b2ca70681e734b426d4ebf99dce76b12a",
+  "source_bytes": 5452384,
+  "source_lines": 87217,
+  "source_readings": 87233,
+  "imported_at_utc": "2026-12-25T14:13:18.850369+00:00",
+  "licence_status": "not_declared",
+  "licence_note": "Local research copy; data reuse/redistribution terms remain to be clarified. Public availability is not treated as a licence.",
+  "attribution": "Sophiko Daraselia: Issues in Training the TreeTagger for Georgian; Computational Analysis of Morphosyntactic Categories in Georgian.",
+  "processing": "Source TSV bytes preserved; gzip compression only. Source verb citation forms are not converted to masdars."
+}

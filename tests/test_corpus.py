@@ -4,10 +4,10 @@ import copy
 import csv
 import json
 import re
-from pathlib import Path
 
 import pytest
 
+from tests import PROJECT_ROOT
 from ufleba_lens.corpus import CorpusError, load_corpus, validate_corpus
 
 
@@ -112,12 +112,12 @@ def test_load_preserves_data_and_does_not_mutate_it(tmp_path, corpus):
 
 @pytest.fixture
 def annotated_pilot():
-    path = Path(__file__).resolve().parents[1] / "data" / "annotation_trial.json"
+    path = PROJECT_ROOT / "data" / "annotation_trial.json"
     return load_corpus(path)
 
 
 def test_annotations_cover_and_match_all_collected_sentences(annotated_pilot):
-    path = Path(__file__).resolve().parents[1] / "data" / "pilot.csv"
+    path = PROJECT_ROOT / "data" / "pilot.csv"
     with path.open(encoding="utf-8", newline="") as stream:
         collected = list(csv.DictReader(stream))
     collected_by_id = {sentence["id"]: sentence for sentence in collected}

@@ -1,0 +1,109 @@
+{
+  "lexicon_entries": 28276,
+  "lexicon_lemmas": 28267,
+  "entries_by_origin": {
+    "rule_inferred": 17552,
+    "manual_review": 58,
+    "source_supported": 10653,
+    "seed_review": 12,
+    "source_spelling_variant": 1
+  },
+  "corpus_development_check": {
+    "noun_lemmas": 323,
+    "covered_lemmas": 323,
+    "missing_lemmas": [],
+    "standalone_tokens_checked": 758,
+    "gold_reading_found": 757,
+    "misses": [
+      {
+        "sentence_id": "S33",
+        "token_id": 13,
+        "form": "პასუხისმეგბლობები",
+        "lemma": "პასუხისმგებლობა",
+        "case": "nominative",
+        "number": "plural"
+      }
+    ],
+    "note": "Development coverage and gold-reading recall among all candidates; not held-out accuracy. Bound noun components are excluded from token scoring."
+  },
+  "resource_held_out_check": {
+    "held_out_lemmas": 300,
+    "training_entries": 10423,
+    "training_held_out_overlap": 0,
+    "predicted": 275,
+    "correct_genitives": 268,
+    "incorrect_genitives": 7,
+    "abstained": 25,
+    "errors": [
+      {
+        "lemma": "თლა",
+        "predicted": [
+          "თლის"
+        ],
+        "source_forms": [
+          "თლას",
+          "თლასი"
+        ]
+      },
+      {
+        "lemma": "მიკროქვეყანა",
+        "predicted": [
+          "მიკროქვეყანის"
+        ],
+        "source_forms": [
+          "მიკროქვეყნის",
+          "მიკროქვეყნისა"
+        ]
+      },
+      {
+        "lemma": "ავიაქარხანა",
+        "predicted": [
+          "ავიაქარხანის"
+        ],
+        "source_forms": [
+          "ავიაქარხნის",
+          "ავიაქარხნისა"
+        ]
+      },
+      {
+        "lemma": "ძრავა",
+        "predicted": [
+          "ძრავის"
+        ],
+        "source_forms": [
+          "ძრავას",
+          "ძრავასი"
+        ]
+      },
+      {
+        "lemma": "ფოლაქი",
+        "predicted": [
+          "ფოლაქის"
+        ],
+        "source_forms": [
+          "ფოლაქისა"
+        ]
+      },
+      {
+        "lemma": "ტკივილგამაყუჩებელი",
+        "predicted": [
+          "ტკივილგამაყუჩებლის"
+        ],
+        "source_forms": [
+          "ტკივილგამაყუჩებელის",
+          "ტკივილგამაყუჩებელისა"
+        ]
+      },
+      {
+        "lemma": "შილი",
+        "predicted": [
+          "შილის"
+        ],
+        "source_forms": [
+          "შილისა"
+        ]
+      }
+    ],
+    "note": "Deterministic lemma holdout; prediction receives citation forms only. Reference inflections are source data, not independently reviewed test annotations."
+  }
+}

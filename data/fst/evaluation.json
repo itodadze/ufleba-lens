@@ -1,0 +1,6264 @@
+{
+  "schema_version": "1.0",
+  "corpus_development_check": {
+    "tokens": 2163,
+    "tokens_with_candidates": 2125,
+    "components": 2336,
+    "lemma_and_pos_found": 2250,
+    "all_annotated_features_found": 1989,
+    "by_part_of_speech": {
+      "noun": {
+        "components": 885,
+        "lemma_and_pos_found": 882,
+        "all_annotated_features_found": 766
+      },
+      "adposition": {
+        "components": 166,
+        "lemma_and_pos_found": 156,
+        "all_annotated_features_found": 156
+      },
+      "punctuation": {
+        "components": 305,
+        "lemma_and_pos_found": 305,
+        "all_annotated_features_found": 305
+      },
+      "pronoun": {
+        "components": 101,
+        "lemma_and_pos_found": 94,
+        "all_annotated_features_found": 61
+      },
+      "adjective": {
+        "components": 270,
+        "lemma_and_pos_found": 244,
+        "all_annotated_features_found": 194
+      },
+      "auxiliary_verb": {
+        "components": 77,
+        "lemma_and_pos_found": 73,
+        "all_annotated_features_found": 73
+      },
+      "verb": {
+        "components": 207,
+        "lemma_and_pos_found": 207,
+        "all_annotated_features_found": 172
+      },
+      "adverb": {
+        "components": 90,
+        "lemma_and_pos_found": 76,
+        "all_annotated_features_found": 76
+      },
+      "particle": {
+        "components": 35,
+        "lemma_and_pos_found": 30,
+        "all_annotated_features_found": 30
+      },
+      "subordinating_conjunction": {
+        "components": 40,
+        "lemma_and_pos_found": 40,
+        "all_annotated_features_found": 40
+      },
+      "coordinating_conjunction": {
+        "components": 103,
+        "lemma_and_pos_found": 100,
+        "all_annotated_features_found": 100
+      },
+      "numeral": {
+        "components": 36,
+        "lemma_and_pos_found": 30,
+        "all_annotated_features_found": 4
+      },
+      "proper_noun": {
+        "components": 12,
+        "lemma_and_pos_found": 5,
+        "all_annotated_features_found": 5
+      },
+      "symbol": {
+        "components": 1,
+        "lemma_and_pos_found": 0,
+        "all_annotated_features_found": 0
+      },
+      "determiner": {
+        "components": 8,
+        "lemma_and_pos_found": 8,
+        "all_annotated_features_found": 7
+      }
+    },
+    "misses": [
+      {
+        "sentence_id": "L01",
+        "token_id": 5,
+        "form": "გასაყიდი",
+        "component": "გასაყიდი",
+        "lemma": "გასაყიდი",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "nominative",
+          "number": "singular",
+          "verb_form": "participle"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "L02",
+        "token_id": 4,
+        "form": "გადასცეს",
+        "component": "გადასცეს",
+        "lemma": "გადაცემა",
+        "part_of_speech": "verb",
+        "features": {
+          "number": "singular",
+          "verb_form": "finite",
+          "indirect_object_number": "singular",
+          "person": 3,
+          "indirect_object_person": 3
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "L03",
+        "token_id": 10,
+        "form": "გასაყიდი",
+        "component": "გასაყიდი",
+        "lemma": "გასაყიდი",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "participle"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I01",
+        "token_id": 7,
+        "form": "წინაშე",
+        "component": "წინაშე",
+        "lemma": "წინაშე",
+        "part_of_speech": "adposition",
+        "features": {},
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "I01",
+        "token_id": 12,
+        "form": "შესთავაზოს",
+        "component": "შესთავაზოს",
+        "lemma": "შეთავაზება",
+        "part_of_speech": "verb",
+        "features": {
+          "person": 3,
+          "number": "singular",
+          "verb_form": "finite",
+          "indirect_object_person": 3,
+          "indirect_object_number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I02",
+        "token_id": 5,
+        "form": "კანონისმიერ",
+        "component": "კანონისმიერ",
+        "lemma": "კანონისმიერი",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "dative",
+          "number": "singular"
+        },
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "I03",
+        "token_id": 12,
+        "form": "ბათილია",
+        "component": "ბათილი",
+        "lemma": "ბათილი",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "nominative",
+          "number": "singular"
+        },
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "S01",
+        "token_id": 1,
+        "form": "ონლაინ",
+        "component": "ონლაინ",
+        "lemma": "ონლაინ",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "genitive",
+          "number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "S01",
+        "token_id": 3,
+        "form": "გადამწყვეტი",
+        "component": "გადამწყვეტი",
+        "lemma": "გადამწყვეტი",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "nominative",
+          "number": "singular",
+          "verb_form": "participle"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "S02",
+        "token_id": 6,
+        "form": "ონლაინ",
+        "component": "ონლაინ",
+        "lemma": "ონლაინ",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "genitive",
+          "number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "S03",
+        "token_id": 3,
+        "form": "ველი",
+        "component": "ველი",
+        "lemma": "ველი",
+        "part_of_speech": "proper_noun",
+        "features": {
+          "case": "nominative",
+          "number": "singular"
+        },
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "S03",
+        "token_id": 4,
+        "form": "მიწოდებას",
+        "component": "მიწოდებას",
+        "lemma": "მიწოდება",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "dative",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "S03",
+        "token_id": 6,
+        "form": "საკურიერო",
+        "component": "საკურიერო",
+        "lemma": "საკურიერო",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "instrumental",
+          "number": "singular"
+        },
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "C01",
+        "token_id": 2,
+        "form": "შეკვეთილი",
+        "component": "შეკვეთილი",
+        "lemma": "შეკვეთილი",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "nominative",
+          "number": "singular",
+          "verb_form": "participle"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "C01",
+        "token_id": 4,
+        "form": "დაზიანებული",
+        "component": "დაზიანებული",
+        "lemma": "დაზიანებული",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "nominative",
+          "number": "singular",
+          "verb_form": "participle"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "C02",
+        "token_id": 2,
+        "form": "დაზიანების",
+        "component": "დაზიანების",
+        "lemma": "დაზიანება",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "C03",
+        "token_id": 1,
+        "form": "დაზიანებული",
+        "component": "დაზიანებული",
+        "lemma": "დაზიანებული",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "participle"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "C03",
+        "token_id": 6,
+        "form": "მის",
+        "component": "მის",
+        "lemma": "მისი",
+        "part_of_speech": "pronoun",
+        "features": {
+          "case": "dative",
+          "number": "singular",
+          "person": 3
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "L04",
+        "token_id": 4,
+        "form": "მიაწოდოს",
+        "component": "მიაწოდოს",
+        "lemma": "მიწოდება",
+        "part_of_speech": "verb",
+        "features": {
+          "person": 3,
+          "number": "singular",
+          "verb_form": "finite",
+          "indirect_object_person": 3,
+          "indirect_object_number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "L04",
+        "token_id": 6,
+        "form": "დაყოვნების",
+        "component": "დაყოვნების",
+        "lemma": "დაყოვნება",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "L04",
+        "token_id": 11,
+        "form": "დადებიდან",
+        "component": "დადები",
+        "lemma": "დადება",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "instrumental",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "L04",
+        "token_id": 13,
+        "form": "30",
+        "component": "30",
+        "lemma": "30",
+        "part_of_speech": "numeral",
+        "features": {
+          "case": "genitive",
+          "number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "L04",
+        "token_id": 14,
+        "form": "კალენდარული",
+        "component": "კალენდარული",
+        "lemma": "კალენდარული",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "genitive",
+          "number": "singular"
+        },
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "L04",
+        "token_id": 19,
+        "form": "სხვა",
+        "component": "სხვა",
+        "lemma": "სხვა",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "nominative",
+          "number": "singular"
+        },
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "L04",
+        "token_id": 20,
+        "form": "რამ",
+        "component": "რამ",
+        "lemma": "რამე",
+        "part_of_speech": "pronoun",
+        "features": {
+          "case": "nominative",
+          "number": "singular"
+        },
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "L05",
+        "token_id": 8,
+        "form": "დათქმულ",
+        "component": "დათქმულ",
+        "lemma": "დათქმული",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "dative",
+          "number": "singular",
+          "verb_form": "participle"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "L06",
+        "token_id": 2,
+        "form": "მომსახურების",
+        "component": "მომსახურების",
+        "lemma": "მომსახურება",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "L06",
+        "token_id": 4,
+        "form": "შეკვეთას",
+        "component": "შეკვეთას",
+        "lemma": "შეკვეთა",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "dative",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "L06",
+        "token_id": 9,
+        "form": "მომსახურების",
+        "component": "მომსახურების",
+        "lemma": "მომსახურება",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "L06",
+        "token_id": 11,
+        "form": "მისი",
+        "component": "მისი",
+        "lemma": "მისი",
+        "part_of_speech": "pronoun",
+        "features": {
+          "case": "nominative",
+          "number": "singular",
+          "person": 3
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "L07",
+        "token_id": 3,
+        "form": "შეგროვების",
+        "component": "შეგროვების",
+        "lemma": "შეგროვება",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "L07",
+        "token_id": 5,
+        "form": "მოპოვების",
+        "component": "მოპოვების",
+        "lemma": "მოპოვება",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "L07",
+        "token_id": 8,
+        "form": "მათი",
+        "component": "მათი",
+        "lemma": "მათი",
+        "part_of_speech": "pronoun",
+        "features": {
+          "case": "genitive",
+          "person": 3
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "L07",
+        "token_id": 15,
+        "form": "დამუშავება",
+        "component": "დამუშავება",
+        "lemma": "დამუშავება",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "nominative",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "L07",
+        "token_id": 16,
+        "form": "შეიძლება",
+        "component": "შეიძლება",
+        "lemma": "შეძლება",
+        "part_of_speech": "auxiliary_verb",
+        "features": {
+          "person": 3,
+          "number": "singular",
+          "verb_form": "finite"
+        },
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "L07",
+        "token_id": 17,
+        "form": "მხოლოდ",
+        "component": "მხოლოდ",
+        "lemma": "მხოლოდ",
+        "part_of_speech": "particle",
+        "features": {},
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "L08",
+        "token_id": 9,
+        "form": "მისი",
+        "component": "მისი",
+        "lemma": "მისი",
+        "part_of_speech": "pronoun",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "person": 3
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I04",
+        "token_id": 6,
+        "form": "მისი",
+        "component": "მისი",
+        "lemma": "მისი",
+        "part_of_speech": "pronoun",
+        "features": {
+          "case": "nominative",
+          "number": "singular",
+          "person": 3
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I04",
+        "token_id": 10,
+        "form": "პირველ",
+        "component": "პირველ",
+        "lemma": "პირველი",
+        "part_of_speech": "numeral",
+        "features": {
+          "case": "dative",
+          "number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I04",
+        "token_id": 13,
+        "form": "მიმართოს",
+        "component": "მიმართოს",
+        "lemma": "მიმართვა",
+        "part_of_speech": "verb",
+        "features": {
+          "person": 3,
+          "number": "singular",
+          "verb_form": "finite",
+          "indirect_object_person": 3,
+          "indirect_object_number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I04",
+        "token_id": 19,
+        "form": "გამოსწორება",
+        "component": "გამოსწორება",
+        "lemma": "გამოსწორება",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "nominative",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I05",
+        "token_id": 2,
+        "form": "ხაზგასმულია",
+        "component": "ხაზგასმული",
+        "lemma": "ხაზგასმული",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "nominative",
+          "number": "singular",
+          "verb_form": "participle"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I05",
+        "token_id": 12,
+        "form": "მისი",
+        "component": "მისი",
+        "lemma": "მისი",
+        "part_of_speech": "pronoun",
+        "features": {
+          "case": "instrumental",
+          "number": "singular",
+          "person": 3
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I05",
+        "token_id": 15,
+        "form": "კანონისმიერი",
+        "component": "კანონისმიერი",
+        "lemma": "კანონისმიერი",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "instrumental",
+          "number": "singular"
+        },
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "I05",
+        "token_id": 19,
+        "form": "შეზღუდვა",
+        "component": "შეზღუდვა",
+        "lemma": "შეზღუდვა",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "nominative",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I05",
+        "token_id": 21,
+        "form": "ჩანაცვლება",
+        "component": "ჩანაცვლება",
+        "lemma": "ჩანაცვლება",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "nominative",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I06",
+        "token_id": 1,
+        "form": "15",
+        "component": "15",
+        "lemma": "15",
+        "part_of_speech": "numeral",
+        "features": {
+          "case": "genitive",
+          "number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I06",
+        "token_id": 8,
+        "form": "12",
+        "component": "12",
+        "lemma": "12",
+        "part_of_speech": "numeral",
+        "features": {
+          "case": "dative",
+          "number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I06",
+        "token_id": 11,
+        "form": "მომხმარებელი",
+        "component": "მომხმარებელი",
+        "lemma": "მომხმარებელი",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "participle"
+        },
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "I06",
+        "token_id": 13,
+        "form": "37.4",
+        "component": "37.4",
+        "lemma": "37.4",
+        "part_of_speech": "numeral",
+        "features": {
+          "case": "ergative",
+          "number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I06",
+        "token_id": 16,
+        "form": "მეშვეობით",
+        "component": "მეშვეობით",
+        "lemma": "მეშვეობით",
+        "part_of_speech": "adposition",
+        "features": {},
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "I06",
+        "token_id": 22,
+        "form": "მომსახურება",
+        "component": "მომსახურება",
+        "lemma": "მომსახურება",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "nominative",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I08",
+        "token_id": 7,
+        "form": "არაჯეროვნად",
+        "component": "არაჯეროვნად",
+        "lemma": "არაჯეროვნად",
+        "part_of_speech": "adverb",
+        "features": {},
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "I08",
+        "token_id": 12,
+        "form": "ეკისრება",
+        "component": "ეკისრება",
+        "lemma": "კისრება",
+        "part_of_speech": "verb",
+        "features": {
+          "person": 3,
+          "number": "singular",
+          "verb_form": "finite",
+          "indirect_object_person": 3,
+          "indirect_object_number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "S04",
+        "token_id": 8,
+        "form": "%",
+        "component": "%",
+        "lemma": "%",
+        "part_of_speech": "symbol",
+        "features": {},
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "S04",
+        "token_id": 14,
+        "form": "ელოდება",
+        "component": "ელოდება",
+        "lemma": "ლოდინი",
+        "part_of_speech": "verb",
+        "features": {
+          "person": 3,
+          "number": "singular",
+          "verb_form": "finite",
+          "indirect_object_person": 3,
+          "indirect_object_number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "S05",
+        "token_id": 3,
+        "form": "ვაჭრობის",
+        "component": "ვაჭრობის",
+        "lemma": "ვაჭრობა",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "S05",
+        "token_id": 8,
+        "form": "ვაჭრობა",
+        "component": "ვაჭრობა",
+        "lemma": "ვაჭრობა",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "nominative",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "S06",
+        "token_id": 7,
+        "form": "ონლაინ",
+        "component": "ონლაინ",
+        "lemma": "ონლაინ",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "genitive",
+          "number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "S07",
+        "token_id": 1,
+        "form": "ველზე",
+        "component": "ველ",
+        "lemma": "ველი",
+        "part_of_speech": "proper_noun",
+        "features": {
+          "case": "dative",
+          "number": "singular"
+        },
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "S07",
+        "token_id": 2,
+        "form": "ანგარიშსწორების",
+        "component": "ანგარიშსწორების",
+        "lemma": "ანგარიშსწორება",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "S07",
+        "token_id": 5,
+        "form": "მხოლოდ",
+        "component": "მხოლოდ",
+        "lemma": "მხოლოდ",
+        "part_of_speech": "particle",
+        "features": {},
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "S08",
+        "token_id": 8,
+        "form": "გასატარებლად",
+        "component": "გასატარებლად",
+        "lemma": "გასატარებელი",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "adverbial",
+          "number": "singular",
+          "verb_form": "participle"
+        },
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "S08",
+        "token_id": 13,
+        "form": "ონლაინ",
+        "component": "ონლაინ",
+        "lemma": "ონლაინ",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "genitive",
+          "number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "S08",
+        "token_id": 16,
+        "form": "დახვეწა",
+        "component": "დახვეწა",
+        "lemma": "დახვეწა",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "nominative",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "C04",
+        "token_id": 2,
+        "form": "შეკვეთა",
+        "component": "შეკვეთა",
+        "lemma": "შეკვეთა",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "nominative",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "C04",
+        "token_id": 12,
+        "form": "შეესაბამება",
+        "component": "შეესაბამება",
+        "lemma": "შესაბამება",
+        "part_of_speech": "verb",
+        "features": {
+          "person": 3,
+          "number": "singular",
+          "verb_form": "finite",
+          "indirect_object_person": 3,
+          "indirect_object_number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "C05",
+        "token_id": 6,
+        "form": "შეკვეთილი",
+        "component": "შეკვეთილი",
+        "lemma": "შეკვეთილი",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "participle"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "C06",
+        "token_id": 3,
+        "form": "შევუკვეთე",
+        "component": "შევუკვეთე",
+        "lemma": "შეკვეთა",
+        "part_of_speech": "verb",
+        "features": {
+          "person": 1,
+          "number": "singular",
+          "verb_form": "finite",
+          "indirect_object_person": 3,
+          "indirect_object_number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "C07",
+        "token_id": 3,
+        "form": "შეკვეთის",
+        "component": "შეკვეთის",
+        "lemma": "შეკვეთა",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "C08",
+        "token_id": 7,
+        "form": "შეკვეთილი",
+        "component": "შეკვეთილი",
+        "lemma": "შეკვეთილი",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "nominative",
+          "number": "singular",
+          "verb_form": "participle"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "L09",
+        "token_id": 1,
+        "form": "ამ",
+        "component": "ამ",
+        "lemma": "ეს",
+        "part_of_speech": "pronoun",
+        "features": {
+          "case": "instrumental",
+          "number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "L09",
+        "token_id": 7,
+        "form": "იმ",
+        "component": "იმ",
+        "lemma": "ის",
+        "part_of_speech": "pronoun",
+        "features": {
+          "case": "dative",
+          "number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "L09",
+        "token_id": 10,
+        "form": "მომსახურებაზე",
+        "component": "მომსახურება",
+        "lemma": "მომსახურება",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "dative",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "L09",
+        "token_id": 14,
+        "form": "30",
+        "component": "30",
+        "lemma": "30",
+        "part_of_speech": "numeral",
+        "features": {
+          "case": "dative",
+          "number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "L09",
+        "token_id": 17,
+        "form": "აღემატება",
+        "component": "აღემატება",
+        "lemma": "აღმატება",
+        "part_of_speech": "verb",
+        "features": {
+          "person": 3,
+          "number": "singular",
+          "verb_form": "finite",
+          "indirect_object_person": 3,
+          "indirect_object_number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "L10",
+        "token_id": 4,
+        "form": "გადასცეს",
+        "component": "გადასცეს",
+        "lemma": "გადაცემა",
+        "part_of_speech": "verb",
+        "features": {
+          "person": 3,
+          "number": "singular",
+          "verb_form": "finite",
+          "indirect_object_person": 3,
+          "indirect_object_number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "L10",
+        "token_id": 5,
+        "form": "ნივთობრივი",
+        "component": "ნივთობრივი",
+        "lemma": "ნივთობრივი",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "genitive",
+          "number": "singular"
+        },
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "L11",
+        "token_id": 2,
+        "form": "ნივთობრივად",
+        "component": "ნივთობრივად",
+        "lemma": "ნივთობრივად",
+        "part_of_speech": "adverb",
+        "features": {},
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "L12",
+        "token_id": 3,
+        "form": "აუნაზღაუროს",
+        "component": "აუნაზღაუროს",
+        "lemma": "ანაზღაურება",
+        "part_of_speech": "verb",
+        "features": {
+          "person": 3,
+          "number": "singular",
+          "verb_form": "finite",
+          "indirect_object_person": 3,
+          "indirect_object_number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "L12",
+        "token_id": 5,
+        "form": "გაწეული",
+        "component": "გაწეული",
+        "lemma": "გაწეული",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "nominative",
+          "number": "singular",
+          "verb_form": "participle"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "L13",
+        "token_id": 1,
+        "form": "მომსახურების",
+        "component": "მომსახურების",
+        "lemma": "მომსახურება",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "L13",
+        "token_id": 4,
+        "form": "ამ",
+        "component": "ამ",
+        "lemma": "ეს",
+        "part_of_speech": "pronoun",
+        "features": {
+          "case": "instrumental",
+          "number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "L15",
+        "token_id": 7,
+        "form": "გამოხმობის",
+        "component": "გამოხმობის",
+        "lemma": "გამოხმობა",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "L15",
+        "token_id": 9,
+        "form": "განსახორციელებლად",
+        "component": "განსახორციელებლად",
+        "lemma": "განსახორციელებელი",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "adverbial",
+          "number": "singular",
+          "verb_form": "participle"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "L15",
+        "token_id": 14,
+        "form": "სხვა",
+        "component": "სხვა",
+        "lemma": "სხვა",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "nominative",
+          "number": "singular"
+        },
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "L15",
+        "token_id": 15,
+        "form": "შეზღუდვა",
+        "component": "შეზღუდვა",
+        "lemma": "შეზღუდვა",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "nominative",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I09",
+        "token_id": 1,
+        "form": "დისტანციურად",
+        "component": "დისტანციურად",
+        "lemma": "დისტანციურად",
+        "part_of_speech": "adverb",
+        "features": {},
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "I09",
+        "token_id": 2,
+        "form": "შეძენილი",
+        "component": "შეძენილი",
+        "lemma": "შეძენილი",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "participle"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I09",
+        "token_id": 6,
+        "form": "მომსახურებაზე",
+        "component": "მომსახურება",
+        "lemma": "მომსახურება",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "dative",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I09",
+        "token_id": 15,
+        "form": "დაუბრუნოს",
+        "component": "დაუბრუნოს",
+        "lemma": "დაბრუნება",
+        "part_of_speech": "verb",
+        "features": {
+          "person": 3,
+          "number": "singular",
+          "verb_form": "finite",
+          "indirect_object_person": 3,
+          "indirect_object_number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I09",
+        "token_id": 19,
+        "form": "მიტანის",
+        "component": "მიტანის",
+        "lemma": "მიტანა",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I09",
+        "token_id": 21,
+        "form": "ჩათვლით",
+        "component": "ჩათვლით",
+        "lemma": "ჩათვლით",
+        "part_of_speech": "adposition",
+        "features": {},
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "I09",
+        "token_id": 23,
+        "form": "14",
+        "component": "14",
+        "lemma": "14",
+        "part_of_speech": "numeral",
+        "features": {
+          "case": "genitive",
+          "number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I10",
+        "token_id": 10,
+        "form": "მიაწოდა",
+        "component": "მიაწოდა",
+        "lemma": "მიწოდება",
+        "part_of_speech": "verb",
+        "features": {
+          "person": 3,
+          "number": "singular",
+          "verb_form": "finite",
+          "indirect_object_person": 3,
+          "indirect_object_number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I10",
+        "token_id": 23,
+        "form": "ანაზღაურება",
+        "component": "ანაზღაურება",
+        "lemma": "ანაზღაურება",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "nominative",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I11",
+        "token_id": 2,
+        "form": "6",
+        "component": "6",
+        "lemma": "6",
+        "part_of_speech": "numeral",
+        "features": {
+          "case": "genitive",
+          "number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I11",
+        "token_id": 9,
+        "form": "თავად",
+        "component": "თავად",
+        "lemma": "თავად",
+        "part_of_speech": "pronoun",
+        "features": {
+          "case": "dative",
+          "number": "singular",
+          "person": 3
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I11",
+        "token_id": 18,
+        "form": "მიწოდებისას",
+        "component": "მიწოდებისას",
+        "lemma": "მიწოდება",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "dative",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I12",
+        "token_id": 6,
+        "form": "ეწინააღმდეგება",
+        "component": "ეწინააღმდეგება",
+        "lemma": "წინააღმდეგობა",
+        "part_of_speech": "verb",
+        "features": {
+          "person": 3,
+          "number": "singular",
+          "verb_form": "finite",
+          "indirect_object_person": 3,
+          "indirect_object_number": "plural"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I13",
+        "token_id": 4,
+        "form": "მიმართვის",
+        "component": "მიმართვის",
+        "lemma": "მიმართვა",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I13",
+        "token_id": 8,
+        "form": "ართმევს",
+        "component": "ართმევს",
+        "lemma": "ართმევა",
+        "part_of_speech": "verb",
+        "features": {
+          "person": 3,
+          "number": "singular",
+          "verb_form": "finite",
+          "indirect_object_person": 3,
+          "indirect_object_number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I13",
+        "token_id": 12,
+        "form": "მიმართვის",
+        "component": "მიმართვის",
+        "lemma": "მიმართვა",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I14",
+        "token_id": 5,
+        "form": "მიმართვა",
+        "component": "მიმართვა",
+        "lemma": "მიმართვა",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "nominative",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I14",
+        "token_id": 7,
+        "form": "ჩადენიდან",
+        "component": "ჩადენი",
+        "lemma": "ჩადენა",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "instrumental",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I14",
+        "token_id": 8,
+        "form": "2",
+        "component": "2",
+        "lemma": "2",
+        "part_of_speech": "numeral",
+        "features": {
+          "case": "genitive",
+          "number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I15",
+        "token_id": 5,
+        "form": "მოცემული",
+        "component": "მოცემული",
+        "lemma": "მოცემული",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "nominative",
+          "number": "singular",
+          "verb_form": "participle"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "S10",
+        "token_id": 5,
+        "form": "შეძენილი",
+        "component": "შეძენილი",
+        "lemma": "შეძენილი",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "participle"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "S11",
+        "token_id": 1,
+        "form": "ონლაინ",
+        "component": "ონლაინ",
+        "lemma": "ონლაინ",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "nominative",
+          "number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "S11",
+        "token_id": 2,
+        "form": "ვაჭრობა",
+        "component": "ვაჭრობა",
+        "lemma": "ვაჭრობა",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "nominative",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "S12",
+        "token_id": 1,
+        "form": "დღეისათვის",
+        "component": "დღეისათვის",
+        "lemma": "დღეისათვის",
+        "part_of_speech": "adverb",
+        "features": {},
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "S12",
+        "token_id": 4,
+        "form": "აღსანიშნავია",
+        "component": "აღსანიშნავი",
+        "lemma": "აღსანიშნავი",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "nominative",
+          "number": "singular",
+          "verb_form": "participle"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "S12",
+        "token_id": 18,
+        "form": "შიგნით",
+        "component": "შიგნით",
+        "lemma": "შიგნით",
+        "part_of_speech": "adposition",
+        "features": {},
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "S12",
+        "token_id": 20,
+        "form": "გამოუყენებელ",
+        "component": "გამოუყენებელ",
+        "lemma": "გამოუყენებელი",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "dative",
+          "number": "singular",
+          "verb_form": "participle"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "S13",
+        "token_id": 1,
+        "form": "Galt",
+        "component": "Galt",
+        "lemma": "Galt",
+        "part_of_speech": "proper_noun",
+        "features": {
+          "case": "genitive",
+          "number": "singular"
+        },
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "S13",
+        "token_id": 2,
+        "form": "and",
+        "component": "and",
+        "lemma": "and",
+        "part_of_speech": "coordinating_conjunction",
+        "features": {},
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "S13",
+        "token_id": 3,
+        "form": "Taggart-ის",
+        "component": "Taggart-ის",
+        "lemma": "Taggart",
+        "part_of_speech": "proper_noun",
+        "features": {
+          "case": "genitive",
+          "number": "singular"
+        },
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "S13",
+        "token_id": 4,
+        "form": "2021",
+        "component": "2021",
+        "lemma": "2021",
+        "part_of_speech": "numeral",
+        "features": {
+          "case": "genitive",
+          "number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "S13",
+        "token_id": 11,
+        "form": "2018-2020",
+        "component": "2018-2020",
+        "lemma": "2018-2020",
+        "part_of_speech": "numeral",
+        "features": {
+          "case": "genitive",
+          "number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "S14",
+        "token_id": 5,
+        "form": "ფორმირებაში",
+        "component": "ფორმირება",
+        "lemma": "ფორმირება",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "dative",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "S15",
+        "token_id": 1,
+        "form": "ამ",
+        "component": "ამ",
+        "lemma": "ეს",
+        "part_of_speech": "pronoun",
+        "features": {
+          "case": "dative",
+          "number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "S15",
+        "token_id": 4,
+        "form": "მიღმა",
+        "component": "მიღმა",
+        "lemma": "მიღმა",
+        "part_of_speech": "adposition",
+        "features": {},
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "S15",
+        "token_id": 14,
+        "form": "იმედგაცრუება",
+        "component": "იმედგაცრუება",
+        "lemma": "იმედგაცრუება",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "nominative",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "S15",
+        "token_id": 15,
+        "form": "მოჰყვება",
+        "component": "მოჰყვება",
+        "lemma": "მოყოლა",
+        "part_of_speech": "verb",
+        "features": {
+          "person": 3,
+          "number": "singular",
+          "verb_form": "finite",
+          "indirect_object_person": 3,
+          "indirect_object_number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "C09",
+        "token_id": 2,
+        "form": "ნაყიდი",
+        "component": "ნაყიდი",
+        "lemma": "ნაყიდი",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "nominative",
+          "number": "singular",
+          "verb_form": "participle"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "C10",
+        "token_id": 2,
+        "form": "თქვენი",
+        "component": "თქვენი",
+        "lemma": "თქვენი",
+        "part_of_speech": "pronoun",
+        "features": {
+          "case": "nominative",
+          "number": "singular",
+          "person": 2
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "C10",
+        "token_id": 7,
+        "form": "შეკვეთის",
+        "component": "შეკვეთის",
+        "lemma": "შეკვეთა",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "C10",
+        "token_id": 9,
+        "form": "ველოდებით",
+        "component": "ველოდებით",
+        "lemma": "ლოდინი",
+        "part_of_speech": "verb",
+        "features": {
+          "person": 1,
+          "number": "plural",
+          "verb_form": "finite",
+          "indirect_object_person": 3,
+          "indirect_object_number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "C11",
+        "token_id": 1,
+        "form": "შეკვეთის",
+        "component": "შეკვეთის",
+        "lemma": "შეკვეთა",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "C11",
+        "token_id": 9,
+        "form": "იმავე",
+        "component": "იმავე",
+        "lemma": "იგივე",
+        "part_of_speech": "pronoun",
+        "features": {
+          "case": "dative",
+          "number": "singular"
+        },
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "C11",
+        "token_id": 11,
+        "form": "ველოდები",
+        "component": "ველოდები",
+        "lemma": "ლოდინი",
+        "part_of_speech": "verb",
+        "features": {
+          "person": 1,
+          "number": "singular",
+          "verb_form": "finite",
+          "indirect_object_person": 3,
+          "indirect_object_number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "C13",
+        "token_id": 1,
+        "form": "ჩემი",
+        "component": "ჩემი",
+        "lemma": "ჩემი",
+        "part_of_speech": "pronoun",
+        "features": {
+          "case": "instrumental",
+          "number": "singular",
+          "person": 1
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "C13",
+        "token_id": 10,
+        "form": "მისი",
+        "component": "მისი",
+        "lemma": "მისი",
+        "part_of_speech": "pronoun",
+        "features": {
+          "case": "nominative",
+          "number": "singular",
+          "person": 3
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "C13",
+        "token_id": 12,
+        "form": "მოვთხოვე",
+        "component": "მოვთხოვე",
+        "lemma": "მოთხოვნა",
+        "part_of_speech": "verb",
+        "features": {
+          "person": 1,
+          "number": "singular",
+          "verb_form": "finite",
+          "indirect_object_person": 3,
+          "indirect_object_number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "C14",
+        "token_id": 2,
+        "form": "დაზიანებული",
+        "component": "დაზიანებული",
+        "lemma": "დაზიანებული",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "participle"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "C14",
+        "token_id": 6,
+        "form": "შეკვეთის",
+        "component": "შეკვეთის",
+        "lemma": "შეკვეთა",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "C15",
+        "token_id": 3,
+        "form": "გავუგზავნე",
+        "component": "გავუგზავნე",
+        "lemma": "გაგზავნა",
+        "part_of_speech": "verb",
+        "features": {
+          "person": 1,
+          "number": "singular",
+          "verb_form": "finite",
+          "indirect_object_person": 3,
+          "indirect_object_number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "L16",
+        "token_id": 6,
+        "form": "პირველი",
+        "component": "პირველი",
+        "lemma": "პირველი",
+        "part_of_speech": "numeral",
+        "features": {
+          "case": "genitive",
+          "number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "L17",
+        "token_id": 10,
+        "form": "ამ",
+        "component": "ამ",
+        "lemma": "ეს",
+        "part_of_speech": "pronoun",
+        "features": {
+          "case": "genitive",
+          "number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "L17",
+        "token_id": 12,
+        "form": "შესაბამისად",
+        "component": "შესაბამისად",
+        "lemma": "შესაბამისად",
+        "part_of_speech": "adposition",
+        "features": {},
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "L17",
+        "token_id": 16,
+        "form": "ეკისრება",
+        "component": "ეკისრება",
+        "lemma": "კისრება",
+        "part_of_speech": "verb",
+        "features": {
+          "person": 3,
+          "number": "singular",
+          "verb_form": "finite",
+          "indirect_object_person": 3,
+          "indirect_object_number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "L18",
+        "token_id": 2,
+        "form": "უფლებრივად",
+        "component": "უფლებრივად",
+        "lemma": "უფლებრივად",
+        "part_of_speech": "adverb",
+        "features": {},
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "L18",
+        "token_id": 6,
+        "form": "მესამე",
+        "component": "მესამე",
+        "lemma": "მესამე",
+        "part_of_speech": "numeral",
+        "features": {
+          "case": "dative",
+          "number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "L18",
+        "token_id": 10,
+        "form": "განუცხადოს",
+        "component": "განუცხადოს",
+        "lemma": "განცხადება",
+        "part_of_speech": "verb",
+        "features": {
+          "person": 3,
+          "number": "singular",
+          "verb_form": "finite",
+          "indirect_object_person": 3,
+          "indirect_object_number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "L18",
+        "token_id": 13,
+        "form": "თავისი",
+        "component": "თავისი",
+        "lemma": "თავისი",
+        "part_of_speech": "pronoun",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "person": 3
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "L19",
+        "token_id": 1,
+        "form": "მომსახურების",
+        "component": "მომსახურების",
+        "lemma": "მომსახურება",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "L19",
+        "token_id": 4,
+        "form": "მიეცეს",
+        "component": "მიეცეს",
+        "lemma": "მიცემა",
+        "part_of_speech": "verb",
+        "features": {
+          "person": 3,
+          "number": "singular",
+          "verb_form": "finite",
+          "indirect_object_person": 3,
+          "indirect_object_number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "L19",
+        "token_id": 6,
+        "form": "მიწოდებული",
+        "component": "მიწოდებული",
+        "lemma": "მიწოდებული",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "participle"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "L20",
+        "token_id": 12,
+        "form": "დასაბუთების",
+        "component": "დასაბუთების",
+        "lemma": "დასაბუთება",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I16",
+        "token_id": 7,
+        "form": "ჩაბარებიდან",
+        "component": "ჩაბარები",
+        "lemma": "ჩაბარება",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "instrumental",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I16",
+        "token_id": 8,
+        "form": "6",
+        "component": "6",
+        "lemma": "6",
+        "part_of_speech": "numeral",
+        "features": {
+          "case": "genitive",
+          "number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I16",
+        "token_id": 20,
+        "form": "მიწოდებისას",
+        "component": "მიწოდებისას",
+        "lemma": "მიწოდება",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "dative",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I17",
+        "token_id": 10,
+        "form": "1",
+        "component": "1",
+        "lemma": "1",
+        "part_of_speech": "numeral",
+        "features": {
+          "case": "genitive",
+          "number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I18",
+        "token_id": 3,
+        "form": "შეიძლება",
+        "component": "შეიძლება",
+        "lemma": "შეძლება",
+        "part_of_speech": "auxiliary_verb",
+        "features": {
+          "person": 3,
+          "number": "singular",
+          "verb_form": "finite"
+        },
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "I18",
+        "token_id": 6,
+        "form": "3",
+        "component": "3",
+        "lemma": "3",
+        "part_of_speech": "numeral",
+        "features": {
+          "case": "genitive",
+          "number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I19",
+        "token_id": 1,
+        "form": "შეძენილი",
+        "component": "შეძენილი",
+        "lemma": "შეძენილი",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "participle"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I19",
+        "token_id": 9,
+        "form": "დაღუპვის",
+        "component": "დაღუპვის",
+        "lemma": "დაღუპვა",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I19",
+        "token_id": 16,
+        "form": "სხვა",
+        "component": "სხვა",
+        "lemma": "სხვა",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "dative",
+          "number": "singular"
+        },
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "I20",
+        "token_id": 17,
+        "form": "ჩასაგდებად",
+        "component": "ჩასაგდებად",
+        "lemma": "ჩასაგდები",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "adverbial",
+          "number": "singular",
+          "verb_form": "participle"
+        },
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "S16",
+        "token_id": 3,
+        "form": "მოსიარულე",
+        "component": "მოსიარულე",
+        "lemma": "მოსიარულე",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "nominative",
+          "number": "singular",
+          "verb_form": "participle"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "S16",
+        "token_id": 8,
+        "form": "მოსინჯვის",
+        "component": "მოსინჯვის",
+        "lemma": "მოსინჯვა",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "S16",
+        "token_id": 13,
+        "form": "დათვალიერებასა",
+        "component": "დათვალიერებასა",
+        "lemma": "დათვალიერება",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "dative",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "S16",
+        "token_id": 15,
+        "form": "შეძენის",
+        "component": "შეძენის",
+        "lemma": "შეძენა",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "S17",
+        "token_id": 1,
+        "form": "ონლაინ",
+        "component": "ონლაინ",
+        "lemma": "ონლაინ",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "instrumental",
+          "number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "S17",
+        "token_id": 7,
+        "form": "შეთავაზება",
+        "component": "შეთავაზება",
+        "lemma": "შეთავაზება",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "nominative",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "S18",
+        "token_id": 1,
+        "form": "ონლაინ",
+        "component": "ონლაინ",
+        "lemma": "ონლაინ",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "dative",
+          "number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "S18",
+        "token_id": 9,
+        "form": "ასევე",
+        "component": "ასევე",
+        "lemma": "ასევე",
+        "part_of_speech": "coordinating_conjunction",
+        "features": {},
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "S19",
+        "token_id": 5,
+        "form": "ჩამოყალიბება",
+        "component": "ჩამოყალიბება",
+        "lemma": "ჩამოყალიბება",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "nominative",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "S19",
+        "token_id": 6,
+        "form": "ცალსახად",
+        "component": "ცალსახად",
+        "lemma": "ცალსახად",
+        "part_of_speech": "adverb",
+        "features": {},
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "S19",
+        "token_id": 12,
+        "form": "დანერგვაზე",
+        "component": "დანერგვა",
+        "lemma": "დანერგვა",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "dative",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "S20",
+        "token_id": 4,
+        "form": "თავის",
+        "component": "თავის",
+        "lemma": "თავისი",
+        "part_of_speech": "pronoun",
+        "features": {
+          "case": "dative",
+          "number": "singular",
+          "person": 3
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "S20",
+        "token_id": 11,
+        "form": "მისი",
+        "component": "მისი",
+        "lemma": "მისი",
+        "part_of_speech": "pronoun",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "person": 3
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "C16",
+        "token_id": 1,
+        "form": "შეკვეთილი",
+        "component": "შეკვეთილი",
+        "lemma": "შეკვეთილი",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "participle"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "C16",
+        "token_id": 3,
+        "form": "მიწოდების",
+        "component": "მიწოდების",
+        "lemma": "მიწოდება",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "C17",
+        "token_id": 3,
+        "form": "მიწოდების",
+        "component": "მიწოდების",
+        "lemma": "მიწოდება",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "C17",
+        "token_id": 6,
+        "form": "ველოდებით",
+        "component": "ველოდებით",
+        "lemma": "ლოდინი",
+        "part_of_speech": "verb",
+        "features": {
+          "person": 1,
+          "number": "plural",
+          "verb_form": "finite",
+          "indirect_object_person": 3,
+          "indirect_object_number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "C19",
+        "token_id": 2,
+        "form": "გაუქმების",
+        "component": "გაუქმების",
+        "lemma": "გაუქმება",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "C19",
+        "token_id": 7,
+        "form": "დამადასტურებელი",
+        "component": "დამადასტურებელი",
+        "lemma": "დამადასტურებელი",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "participle"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "C19",
+        "token_id": 10,
+        "form": "გამოგზავნას",
+        "component": "გამოგზავნას",
+        "lemma": "გამოგზავნა",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "dative",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "C20",
+        "token_id": 7,
+        "form": "იმავე",
+        "component": "იმავე",
+        "lemma": "იგივე",
+        "part_of_speech": "pronoun",
+        "features": {
+          "case": "dative",
+          "number": "singular"
+        },
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "C20",
+        "token_id": 11,
+        "form": "საიდანაც",
+        "component": "საიდანაც",
+        "lemma": "საიდან",
+        "part_of_speech": "adverb",
+        "features": {},
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "L21",
+        "token_id": 2,
+        "form": "ეკრძალება",
+        "component": "ეკრძალება",
+        "lemma": "აკრძალვა",
+        "part_of_speech": "verb",
+        "features": {
+          "person": 3,
+          "number": "singular",
+          "verb_form": "finite",
+          "indirect_object_person": 3,
+          "indirect_object_number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "L21",
+        "token_id": 4,
+        "form": "საგადახდო",
+        "component": "საგადახდო",
+        "lemma": "საგადახდო",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "genitive",
+          "number": "singular"
+        },
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "L21",
+        "token_id": 11,
+        "form": "გადაახდევინოს",
+        "component": "გადაახდევინოს",
+        "lemma": "გადახდევინება",
+        "part_of_speech": "verb",
+        "features": {
+          "person": 3,
+          "number": "singular",
+          "verb_form": "finite",
+          "indirect_object_person": 3,
+          "indirect_object_number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "L21",
+        "token_id": 14,
+        "form": "თვითონ",
+        "component": "თვითონ",
+        "lemma": "თვითონ",
+        "part_of_speech": "pronoun",
+        "features": {
+          "case": "nominative",
+          "number": "singular",
+          "person": 3
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "L22",
+        "token_id": 2,
+        "form": "შეთავაზებული",
+        "component": "შეთავაზებული",
+        "lemma": "შეთავაზებული",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "participle"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "L22",
+        "token_id": 5,
+        "form": "მომსახურების",
+        "component": "მომსახურების",
+        "lemma": "მომსახურება",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "L22",
+        "token_id": 8,
+        "form": "მიწოდების",
+        "component": "მიწოდების",
+        "lemma": "მიწოდება",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "L23",
+        "token_id": 7,
+        "form": "გამოსწორებაზე",
+        "component": "გამოსწორება",
+        "lemma": "გამოსწორება",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "dative",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "L23",
+        "token_id": 9,
+        "form": "ასევე",
+        "component": "ასევე",
+        "lemma": "ასევე",
+        "part_of_speech": "coordinating_conjunction",
+        "features": {},
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "L24",
+        "token_id": 1,
+        "form": "შეკვეთა",
+        "component": "შეკვეთა",
+        "lemma": "შეკვეთა",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "nominative",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "L24",
+        "token_id": 3,
+        "form": "შეკვეთის",
+        "component": "შეკვეთის",
+        "lemma": "შეკვეთა",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "L24",
+        "token_id": 11,
+        "form": "მიმღები",
+        "component": "მიმღები",
+        "lemma": "მიმღები",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "participle"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "L25",
+        "token_id": 8,
+        "form": "იმავე",
+        "component": "იმავე",
+        "lemma": "იგივე",
+        "part_of_speech": "pronoun",
+        "features": {
+          "case": "instrumental",
+          "number": "singular"
+        },
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "I21",
+        "token_id": 21,
+        "form": "შემოტევები",
+        "component": "შემოტევები",
+        "lemma": "შემოტევა",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "nominative",
+          "number": "plural",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I22",
+        "token_id": 1,
+        "form": "შეიძლება",
+        "component": "შეიძლება",
+        "lemma": "შეძლება",
+        "part_of_speech": "auxiliary_verb",
+        "features": {
+          "person": 3,
+          "number": "singular",
+          "verb_form": "finite"
+        },
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "I22",
+        "token_id": 10,
+        "form": "შემოთავაზებული",
+        "component": "შემოთავაზებული",
+        "lemma": "შემოთავაზებული",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "nominative",
+          "number": "singular",
+          "verb_form": "participle"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I23",
+        "token_id": 2,
+        "form": "ათვლა",
+        "component": "ათვლა",
+        "lemma": "ათვლა",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "nominative",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I23",
+        "token_id": 5,
+        "form": "ჩაბარებიდან",
+        "component": "ჩაბარები",
+        "lemma": "ჩაბარება",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "instrumental",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I23",
+        "token_id": 7,
+        "form": "მომსახურების",
+        "component": "მომსახურების",
+        "lemma": "მომსახურება",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I23",
+        "token_id": 9,
+        "form": "დადების",
+        "component": "დადების",
+        "lemma": "დადება",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I24",
+        "token_id": 3,
+        "form": "უსამართლოდ",
+        "component": "უსამართლოდ",
+        "lemma": "უსამართლო",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "adverbial",
+          "number": "singular"
+        },
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "I25",
+        "token_id": 2,
+        "form": "დაკისრება",
+        "component": "დაკისრება",
+        "lemma": "დაკისრება",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "nominative",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "S21",
+        "token_id": 3,
+        "form": "სტრუქტურირებული",
+        "component": "სტრუქტურირებული",
+        "lemma": "სტრუქტურირებული",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "participle"
+        },
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "S21",
+        "token_id": 5,
+        "form": "მეშვეობით",
+        "component": "მეშვეობით",
+        "lemma": "მეშვეობით",
+        "part_of_speech": "adposition",
+        "features": {},
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "S21",
+        "token_id": 6,
+        "form": "385",
+        "component": "385",
+        "lemma": "385",
+        "part_of_speech": "numeral",
+        "features": {
+          "case": "instrumental",
+          "number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "S22",
+        "token_id": 1,
+        "form": "ველი",
+        "component": "ველი",
+        "lemma": "ველი",
+        "part_of_speech": "proper_noun",
+        "features": {
+          "case": "nominative",
+          "number": "singular"
+        },
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "S22",
+        "token_id": 3,
+        "form": "ერთი",
+        "component": "ერთი",
+        "lemma": "ერთი",
+        "part_of_speech": "numeral",
+        "features": {
+          "case": "instrumental",
+          "number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "S22",
+        "token_id": 13,
+        "form": "შედარებით",
+        "component": "შედარებით",
+        "lemma": "შედარებით",
+        "part_of_speech": "adposition",
+        "features": {},
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "S23",
+        "token_id": 5,
+        "form": "ველის",
+        "component": "ველის",
+        "lemma": "ველი",
+        "part_of_speech": "proper_noun",
+        "features": {
+          "case": "genitive",
+          "number": "singular"
+        },
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "S24",
+        "token_id": 8,
+        "form": "ჯამურ",
+        "component": "ჯამურ",
+        "lemma": "ჯამური",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "dative",
+          "number": "singular"
+        },
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "S24",
+        "token_id": 9,
+        "form": "ონლაინ",
+        "component": "ონლაინ",
+        "lemma": "ონლაინ",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "dative",
+          "number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "S24",
+        "token_id": 10,
+        "form": "შესყიდვებში",
+        "component": "შესყიდვებ",
+        "lemma": "შესყიდვა",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "dative",
+          "number": "plural",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "S25",
+        "token_id": 11,
+        "form": "გამოთხოვის",
+        "component": "გამოთხოვის",
+        "lemma": "გამოთხოვა",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "C21",
+        "token_id": 1,
+        "form": "შეკვეთა",
+        "component": "შეკვეთა",
+        "lemma": "შეკვეთა",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "nominative",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "C21",
+        "token_id": 9,
+        "form": "ჩემი",
+        "component": "ჩემი",
+        "lemma": "ჩემი",
+        "part_of_speech": "pronoun",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "person": 1
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "C22",
+        "token_id": 2,
+        "form": "თქვენი",
+        "component": "თქვენი",
+        "lemma": "თქვენი",
+        "part_of_speech": "pronoun",
+        "features": {
+          "case": "nominative",
+          "number": "singular",
+          "person": 2
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "C23",
+        "token_id": 2,
+        "form": "ორივე",
+        "component": "ორივე",
+        "lemma": "ორივე",
+        "part_of_speech": "numeral",
+        "features": {
+          "case": "instrumental",
+          "number": "singular"
+        },
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "C23",
+        "token_id": 7,
+        "form": "ჩემი",
+        "component": "ჩემი",
+        "lemma": "ჩემი",
+        "part_of_speech": "pronoun",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "person": 1
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "C24",
+        "token_id": 2,
+        "form": "მარკეტინგული",
+        "component": "მარკეტინგული",
+        "lemma": "მარკეტინგული",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "genitive",
+          "number": "singular"
+        },
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "C25",
+        "token_id": 1,
+        "form": "შეკვეთის",
+        "component": "შეკვეთის",
+        "lemma": "შეკვეთა",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "C25",
+        "token_id": 3,
+        "form": "წაშლა",
+        "component": "წაშლა",
+        "lemma": "წაშლა",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "nominative",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "C25",
+        "token_id": 7,
+        "form": "მხოლოდ",
+        "component": "მხოლოდ",
+        "lemma": "მხოლოდ",
+        "part_of_speech": "particle",
+        "features": {},
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "L26",
+        "token_id": 4,
+        "form": "მომსახურების",
+        "component": "მომსახურების",
+        "lemma": "მომსახურება",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "L26",
+        "token_id": 9,
+        "form": "მომსახურება",
+        "component": "მომსახურება",
+        "lemma": "მომსახურება",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "nominative",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "L26",
+        "token_id": 10,
+        "form": "გაუწიოს",
+        "component": "გაუწიოს",
+        "lemma": "გაწევა",
+        "part_of_speech": "verb",
+        "features": {
+          "person": 3,
+          "number": "singular",
+          "verb_form": "finite",
+          "indirect_object_person": 3,
+          "indirect_object_number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "L27",
+        "token_id": 13,
+        "form": "მის",
+        "component": "მის",
+        "lemma": "მისი",
+        "part_of_speech": "pronoun",
+        "features": {
+          "case": "dative",
+          "number": "singular",
+          "person": 3
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "L28",
+        "token_id": 9,
+        "form": "352-ე",
+        "component": "352-ე",
+        "lemma": "352-ე",
+        "part_of_speech": "numeral",
+        "features": {
+          "case": "genitive",
+          "number": "singular"
+        },
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "L29",
+        "token_id": 1,
+        "form": "მომსახურების",
+        "component": "მომსახურების",
+        "lemma": "მომსახურება",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "L29",
+        "token_id": 4,
+        "form": "შეკვეთის",
+        "component": "შეკვეთის",
+        "lemma": "შეკვეთა",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "L29",
+        "token_id": 6,
+        "form": "განთავსებამდე",
+        "component": "განთავსება",
+        "lemma": "განთავსება",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "adverbial",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "L29",
+        "token_id": 8,
+        "form": "მომსახურების",
+        "component": "მომსახურების",
+        "lemma": "მომსახურება",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "L29",
+        "token_id": 15,
+        "form": "გამოსწორებისთვის",
+        "component": "გამოსწორების",
+        "lemma": "გამოსწორება",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "L30",
+        "token_id": 6,
+        "form": "დამუშავებისთვის",
+        "component": "დამუშავების",
+        "lemma": "დამუშავება",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "L30",
+        "token_id": 9,
+        "form": "მოსთხოვოს",
+        "component": "მოსთხოვოს",
+        "lemma": "მოთხოვნა",
+        "part_of_speech": "verb",
+        "features": {
+          "person": 3,
+          "number": "singular",
+          "verb_form": "finite",
+          "indirect_object_person": 3,
+          "indirect_object_number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I26",
+        "token_id": 2,
+        "form": "ონლაინ",
+        "component": "ონლაინ",
+        "lemma": "ონლაინ",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "nominative",
+          "number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I26",
+        "token_id": 9,
+        "form": "საგადახდო",
+        "component": "საგადახდო",
+        "lemma": "საგადახდო",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "genitive",
+          "number": "singular"
+        },
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "I26",
+        "token_id": 12,
+        "form": "მაგ.",
+        "component": "მაგ.",
+        "lemma": "მაგალითად",
+        "part_of_speech": "adverb",
+        "features": {},
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "I26",
+        "token_id": 14,
+        "form": "PayPal",
+        "component": "PayPal",
+        "lemma": "PayPal",
+        "part_of_speech": "proper_noun",
+        "features": {
+          "case": "nominative",
+          "number": "singular"
+        },
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "I26",
+        "token_id": 21,
+        "form": "მოგთხოვენ",
+        "component": "მოგთხოვენ",
+        "lemma": "მოთხოვნა",
+        "part_of_speech": "verb",
+        "features": {
+          "person": 3,
+          "number": "plural",
+          "verb_form": "finite",
+          "indirect_object_person": 2,
+          "indirect_object_number": "plural"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I26",
+        "token_id": 24,
+        "form": "თქვენი",
+        "component": "თქვენი",
+        "lemma": "თქვენი",
+        "part_of_speech": "pronoun",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "person": 2
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I26",
+        "token_id": 27,
+        "form": "გადაგზავნას",
+        "component": "გადაგზავნას",
+        "lemma": "გადაგზავნა",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "dative",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I27",
+        "token_id": 1,
+        "form": "ცხადია",
+        "component": "ცხადია",
+        "lemma": "ცხადია",
+        "part_of_speech": "adverb",
+        "features": {},
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "I27",
+        "token_id": 8,
+        "form": "მოსული",
+        "component": "მოსული",
+        "lemma": "მოსული",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "participle"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I27",
+        "token_id": 10,
+        "form": "შეყვანით",
+        "component": "შეყვანით",
+        "lemma": "შეყვანა",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "instrumental",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I27",
+        "token_id": 13,
+        "form": "თქვენი",
+        "component": "თქვენი",
+        "lemma": "თქვენი",
+        "part_of_speech": "pronoun",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "person": 2
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I27",
+        "token_id": 26,
+        "form": "აძლევთ",
+        "component": "აძლევთ",
+        "lemma": "მიცემა",
+        "part_of_speech": "verb",
+        "features": {
+          "person": 2,
+          "number": "plural",
+          "verb_form": "finite",
+          "indirect_object_person": 3,
+          "indirect_object_number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I27",
+        "token_id": 27,
+        "form": "თქვენი",
+        "component": "თქვენი",
+        "lemma": "თქვენი",
+        "part_of_speech": "pronoun",
+        "features": {
+          "case": "instrumental",
+          "number": "singular",
+          "person": 2
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I28",
+        "token_id": 3,
+        "form": "უსამართლოდ",
+        "component": "უსამართლოდ",
+        "lemma": "უსამართლო",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "adverbial",
+          "number": "singular"
+        },
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "I28",
+        "token_id": 9,
+        "form": "მოცემული",
+        "component": "მოცემული",
+        "lemma": "მოცემული",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "nominative",
+          "number": "singular",
+          "verb_form": "participle"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I28",
+        "token_id": 11,
+        "form": "გაზვიადებულია",
+        "component": "გაზვიადებული",
+        "lemma": "გაზვიადებული",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "nominative",
+          "number": "singular",
+          "verb_form": "participle"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I29",
+        "token_id": 9,
+        "form": "14",
+        "component": "14",
+        "lemma": "14",
+        "part_of_speech": "numeral",
+        "features": {
+          "case": "genitive",
+          "number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I29",
+        "token_id": 13,
+        "form": "დისტანციურად",
+        "component": "დისტანციურად",
+        "lemma": "დისტანციურად",
+        "part_of_speech": "adverb",
+        "features": {},
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "I29",
+        "token_id": 14,
+        "form": "შეძენილი",
+        "component": "შეძენილი",
+        "lemma": "შეძენილი",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "nominative",
+          "number": "singular",
+          "verb_form": "participle"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I29",
+        "token_id": 17,
+        "form": "მომსახურება",
+        "component": "მომსახურება",
+        "lemma": "მომსახურება",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "nominative",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I30",
+        "token_id": 7,
+        "form": "დისტანციურად",
+        "component": "დისტანციურად",
+        "lemma": "დისტანციურად",
+        "part_of_speech": "adverb",
+        "features": {},
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "I30",
+        "token_id": 14,
+        "form": "გადახდისთანავე",
+        "component": "გადახდის",
+        "lemma": "გადახდა",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "I30",
+        "token_id": 14,
+        "form": "გადახდისთანავე",
+        "component": "თანავე",
+        "lemma": "თანავე",
+        "part_of_speech": "adposition",
+        "features": {},
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "S26",
+        "token_id": 15,
+        "form": "პერსონალიზირებული",
+        "component": "პერსონალიზირებული",
+        "lemma": "პერსონალიზირებული",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "nominative",
+          "number": "singular",
+          "verb_form": "participle"
+        },
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "S27",
+        "token_id": 8,
+        "form": "დათვალიერება",
+        "component": "დათვალიერება",
+        "lemma": "დათვალიერება",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "nominative",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "S27",
+        "token_id": 10,
+        "form": "საძიებო",
+        "component": "საძიებო",
+        "lemma": "საძიებო",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "nominative",
+          "number": "singular"
+        },
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "S28",
+        "token_id": 1,
+        "form": "ონლაინ",
+        "component": "ონლაინ",
+        "lemma": "ონლაინ",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "ergative",
+          "number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "S28",
+        "token_id": 8,
+        "form": "ელექტრონულად",
+        "component": "ელექტრონულად",
+        "lemma": "ელექტრონულად",
+        "part_of_speech": "adverb",
+        "features": {},
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "S28",
+        "token_id": 11,
+        "form": "ტრანსპორტირების",
+        "component": "ტრანსპორტირების",
+        "lemma": "ტრანსპორტირება",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "S29",
+        "token_id": 4,
+        "form": "597",
+        "component": "597",
+        "lemma": "597",
+        "part_of_speech": "numeral",
+        "features": {
+          "case": "nominative",
+          "number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "S29",
+        "token_id": 5,
+        "form": "მლნ",
+        "component": "მლნ",
+        "lemma": "მილიონი",
+        "part_of_speech": "numeral",
+        "features": {
+          "case": "nominative",
+          "number": "singular"
+        },
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "S29",
+        "token_id": 8,
+        "form": "2020",
+        "component": "2020",
+        "lemma": "2020",
+        "part_of_speech": "numeral",
+        "features": {
+          "case": "dative",
+          "number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "S29",
+        "token_id": 11,
+        "form": "ერთ",
+        "component": "ერთ",
+        "lemma": "ერთი",
+        "part_of_speech": "numeral",
+        "features": {
+          "case": "dative",
+          "number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "S29",
+        "token_id": 12,
+        "form": "მომხარებელზე",
+        "component": "მომხარებელ",
+        "lemma": "მომხმარებელი",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "dative",
+          "number": "singular"
+        },
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "S29",
+        "token_id": 12,
+        "form": "მომხარებელზე",
+        "component": "ზე",
+        "lemma": "ზე",
+        "part_of_speech": "adposition",
+        "features": {},
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "S29",
+        "token_id": 15,
+        "form": "ონლაინ",
+        "component": "ონლაინ",
+        "lemma": "ონლაინ",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "nominative",
+          "number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "S29",
+        "token_id": 18,
+        "form": "950",
+        "component": "950",
+        "lemma": "950",
+        "part_of_speech": "numeral",
+        "features": {
+          "case": "nominative",
+          "number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "S30",
+        "token_id": 5,
+        "form": "ჩატარებული",
+        "component": "ჩატარებული",
+        "lemma": "ჩატარებული",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "nominative",
+          "number": "singular",
+          "verb_form": "participle"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "S30",
+        "token_id": 9,
+        "form": "ერთ-ერთ",
+        "component": "ერთ-ერთ",
+        "lemma": "ერთ-ერთი",
+        "part_of_speech": "determiner",
+        "features": {
+          "case": "adverbial",
+          "number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "S30",
+        "token_id": 10,
+        "form": "გამოვლინებად",
+        "component": "გამოვლინებად",
+        "lemma": "გამოვლინება",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "adverbial",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "C26",
+        "token_id": 5,
+        "form": "მიწოდების",
+        "component": "მიწოდების",
+        "lemma": "მიწოდება",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "C27",
+        "token_id": 2,
+        "form": "თქვენი",
+        "component": "თქვენი",
+        "lemma": "თქვენი",
+        "part_of_speech": "pronoun",
+        "features": {
+          "case": "nominative",
+          "number": "singular",
+          "person": 2
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "C27",
+        "token_id": 7,
+        "form": "შეკვეთის",
+        "component": "შეკვეთის",
+        "lemma": "შეკვეთა",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "C28",
+        "token_id": 1,
+        "form": "შეკვეთის",
+        "component": "შეკვეთის",
+        "lemma": "შეკვეთა",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "C28",
+        "token_id": 7,
+        "form": "მხოლოდ",
+        "component": "მხოლოდ",
+        "lemma": "მხოლოდ",
+        "part_of_speech": "particle",
+        "features": {},
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "C28",
+        "token_id": 8,
+        "form": "მიწოდების",
+        "component": "მიწოდების",
+        "lemma": "მიწოდება",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "C29",
+        "token_id": 7,
+        "form": "იმავე",
+        "component": "იმავე",
+        "lemma": "იგივე",
+        "part_of_speech": "pronoun",
+        "features": {
+          "case": "dative",
+          "number": "singular"
+        },
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "L31",
+        "token_id": 1,
+        "form": "ამ",
+        "component": "ამ",
+        "lemma": "ეს",
+        "part_of_speech": "pronoun",
+        "features": {
+          "case": "instrumental",
+          "number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "L31",
+        "token_id": 4,
+        "form": "ამ",
+        "component": "ამ",
+        "lemma": "ეს",
+        "part_of_speech": "pronoun",
+        "features": {
+          "case": "genitive",
+          "number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "L31",
+        "token_id": 6,
+        "form": "მე-6",
+        "component": "მე-6",
+        "lemma": "მე-6",
+        "part_of_speech": "numeral",
+        "features": {
+          "case": "instrumental",
+          "number": "singular"
+        },
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "L31",
+        "token_id": 8,
+        "form": "მე-7",
+        "component": "მე-7",
+        "lemma": "მე-7",
+        "part_of_speech": "numeral",
+        "features": {
+          "case": "instrumental",
+          "number": "singular"
+        },
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "L31",
+        "token_id": 10,
+        "form": "მე-9−მე-12",
+        "component": "მე-9−მე-12",
+        "lemma": "მე-9−მე-12",
+        "part_of_speech": "numeral",
+        "features": {
+          "case": "instrumental",
+          "number": "singular"
+        },
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "L31",
+        "token_id": 14,
+        "form": "მიწოდების",
+        "component": "მიწოდების",
+        "lemma": "მიწოდება",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "L31",
+        "token_id": 20,
+        "form": "ეკისრება",
+        "component": "ეკისრება",
+        "lemma": "კისრება",
+        "part_of_speech": "verb",
+        "features": {
+          "person": 3,
+          "number": "singular",
+          "verb_form": "finite",
+          "indirect_object_person": 3,
+          "indirect_object_number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "L32",
+        "token_id": 12,
+        "form": "მიაწოდა",
+        "component": "მიაწოდა",
+        "lemma": "მიწოდება",
+        "part_of_speech": "verb",
+        "features": {
+          "person": 3,
+          "number": "singular",
+          "verb_form": "finite",
+          "indirect_object_person": 3,
+          "indirect_object_number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "L33",
+        "token_id": 3,
+        "form": "ხელმოწერას",
+        "component": "ხელმოწერას",
+        "lemma": "ხელმოწერა",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "dative",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "L33",
+        "token_id": 6,
+        "form": "ხელმოწერის",
+        "component": "ხელმოწერის",
+        "lemma": "ხელმოწერა",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "L34",
+        "token_id": 6,
+        "form": "სხვა",
+        "component": "სხვა",
+        "lemma": "სხვა",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "instrumental",
+          "number": "singular"
+        },
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "L34",
+        "token_id": 11,
+        "form": "მიწოდებას",
+        "component": "მიწოდებას",
+        "lemma": "მიწოდება",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "dative",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "L34",
+        "token_id": 15,
+        "form": "მიეწოდება",
+        "component": "მიეწოდება",
+        "lemma": "მიწოდება",
+        "part_of_speech": "verb",
+        "features": {
+          "person": 3,
+          "number": "singular",
+          "verb_form": "finite",
+          "indirect_object_person": 3,
+          "indirect_object_number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "L34",
+        "token_id": 16,
+        "form": "იმავე",
+        "component": "იმავე",
+        "lemma": "იგივე",
+        "part_of_speech": "pronoun",
+        "features": {
+          "case": "instrumental",
+          "number": "singular"
+        },
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "L35",
+        "token_id": 3,
+        "form": "მომსახურების",
+        "component": "მომსახურების",
+        "lemma": "მომსახურება",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "L35",
+        "token_id": 4,
+        "form": "მიწოდება",
+        "component": "მიწოდება",
+        "lemma": "მიწოდება",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "nominative",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "L35",
+        "token_id": 5,
+        "form": "ლიცენზირებას",
+        "component": "ლიცენზირებას",
+        "lemma": "ლიცენზირება",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "dative",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "L35",
+        "token_id": 12,
+        "form": "ავტორიზებას",
+        "component": "ავტორიზებას",
+        "lemma": "ავტორიზება",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "dative",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I31",
+        "token_id": 3,
+        "form": "მისი",
+        "component": "მისი",
+        "lemma": "მისი",
+        "part_of_speech": "pronoun",
+        "features": {
+          "case": "instrumental",
+          "number": "singular",
+          "person": 3
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I31",
+        "token_id": 5,
+        "form": "30",
+        "component": "30",
+        "lemma": "30",
+        "part_of_speech": "numeral",
+        "features": {
+          "case": "genitive",
+          "number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I31",
+        "token_id": 6,
+        "form": "კალენდარული",
+        "component": "კალენდარული",
+        "lemma": "კალენდარული",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "genitive",
+          "number": "singular"
+        },
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "I31",
+        "token_id": 14,
+        "form": "შეიძლება",
+        "component": "შეიძლება",
+        "lemma": "შეძლება",
+        "part_of_speech": "auxiliary_verb",
+        "features": {
+          "person": 3,
+          "number": "singular",
+          "verb_form": "finite"
+        },
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "I32",
+        "token_id": 3,
+        "form": "მომსახურების",
+        "component": "მომსახურების",
+        "lemma": "მომსახურება",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I32",
+        "token_id": 10,
+        "form": "მომსახურების",
+        "component": "მომსახურების",
+        "lemma": "მომსახურება",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I32",
+        "token_id": 16,
+        "form": "მომსახურების",
+        "component": "მომსახურების",
+        "lemma": "მომსახურება",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I32",
+        "token_id": 17,
+        "form": "გაწევისთვის",
+        "component": "გაწევის",
+        "lemma": "გაწევა",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I32",
+        "token_id": 20,
+        "form": "აღმოფხვრისთვის",
+        "component": "აღმოფხვრის",
+        "lemma": "აღმოფხვრა",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I32",
+        "token_id": 24,
+        "form": "განუსაზღვროს",
+        "component": "განუსაზღვროს",
+        "lemma": "განსაზღვრა",
+        "part_of_speech": "verb",
+        "features": {
+          "person": 3,
+          "number": "singular",
+          "verb_form": "finite",
+          "indirect_object_person": 3,
+          "indirect_object_number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I33",
+        "token_id": 11,
+        "form": "მიწოდების",
+        "component": "მიწოდების",
+        "lemma": "მიწოდება",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I33",
+        "token_id": 15,
+        "form": "დაღუპვის",
+        "component": "დაღუპვის",
+        "lemma": "დაღუპვა",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I34",
+        "token_id": 5,
+        "form": "ელექტრონულად",
+        "component": "ელექტრონულად",
+        "lemma": "ელექტრონულად",
+        "part_of_speech": "adverb",
+        "features": {},
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "I34",
+        "token_id": 12,
+        "form": "გაცნობოთ",
+        "component": "გაცნობოთ",
+        "lemma": "ცნობება",
+        "part_of_speech": "verb",
+        "features": {
+          "person": 3,
+          "number": "singular",
+          "verb_form": "finite",
+          "indirect_object_person": 2,
+          "indirect_object_number": "plural"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I34",
+        "token_id": 13,
+        "form": "თქვენი",
+        "component": "თქვენი",
+        "lemma": "თქვენი",
+        "part_of_speech": "pronoun",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "person": 2
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I34",
+        "token_id": 15,
+        "form": "მოკვლევის",
+        "component": "მოკვლევის",
+        "lemma": "მოკვლევა",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I34",
+        "token_id": 18,
+        "form": "სადაც",
+        "component": "სადაც",
+        "lemma": "სად",
+        "part_of_speech": "adverb",
+        "features": {},
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "I34",
+        "token_id": 27,
+        "form": "ერთი",
+        "component": "ერთი",
+        "lemma": "ერთი",
+        "part_of_speech": "numeral",
+        "features": {
+          "case": "genitive",
+          "number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I35",
+        "token_id": 1,
+        "form": "დაუცველი",
+        "component": "დაუცველი",
+        "lemma": "დაუცველი",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "participle"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "I35",
+        "token_id": 7,
+        "form": "თქვენს",
+        "component": "თქვენს",
+        "lemma": "თქვენი",
+        "part_of_speech": "pronoun",
+        "features": {
+          "case": "dative",
+          "number": "singular",
+          "person": 2
+        },
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "I35",
+        "token_id": 15,
+        "form": "წვდომა",
+        "component": "წვდომა",
+        "lemma": "წვდომა",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "nominative",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "S31",
+        "token_id": 7,
+        "form": "შეძენას",
+        "component": "შეძენას",
+        "lemma": "შეძენა",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "dative",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "S31",
+        "token_id": 9,
+        "form": "პირველ",
+        "component": "პირველ",
+        "lemma": "პირველი",
+        "part_of_speech": "numeral",
+        "features": {
+          "case": "dative",
+          "number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "S31",
+        "token_id": 21,
+        "form": "შეხებითი",
+        "component": "შეხებითი",
+        "lemma": "შეხებითი",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "nominative",
+          "number": "singular"
+        },
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "S32",
+        "token_id": 1,
+        "form": "სწორედ",
+        "component": "სწორედ",
+        "lemma": "სწორედ",
+        "part_of_speech": "particle",
+        "features": {},
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "S32",
+        "token_id": 5,
+        "form": "ონლაინ",
+        "component": "ონლაინ",
+        "lemma": "ონლაინ",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "genitive",
+          "number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "S32",
+        "token_id": 14,
+        "form": "ტრანსპორტირების",
+        "component": "ტრანსპორტირების",
+        "lemma": "ტრანსპორტირება",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "S32",
+        "token_id": 18,
+        "form": "მიწოდების",
+        "component": "მიწოდების",
+        "lemma": "მიწოდება",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "S32",
+        "token_id": 25,
+        "form": "მომუშავე",
+        "component": "მომუშავე",
+        "lemma": "მომუშავე",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "dative",
+          "number": "singular",
+          "verb_form": "participle"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "S33",
+        "token_id": 1,
+        "form": "შუამავალი",
+        "component": "შუამავალი",
+        "lemma": "შუამავალი",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "genitive",
+          "number": "singular"
+        },
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "S33",
+        "token_id": 2,
+        "form": "მომსახურების",
+        "component": "მომსახურების",
+        "lemma": "მომსახურება",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "S33",
+        "token_id": 13,
+        "form": "პასუხისმეგბლობები",
+        "component": "პასუხისმეგბლობები",
+        "lemma": "პასუხისმგებლობა",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "nominative",
+          "number": "plural"
+        },
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "S33",
+        "token_id": 17,
+        "form": "განთავსებულ",
+        "component": "განთავსებულ",
+        "lemma": "განთავსებული",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "dative",
+          "number": "singular",
+          "verb_form": "participle"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "S33",
+        "token_id": 18,
+        "form": "არალეგელურ",
+        "component": "არალეგელურ",
+        "lemma": "არალეგალური",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "dative",
+          "number": "singular"
+        },
+        "reason": "missing_lemma_or_pos"
+      },
+      {
+        "sentence_id": "S34",
+        "token_id": 3,
+        "form": "არსებობის",
+        "component": "არსებობის",
+        "lemma": "არსებობა",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "S34",
+        "token_id": 9,
+        "form": "მოპოვება",
+        "component": "მოპოვება",
+        "lemma": "მოპოვება",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "nominative",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "S34",
+        "token_id": 15,
+        "form": "შენარჩუნება",
+        "component": "შენარჩუნება",
+        "lemma": "შენარჩუნება",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "nominative",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "S35",
+        "token_id": 1,
+        "form": "ამ",
+        "component": "ამ",
+        "lemma": "ეს",
+        "part_of_speech": "pronoun",
+        "features": {
+          "case": "genitive",
+          "number": "singular"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "S35",
+        "token_id": 6,
+        "form": "გადახედვის",
+        "component": "გადახედვის",
+        "lemma": "გადახედვა",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "C31",
+        "token_id": 1,
+        "form": "შეკვეთის",
+        "component": "შეკვეთის",
+        "lemma": "შეკვეთა",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "C31",
+        "token_id": 3,
+        "form": "მიწოდება",
+        "component": "მიწოდება",
+        "lemma": "მიწოდება",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "nominative",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "C32",
+        "token_id": 2,
+        "form": "თქვენი",
+        "component": "თქვენი",
+        "lemma": "თქვენი",
+        "part_of_speech": "pronoun",
+        "features": {
+          "case": "nominative",
+          "number": "singular",
+          "person": 2
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "C32",
+        "token_id": 7,
+        "form": "შეკვეთის",
+        "component": "შეკვეთის",
+        "lemma": "შეკვეთა",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "C32",
+        "token_id": 10,
+        "form": "ჩამოჭრილი",
+        "component": "ჩამოჭრილი",
+        "lemma": "ჩამოჭრილი",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "participle"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "C33",
+        "token_id": 1,
+        "form": "შეკვეთის",
+        "component": "შეკვეთის",
+        "lemma": "შეკვეთა",
+        "part_of_speech": "noun",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "verbal_noun"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "C35",
+        "token_id": 2,
+        "form": "ჩამოჭრილი",
+        "component": "ჩამოჭრილი",
+        "lemma": "ჩამოჭრილი",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "participle"
+        },
+        "reason": "missing_features"
+      },
+      {
+        "sentence_id": "C35",
+        "token_id": 8,
+        "form": "შეკვეთილი",
+        "component": "შეკვეთილი",
+        "lemma": "შეკვეთილი",
+        "part_of_speech": "adjective",
+        "features": {
+          "case": "genitive",
+          "number": "singular",
+          "verb_form": "participle"
+        },
+        "reason": "missing_features"
+      }
+    ],
+    "decomposition_availability": {
+      "complete": 1332,
+      "not_applicable": 306,
+      "unavailable": 474,
+      "unrecognized": 38,
+      "partial": 13
+    },
+    "decomposition_note": "Per token, the best available candidate explanation is counted once. Availability is not independently annotated segmentation accuracy.",
+    "note": "Development candidate recall, including bound components; not disambiguation accuracy. Missing features count as misses, not correct predictions."
+  },
+  "verb_rule_held_out_check": {
+    "paradigms": 300,
+    "exact_predictions": 215,
+    "includes_gold_with_extra_candidates": 51,
+    "incorrect_predictions": 2,
+    "abstained": 32,
+    "training_held_out_cell_overlap": 0,
+    "errors": [
+      {
+        "lemma": "გაცნობიერება",
+        "source_citation": "გააცნობიერებს",
+        "screeve": "future",
+        "predicted": [
+          "გააცნობიერებან",
+          "გააცნობიერებენ"
+        ],
+        "source_forms": [
+          "გააცნობიერებენ"
+        ]
+      },
+      {
+        "lemma": "შეტყობინება",
+        "source_citation": "შეატყობინებს",
+        "screeve": "future",
+        "predicted": [
+          "შეატყობინებან",
+          "შეატყობინებენ"
+        ],
+        "source_forms": [
+          "შეატყობინებენ"
+        ]
+      },
+      {
+        "lemma": "ტირილი",
+        "source_citation": "იტირებს",
+        "screeve": "future",
+        "predicted": [
+          "იტირებან",
+          "იტირებენ"
+        ],
+        "source_forms": [
+          "იტირებენ"
+        ]
+      },
+      {
+        "lemma": "ყურება",
+        "source_citation": "უყურებს",
+        "screeve": "future",
+        "predicted": [
+          "უყურებან",
+          "უყურებენ"
+        ],
+        "source_forms": [
+          "უყურებენ"
+        ]
+      },
+      {
+        "lemma": "დაწერა",
+        "source_citation": "დაწერს",
+        "screeve": "present",
+        "predicted": [
+          "წერან",
+          "წერენ"
+        ],
+        "source_forms": [
+          "წერენ"
+        ]
+      },
+      {
+        "lemma": "მჯობინება",
+        "source_citation": "ამჯობინებს",
+        "screeve": "future",
+        "predicted": [
+          "ამჯობინებან",
+          "ამჯობინებენ"
+        ],
+        "source_forms": [
+          "ამჯობინებენ"
+        ]
+      },
+      {
+        "lemma": "მოსმენა",
+        "source_citation": "მოისმენს",
+        "screeve": "present",
+        "predicted": [
+          "ისმენან",
+          "ისმენენ"
+        ],
+        "source_forms": [
+          "ისმენენ"
+        ]
+      },
+      {
+        "lemma": "დადგომა",
+        "source_citation": "დადგება",
+        "screeve": "future",
+        "predicted": [
+          "დადგებეს",
+          "დადგებიან",
+          "დადგებნენ"
+        ],
+        "source_forms": [
+          "დადგებიან"
+        ]
+      },
+      {
+        "lemma": "დაზარალება",
+        "source_citation": "დააზარალებს",
+        "screeve": "future",
+        "predicted": [
+          "დააზარალებან",
+          "დააზარალებენ"
+        ],
+        "source_forms": [
+          "დააზარალებენ"
+        ]
+      },
+      {
+        "lemma": "დაკმაყოფილება",
+        "source_citation": "დააკმაყოფილებს",
+        "screeve": "present",
+        "predicted": [
+          "აკმაყოფილებან",
+          "აკმაყოფილებენ"
+        ],
+        "source_forms": [
+          "აკმაყოფილებენ"
+        ]
+      },
+      {
+        "lemma": "დაბრუნება",
+        "source_citation": "დააბრუნებს",
+        "screeve": "future",
+        "predicted": [
+          "დააბრუნებან",
+          "დააბრუნებენ"
+        ],
+        "source_forms": [
+          "დააბრუნებენ"
+        ]
+      },
+      {
+        "lemma": "დაავადმყოფება",
+        "source_citation": "დაიავადმყოფებს",
+        "screeve": "present",
+        "predicted": [
+          "იავადმყოფებან",
+          "იავადმყოფებენ"
+        ],
+        "source_forms": [
+          "იავადმყოფებენ"
+        ]
+      },
+      {
+        "lemma": "აკარწახება",
+        "source_citation": "აიკარწახებს",
+        "screeve": "future",
+        "predicted": [
+          "აიკარწახებან",
+          "აიკარწახებენ"
+        ],
+        "source_forms": [
+          "აიკარწახებენ"
+        ]
+      },
+      {
+        "lemma": "სურვება",
+        "source_citation": "უსურვებს",
+        "screeve": "future",
+        "predicted": [
+          "უსურვებან",
+          "უსურვებენ"
+        ],
+        "source_forms": [
+          "უსურვებენ"
+        ]
+      },
+      {
+        "lemma": "ყურება",
+        "source_citation": "უყურებს",
+        "screeve": "present",
+        "predicted": [
+          "უყურებან",
+          "უყურებენ"
+        ],
+        "source_forms": [
+          "უყურებენ"
+        ]
+      },
+      {
+        "lemma": "დაბრუნება",
+        "source_citation": "დაუბრუნებს",
+        "screeve": "future",
+        "predicted": [
+          "დაუბრუნებან",
+          "დაუბრუნებენ"
+        ],
+        "source_forms": [
+          "დაუბრუნებენ"
+        ]
+      },
+      {
+        "lemma": "გატარება",
+        "source_citation": "გაატარებს",
+        "screeve": "present",
+        "predicted": [
+          "ატარებან",
+          "ატარებენ"
+        ],
+        "source_forms": [
+          "ატარებენ"
+        ]
+      },
+      {
+        "lemma": "დაგვიანება",
+        "source_citation": "დააგვიანებს",
+        "screeve": "present",
+        "predicted": [
+          "აგვიანებან",
+          "აგვიანებენ"
+        ],
+        "source_forms": [
+          "აგვიანებენ"
+        ]
+      },
+      {
+        "lemma": "განდობა",
+        "source_citation": "გაანდობს",
+        "screeve": "future",
+        "predicted": [
+          "გაანდობან",
+          "გაანდობენ"
+        ],
+        "source_forms": [
+          "გაანდობენ"
+        ]
+      },
+      {
+        "lemma": "გაკვეთა",
+        "source_citation": "გაკვეთს",
+        "screeve": "future",
+        "predicted": [
+          "გაკვეთან",
+          "გაკვეთენ"
+        ],
+        "source_forms": [
+          "გაკვეთენ"
+        ]
+      },
+      {
+        "lemma": "დასურათება",
+        "source_citation": "დაასურათებს",
+        "screeve": "present",
+        "predicted": [
+          "ასურათებან",
+          "ასურათებენ"
+        ],
+        "source_forms": [
+          "ასურათებენ"
+        ]
+      },
+      {
+        "lemma": "გამოცხადება",
+        "source_citation": "გამოაცხადებს",
+        "screeve": "future",
+        "predicted": [
+          "გამოაცხადებან",
+          "გამოაცხადებენ"
+        ],
+        "source_forms": [
+          "გამოაცხადებენ"
+        ]
+      },
+      {
+        "lemma": "დატრიალება",
+        "source_citation": "დაატრიალებს",
+        "screeve": "optative",
+        "predicted": [
+          "დაატრიალაან",
+          "დაატრიალაენ"
+        ],
+        "source_forms": [
+          "დაატრიალან"
+        ]
+      },
+      {
+        "lemma": "ადღვება",
+        "source_citation": "ადღვებს",
+        "screeve": "present",
+        "predicted": [
+          "დღვებან",
+          "დღვებენ"
+        ],
+        "source_forms": [
+          "დღვებენ"
+        ]
+      },
+      {
+        "lemma": "ჩაცმა",
+        "source_citation": "ჩაიცვამს",
+        "screeve": "optative",
+        "predicted": [
+          "ჩაიცვაან",
+          "ჩაიცვაენ"
+        ],
+        "source_forms": [
+          "ჩაიცვან"
+        ]
+      },
+      {
+        "lemma": "დასკანირება",
+        "source_citation": "დაასკანირებს",
+        "screeve": "present",
+        "predicted": [
+          "ასკანირებან",
+          "ასკანირებენ"
+        ],
+        "source_forms": [
+          "ასკანირებენ"
+        ]
+      },
+      {
+        "lemma": "შეწუხება",
+        "source_citation": "შეწუხდება",
+        "screeve": "future",
+        "predicted": [
+          "შეწუხდებეს",
+          "შეწუხდებიან",
+          "შეწუხდებნენ"
+        ],
+        "source_forms": [
+          "შეწუხდებიან"
+        ]
+      },
+      {
+        "lemma": "დავიწყება",
+        "source_citation": "დაავიწყებს",
+        "screeve": "present",
+        "predicted": [
+          "ავიწყებან",
+          "ავიწყებენ"
+        ],
+        "source_forms": [
+          "ავიწყებენ"
+        ]
+      },
+      {
+        "lemma": "აკაპიწება",
+        "source_citation": "აიკაპიწებს",
+        "screeve": "future",
+        "predicted": [
+          "აიკაპიწებან",
+          "აიკაპიწებენ"
+        ],
+        "source_forms": [
+          "აიკაპიწებენ"
+        ]
+      },
+      {
+        "lemma": "შესვლა",
+        "source_citation": "შევა",
+        "screeve": "perfect_subjunctive",
+        "predicted": [
+          "შესულიყოან",
+          "შესულიყოენ",
+          "შესულიყონ"
+        ],
+        "source_forms": [
+          "შესულიყონ"
+        ]
+      },
+      {
+        "lemma": "მოძიება",
+        "source_citation": "მოიძიებს",
+        "screeve": "present",
+        "predicted": [
+          "იძიებან",
+          "იძიებენ"
+        ],
+        "source_forms": [
+          "იძიებენ"
+        ]
+      },
+      {
+        "lemma": "ლოცვა",
+        "source_citation": "ილოცებს",
+        "screeve": "future",
+        "predicted": [
+          "ილოცებან",
+          "ილოცებენ"
+        ],
+        "source_forms": [
+          "ილოცებენ"
+        ]
+      },
+      {
+        "lemma": "გაქირავება",
+        "source_citation": "გააქირავებს",
+        "screeve": "future",
+        "predicted": [
+          "გააქირავებან",
+          "გააქირავებენ"
+        ],
+        "source_forms": [
+          "გააქირავებენ"
+        ]
+      },
+      {
+        "lemma": "დათესვინება",
+        "source_citation": "დაათესვინებს",
+        "screeve": "present",
+        "predicted": [
+          "ათესვინებან",
+          "ათესვინებენ"
+        ],
+        "source_forms": [
+          "ათესვინებენ"
+        ]
+      },
+      {
+        "lemma": "გაპროტესტება",
+        "source_citation": "გააპროტესტებს",
+        "screeve": "future",
+        "predicted": [
+          "გააპროტესტებან",
+          "გააპროტესტებენ"
+        ],
+        "source_forms": [
+          "გააპროტესტებენ"
+        ]
+      },
+      {
+        "lemma": "იტრიალებს",
+        "source_citation": "იტრიალებს",
+        "screeve": "future",
+        "predicted": [
+          "იტრიალებან",
+          "იტრიალებენ"
+        ],
+        "source_forms": [
+          "იტრიალებენ"
+        ]
+      },
+      {
+        "lemma": "დანახება",
+        "source_citation": "დაანახებს",
+        "screeve": "present",
+        "predicted": [
+          "ანახებან",
+          "ანახებენ"
+        ],
+        "source_forms": [
+          "ანახებენ"
+        ]
+      },
+      {
+        "lemma": "გაგრძელება",
+        "source_citation": "გააგრძელებს",
+        "screeve": "present",
+        "predicted": [
+          "აგრძელებან",
+          "აგრძელებენ"
+        ],
+        "source_forms": [
+          "აგრძელებენ"
+        ]
+      },
+      {
+        "lemma": "შეკვეცა",
+        "source_citation": "შეკვეცს",
+        "screeve": "future",
+        "predicted": [
+          "შეკვეცან",
+          "შეკვეცენ"
+        ],
+        "source_forms": [
+          "შეკვეცენ"
+        ]
+      },
+      {
+        "lemma": "დამატება",
+        "source_citation": "უმატებს",
+        "screeve": "future",
+        "predicted": [
+          "უმატებან",
+          "უმატებენ"
+        ],
+        "source_forms": [
+          "უმატებენ"
+        ]
+      },
+      {
+        "lemma": "დაძინება",
+        "source_citation": "დაიძინებს",
+        "screeve": "future",
+        "predicted": [
+          "დაიძინებან",
+          "დაიძინებენ"
+        ],
+        "source_forms": [
+          "დაიძინებენ"
+        ]
+      },
+      {
+        "lemma": "გათვალისწინება",
+        "source_citation": "გაითვალისწინებს",
+        "screeve": "present",
+        "predicted": [
+          "ითვალისწინებან",
+          "ითვალისწინებენ"
+        ],
+        "source_forms": [
+          "ითვალისწინებენ"
+        ]
+      },
+      {
+        "lemma": "მოწმენდა",
+        "source_citation": "მოწმენდს",
+        "screeve": "future",
+        "predicted": [
+          "მოწმენდან",
+          "მოწმენდენ"
+        ],
+        "source_forms": [
+          "მოწმენდენ"
+        ]
+      },
+      {
+        "lemma": "შესუსტება",
+        "source_citation": "შეასუსტებს",
+        "screeve": "present",
+        "predicted": [
+          "ასუსტებან",
+          "ასუსტებენ"
+        ],
+        "source_forms": [
+          "ასუსტებენ"
+        ]
+      },
+      {
+        "lemma": "გაპროტესტება",
+        "source_citation": "გააპროტესტებს",
+        "screeve": "present",
+        "predicted": [
+          "აპროტესტებან",
+          "აპროტესტებენ"
+        ],
+        "source_forms": [
+          "აპროტესტებენ"
+        ]
+      },
+      {
+        "lemma": "მოძიება",
+        "source_citation": "მოიძიებს",
+        "screeve": "future",
+        "predicted": [
+          "მოიძიებან",
+          "მოიძიებენ"
+        ],
+        "source_forms": [
+          "მოიძიებენ"
+        ]
+      },
+      {
+        "lemma": "დავიწყება",
+        "source_citation": "დაივიწყებს",
+        "screeve": "present",
+        "predicted": [
+          "ივიწყებან",
+          "ივიწყებენ"
+        ],
+        "source_forms": [
+          "ივიწყებენ"
+        ]
+      },
+      {
+        "lemma": "გამოთქმა",
+        "source_citation": "გამოთქვამს",
+        "screeve": "present",
+        "predicted": [
+          "გამოთქვამან",
+          "გამოთქვამენ"
+        ],
+        "source_forms": [
+          "გამოთქვამენ"
+        ]
+      },
+      {
+        "lemma": "განცხადება",
+        "source_citation": "განაცხადებს",
+        "screeve": "present",
+        "predicted": [
+          "აცხადებან",
+          "აცხადებენ"
+        ],
+        "source_forms": [
+          "აცხადებენ"
+        ]
+      },
+      {
+        "lemma": "აშენება",
+        "source_citation": "ააშენებს",
+        "screeve": "future",
+        "predicted": [
+          "ააშენებან",
+          "ააშენებენ"
+        ],
+        "source_forms": [
+          "ააშენებენ"
+        ]
+      },
+      {
+        "lemma": "დაფასება",
+        "source_citation": "დააფასებს",
+        "screeve": "future",
+        "predicted": [
+          "დააფასებან",
+          "დააფასებენ"
+        ],
+        "source_forms": [
+          "დააფასებენ"
+        ]
+      },
+      {
+        "lemma": "გათვალისწინება",
+        "source_citation": "გაითვალისწინებს",
+        "screeve": "future",
+        "predicted": [
+          "გაითვალისწინებან",
+          "გაითვალისწინებენ"
+        ],
+        "source_forms": [
+          "გაითვალისწინებენ"
+        ]
+      },
+      {
+        "lemma": "დაფიქსირება",
+        "source_citation": "დააფიქსირებს",
+        "screeve": "present",
+        "predicted": [
+          "აფიქსირებან",
+          "აფიქსირებენ"
+        ],
+        "source_forms": [
+          "აფიქსირებენ"
+        ]
+      }
+    ],
+    "pattern_model_held_out_citation_overlap": 0,
+    "note": "3PL withheld before fitting; screeve/stem-tail preferences train on other complete source paradigms, excluding all held-out citations. Not sentence-level accuracy or an expert gold test."
+  },
+  "masdar_mapping_held_out_check": {
+    "citations": 300,
+    "correct": 184,
+    "incorrect": 1,
+    "abstained": 115,
+    "training_held_out_citation_overlap": 0,
+    "errors": [
+      {
+        "source_citation": "გზავნის",
+        "predicted": "გზავნა",
+        "source_masdar": "გაგზავნა"
+      }
+    ],
+    "note": "Deterministic citation holdout using source/review links only; inferred links are excluded from reference data. Agreement with sources is not expert-verified correctness."
+  },
+  "inventory": {
+    "verb": {
+      "schema_version": "1.0",
+      "kaikki_records": 2237,
+      "kaikki_conjugation_records": 417,
+      "katag_verb_readings": 21803,
+      "inferred_masdar_mappings": 5198,
+      "finite_forms": 44602,
+      "written_forms": 38685,
+      "source_citations": 14295,
+      "citations_with_masdar_mapping": 6458,
+      "unmapped_citations": 7837,
+      "rules": 2598,
+      "rules_by_pattern": {
+        "v_e_a_es": 274,
+        "v_s_en": 589,
+        "v_e_es_nen": 625,
+        "v_i_a_nen": 620,
+        "v_o_os_on": 308,
+        "v_e_o_es": 23,
+        "v_i_a_es": 12,
+        "v_i_a_ian": 31,
+        "v_s_an": 89,
+        "v_e_es_en": 5,
+        "first_to_second_i": 2,
+        "first_to_second_e": 2,
+        "first_to_second_zero": 5,
+        "to_first_i": 3,
+        "to_first_e": 6,
+        "to_first_o": 2,
+        "first_to_second_o": 1,
+        "to_first_zero": 1
+      },
+      "forms_by_screeve": {
+        "aorist": 4919,
+        "present": 6490,
+        "unspecified": 1100,
+        "optative": 3000,
+        "future": 12417,
+        "conditional": 3149,
+        "future_subjunctive": 2031,
+        "first_perfect": 2253,
+        "pluperfect": 2150,
+        "perfect_subjunctive": 1968,
+        "imperfect": 3012,
+        "present_subjunctive": 2113
+      },
+      "unparsed_tags": {
+        "V:3S:P:XQ": 17,
+        "V:3S:F": 29,
+        "V:3S:A": 13,
+        "V:3S:F:XQ": 4,
+        "V:3S:A:XQ": 13,
+        "V:3S:a": 3,
+        "V:3S:P": 3,
+        "V:3S:C:XQ": 1,
+        "V:1S:P:XQ": 1,
+        "V:1P:R:XQ": 1
+      },
+      "source_metadata": {
+        "kaikki": {
+          "source": "Kaikki / English Wiktionary: Georgian",
+          "source_url": "https://kaikki.org/dictionary/Georgian/kaikki.org-dictionary-Georgian.jsonl.gz",
+          "source_page": "https://kaikki.org/dictionary/Georgian/index.html",
+          "imported_at_utc": "2026-12-25T13:40:50.220420+00:00",
+          "http_last_modified": "Fri, 30 Oct 2026 23:04:07 GMT",
+          "source_sha256": "1de7e668ef3dfb3f22ff8d38cc8b0b97a5e723e998b656e18986df1f3a037d6c",
+          "source_bytes": 142205906,
+          "source_encoding": "UTF-8 JSONL; checksum and byte count refer to uncompressed input, not gzip transport.",
+          "source_records": 27378,
+          "distinct_words": 26429,
+          "word_pos_pairs": 27000,
+          "records_by_source_pos": {
+            "adj": 4279,
+            "adv": 2035,
+            "character": 48,
+            "circumfix": 20,
+            "conj": 53,
+            "det": 35,
+            "interfix": 2,
+            "intj": 97,
+            "name": 2510,
+            "noun": 15471,
+            "num": 128,
+            "particle": 38,
+            "phrase": 84,
+            "postp": 43,
+            "prefix": 30,
+            "prep": 5,
+            "prep_phrase": 1,
+            "preverb": 23,
+            "pron": 150,
+            "proverb": 11,
+            "suffix": 77,
+            "symbol": 1,
+            "verb": 2237
+          },
+          "word_pos_pairs_by_source_pos": {
+            "adj": 4277,
+            "adv": 2035,
+            "character": 48,
+            "circumfix": 20,
+            "conj": 53,
+            "det": 35,
+            "interfix": 2,
+            "intj": 97,
+            "name": 2508,
+            "noun": 15129,
+            "num": 128,
+            "particle": 38,
+            "phrase": 83,
+            "postp": 43,
+            "prefix": 29,
+            "prep": 5,
+            "prep_phrase": 1,
+            "preverb": 23,
+            "pron": 150,
+            "proverb": 11,
+            "suffix": 69,
+            "symbol": 1,
+            "verb": 2215
+          },
+          "index_entry_kinds": {
+            "alternative_form": 313,
+            "headword_candidate": 22464,
+            "inflected_form": 3839,
+            "mixed": 384
+          },
+          "processing": [
+            "Original JSONL records preserved within POS partitions; compression only.",
+            "CSV groups identical word/POS pairs; raw homonym/etymology records remain separate.",
+            "Headword candidates are source dictionary entries, not verified FST lemmas.",
+            "Inflected/alternative senses are identified from form_of/alt_of relations and tags; mixed pairs remain marked mixed.",
+            "Source POS labels are retained (e.g. adj=adjective, adv=adverb, name=proper name).",
+            "The upstream postprocessed export was marked deprecated; this is a pinned snapshot."
+          ],
+          "attribution": "Wiktionary contributors; extraction and postprocessing by Kaikki/Wiktextract (Tatu Ylonen and contributors).",
+          "licensing": {
+            "wiktionary_text": "CC-BY-SA-4.0 (also available under GFDL); other source material retains its original terms.",
+            "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "source_terms": "https://en.wiktionary.org/wiki/Wiktionary:Copyrights",
+            "note": "External dictionary data is not covered by the repository's software license. Entry URLs in headwords.csv link to attribution/history."
+          }
+        },
+        "katag": {
+          "source": "Sophiko Daraselia / KATAG Georgian tagging lexicon",
+          "source_url": "https://raw.githubusercontent.com/SophikoComp/TreeTagger-for-Georgian/05c9846e4ea701f08f6215806aa4daadc69c8074/fullform_lexicon.txt",
+          "repository": "https://github.com/SophikoComp/TreeTagger-for-Georgian",
+          "revision": "05c9846e4ea701f08f6215806aa4daadc69c8074",
+          "raw_file": "fullform_lexicon.tsv.gz",
+          "source_sha256": "740b09cf8b907d083af3411dc8cfc76b2ca70681e734b426d4ebf99dce76b12a",
+          "source_bytes": 5452384,
+          "source_lines": 87217,
+          "source_readings": 87233,
+          "imported_at_utc": "2026-12-25T14:13:18.850369+00:00",
+          "licence_status": "not_declared",
+          "licence_note": "Local research copy; data reuse/redistribution terms remain to be clarified. Public availability is not treated as a licence.",
+          "attribution": "Sophiko Daraselia: Issues in Training the TreeTagger for Georgian; Computational Analysis of Morphosyntactic Categories in Georgian.",
+          "processing": "Source TSV bytes preserved; gzip compression only. Source verb citation forms are not converted to masdars."
+        }
+      },
+      "tagset_reference": "https://etheses.whiterose.ac.uk/id/eprint/25313/1/Sophiko_thesis_2019.pdf#page=227",
+      "notes": [
+        "Rules are fitted only to >=3 compatible subject cells including 1SG/2SG. Unseen generated cells are marked rule_inferred.",
+        "Incomplete paradigms prefer a compatible screeve/stem-tail pattern only with >=8 source paradigms and 95% agreement; otherwise alternatives remain.",
+        "Unknown object agreement stays unspecified; KATAG's O-slot is not automatically called an indirect object.",
+        "Conjugation blocks retain their own preverb masdar. Unmapped citations explicitly use source_citation convention.",
+        "Source extraction-warning tags remain in evidence; no source word is fetched at runtime. Corpus annotations are not build inputs.",
+        "External data retains its original licensing; KATAG redistribution terms remain undeclared."
+      ],
+      "inputs": {
+        "data/raw/kaikki/noun.jsonl.gz": "59c03a37224e744a3d467f892c1f4089ab1ccaffb79e554c2dc5e5086dec3463",
+        "data/raw/kaikki/verb.jsonl.gz": "b493e804fbaf62627b7436aa018b223244d80966f32beaef8b6c09901af3f5e0",
+        "data/raw/katag/fullform_lexicon.tsv.gz": "83080f231b4bc8c7b7524d9baaeb0b5f4a4656abceb083f9a177c2708793d74e",
+        "data/fst/verbs/mappings.csv": "1498736cb771e1c76c21c294974706be23c27b97bc1be1935dc56c656b8132ff",
+        "data/fst/verbs/rules.csv": "7f764fe7aef38fffd95084010a7efe5f31bdca2b757e08b63bb3a18313391956",
+        "data/fst/verbs/forms.json": "2301a06e92f27223bb4a0e3b904f3e30ca32f69303e1fb4a9a94ae091da5520e"
+      }
+    },
+    "lexical": {
+      "schema_version": "1.0",
+      "readings": 73039,
+      "written_forms": 54443,
+      "adjective_lemmas": 21885,
+      "proper_name_lemmas": 2283,
+      "nominal_attributes": {
+        "participle": 456,
+        "verbal_noun": 683
+      },
+      "readings_by_pos": {
+        "adjective": 53979,
+        "adverb": 3180,
+        "coordinating_conjunction": 47,
+        "subordinating_conjunction": 55,
+        "determiner": 59,
+        "interjection": 367,
+        "proper_noun": 13326,
+        "numeral": 1021,
+        "particle": 94,
+        "adposition": 67,
+        "pronoun": 822,
+        "symbol": 1,
+        "punctuation": 21
+      },
+      "inputs": {
+        "data/raw/kaikki/adj.jsonl.gz": "f00edc1c15dbe9e76e58ff9e1840d95e88662e003c4f108aeae940818226ac77",
+        "data/raw/kaikki/adv.jsonl.gz": "592ac12c950031ed9e1773aecca5c1a70123a1930b32ede596098c50cbc7975b",
+        "data/raw/kaikki/conj.jsonl.gz": "38e02819e4076399c9235391247202e27cd9db648a84fe13931e588c45a8584b",
+        "data/raw/kaikki/det.jsonl.gz": "9f451c3a4a8a7ea45d30e6b4b67d962d5d05dff87f2b57a3875cab61803d7c14",
+        "data/raw/kaikki/intj.jsonl.gz": "e85af9dbf787afce0a9e38c8cbc9af69f2ccf748aaa656392320aad7a4f63ba3",
+        "data/raw/kaikki/name.jsonl.gz": "5d67fd4fa4d0a2cdb52e3fb6a218a53b8585cb9db3aa1a74c9f16420ddd41656",
+        "data/raw/kaikki/noun.jsonl.gz": "59c03a37224e744a3d467f892c1f4089ab1ccaffb79e554c2dc5e5086dec3463",
+        "data/raw/kaikki/num.jsonl.gz": "cece975de45862f50c0cf13ab0248f4d2715d8f449ae06e6d7a937bec48129bb",
+        "data/raw/kaikki/particle.jsonl.gz": "59abb4f59f1adede302dfba47cdec90dc60bbda8ce1315423466167b77fb8cec",
+        "data/raw/kaikki/postp.jsonl.gz": "55c7054ba7cdbf865253b640967b18a4f1b1349e9621baa868e183192c39024b",
+        "data/raw/kaikki/prep.jsonl.gz": "ad12d571bf9ca232880bc9740ab8b8e35415f055810743b8d6fb2ad1919c87a8",
+        "data/raw/kaikki/pron.jsonl.gz": "1796edade878b55e6e012f70390de35a99403e15cdba076fa58d44cf04d2ddce",
+        "data/raw/kaikki/symbol.jsonl.gz": "6d6d9ae4932a909b7ba6f16c50b3f0dfeb8f5a8093c69882315381d731da3d8a",
+        "data/raw/kaikki/verb.jsonl.gz": "b493e804fbaf62627b7436aa018b223244d80966f32beaef8b6c09901af3f5e0",
+        "data/raw/katag/fullform_lexicon.tsv.gz": "83080f231b4bc8c7b7524d9baaeb0b5f4a4656abceb083f9a177c2708793d74e"
+      },
+      "source_metadata": {
+        "kaikki": {
+          "source": "Kaikki / English Wiktionary: Georgian",
+          "source_url": "https://kaikki.org/dictionary/Georgian/kaikki.org-dictionary-Georgian.jsonl.gz",
+          "source_page": "https://kaikki.org/dictionary/Georgian/index.html",
+          "imported_at_utc": "2026-12-25T13:40:50.220420+00:00",
+          "http_last_modified": "Fri, 30 Oct 2026 23:04:07 GMT",
+          "source_sha256": "1de7e668ef3dfb3f22ff8d38cc8b0b97a5e723e998b656e18986df1f3a037d6c",
+          "source_bytes": 142205906,
+          "source_encoding": "UTF-8 JSONL; checksum and byte count refer to uncompressed input, not gzip transport.",
+          "source_records": 27378,
+          "distinct_words": 26429,
+          "word_pos_pairs": 27000,
+          "records_by_source_pos": {
+            "adj": 4279,
+            "adv": 2035,
+            "character": 48,
+            "circumfix": 20,
+            "conj": 53,
+            "det": 35,
+            "interfix": 2,
+            "intj": 97,
+            "name": 2510,
+            "noun": 15471,
+            "num": 128,
+            "particle": 38,
+            "phrase": 84,
+            "postp": 43,
+            "prefix": 30,
+            "prep": 5,
+            "prep_phrase": 1,
+            "preverb": 23,
+            "pron": 150,
+            "proverb": 11,
+            "suffix": 77,
+            "symbol": 1,
+            "verb": 2237
+          },
+          "word_pos_pairs_by_source_pos": {
+            "adj": 4277,
+            "adv": 2035,
+            "character": 48,
+            "circumfix": 20,
+            "conj": 53,
+            "det": 35,
+            "interfix": 2,
+            "intj": 97,
+            "name": 2508,
+            "noun": 15129,
+            "num": 128,
+            "particle": 38,
+            "phrase": 83,
+            "postp": 43,
+            "prefix": 29,
+            "prep": 5,
+            "prep_phrase": 1,
+            "preverb": 23,
+            "pron": 150,
+            "proverb": 11,
+            "suffix": 69,
+            "symbol": 1,
+            "verb": 2215
+          },
+          "index_entry_kinds": {
+            "alternative_form": 313,
+            "headword_candidate": 22464,
+            "inflected_form": 3839,
+            "mixed": 384
+          },
+          "processing": [
+            "Original JSONL records preserved within POS partitions; compression only.",
+            "CSV groups identical word/POS pairs; raw homonym/etymology records remain separate.",
+            "Headword candidates are source dictionary entries, not verified FST lemmas.",
+            "Inflected/alternative senses are identified from form_of/alt_of relations and tags; mixed pairs remain marked mixed.",
+            "Source POS labels are retained (e.g. adj=adjective, adv=adverb, name=proper name).",
+            "The upstream postprocessed export was marked deprecated; this is a pinned snapshot."
+          ],
+          "attribution": "Wiktionary contributors; extraction and postprocessing by Kaikki/Wiktextract (Tatu Ylonen and contributors).",
+          "licensing": {
+            "wiktionary_text": "CC-BY-SA-4.0 (also available under GFDL); other source material retains its original terms.",
+            "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "source_terms": "https://en.wiktionary.org/wiki/Wiktionary:Copyrights",
+            "note": "External dictionary data is not covered by the repository's software license. Entry URLs in headwords.csv link to attribution/history."
+          }
+        },
+        "katag": {
+          "source": "Sophiko Daraselia / KATAG Georgian tagging lexicon",
+          "source_url": "https://raw.githubusercontent.com/SophikoComp/TreeTagger-for-Georgian/05c9846e4ea701f08f6215806aa4daadc69c8074/fullform_lexicon.txt",
+          "repository": "https://github.com/SophikoComp/TreeTagger-for-Georgian",
+          "revision": "05c9846e4ea701f08f6215806aa4daadc69c8074",
+          "raw_file": "fullform_lexicon.tsv.gz",
+          "source_sha256": "740b09cf8b907d083af3411dc8cfc76b2ca70681e734b426d4ebf99dce76b12a",
+          "source_bytes": 5452384,
+          "source_lines": 87217,
+          "source_readings": 87233,
+          "imported_at_utc": "2026-12-25T14:13:18.850369+00:00",
+          "licence_status": "not_declared",
+          "licence_note": "Local research copy; data reuse/redistribution terms remain to be clarified. Public availability is not treated as a licence.",
+          "attribution": "Sophiko Daraselia: Issues in Training the TreeTagger for Georgian; Computational Analysis of Morphosyntactic Categories in Georgian.",
+          "processing": "Source TSV bytes preserved; gzip compression only. Source verb citation forms are not converted to masdars."
+        }
+      },
+      "notes": [
+        "Attributive adjective case rules are inferred and tagged usage=attributive; they do not copy number from a head noun.",
+        "Pronoun/numeral/proper-name irregular forms retain source analyses. Composite source tags are not promoted to bare lexical readings.",
+        "Participle derivation keeps adjective citation forms. Unspecified grammatical features are omitted.",
+        "Proper-name lemma/inflection conventions are source-dependent; no vowel-name heuristic is imposed on every place/person name.",
+        "Shared personal/deictic pronoun tables are filtered by person/family; explicit form entries are not promoted to new headwords."
+      ]
+    }
+  },
+  "source_conformance_check": {
+    "verb_readings_checked": 45366,
+    "missing_verb_readings": [],
+    "lexical_source_readings_checked": 73039,
+    "missing_lexical_source_readings": [],
+    "verb_rule_generation_cells_checked": 15544,
+    "missing_verb_rule_generation_cells": [],
+    "full_data_streamlit_analysis_and_generation": "passed",
+    "note": "Network/source conformance and round trips validate implementation, not linguistic correctness of every source annotation. Path-conformance counts are from the preceding complete source traversal; this pass checks added decomposition and the development corpus."
+  },
+  "decomposition_check": {
+    "noun_compiler_paths_explained": 743876,
+    "verb_rule_cells_explained": 15544,
+    "noun_classes_checked": 15,
+    "noun_generated_forms_checked": 606,
+    "full_data_streamlit_breakdown_and_json_export": "passed",
+    "examples": {
+      "ნივთების": [
+        {
+          "lemma": "ნივთი",
+          "part_of_speech": "noun",
+          "features": {
+            "case": "genitive",
+            "number": "plural"
+          },
+          "evidence": "seed_review",
+          "source": "noun_fst",
+          "lemma_convention": "nominal_citation",
+          "lemma_evidence": null,
+          "decomposition_status": "complete",
+          "decompositions": [
+            {
+              "status": "complete",
+              "rule": "consonant_stable",
+              "evidence": "seed_review",
+              "morphemes": [
+                {
+                  "form": "ნივთ",
+                  "kind": "stem",
+                  "function": "nominal_stem",
+                  "underlying": null
+                },
+                {
+                  "form": "ებ",
+                  "kind": "suffix",
+                  "function": "plural",
+                  "underlying": null
+                },
+                {
+                  "form": "ის",
+                  "kind": "suffix",
+                  "function": "genitive",
+                  "underlying": null
+                }
+              ]
+            }
+          ],
+          "components": []
+        }
+      ],
+      "მივიღე": [
+        {
+          "lemma": "მიღება",
+          "part_of_speech": "verb",
+          "features": {
+            "number": "singular",
+            "person": 1,
+            "screeve": "aorist",
+            "verb_form": "finite"
+          },
+          "evidence": "reviewed",
+          "source": "verb_fst",
+          "lemma_convention": "verbal_noun",
+          "lemma_evidence": "reviewed",
+          "decomposition_status": "complete",
+          "decompositions": [
+            {
+              "status": "complete",
+              "rule": "v_e_o_es",
+              "evidence": "reviewed",
+              "morphemes": [
+                {
+                  "form": "მი",
+                  "kind": "prefix",
+                  "function": "preverb",
+                  "underlying": null
+                },
+                {
+                  "form": "ვ",
+                  "kind": "prefix",
+                  "function": "first_person_subject",
+                  "underlying": null
+                },
+                {
+                  "form": "იღ",
+                  "kind": "stem",
+                  "function": "screeve_stem",
+                  "underlying": null
+                },
+                {
+                  "form": "ე",
+                  "kind": "suffix",
+                  "function": "screeve_and_subject_agreement",
+                  "underlying": null
+                }
+              ]
+            }
+          ],
+          "components": []
+        }
+      ],
+      "გამოგიგზავნით": [
+        {
+          "lemma": "გამოგზავნა",
+          "part_of_speech": "verb",
+          "features": {
+            "indirect_object_number": "plural",
+            "indirect_object_person": 2,
+            "number": "plural",
+            "person": 1,
+            "screeve": "future",
+            "verb_form": "finite"
+          },
+          "evidence": "reviewed",
+          "source": "verb_fst",
+          "lemma_convention": "verbal_noun",
+          "lemma_evidence": "reviewed",
+          "decomposition_status": "complete",
+          "decompositions": [
+            {
+              "status": "complete",
+              "rule": "first_to_second_i",
+              "evidence": "reviewed",
+              "morphemes": [
+                {
+                  "form": "გამო",
+                  "kind": "prefix",
+                  "function": "preverb",
+                  "underlying": null
+                },
+                {
+                  "form": "გ",
+                  "kind": "prefix",
+                  "function": "second_person_indirect_object",
+                  "underlying": null
+                },
+                {
+                  "form": "იგზავნ",
+                  "kind": "stem",
+                  "function": "screeve_stem",
+                  "underlying": null
+                },
+                {
+                  "form": "ი",
+                  "kind": "suffix",
+                  "function": "screeve_ending",
+                  "underlying": null
+                },
+                {
+                  "form": "თ",
+                  "kind": "suffix",
+                  "function": "subject_or_object_plural",
+                  "underlying": null
+                }
+              ]
+            }
+          ],
+          "components": []
+        },
+        {
+          "lemma": "გამოგზავნა",
+          "part_of_speech": "verb",
+          "features": {
+            "indirect_object_number": "plural",
+            "indirect_object_person": 2,
+            "number": "singular",
+            "person": 1,
+            "screeve": "future",
+            "verb_form": "finite"
+          },
+          "evidence": "reviewed",
+          "source": "verb_fst",
+          "lemma_convention": "verbal_noun",
+          "lemma_evidence": "reviewed",
+          "decomposition_status": "complete",
+          "decompositions": [
+            {
+              "status": "complete",
+              "rule": "first_to_second_i",
+              "evidence": "reviewed",
+              "morphemes": [
+                {
+                  "form": "გამო",
+                  "kind": "prefix",
+                  "function": "preverb",
+                  "underlying": null
+                },
+                {
+                  "form": "გ",
+                  "kind": "prefix",
+                  "function": "second_person_indirect_object",
+                  "underlying": null
+                },
+                {
+                  "form": "იგზავნ",
+                  "kind": "stem",
+                  "function": "screeve_stem",
+                  "underlying": null
+                },
+                {
+                  "form": "ი",
+                  "kind": "suffix",
+                  "function": "screeve_ending",
+                  "underlying": null
+                },
+                {
+                  "form": "თ",
+                  "kind": "suffix",
+                  "function": "subject_or_object_plural",
+                  "underlying": null
+                }
+              ]
+            }
+          ],
+          "components": []
+        },
+        {
+          "lemma": "გამოგზავნა",
+          "part_of_speech": "verb",
+          "features": {
+            "indirect_object_number": "singular",
+            "indirect_object_person": 2,
+            "number": "plural",
+            "person": 1,
+            "screeve": "future",
+            "verb_form": "finite"
+          },
+          "evidence": "reviewed",
+          "source": "verb_fst",
+          "lemma_convention": "verbal_noun",
+          "lemma_evidence": "reviewed",
+          "decomposition_status": "complete",
+          "decompositions": [
+            {
+              "status": "complete",
+              "rule": "first_to_second_i",
+              "evidence": "reviewed",
+              "morphemes": [
+                {
+                  "form": "გამო",
+                  "kind": "prefix",
+                  "function": "preverb",
+                  "underlying": null
+                },
+                {
+                  "form": "გ",
+                  "kind": "prefix",
+                  "function": "second_person_indirect_object",
+                  "underlying": null
+                },
+                {
+                  "form": "იგზავნ",
+                  "kind": "stem",
+                  "function": "screeve_stem",
+                  "underlying": null
+                },
+                {
+                  "form": "ი",
+                  "kind": "suffix",
+                  "function": "screeve_ending",
+                  "underlying": null
+                },
+                {
+                  "form": "თ",
+                  "kind": "suffix",
+                  "function": "subject_or_object_plural",
+                  "underlying": null
+                }
+              ]
+            }
+          ],
+          "components": []
+        }
+      ],
+      "ნივთშიცაა": [
+        {
+          "lemma": "ნივთი",
+          "part_of_speech": "noun",
+          "features": {
+            "case": "dative",
+            "clitic": "additive",
+            "copula_number": "singular",
+            "copula_person": 3,
+            "copula_screeve": "present",
+            "number": "singular",
+            "postposition": "ში"
+          },
+          "evidence": "seed_review",
+          "source": "bound_copula",
+          "lemma_convention": "nominal_citation",
+          "lemma_evidence": null,
+          "decomposition_status": "complete",
+          "decompositions": [
+            {
+              "status": "complete",
+              "rule": "consonant_stable+postposition+additive+copula",
+              "evidence": "seed_review",
+              "morphemes": [
+                {
+                  "form": "ნივთ",
+                  "kind": "stem",
+                  "function": "nominal_stem",
+                  "underlying": null
+                },
+                {
+                  "form": "",
+                  "kind": "suffix",
+                  "function": "dative",
+                  "underlying": "ს"
+                },
+                {
+                  "form": "ში",
+                  "kind": "postposition",
+                  "function": "dative_postposition",
+                  "underlying": null
+                },
+                {
+                  "form": "ც",
+                  "kind": "clitic",
+                  "function": "additive",
+                  "underlying": null
+                },
+                {
+                  "form": "აა",
+                  "kind": "copula",
+                  "function": "third_person_present",
+                  "underlying": null
+                }
+              ]
+            }
+          ],
+          "components": [
+            {
+              "form": "ნივთ",
+              "lemma": "ნივთი",
+              "part_of_speech": "noun"
+            },
+            {
+              "form": "ში",
+              "lemma": "ში",
+              "part_of_speech": "adposition"
+            },
+            {
+              "form": "ც",
+              "lemma": "ც",
+              "part_of_speech": "particle"
+            },
+            {
+              "form": "აა",
+              "lemma": "ყოფნა",
+              "part_of_speech": "auxiliary_verb"
+            }
+          ]
+        }
+      ],
+      "შემიძლია": [
+        {
+          "lemma": "შეძლება",
+          "part_of_speech": "auxiliary_verb",
+          "features": {
+            "inverted": true,
+            "number": "singular",
+            "person": 1,
+            "screeve": "present",
+            "verb_form": "finite"
+          },
+          "evidence": "reviewed",
+          "source": "verb_fst",
+          "lemma_convention": "verbal_noun",
+          "lemma_evidence": "reviewed",
+          "decomposition_status": "unavailable",
+          "decompositions": [],
+          "components": []
+        },
+        {
+          "lemma": "შეძლება",
+          "part_of_speech": "auxiliary_verb",
+          "features": {
+            "number": "singular",
+            "person": 1,
+            "screeve": "present",
+            "verb_form": "finite"
+          },
+          "evidence": "source_supported",
+          "source": "verb_fst",
+          "lemma_convention": "verbal_noun",
+          "lemma_evidence": "reviewed",
+          "decomposition_status": "unavailable",
+          "decompositions": [],
+          "components": []
+        },
+        {
+          "lemma": "შეძლება",
+          "part_of_speech": "verb",
+          "features": {
+            "inverted": true,
+            "number": "singular",
+            "person": 1,
+            "screeve": "present",
+            "verb_form": "finite"
+          },
+          "evidence": "reviewed",
+          "source": "verb_fst",
+          "lemma_convention": "verbal_noun",
+          "lemma_evidence": "reviewed",
+          "decomposition_status": "unavailable",
+          "decompositions": [],
+          "components": []
+        },
+        {
+          "lemma": "შეძლება",
+          "part_of_speech": "verb",
+          "features": {
+            "number": "singular",
+            "person": 1,
+            "screeve": "present",
+            "verb_form": "finite"
+          },
+          "evidence": "source_supported",
+          "source": "verb_fst",
+          "lemma_convention": "verbal_noun",
+          "lemma_evidence": "reviewed",
+          "decomposition_status": "unavailable",
+          "decompositions": [],
+          "components": []
+        }
+      ]
+    },
+    "note": "Exact surface reconstruction and rule provenance were verified. This is not independent expert gold segmentation accuracy; unsupported lexical interiors remain unavailable or partial."
+  },
+  "inputs": {
+    "data/annotation_trial.json": "507b6d7e581b903f73de780be6e6060b3bcedfeb60903aabe496151f1eef34c3",
+    "data/fst/expanded/nouns.csv": "828cbc47a1628d44de752d573bf6c70447baaff754305fee5f404ea38711c72c",
+    "data/fst/verbs/expanded/source.json": "59b724e3ead515b3d016b016af57d59719a822326ab9081d9fb1ae13e773c2bf",
+    "data/fst/lexical/source.json": "925da0380899675f84a911c330e7473c3df396a38ef1028d39d67e29cef4f939"
+  },
+  "implementation_inputs": {
+    "src/ufleba_lens/morphology/models.py": "4590279a5d5edebc1a80129d1a13d5622a39498650ce2323fef135852acd0661",
+    "src/ufleba_lens/morphology/analyzer.py": "ab669c67333a43ae1e5b72c3fd7aaf2806f41b763d8777cf802d96bcb4b1e36e",
+    "src/ufleba_lens/morphology/__init__.py": "b1543f2a212083d91fd7dae7c55142ca4ba29b680c6f4b98dbc0abddf489833d",
+    "src/ufleba_lens/morphology/decomposition.py": "377d20a5486e2ba23ba164dc74ae2fd879622ae44d0a6c634c26949411a31a08",
+    "src/ufleba_lens/morphology/lexical.py": "41b5122bcf03e891655af83c7359eefd83f597225fec3e1d321f9d352f323212",
+    "src/ufleba_lens/morphology/nouns/suffixes.py": "26f62523032feec8afe70ff8f9f05815e374b0068278fe67a368d8a5d9044455",
+    "src/ufleba_lens/morphology/nouns/__init__.py": "fa03c52356a2fea906193f0d5225e197ca3937d8e4c1cc2f93871696a4931fb9",
+    "src/ufleba_lens/morphology/nouns/lexicon.py": "d199cc7c9506f534645301be49a0ea808132b295829a08504558a75d9c10f1db",
+    "src/ufleba_lens/morphology/nouns/fst.py": "c5e3693281fe963b17fff6aa02f44af3b9ae8c25abcd17915e7a4c4e6aa6d52f",
+    "src/ufleba_lens/morphology/verbs/patterns.py": "17827e831031dda97a648fca1ff5b0852c037762e48ed669f937bb45e556ff90",
+    "src/ufleba_lens/morphology/verbs/__init__.py": "5145e3fac1d84a6c65b26d369e9bdeedf0d8282b69ddf09a158718b9a57dfb5d",
+    "src/ufleba_lens/morphology/verbs/lexicon.py": "dbefbb336b39630a477ec07f581a6e5d9f182d0fe73ea5ad6991dcfc354b708d",
+    "src/ufleba_lens/morphology/verbs/fst.py": "9356a262d7350da31463b7a3b29b961c0de99085f95c052f202377cea68159e0",
+    "src/ufleba_lens/morphology/verbs/mappings.py": "55bee5368ca6555e4dd778f9af3fe0953c062a4815f2d071999cd80c827ceedc"
+  }
+}

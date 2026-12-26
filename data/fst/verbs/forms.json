@@ -1,0 +1,478 @@
+[
+  {
+    "form": "გთხოვთ",
+    "lemma": "თხოვნა",
+    "source_citation": "სთხოვს",
+    "features": {
+      "screeve": "present",
+      "person": 1,
+      "number": "plural",
+      "object_person": 2,
+      "object_number": "plural",
+      "object_role": "indirect_object"
+    },
+    "reference": "Reviewed grammatical number convention in the corpus; source person/number ambiguity is retained separately."
+  },
+  {
+    "form": "მიმიღია",
+    "lemma": "მიღება",
+    "source_citation": "მიიღებს",
+    "features": {
+      "screeve": "first_perfect",
+      "person": 1,
+      "number": "singular",
+      "inverted": true
+    },
+    "reference": "https://lingua.ge/verbs/მიღება/; reviewed C16."
+  },
+  {
+    "form": "ჩამომეჭრა",
+    "lemma": "ჩამოჭრა",
+    "source_citation": "ჩამოეჭრება",
+    "features": {
+      "screeve": "aorist",
+      "person": 3,
+      "number": "singular",
+      "object_person": 1,
+      "object_number": "singular",
+      "object_role": "indirect_object",
+      "inverted": false
+    },
+    "reference": "Reviewed C31: the affected account holder is an indirect object, not the subject."
+  },
+  {
+    "form": "შემიძლია",
+    "lemma": "შეძლება",
+    "source_citation": "შეეძლება",
+    "features": {
+      "screeve": "present",
+      "person": 1,
+      "number": "singular",
+      "inverted": true
+    },
+    "reference": "Reviewed corpus examples and source paradigms; https://universaldependencies.org/ka/"
+  },
+  {
+    "form": "შეგიძლია",
+    "lemma": "შეძლება",
+    "source_citation": "შეეძლება",
+    "features": {
+      "screeve": "present",
+      "person": 2,
+      "number": "singular",
+      "inverted": true
+    },
+    "reference": "Reviewed corpus examples and source paradigms; https://universaldependencies.org/ka/"
+  },
+  {
+    "form": "შეუძლია",
+    "lemma": "შეძლება",
+    "source_citation": "შეეძლება",
+    "features": {
+      "screeve": "present",
+      "person": 3,
+      "number": "singular",
+      "inverted": true
+    },
+    "reference": "Reviewed corpus examples and source paradigms; https://universaldependencies.org/ka/"
+  },
+  {
+    "form": "შეგვიძლია",
+    "lemma": "შეძლება",
+    "source_citation": "შეეძლება",
+    "features": {
+      "screeve": "present",
+      "person": 1,
+      "number": "plural",
+      "inverted": true
+    },
+    "reference": "Reviewed corpus examples and source paradigms; https://universaldependencies.org/ka/"
+  },
+  {
+    "form": "შეგიძლიათ",
+    "lemma": "შეძლება",
+    "source_citation": "შეეძლება",
+    "features": {
+      "screeve": "present",
+      "person": 2,
+      "number": "plural",
+      "inverted": true
+    },
+    "reference": "Reviewed corpus examples and source paradigms; https://universaldependencies.org/ka/"
+  },
+  {
+    "form": "შეუძლიათ",
+    "lemma": "შეძლება",
+    "source_citation": "შეეძლება",
+    "features": {
+      "screeve": "present",
+      "person": 3,
+      "number": "plural",
+      "inverted": true
+    },
+    "reference": "Reviewed corpus examples and source paradigms; https://universaldependencies.org/ka/"
+  },
+  {
+    "form": "მაქვს",
+    "lemma": "ქონა",
+    "source_citation": "ექნება",
+    "features": {
+      "screeve": "present",
+      "person": 1,
+      "number": "singular",
+      "inverted": true
+    },
+    "reference": "Reviewed corpus examples and source paradigms; https://universaldependencies.org/ka/"
+  },
+  {
+    "form": "გაქვს",
+    "lemma": "ქონა",
+    "source_citation": "ექნება",
+    "features": {
+      "screeve": "present",
+      "person": 2,
+      "number": "singular",
+      "inverted": true
+    },
+    "reference": "Reviewed corpus examples and source paradigms; https://universaldependencies.org/ka/"
+  },
+  {
+    "form": "აქვს",
+    "lemma": "ქონა",
+    "source_citation": "ექნება",
+    "features": {
+      "screeve": "present",
+      "person": 3,
+      "number": "singular",
+      "inverted": true
+    },
+    "reference": "Reviewed corpus examples and source paradigms; https://universaldependencies.org/ka/"
+  },
+  {
+    "form": "გვაქვს",
+    "lemma": "ქონა",
+    "source_citation": "ექნება",
+    "features": {
+      "screeve": "present",
+      "person": 1,
+      "number": "plural",
+      "inverted": true
+    },
+    "reference": "Reviewed corpus examples and source paradigms; https://universaldependencies.org/ka/"
+  },
+  {
+    "form": "გაქვთ",
+    "lemma": "ქონა",
+    "source_citation": "ექნება",
+    "features": {
+      "screeve": "present",
+      "person": 2,
+      "number": "plural",
+      "inverted": true
+    },
+    "reference": "Reviewed corpus examples and source paradigms; https://universaldependencies.org/ka/"
+  },
+  {
+    "form": "აქვთ",
+    "lemma": "ქონა",
+    "source_citation": "ექნება",
+    "features": {
+      "screeve": "present",
+      "person": 3,
+      "number": "plural",
+      "inverted": true
+    },
+    "reference": "Reviewed corpus examples and source paradigms; https://universaldependencies.org/ka/"
+  },
+  {
+    "form": "ვარ",
+    "lemma": "ყოფნა",
+    "source_citation": "იქნება",
+    "features": {
+      "screeve": "present",
+      "person": 1,
+      "number": "singular",
+      "inverted": false
+    },
+    "reference": "Reviewed corpus examples and source paradigms; https://universaldependencies.org/ka/"
+  },
+  {
+    "form": "ხარ",
+    "lemma": "ყოფნა",
+    "source_citation": "იქნება",
+    "features": {
+      "screeve": "present",
+      "person": 2,
+      "number": "singular",
+      "inverted": false
+    },
+    "reference": "Reviewed corpus examples and source paradigms; https://universaldependencies.org/ka/"
+  },
+  {
+    "form": "არის",
+    "lemma": "ყოფნა",
+    "source_citation": "იქნება",
+    "features": {
+      "screeve": "present",
+      "person": 3,
+      "number": "singular",
+      "inverted": false
+    },
+    "reference": "Reviewed corpus examples and source paradigms; https://universaldependencies.org/ka/"
+  },
+  {
+    "form": "ვართ",
+    "lemma": "ყოფნა",
+    "source_citation": "იქნება",
+    "features": {
+      "screeve": "present",
+      "person": 1,
+      "number": "plural",
+      "inverted": false
+    },
+    "reference": "Reviewed corpus examples and source paradigms; https://universaldependencies.org/ka/"
+  },
+  {
+    "form": "ხართ",
+    "lemma": "ყოფნა",
+    "source_citation": "იქნება",
+    "features": {
+      "screeve": "present",
+      "person": 2,
+      "number": "plural",
+      "inverted": false
+    },
+    "reference": "Reviewed corpus examples and source paradigms; https://universaldependencies.org/ka/"
+  },
+  {
+    "form": "არიან",
+    "lemma": "ყოფნა",
+    "source_citation": "იქნება",
+    "features": {
+      "screeve": "present",
+      "person": 3,
+      "number": "plural",
+      "inverted": false
+    },
+    "reference": "Reviewed corpus examples and source paradigms; https://universaldependencies.org/ka/"
+  },
+  {
+    "form": "შესთავაზოს",
+    "lemma": "შეთავაზება",
+    "source_citation": "შესთავაზებს",
+    "features": {
+      "screeve": "optative",
+      "person": 3,
+      "number": "singular",
+      "inverted": false,
+      "object_person": 3,
+      "object_number": null,
+      "object_role": "indirect_object"
+    },
+    "reference": "Reviewed shared conjugation pattern and project citation convention; Georgian screeve/agreement grammar: https://universaldependencies.org/ka/.",
+    "note": "Domain lexical review; third-person object number stays unspecified where the form alone does not establish it."
+  },
+  {
+    "form": "დაირღვა",
+    "lemma": "დარღვევა",
+    "source_citation": "დაირღვევა",
+    "features": {
+      "screeve": "aorist",
+      "person": 3,
+      "number": "singular",
+      "inverted": false
+    },
+    "reference": "Reviewed shared conjugation pattern and project citation convention; Georgian screeve/agreement grammar: https://universaldependencies.org/ka/.",
+    "note": "Domain lexical review; third-person object number stays unspecified where the form alone does not establish it."
+  },
+  {
+    "form": "მოუწიათ",
+    "lemma": "მოწევა",
+    "source_citation": "მოუწევს",
+    "features": {
+      "screeve": "aorist",
+      "person": 3,
+      "number": "plural",
+      "inverted": true
+    },
+    "reference": "Reviewed shared conjugation pattern and project citation convention; Georgian screeve/agreement grammar: https://universaldependencies.org/ka/.",
+    "note": "Domain lexical review; third-person object number stays unspecified where the form alone does not establish it."
+  },
+  {
+    "form": "აუნაზღაუროს",
+    "lemma": "ანაზღაურება",
+    "source_citation": "აუნაზღაურებს",
+    "features": {
+      "screeve": "optative",
+      "person": 3,
+      "number": "singular",
+      "inverted": false,
+      "object_person": 3,
+      "object_number": null,
+      "object_role": "indirect_object"
+    },
+    "reference": "Reviewed shared conjugation pattern and project citation convention; Georgian screeve/agreement grammar: https://universaldependencies.org/ka/.",
+    "note": "Domain lexical review; third-person object number stays unspecified where the form alone does not establish it."
+  },
+  {
+    "form": "ართმევს",
+    "lemma": "ართმევა",
+    "source_citation": "ართმევს",
+    "features": {
+      "screeve": "present",
+      "person": 3,
+      "number": "singular",
+      "inverted": false,
+      "object_person": 3,
+      "object_number": null,
+      "object_role": "indirect_object"
+    },
+    "reference": "Reviewed shared conjugation pattern and project citation convention; Georgian screeve/agreement grammar: https://universaldependencies.org/ka/.",
+    "note": "Domain lexical review; third-person object number stays unspecified where the form alone does not establish it."
+  },
+  {
+    "form": "მომერგო",
+    "lemma": "მორგება",
+    "source_citation": "მოერგება",
+    "features": {
+      "screeve": "aorist",
+      "person": 3,
+      "number": "singular",
+      "inverted": false,
+      "object_person": 1,
+      "object_number": "singular",
+      "object_role": "indirect_object"
+    },
+    "reference": "Reviewed shared conjugation pattern and project citation convention; Georgian screeve/agreement grammar: https://universaldependencies.org/ka/.",
+    "note": "Domain lexical review; third-person object number stays unspecified where the form alone does not establish it."
+  },
+  {
+    "form": "განუცხადოს",
+    "lemma": "განცხადება",
+    "source_citation": "განუცხადებს",
+    "features": {
+      "screeve": "optative",
+      "person": 3,
+      "number": "singular",
+      "inverted": false,
+      "object_person": 3,
+      "object_number": null,
+      "object_role": "indirect_object"
+    },
+    "reference": "Reviewed shared conjugation pattern and project citation convention; Georgian screeve/agreement grammar: https://universaldependencies.org/ka/.",
+    "note": "Domain lexical review; third-person object number stays unspecified where the form alone does not establish it."
+  },
+  {
+    "form": "გამოიხმოს",
+    "lemma": "გამოხმობა",
+    "source_citation": "გამოიხმობს",
+    "features": {
+      "screeve": "optative",
+      "person": 3,
+      "number": "singular",
+      "inverted": false
+    },
+    "reference": "Reviewed shared conjugation pattern and project citation convention; Georgian screeve/agreement grammar: https://universaldependencies.org/ka/.",
+    "note": "Domain lexical review; third-person object number stays unspecified where the form alone does not establish it."
+  },
+  {
+    "form": "მოგთხოვენ",
+    "lemma": "მოთხოვნა",
+    "source_citation": "მოგთხოვს",
+    "features": {
+      "screeve": "future",
+      "person": 3,
+      "number": "plural",
+      "inverted": false,
+      "object_person": 2,
+      "object_number": null,
+      "object_role": "indirect_object"
+    },
+    "reference": "Reviewed shared conjugation pattern and project citation convention; Georgian screeve/agreement grammar: https://universaldependencies.org/ka/.",
+    "note": "Domain lexical review; third-person object number stays unspecified where the form alone does not establish it."
+  },
+  {
+    "form": "აძლევთ",
+    "lemma": "მიცემა",
+    "source_citation": "აძლევს",
+    "features": {
+      "screeve": "present",
+      "person": 2,
+      "number": "plural",
+      "inverted": false,
+      "object_person": 3,
+      "object_number": null,
+      "object_role": "indirect_object"
+    },
+    "reference": "Reviewed shared conjugation pattern and project citation convention; Georgian screeve/agreement grammar: https://universaldependencies.org/ka/.",
+    "note": "Domain lexical review; third-person object number stays unspecified where the form alone does not establish it."
+  },
+  {
+    "form": "ჩამოჭრას",
+    "lemma": "ჩამოჭრა",
+    "source_citation": "ჩამოჭრის",
+    "features": {
+      "screeve": "optative",
+      "person": 3,
+      "number": "singular",
+      "inverted": false
+    },
+    "reference": "Reviewed shared conjugation pattern and project citation convention; Georgian screeve/agreement grammar: https://universaldependencies.org/ka/.",
+    "note": "Domain lexical review; third-person object number stays unspecified where the form alone does not establish it."
+  },
+  {
+    "form": "მომდის",
+    "lemma": "მოსვლა",
+    "source_citation": "მოვა",
+    "features": {
+      "screeve": "present",
+      "person": 3,
+      "number": "singular",
+      "inverted": false,
+      "object_person": 1,
+      "object_number": "singular",
+      "object_role": "indirect_object"
+    },
+    "reference": "Reviewed shared conjugation pattern and project citation convention; Georgian screeve/agreement grammar: https://universaldependencies.org/ka/.",
+    "note": "Domain lexical review; third-person object number stays unspecified where the form alone does not establish it."
+  },
+  {
+    "form": "შევამჩნიე",
+    "lemma": "შემჩნევა",
+    "source_citation": "შეამჩნევს",
+    "features": {
+      "screeve": "aorist",
+      "person": 1,
+      "number": "singular",
+      "inverted": false
+    },
+    "reference": "Reviewed shared conjugation pattern and project citation convention; Georgian screeve/agreement grammar: https://universaldependencies.org/ka/.",
+    "note": "Domain lexical review; third-person object number stays unspecified where the form alone does not establish it."
+  },
+  {
+    "form": "მიმიცია",
+    "lemma": "მიცემა",
+    "source_citation": "მისცემს",
+    "features": {
+      "screeve": "first_perfect",
+      "person": 1,
+      "number": "singular",
+      "inverted": true
+    },
+    "reference": "Reviewed shared conjugation pattern and project citation convention; Georgian screeve/agreement grammar: https://universaldependencies.org/ka/.",
+    "note": "Domain lexical review; third-person object number stays unspecified where the form alone does not establish it."
+  },
+  {
+    "form": "აგზავნის",
+    "lemma": "გაგზავნა",
+    "source_citation": "გაგზავნის",
+    "features": {
+      "screeve": "present",
+      "person": 3,
+      "number": "singular",
+      "inverted": false
+    },
+    "reference": "Reviewed shared conjugation pattern and project citation convention; Georgian screeve/agreement grammar: https://universaldependencies.org/ka/.",
+    "note": "Domain lexical review; third-person object number stays unspecified where the form alone does not establish it."
+  }
+]

@@ -1,3 +1,3 @@
-import streamlit as st
+from ufleba_lens.ui.streamlit_app import main
 
-st.title("Ufleba Lens")
+main()

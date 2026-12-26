@@ -1,0 +1,146 @@
+"""Closed-class readings, attributive case rules and raw-source boundaries."""
+
+import json
+
+import pytest
+
+from tests.factories import lexical_entry as entry
+from tests.factories import prepare_verb_sources as prepare
+from tests.factories import tagged_form as form
+from ufleba_lens.morphology.lexical import LexicalFST, _katag, build_lexical
+from ufleba_lens.morphology.models import MorphAnalysis
+
+
+def test_attributive_adjectives_keep_syncretic_cases_separate():
+    fst = LexicalFST(adjectives=["კარგი", "მწვანე"])
+    assert {a.feature("case") for a in fst.analyze("კარგი")} == {
+        "nominative",
+        "genitive",
+        "instrumental",
+    }
+    assert {a.feature("case") for a in fst.analyze("კარგ")} == {"dative", "adverbial"}
+    assert fst.generate("კარგი", "adjective", case="ergative") == ("კარგმა",)
+    assert fst.generate("კარგი", "adjective", case="dative", number="plural") == ()
+    assert fst.generate("მწვანე", "adjective", case="genitive") == ("მწვანე",)
+    assert all(a.feature("usage") == "attributive" for a in fst.analyze("კარგი"))
+
+
+@pytest.mark.parametrize(
+    "tag,lemma,expected",
+    [
+        (
+            "PP1SN",
+            "მე",
+            ("pronoun", {"person": 1, "case": "nominative", "number": "singular"}),
+        ),
+        ("MCSG", "ორი", ("numeral", {"case": "genitive", "number": "singular"})),
+        (
+            "JSU",
+            "კარგი",
+            ("adjective", {"number": "singular", "usage": "attributive_oblique"}),
+        ),
+        ("NSG", "თბილისი", ("proper_noun", {"case": "genitive", "number": "singular"})),
+        ("NSG:II", "თბილისი", None),
+        ("NSN", "ნივთი", None),
+    ],
+)
+def test_source_slot_decoding(tag, lemma, expected):
+    assert _katag(tag, lemma, {"თბილისი"}) == expected
+
+
+def test_import_retains_irregular_forms_and_participle_adjective_citation(tmp_path):
+    raw, _ = prepare(
+        tmp_path,
+        [
+            entry(
+                "მე",
+                "pron",
+                forms=[form("ჩემ", "genitive", "singular", "first-person")],
+            ),
+            entry("ორი", "num", forms=[form("ორმა", "ergative", "singular")]),
+            entry("თბილისი", "name", forms=[form("თბილისის", "genitive", "singular")]),
+            entry(
+                "დაზიანებული",
+                "verb",
+                senses=[{"tags": ["participle"], "form_of": [{"word": "აზიანებს"}]}],
+                forms=[form("დაზიანებულ", "dative", "singular")],
+            ),
+        ],
+        tagged="თბილისში\tNSD:II\tთბილისი\nჩემ\tPP1SG\tმე\n",
+    )
+    destination = tmp_path / "lexical"
+    metadata = build_lexical(raw, destination)
+    fst = LexicalFST.from_directory(destination)
+    assert fst.generate("ორი", "numeral", case="ergative") == ("ორმა",)
+    assert any(a.lemma == "მე" and a.feature("person") == 1 for a in fst.analyze("ჩემ"))
+    assert fst.analyze("თბილისში") == ()
+    assert any(
+        a.lemma == "თბილისი" and a.part_of_speech == "proper_noun"
+        for a in fst.analyze("თბილისის")
+    )
+    assert any(
+        a.lemma == "დაზიანებული" and a.feature("verb_form") == "participle"
+        for a in fst.analyze("დაზიანებულ")
+    )
+    assert all(a.lemma != "აზიანებს" for a in fst.analyze("დაზიანებული"))
+    assert metadata["source_metadata"]["katag"]
+    assert json.loads((destination / "source.json").read_text())["inputs"]
+    with pytest.raises(FileExistsError):
+        build_lexical(raw, destination)
+
+
+def test_source_punctuation_is_escaped_in_both_fst_directions():
+    a = MorphAnalysis.create("?", "punctuation")
+    fst = LexicalFST([("?", a)])
+    assert fst.analyze("?") == (a,)
+    assert fst.generate("?", "punctuation") == ("?",)
+
+
+def test_repeated_personal_table_does_not_lemmatize_me_as_you(tmp_path):
+    shared = [
+        form("ჩემ", "first-person", "genitive", "singular"),
+        form("შენ", "second-person", "genitive", "singular"),
+        form("ამის", "proximal", "genitive", "singular"),
+    ]
+    raw, _ = prepare(
+        tmp_path,
+        [
+            entry("მე", "pron", forms=shared),
+            entry("შენ", "pron", forms=shared),
+            entry("ეს", "pron", forms=shared),
+            entry(
+                "თბილისში", "name", head_templates=[{"args": {"2": "proper noun form"}}]
+            ),
+        ],
+        tagged="მივიღე\tV:1S:A\tმიიღებს\n",
+    )
+    destination = tmp_path / "lexical"
+    build_lexical(raw, destination)
+    fst = LexicalFST.from_directory(destination)
+    assert {a.lemma for a in fst.analyze("ჩემ")} == {"მე"}
+    assert {a.lemma for a in fst.analyze("ამის")} == {"ეს"}
+    assert fst.analyze("თბილისში") == ()
+
+
+def test_participle_derivation_requires_an_attested_verbal_noun(tmp_path):
+    raw, _ = prepare(
+        tmp_path,
+        [
+            entry(
+                "გაყიდვა",
+                "noun",
+                senses=[{"tags": ["noun-from-verb"], "form_of": [{"word": "გაყიდის"}]}],
+            ),
+            entry("გაყიდული", "adj"),
+            entry("თბილი", "adj"),
+        ],
+    )
+    destination = tmp_path / "lexical"
+    build_lexical(raw, destination)
+    fst = LexicalFST.from_directory(destination)
+    assert fst.attributes[("noun", "გაყიდვა")]["verb_form"] == "verbal_noun"
+    assert any(
+        a.feature("verb_form") == "participle" and a.evidence == "rule_inferred"
+        for a in fst.analyze("გაყიდულ")
+    )
+    assert all(a.feature("verb_form") is None for a in fst.analyze("თბილი"))
