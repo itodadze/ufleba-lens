@@ -1,0 +1,1662 @@
+{
+  "schema_version": "1.0",
+  "purpose": "Authored development diagnostics and clean controls; paired corrections are never read by the runtime checker. Clause/modifier cases provide declared links until a parser is implemented.",
+  "cases": [
+    {
+      "id": "T01",
+      "category": "spelling",
+      "text": "მომხმარებლი ითხოვს ნივთის დაბრუნებას.",
+      "corrected": "მომხმარებელი ითხოვს ნივთის დაბრუნებას.",
+      "edits": [
+        {
+          "start": 0,
+          "end": 11,
+          "original": "მომხმარებლი",
+          "replacement": "მომხმარებელი"
+        }
+      ]
+    },
+    {
+      "id": "T02",
+      "category": "spelling",
+      "text": "მივიღე დაზიანებულლი ნივთი.",
+      "corrected": "მივიღე დაზიანებული ნივთი.",
+      "edits": [
+        {
+          "start": 7,
+          "end": 19,
+          "original": "დაზიანებულლი",
+          "replacement": "დაზიანებული"
+        }
+      ]
+    },
+    {
+      "id": "T03",
+      "category": "spelling",
+      "text": "მყიდვლი მიიღებს ნივთს.",
+      "corrected": "მყიდველი მიიღებს ნივთს.",
+      "edits": [
+        {
+          "start": 0,
+          "end": 7,
+          "original": "მყიდვლი",
+          "replacement": "მყიდველი"
+        }
+      ]
+    },
+    {
+      "id": "T04",
+      "category": "spelling",
+      "text": "ხელშეკრულებბა ძალაშია.",
+      "corrected": "ხელშეკრულება ძალაშია.",
+      "edits": [
+        {
+          "start": 0,
+          "end": 13,
+          "original": "ხელშეკრულებბა",
+          "replacement": "ხელშეკრულება"
+        }
+      ]
+    },
+    {
+      "id": "T05",
+      "category": "spelling",
+      "text": "თანხხა ანგარიშზე დაბრუნდება.",
+      "corrected": "თანხა ანგარიშზე დაბრუნდება.",
+      "edits": [
+        {
+          "start": 0,
+          "end": 6,
+          "original": "თანხხა",
+          "replacement": "თანხა"
+        }
+      ]
+    },
+    {
+      "id": "T06",
+      "category": "spelling",
+      "text": "მყიდველმა დაწერა განცხდება.",
+      "corrected": "მყიდველმა დაწერა განცხადება.",
+      "edits": [
+        {
+          "start": 17,
+          "end": 26,
+          "original": "განცხდება",
+          "replacement": "განცხადება"
+        }
+      ]
+    },
+    {
+      "id": "T07",
+      "category": "spelling",
+      "text": "მოწოდებბა უფასოა.",
+      "corrected": "მოწოდება უფასოა.",
+      "edits": [
+        {
+          "start": 0,
+          "end": 9,
+          "original": "მოწოდებბა",
+          "replacement": "მოწოდება"
+        }
+      ]
+    },
+    {
+      "id": "T08",
+      "category": "spelling",
+      "text": "დაბრუნებბა შესაძლებელია.",
+      "corrected": "დაბრუნება შესაძლებელია.",
+      "edits": [
+        {
+          "start": 0,
+          "end": 10,
+          "original": "დაბრუნებბა",
+          "replacement": "დაბრუნება"
+        }
+      ]
+    },
+    {
+      "id": "T09",
+      "category": "spelling",
+      "text": "მიწოდებბის ფასი უცვლელია.",
+      "corrected": "მიწოდების ფასი უცვლელია.",
+      "edits": [
+        {
+          "start": 0,
+          "end": 10,
+          "original": "მიწოდებბის",
+          "replacement": "მიწოდების"
+        }
+      ]
+    },
+    {
+      "id": "T10",
+      "category": "spelling",
+      "text": "შეკვეთთის ნომერი მივიღე.",
+      "corrected": "შეკვეთის ნომერი მივიღე.",
+      "edits": [
+        {
+          "start": 0,
+          "end": 9,
+          "original": "შეკვეთთის",
+          "replacement": "შეკვეთის"
+        }
+      ]
+    },
+    {
+      "id": "T11",
+      "category": "spelling",
+      "text": "მოვაჭრრე დააბრუნებს თანხას.",
+      "corrected": "მოვაჭრე დააბრუნებს თანხას.",
+      "edits": [
+        {
+          "start": 0,
+          "end": 8,
+          "original": "მოვაჭრრე",
+          "replacement": "მოვაჭრე"
+        }
+      ]
+    },
+    {
+      "id": "T12",
+      "category": "spelling",
+      "text": "კარგი ნივთთი მივიღე.",
+      "corrected": "კარგი ნივთი მივიღე.",
+      "edits": [
+        {
+          "start": 6,
+          "end": 12,
+          "original": "ნივთთი",
+          "replacement": "ნივთი"
+        }
+      ]
+    },
+    {
+      "id": "A01",
+      "category": "agreement",
+      "text": "დღეს მე მიიღე ნივთი.",
+      "corrected": "დღეს მე მივიღე ნივთი.",
+      "edits": [
+        {
+          "start": 8,
+          "end": 13,
+          "original": "მიიღე",
+          "replacement": "მივიღე"
+        }
+      ]
+    },
+    {
+      "id": "AC01",
+      "category": "clean_agreement",
+      "text": "დღეს მე მივიღე კარგი ნივთი.",
+      "corrected": "დღეს მე მივიღე კარგი ნივთი.",
+      "edits": []
+    },
+    {
+      "id": "A02",
+      "category": "agreement",
+      "text": "დღეს შენ მივიღე ნივთი.",
+      "corrected": "დღეს შენ მიიღე ნივთი.",
+      "edits": [
+        {
+          "start": 9,
+          "end": 15,
+          "original": "მივიღე",
+          "replacement": "მიიღე"
+        }
+      ]
+    },
+    {
+      "id": "AC02",
+      "category": "clean_agreement",
+      "text": "დღეს შენ მიიღე კარგი ნივთი.",
+      "corrected": "დღეს შენ მიიღე კარგი ნივთი.",
+      "edits": []
+    },
+    {
+      "id": "A03",
+      "category": "agreement",
+      "text": "დღეს ჩვენ მივიღე ნივთი.",
+      "corrected": "დღეს ჩვენ მივიღეთ ნივთი.",
+      "edits": [
+        {
+          "start": 10,
+          "end": 16,
+          "original": "მივიღე",
+          "replacement": "მივიღეთ"
+        }
+      ]
+    },
+    {
+      "id": "AC03",
+      "category": "clean_agreement",
+      "text": "დღეს ჩვენ მივიღეთ კარგი ნივთი.",
+      "corrected": "დღეს ჩვენ მივიღეთ კარგი ნივთი.",
+      "edits": []
+    },
+    {
+      "id": "A04",
+      "category": "agreement",
+      "text": "დღეს თქვენ მიიღე ნივთი.",
+      "corrected": "დღეს თქვენ მიიღეთ ნივთი.",
+      "edits": [
+        {
+          "start": 11,
+          "end": 16,
+          "original": "მიიღე",
+          "replacement": "მიიღეთ"
+        }
+      ]
+    },
+    {
+      "id": "AC04",
+      "category": "clean_agreement",
+      "text": "დღეს თქვენ მიიღეთ კარგი ნივთი.",
+      "corrected": "დღეს თქვენ მიიღეთ კარგი ნივთი.",
+      "edits": []
+    },
+    {
+      "id": "P01",
+      "category": "postposition",
+      "text": "მომხმარებელს მიერ.",
+      "corrected": "მომხმარებლის მიერ.",
+      "edits": [
+        {
+          "start": 0,
+          "end": 12,
+          "original": "მომხმარებელს",
+          "replacement": "მომხმარებლის"
+        }
+      ]
+    },
+    {
+      "id": "PC01",
+      "category": "clean_postposition",
+      "text": "მომხმარებლის მიერ.",
+      "corrected": "მომხმარებლის მიერ.",
+      "edits": []
+    },
+    {
+      "id": "P02",
+      "category": "postposition",
+      "text": "მომხმარებელს შესახებ.",
+      "corrected": "მომხმარებლის შესახებ.",
+      "edits": [
+        {
+          "start": 0,
+          "end": 12,
+          "original": "მომხმარებელს",
+          "replacement": "მომხმარებლის"
+        }
+      ]
+    },
+    {
+      "id": "PC02",
+      "category": "clean_postposition",
+      "text": "მომხმარებლის შესახებ.",
+      "corrected": "მომხმარებლის შესახებ.",
+      "edits": []
+    },
+    {
+      "id": "P03",
+      "category": "postposition",
+      "text": "მომხმარებელს მიხედვით.",
+      "corrected": "მომხმარებლის მიხედვით.",
+      "edits": [
+        {
+          "start": 0,
+          "end": 12,
+          "original": "მომხმარებელს",
+          "replacement": "მომხმარებლის"
+        }
+      ]
+    },
+    {
+      "id": "PC03",
+      "category": "clean_postposition",
+      "text": "მომხმარებლის მიხედვით.",
+      "corrected": "მომხმარებლის მიხედვით.",
+      "edits": []
+    },
+    {
+      "id": "P04",
+      "category": "postposition",
+      "text": "მომხმარებელს გარეშე.",
+      "corrected": "მომხმარებლის გარეშე.",
+      "edits": [
+        {
+          "start": 0,
+          "end": 12,
+          "original": "მომხმარებელს",
+          "replacement": "მომხმარებლის"
+        }
+      ]
+    },
+    {
+      "id": "PC04",
+      "category": "clean_postposition",
+      "text": "მომხმარებლის გარეშე.",
+      "corrected": "მომხმარებლის გარეშე.",
+      "edits": []
+    },
+    {
+      "id": "P05",
+      "category": "postposition",
+      "text": "მომხმარებელს გამო.",
+      "corrected": "მომხმარებლის გამო.",
+      "edits": [
+        {
+          "start": 0,
+          "end": 12,
+          "original": "მომხმარებელს",
+          "replacement": "მომხმარებლის"
+        }
+      ]
+    },
+    {
+      "id": "PC05",
+      "category": "clean_postposition",
+      "text": "მომხმარებლის გამო.",
+      "corrected": "მომხმარებლის გამო.",
+      "edits": []
+    },
+    {
+      "id": "P06",
+      "category": "postposition",
+      "text": "მომხმარებელს წინაშე.",
+      "corrected": "მომხმარებლის წინაშე.",
+      "edits": [
+        {
+          "start": 0,
+          "end": 12,
+          "original": "მომხმარებელს",
+          "replacement": "მომხმარებლის"
+        }
+      ]
+    },
+    {
+      "id": "PC06",
+      "category": "clean_postposition",
+      "text": "მომხმარებლის წინაშე.",
+      "corrected": "მომხმარებლის წინაშე.",
+      "edits": []
+    },
+    {
+      "id": "P07",
+      "category": "postposition",
+      "text": "მომხმარებელს მიმართ.",
+      "corrected": "მომხმარებლის მიმართ.",
+      "edits": [
+        {
+          "start": 0,
+          "end": 12,
+          "original": "მომხმარებელს",
+          "replacement": "მომხმარებლის"
+        }
+      ]
+    },
+    {
+      "id": "PC07",
+      "category": "clean_postposition",
+      "text": "მომხმარებლის მიმართ.",
+      "corrected": "მომხმარებლის მიმართ.",
+      "edits": []
+    },
+    {
+      "id": "P08",
+      "category": "postposition",
+      "text": "მომხმარებელს მიუხედავად.",
+      "corrected": "მომხმარებლის მიუხედავად.",
+      "edits": [
+        {
+          "start": 0,
+          "end": 12,
+          "original": "მომხმარებელს",
+          "replacement": "მომხმარებლის"
+        }
+      ]
+    },
+    {
+      "id": "PC08",
+      "category": "clean_postposition",
+      "text": "მომხმარებლის მიუხედავად.",
+      "corrected": "მომხმარებლის მიუხედავად.",
+      "edits": []
+    },
+    {
+      "id": "P09",
+      "category": "postposition",
+      "text": "მომხმარებელს ნაცვლად.",
+      "corrected": "მომხმარებლის ნაცვლად.",
+      "edits": [
+        {
+          "start": 0,
+          "end": 12,
+          "original": "მომხმარებელს",
+          "replacement": "მომხმარებლის"
+        }
+      ]
+    },
+    {
+      "id": "PC09",
+      "category": "clean_postposition",
+      "text": "მომხმარებლის ნაცვლად.",
+      "corrected": "მომხმარებლის ნაცვლად.",
+      "edits": []
+    },
+    {
+      "id": "P10",
+      "category": "postposition",
+      "text": "მომხმარებელს თანახმად.",
+      "corrected": "მომხმარებლის თანახმად.",
+      "edits": [
+        {
+          "start": 0,
+          "end": 12,
+          "original": "მომხმარებელს",
+          "replacement": "მომხმარებლის"
+        }
+      ]
+    },
+    {
+      "id": "PC10",
+      "category": "clean_postposition",
+      "text": "მომხმარებლის თანახმად.",
+      "corrected": "მომხმარებლის თანახმად.",
+      "edits": []
+    },
+    {
+      "id": "R01",
+      "category": "personal_postposition",
+      "text": "ჩემს შესახებ.",
+      "corrected": "ჩემ შესახებ.",
+      "edits": [
+        {
+          "start": 0,
+          "end": 4,
+          "original": "ჩემს",
+          "replacement": "ჩემ"
+        }
+      ]
+    },
+    {
+      "id": "RC01",
+      "category": "clean_personal_postposition",
+      "text": "ჩემ შესახებ.",
+      "corrected": "ჩემ შესახებ.",
+      "edits": []
+    },
+    {
+      "id": "R02",
+      "category": "personal_postposition",
+      "text": "შენს წინაშე.",
+      "corrected": "შენ წინაშე.",
+      "edits": [
+        {
+          "start": 0,
+          "end": 4,
+          "original": "შენს",
+          "replacement": "შენ"
+        }
+      ]
+    },
+    {
+      "id": "RC02",
+      "category": "clean_personal_postposition",
+      "text": "შენ წინაშე.",
+      "corrected": "შენ წინაშე.",
+      "edits": []
+    },
+    {
+      "id": "R03",
+      "category": "personal_postposition",
+      "text": "ჩვენს მიერ.",
+      "corrected": "ჩვენ მიერ.",
+      "edits": [
+        {
+          "start": 0,
+          "end": 5,
+          "original": "ჩვენს",
+          "replacement": "ჩვენ"
+        }
+      ]
+    },
+    {
+      "id": "RC03",
+      "category": "clean_personal_postposition",
+      "text": "ჩვენ მიერ.",
+      "corrected": "ჩვენ მიერ.",
+      "edits": []
+    },
+    {
+      "id": "R04",
+      "category": "personal_postposition",
+      "text": "თქვენს მიხედვით.",
+      "corrected": "თქვენ მიხედვით.",
+      "edits": [
+        {
+          "start": 0,
+          "end": 6,
+          "original": "თქვენს",
+          "replacement": "თქვენ"
+        }
+      ]
+    },
+    {
+      "id": "RC04",
+      "category": "clean_personal_postposition",
+      "text": "თქვენ მიხედვით.",
+      "corrected": "თქვენ მიხედვით.",
+      "edits": []
+    },
+    {
+      "id": "C01",
+      "category": "linked_clause_case",
+      "text": "მყიდველმა ნივთს გაგზავნის.",
+      "corrected": "მყიდველი ნივთს გაგზავნის.",
+      "edits": [
+        {
+          "start": 0,
+          "end": 9,
+          "original": "მყიდველმა",
+          "replacement": "მყიდველი"
+        }
+      ],
+      "clause_links": [
+        {
+          "predicate": 2,
+          "subject": 0,
+          "direct_object": 1,
+          "verb_class": "class_1_transitive"
+        }
+      ]
+    },
+    {
+      "id": "C02",
+      "category": "linked_clause_case",
+      "text": "მყიდველი ნივთი გაგზავნის.",
+      "corrected": "მყიდველი ნივთს გაგზავნის.",
+      "edits": [
+        {
+          "start": 9,
+          "end": 14,
+          "original": "ნივთი",
+          "replacement": "ნივთს"
+        }
+      ],
+      "clause_links": [
+        {
+          "predicate": 2,
+          "subject": 0,
+          "direct_object": 1,
+          "verb_class": "class_1_transitive"
+        }
+      ]
+    },
+    {
+      "id": "C03",
+      "category": "linked_clause_case",
+      "text": "მყიდველი ნივთი გაგზავნა.",
+      "corrected": "მყიდველმა ნივთი გაგზავნა.",
+      "edits": [
+        {
+          "start": 0,
+          "end": 8,
+          "original": "მყიდველი",
+          "replacement": "მყიდველმა"
+        }
+      ],
+      "clause_links": [
+        {
+          "predicate": 2,
+          "subject": 0,
+          "direct_object": 1,
+          "verb_class": "class_1_transitive"
+        }
+      ]
+    },
+    {
+      "id": "C04",
+      "category": "linked_clause_case",
+      "text": "მყიდველმა ნივთს გაგზავნა.",
+      "corrected": "მყიდველმა ნივთი გაგზავნა.",
+      "edits": [
+        {
+          "start": 10,
+          "end": 15,
+          "original": "ნივთს",
+          "replacement": "ნივთი"
+        }
+      ],
+      "clause_links": [
+        {
+          "predicate": 2,
+          "subject": 0,
+          "direct_object": 1,
+          "verb_class": "class_1_transitive"
+        }
+      ]
+    },
+    {
+      "id": "CC01",
+      "category": "clean_linked_clause_case",
+      "text": "მყიდველი ნივთს გაგზავნის.",
+      "corrected": "მყიდველი ნივთს გაგზავნის.",
+      "edits": [],
+      "clause_links": [
+        {
+          "predicate": 2,
+          "subject": 0,
+          "direct_object": 1,
+          "verb_class": "class_1_transitive"
+        }
+      ]
+    },
+    {
+      "id": "CC02",
+      "category": "clean_linked_clause_case",
+      "text": "მყიდველმა ნივთი გაგზავნა.",
+      "corrected": "მყიდველმა ნივთი გაგზავნა.",
+      "edits": [],
+      "clause_links": [
+        {
+          "predicate": 2,
+          "subject": 0,
+          "direct_object": 1,
+          "verb_class": "class_1_transitive"
+        }
+      ]
+    },
+    {
+      "id": "M01",
+      "category": "linked_modifier_case",
+      "text": "ახალმა მომხმარებელი",
+      "corrected": "ახალი მომხმარებელი",
+      "edits": [
+        {
+          "start": 0,
+          "end": 6,
+          "original": "ახალმა",
+          "replacement": "ახალი"
+        }
+      ],
+      "modifier_links": [
+        {
+          "modifier": 0,
+          "head": 1
+        }
+      ]
+    },
+    {
+      "id": "MC01",
+      "category": "clean_linked_modifier_case",
+      "text": "ახალი მომხმარებელი",
+      "corrected": "ახალი მომხმარებელი",
+      "edits": [],
+      "modifier_links": [
+        {
+          "modifier": 0,
+          "head": 1
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "category": "linked_modifier_case",
+      "text": "ახალი მომხმარებელმა",
+      "corrected": "ახალმა მომხმარებელმა",
+      "edits": [
+        {
+          "start": 0,
+          "end": 5,
+          "original": "ახალი",
+          "replacement": "ახალმა"
+        }
+      ],
+      "modifier_links": [
+        {
+          "modifier": 0,
+          "head": 1
+        }
+      ]
+    },
+    {
+      "id": "MC02",
+      "category": "clean_linked_modifier_case",
+      "text": "ახალმა მომხმარებელმა",
+      "corrected": "ახალმა მომხმარებელმა",
+      "edits": [],
+      "modifier_links": [
+        {
+          "modifier": 0,
+          "head": 1
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "category": "linked_modifier_case",
+      "text": "ახალმა მომხმარებელს",
+      "corrected": "ახალ მომხმარებელს",
+      "edits": [
+        {
+          "start": 0,
+          "end": 6,
+          "original": "ახალმა",
+          "replacement": "ახალ"
+        }
+      ],
+      "modifier_links": [
+        {
+          "modifier": 0,
+          "head": 1
+        }
+      ]
+    },
+    {
+      "id": "MC03",
+      "category": "clean_linked_modifier_case",
+      "text": "ახალ მომხმარებელს",
+      "corrected": "ახალ მომხმარებელს",
+      "edits": [],
+      "modifier_links": [
+        {
+          "modifier": 0,
+          "head": 1
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "category": "linked_modifier_case",
+      "text": "ახალმა მომხმარებლის",
+      "corrected": "ახალი მომხმარებლის",
+      "edits": [
+        {
+          "start": 0,
+          "end": 6,
+          "original": "ახალმა",
+          "replacement": "ახალი"
+        }
+      ],
+      "modifier_links": [
+        {
+          "modifier": 0,
+          "head": 1
+        }
+      ]
+    },
+    {
+      "id": "MC04",
+      "category": "clean_linked_modifier_case",
+      "text": "ახალი მომხმარებლის",
+      "corrected": "ახალი მომხმარებლის",
+      "edits": [],
+      "modifier_links": [
+        {
+          "modifier": 0,
+          "head": 1
+        }
+      ]
+    },
+    {
+      "id": "G01",
+      "category": "clean_guards",
+      "text": "ნივთები დაბრუნდება.",
+      "corrected": "ნივთები დაბრუნდება.",
+      "edits": []
+    },
+    {
+      "id": "G02",
+      "category": "clean_guards",
+      "text": "ჩვენ გამოგვიგზავნოთ ნივთი.",
+      "corrected": "ჩვენ გამოგვიგზავნოთ ნივთი.",
+      "edits": []
+    },
+    {
+      "id": "G03",
+      "category": "clean_guards",
+      "text": "„ჩვენ მივიღე ნივთი“",
+      "corrected": "„ჩვენ მივიღე ნივთი“",
+      "edits": []
+    },
+    {
+      "id": "G04",
+      "category": "clean_guards",
+      "text": "ჩვენ თქვენ გამოგიგზავნით ნივთს.",
+      "corrected": "ჩვენ თქვენ გამოგიგზავნით ნივთს.",
+      "edits": []
+    },
+    {
+      "id": "G05",
+      "category": "clean_guards",
+      "text": "ჩვენ მივიღეთ ნივთი, მე მივიღე თანხა.",
+      "corrected": "ჩვენ მივიღეთ ნივთი, მე მივიღე თანხა.",
+      "edits": []
+    },
+    {
+      "id": "G06",
+      "category": "clean_guards",
+      "text": "PayPal 40.3%-ით",
+      "corrected": "PayPal 40.3%-ით",
+      "edits": []
+    },
+    {
+      "id": "G07",
+      "category": "clean_guards",
+      "text": "ნივთი დაბრუნდება მიუხედავად პრობლემებისა.",
+      "corrected": "ნივთი დაბრუნდება მიუხედავად პრობლემებისა.",
+      "edits": []
+    },
+    {
+      "id": "N01",
+      "category": "numeral_number",
+      "text": "ჩვენ მივიღეთ სამი დაზიანებული ნივთები.",
+      "corrected": "ჩვენ მივიღეთ სამი დაზიანებული ნივთი.",
+      "edits": [
+        {
+          "start": 30,
+          "end": 37,
+          "original": "ნივთები",
+          "replacement": "ნივთი"
+        }
+      ]
+    },
+    {
+      "id": "N02",
+      "category": "numeral_number",
+      "text": "მომხმარებელი ორ ნივთებს აბრუნებს.",
+      "corrected": "მომხმარებელი ორ ნივთს აბრუნებს.",
+      "edits": [
+        {
+          "start": 16,
+          "end": 23,
+          "original": "ნივთებს",
+          "replacement": "ნივთს"
+        }
+      ]
+    },
+    {
+      "id": "N03",
+      "category": "numeral_number",
+      "text": "სამი დაზიანებული ნივთების დაბრუნება შესაძლებელია.",
+      "corrected": "სამი დაზიანებული ნივთის დაბრუნება შესაძლებელია.",
+      "edits": [
+        {
+          "start": 17,
+          "end": 25,
+          "original": "ნივთების",
+          "replacement": "ნივთის"
+        }
+      ]
+    },
+    {
+      "id": "N04",
+      "category": "numeral_number",
+      "text": "მყიდველი სამი ნივთებით სარგებლობს.",
+      "corrected": "მყიდველი სამი ნივთით სარგებლობს.",
+      "edits": [
+        {
+          "start": 14,
+          "end": 22,
+          "original": "ნივთებით",
+          "replacement": "ნივთით"
+        }
+      ]
+    },
+    {
+      "id": "N05",
+      "category": "numeral_number",
+      "text": "შეკვეთა სამ ნაწილებად გაიყო.",
+      "corrected": "შეკვეთა სამ ნაწილად გაიყო.",
+      "edits": [
+        {
+          "start": 12,
+          "end": 21,
+          "original": "ნაწილებად",
+          "replacement": "ნაწილად"
+        }
+      ]
+    },
+    {
+      "id": "N06",
+      "category": "numeral_number",
+      "text": "ორმა მომხმარებლებმა.",
+      "corrected": "ორმა მომხმარებელმა.",
+      "edits": [
+        {
+          "start": 5,
+          "end": 19,
+          "original": "მომხმარებლებმა",
+          "replacement": "მომხმარებელმა"
+        }
+      ]
+    },
+    {
+      "id": "N07",
+      "category": "numeral_number",
+      "text": "მომხმარებელმა 3 ნივთები შეიძინა.",
+      "corrected": "მომხმარებელმა 3 ნივთი შეიძინა.",
+      "edits": [
+        {
+          "start": 16,
+          "end": 23,
+          "original": "ნივთები",
+          "replacement": "ნივთი"
+        }
+      ]
+    },
+    {
+      "id": "N08",
+      "category": "numeral_number",
+      "text": "ოცდახუთი ნივთები დაბრუნდა.",
+      "corrected": "ოცდახუთი ნივთი დაბრუნდა.",
+      "edits": [
+        {
+          "start": 9,
+          "end": 16,
+          "original": "ნივთები",
+          "replacement": "ნივთი"
+        }
+      ]
+    },
+    {
+      "id": "N09",
+      "category": "numeral_number",
+      "text": "სამი კარგი დაზიანებული ნივთები.",
+      "corrected": "სამი კარგი დაზიანებული ნივთი.",
+      "edits": [
+        {
+          "start": 23,
+          "end": 30,
+          "original": "ნივთები",
+          "replacement": "ნივთი"
+        }
+      ]
+    },
+    {
+      "id": "N10",
+      "category": "combined_numeral_spelling_agreement",
+      "text": "ჩვენ მივიღე სამი დაზიანებულლი ნივთები.",
+      "corrected": "ჩვენ მივიღეთ სამი დაზიანებული ნივთი.",
+      "edits": [
+        {
+          "start": 5,
+          "end": 11,
+          "original": "მივიღე",
+          "replacement": "მივიღეთ"
+        },
+        {
+          "start": 17,
+          "end": 29,
+          "original": "დაზიანებულლი",
+          "replacement": "დაზიანებული"
+        },
+        {
+          "start": 30,
+          "end": 37,
+          "original": "ნივთები",
+          "replacement": "ნივთი"
+        }
+      ]
+    },
+    {
+      "id": "N11",
+      "category": "combined_numeral_spelling_agreement",
+      "text": "ჩვენ მივიღეთ სამი კარგგი ნივთები.",
+      "corrected": "ჩვენ მივიღეთ სამი კარგი ნივთი.",
+      "edits": [
+        {
+          "start": 18,
+          "end": 24,
+          "original": "კარგგი",
+          "replacement": "კარგი"
+        },
+        {
+          "start": 25,
+          "end": 32,
+          "original": "ნივთები",
+          "replacement": "ნივთი"
+        }
+      ]
+    },
+    {
+      "id": "N12",
+      "category": "combined_numeral_spelling_agreement",
+      "text": "სამი ნივთები და ორი ფოტოები.",
+      "corrected": "სამი ნივთი და ორი ფოტო.",
+      "edits": [
+        {
+          "start": 5,
+          "end": 12,
+          "original": "ნივთები",
+          "replacement": "ნივთი"
+        },
+        {
+          "start": 20,
+          "end": 27,
+          "original": "ფოტოები",
+          "replacement": "ფოტო"
+        }
+      ]
+    },
+    {
+      "id": "N13",
+      "category": "numeral_number",
+      "text": "რვა ფოტოები.",
+      "corrected": "რვა ფოტო.",
+      "edits": [
+        {
+          "start": 4,
+          "end": 11,
+          "original": "ფოტოები",
+          "replacement": "ფოტო"
+        }
+      ]
+    },
+    {
+      "id": "N14",
+      "category": "numeral_number",
+      "text": "შეკვეთა სამ დაზიანებულ ნივთებს შეიცავს.",
+      "corrected": "შეკვეთა სამ დაზიანებულ ნივთს შეიცავს.",
+      "edits": [
+        {
+          "start": 23,
+          "end": 30,
+          "original": "ნივთებს",
+          "replacement": "ნივთს"
+        }
+      ]
+    },
+    {
+      "id": "N15",
+      "category": "numeral_number",
+      "text": "მომხმარებლის ორი ხელშეკრულებები.",
+      "corrected": "მომხმარებლის ორი ხელშეკრულება.",
+      "edits": [
+        {
+          "start": 17,
+          "end": 31,
+          "original": "ხელშეკრულებები",
+          "replacement": "ხელშეკრულება"
+        }
+      ]
+    },
+    {
+      "id": "N16",
+      "category": "numeral_number",
+      "text": "ას ოცდახუთი ნივთები.",
+      "corrected": "ას ოცდახუთი ნივთი.",
+      "edits": [
+        {
+          "start": 12,
+          "end": 19,
+          "original": "ნივთები",
+          "replacement": "ნივთი"
+        }
+      ]
+    },
+    {
+      "id": "NC01",
+      "category": "clean_numeral_number",
+      "text": "მომხმარებელმა სამი დაზიანებული ნივთი დააბრუნა.",
+      "corrected": "მომხმარებელმა სამი დაზიანებული ნივთი დააბრუნა.",
+      "edits": []
+    },
+    {
+      "id": "NC02",
+      "category": "clean_numeral_number",
+      "text": "შეკვეთა ორ ნივთს შეიცავს.",
+      "corrected": "შეკვეთა ორ ნივთს შეიცავს.",
+      "edits": []
+    },
+    {
+      "id": "NC03",
+      "category": "clean_numeral_number",
+      "text": "სამი ნივთის დაბრუნება შესაძლებელია.",
+      "corrected": "სამი ნივთის დაბრუნება შესაძლებელია.",
+      "edits": []
+    },
+    {
+      "id": "NC04",
+      "category": "clean_numeral_number",
+      "text": "მყიდველი სამი ნივთით სარგებლობს.",
+      "corrected": "მყიდველი სამი ნივთით სარგებლობს.",
+      "edits": []
+    },
+    {
+      "id": "NC05",
+      "category": "clean_numeral_number",
+      "text": "ორმა მომხმარებელმა ნივთი დააბრუნა.",
+      "corrected": "ორმა მომხმარებელმა ნივთი დააბრუნა.",
+      "edits": []
+    },
+    {
+      "id": "NC06",
+      "category": "clean_numeral_number",
+      "text": "დაზიანებული ნივთები დაბრუნდა.",
+      "corrected": "დაზიანებული ნივთები დაბრუნდა.",
+      "edits": []
+    },
+    {
+      "id": "NC07",
+      "category": "clean_numeral_number",
+      "text": "„სამი ნივთები“ — ციტატა.",
+      "corrected": "„სამი ნივთები“ — ციტატა.",
+      "edits": []
+    },
+    {
+      "id": "NC08",
+      "category": "clean_numeral_number",
+      "text": "მუხლი 3. ნივთები დაბრუნდა.",
+      "corrected": "მუხლი 3. ნივთები დაბრუნდა.",
+      "edits": []
+    },
+    {
+      "id": "NC09",
+      "category": "clean_numeral_number",
+      "text": "ორი ნივთის მომხმარებლები.",
+      "corrected": "ორი ნივთის მომხმარებლები.",
+      "edits": []
+    },
+    {
+      "id": "NC10",
+      "category": "clean_numeral_number",
+      "text": "2026 წლის ნივთები.",
+      "corrected": "2026 წლის ნივთები.",
+      "edits": []
+    },
+    {
+      "id": "X01",
+      "category": "interaction_regressions",
+      "text": "სამი ნივთები შესახებ.",
+      "corrected": "სამი ნივთის შესახებ.",
+      "edits": [
+        {
+          "start": 5,
+          "end": 12,
+          "original": "ნივთები",
+          "replacement": "ნივთის"
+        }
+      ]
+    },
+    {
+      "id": "X02",
+      "category": "interaction_regressions",
+      "text": "სამი ნივთებს შესახებ.",
+      "corrected": "სამი ნივთის შესახებ.",
+      "edits": [
+        {
+          "start": 5,
+          "end": 12,
+          "original": "ნივთებს",
+          "replacement": "ნივთის"
+        }
+      ]
+    },
+    {
+      "id": "X03",
+      "category": "interaction_regressions",
+      "text": "სამი დაზიანებული ნივთები შესახებ.",
+      "corrected": "სამი დაზიანებული ნივთის შესახებ.",
+      "edits": [
+        {
+          "start": 17,
+          "end": 24,
+          "original": "ნივთები",
+          "replacement": "ნივთის"
+        }
+      ]
+    },
+    {
+      "id": "X04",
+      "category": "interaction_regressions",
+      "text": "ორი ხელშეკრულებები მიხედვით.",
+      "corrected": "ორი ხელშეკრულების მიხედვით.",
+      "edits": [
+        {
+          "start": 4,
+          "end": 18,
+          "original": "ხელშეკრულებები",
+          "replacement": "ხელშეკრულების"
+        }
+      ]
+    },
+    {
+      "id": "X05",
+      "category": "interaction_regressions",
+      "text": "გაიყყო",
+      "corrected": "გაიყო",
+      "edits": [
+        {
+          "start": 0,
+          "end": 6,
+          "original": "გაიყყო",
+          "replacement": "გაიყო"
+        }
+      ]
+    },
+    {
+      "id": "X06",
+      "category": "interaction_regressions",
+      "text": "ᲩᲕᲔᲜ ᲛᲘᲕᲘᲦᲔ ᲡᲐᲛᲘ ᲓᲐᲖᲘᲐᲜᲔᲑᲣᲚᲚᲘ ᲜᲘᲕᲗᲔᲑᲘ.",
+      "corrected": "ᲩᲕᲔᲜ ᲛᲘᲕᲘᲦᲔᲗ ᲡᲐᲛᲘ ᲓᲐᲖᲘᲐᲜᲔᲑᲣᲚᲘ ᲜᲘᲕᲗᲘ.",
+      "edits": [
+        {
+          "start": 5,
+          "end": 11,
+          "original": "ᲛᲘᲕᲘᲦᲔ",
+          "replacement": "ᲛᲘᲕᲘᲦᲔᲗ"
+        },
+        {
+          "start": 17,
+          "end": 29,
+          "original": "ᲓᲐᲖᲘᲐᲜᲔᲑᲣᲚᲚᲘ",
+          "replacement": "ᲓᲐᲖᲘᲐᲜᲔᲑᲣᲚᲘ"
+        },
+        {
+          "start": 30,
+          "end": 37,
+          "original": "ᲜᲘᲕᲗᲔᲑᲘ",
+          "replacement": "ᲜᲘᲕᲗᲘ"
+        }
+      ]
+    },
+    {
+      "id": "X07",
+      "category": "interaction_regressions",
+      "text": "ჩვენ  მივიღე\nსამი დაზიანებულლი ნივთები.",
+      "corrected": "ჩვენ  მივიღეთ\nსამი დაზიანებული ნივთი.",
+      "edits": [
+        {
+          "start": 6,
+          "end": 12,
+          "original": "მივიღე",
+          "replacement": "მივიღეთ"
+        },
+        {
+          "start": 18,
+          "end": 30,
+          "original": "დაზიანებულლი",
+          "replacement": "დაზიანებული"
+        },
+        {
+          "start": 31,
+          "end": 38,
+          "original": "ნივთები",
+          "replacement": "ნივთი"
+        }
+      ]
+    },
+    {
+      "id": "XC01",
+      "category": "clean_interaction_regressions",
+      "text": "გაიყო",
+      "corrected": "გაიყო",
+      "edits": []
+    },
+    {
+      "id": "XC02",
+      "category": "clean_interaction_regressions",
+      "text": "სამი ნივთის შესახებ.",
+      "corrected": "სამი ნივთის შესახებ.",
+      "edits": []
+    },
+    {
+      "id": "XC03",
+      "category": "clean_interaction_regressions",
+      "text": "ორი ხელშეკრულების მიხედვით.",
+      "corrected": "ორი ხელშეკრულების მიხედვით.",
+      "edits": []
+    },
+    {
+      "id": "XC04",
+      "category": "clean_interaction_regressions",
+      "text": "„მოვაჭრეს მიერ“",
+      "corrected": "„მოვაჭრეს მიერ“",
+      "edits": []
+    },
+    {
+      "id": "XC05",
+      "category": "clean_interaction_regressions",
+      "text": "„ციტატა. ჩვენ მივიღე ნივთი.“",
+      "corrected": "„ციტატა. ჩვენ მივიღე ნივთი.“",
+      "edits": []
+    },
+    {
+      "id": "XC06",
+      "category": "clean_interaction_regressions",
+      "text": "მოვაჭრის მიერ. ნივთები დაბრუნდა.",
+      "corrected": "მოვაჭრის მიერ. ნივთები დაბრუნდა.",
+      "edits": []
+    },
+    {
+      "id": "XC07",
+      "category": "clean_interaction_regressions",
+      "text": "ჩვენ თანხა გვაქვს.",
+      "corrected": "ჩვენ თანხა გვაქვს.",
+      "edits": []
+    },
+    {
+      "id": "XC08",
+      "category": "clean_interaction_regressions",
+      "text": "ჩვენ შეგვიძლია დაბრუნება.",
+      "corrected": "ჩვენ შეგვიძლია დაბრუნება.",
+      "edits": []
+    },
+    {
+      "id": "XC09",
+      "category": "clean_interaction_regressions",
+      "text": "მე შემიძლია დაბრუნება.",
+      "corrected": "მე შემიძლია დაბრუნება.",
+      "edits": []
+    },
+    {
+      "id": "XC10",
+      "category": "clean_interaction_regressions",
+      "text": "მე ნივთი მივიღე.",
+      "corrected": "მე ნივთი მივიღე.",
+      "edits": []
+    },
+    {
+      "id": "XC11",
+      "category": "clean_interaction_regressions",
+      "text": "მივიღე მე ნივთი.",
+      "corrected": "მივიღე მე ნივთი.",
+      "edits": []
+    },
+    {
+      "id": "XC12",
+      "category": "clean_interaction_regressions",
+      "text": "ჩვენ მივიღეთ დაზიანებული ნივთები.",
+      "corrected": "ჩვენ მივიღეთ დაზიანებული ნივთები.",
+      "edits": []
+    },
+    {
+      "id": "XC13",
+      "category": "clean_interaction_regressions",
+      "text": "PayPal 2026 წლის 3.5%-ით",
+      "corrected": "PayPal 2026 წლის 3.5%-ით",
+      "edits": []
+    },
+    {
+      "id": "XC14",
+      "category": "clean_interaction_regressions",
+      "text": "მუხლი 3 ნივთები.",
+      "corrected": "მუხლი 3 ნივთები.",
+      "edits": []
+    },
+    {
+      "id": "XC15",
+      "category": "clean_interaction_regressions",
+      "text": "ნივთებშიც",
+      "corrected": "ნივთებშიც",
+      "edits": []
+    },
+    {
+      "id": "O01",
+      "category": "automatic_goods_object_case",
+      "text": "გუშინ ხუთი ნივთმა შევიძინე და ჯერ არ მოსულა.",
+      "corrected": "გუშინ ხუთი ნივთი შევიძინე და ჯერ არ მოსულა.",
+      "edits": [
+        {
+          "start": 11,
+          "end": 17,
+          "original": "ნივთმა",
+          "replacement": "ნივთი"
+        }
+      ]
+    },
+    {
+      "id": "O02",
+      "category": "automatic_goods_object_case",
+      "text": "რატომ არ მოიტანეთ ჩემი პროდუქტმა?",
+      "corrected": "რატომ არ მოიტანეთ ჩემი პროდუქტი?",
+      "edits": [
+        {
+          "start": 23,
+          "end": 32,
+          "original": "პროდუქტმა",
+          "replacement": "პროდუქტი"
+        }
+      ]
+    },
+    {
+      "id": "O03",
+      "category": "automatic_goods_object_case",
+      "text": "შევიძინე ნივთმა.",
+      "corrected": "შევიძინე ნივთი.",
+      "edits": [
+        {
+          "start": 9,
+          "end": 15,
+          "original": "ნივთმა",
+          "replacement": "ნივთი"
+        }
+      ]
+    },
+    {
+      "id": "O04",
+      "category": "automatic_goods_object_case",
+      "text": "რატომ ჩემი პროდუქტმა არ მოიტანეთ?",
+      "corrected": "რატომ ჩემი პროდუქტი არ მოიტანეთ?",
+      "edits": [
+        {
+          "start": 11,
+          "end": 20,
+          "original": "პროდუქტმა",
+          "replacement": "პროდუქტი"
+        }
+      ]
+    },
+    {
+      "id": "O05",
+      "category": "automatic_goods_object_case",
+      "text": "რატომ არ მოიტანეთ ჩემი პროდუქტებმა?",
+      "corrected": "რატომ არ მოიტანეთ ჩემი პროდუქტები?",
+      "edits": [
+        {
+          "start": 23,
+          "end": 34,
+          "original": "პროდუქტებმა",
+          "replacement": "პროდუქტები"
+        }
+      ]
+    },
+    {
+      "id": "O06",
+      "category": "automatic_goods_object_case",
+      "text": "გუშინ ნივთს შევიძინე.",
+      "corrected": "გუშინ ნივთი შევიძინე.",
+      "edits": [
+        {
+          "start": 6,
+          "end": 11,
+          "original": "ნივთს",
+          "replacement": "ნივთი"
+        }
+      ]
+    },
+    {
+      "id": "O07",
+      "category": "automatic_goods_object_case",
+      "text": "ხუთი ნივთებმა შევიძინე.",
+      "corrected": "ხუთი ნივთი შევიძინე.",
+      "edits": [
+        {
+          "start": 5,
+          "end": 13,
+          "original": "ნივთებმა",
+          "replacement": "ნივთი"
+        }
+      ]
+    },
+    {
+      "id": "O08",
+      "category": "automatic_goods_object_case",
+      "text": "სამი პროდუქტებს მოვიტანე.",
+      "corrected": "სამი პროდუქტი მოვიტანე.",
+      "edits": [
+        {
+          "start": 5,
+          "end": 15,
+          "original": "პროდუქტებს",
+          "replacement": "პროდუქტი"
+        }
+      ]
+    },
+    {
+      "id": "O09",
+      "category": "automatic_goods_object_case",
+      "text": "შენ ამანათმა მოიტანე.",
+      "corrected": "შენ ამანათი მოიტანე.",
+      "edits": [
+        {
+          "start": 4,
+          "end": 12,
+          "original": "ამანათმა",
+          "replacement": "ამანათი"
+        }
+      ]
+    },
+    {
+      "id": "O10",
+      "category": "automatic_goods_object_case",
+      "text": "წიგნმა ვიყიდე.",
+      "corrected": "წიგნი ვიყიდე.",
+      "edits": [
+        {
+          "start": 0,
+          "end": 6,
+          "original": "წიგნმა",
+          "replacement": "წიგნი"
+        }
+      ]
+    },
+    {
+      "id": "O11",
+      "category": "automatic_goods_object_case",
+      "text": "იყიდე წიგნმა.",
+      "corrected": "იყიდე წიგნი.",
+      "edits": [
+        {
+          "start": 6,
+          "end": 12,
+          "original": "წიგნმა",
+          "replacement": "წიგნი"
+        }
+      ]
+    },
+    {
+      "id": "O12",
+      "category": "automatic_goods_object_case",
+      "text": "მიიტანეთ ამანათმა.",
+      "corrected": "მიიტანეთ ამანათი.",
+      "edits": [
+        {
+          "start": 9,
+          "end": 17,
+          "original": "ამანათმა",
+          "replacement": "ამანათი"
+        }
+      ]
+    },
+    {
+      "id": "O13",
+      "category": "automatic_goods_object_case",
+      "text": "ამანათმა მოვიტანო?",
+      "corrected": "ამანათი მოვიტანო?",
+      "edits": [
+        {
+          "start": 0,
+          "end": 8,
+          "original": "ამანათმა",
+          "replacement": "ამანათი"
+        }
+      ]
+    },
+    {
+      "id": "OC01",
+      "category": "clean_automatic_goods_object_case",
+      "text": "გუშინ ხუთი ნივთი შევიძინე და ჯერ არ მოსულა.",
+      "corrected": "გუშინ ხუთი ნივთი შევიძინე და ჯერ არ მოსულა.",
+      "edits": []
+    },
+    {
+      "id": "OC02",
+      "category": "clean_automatic_goods_object_case",
+      "text": "რატომ არ მოიტანეთ ჩემი პროდუქტი?",
+      "corrected": "რატომ არ მოიტანეთ ჩემი პროდუქტი?",
+      "edits": []
+    },
+    {
+      "id": "OC03",
+      "category": "clean_automatic_goods_object_case",
+      "text": "ნივთები ვიყიდე.",
+      "corrected": "ნივთები ვიყიდე.",
+      "edits": []
+    },
+    {
+      "id": "OC04",
+      "category": "clean_automatic_goods_object_case",
+      "text": "მოვაჭრემ ნივთი იყიდა.",
+      "corrected": "მოვაჭრემ ნივთი იყიდა.",
+      "edits": []
+    },
+    {
+      "id": "OC05",
+      "category": "clean_automatic_goods_object_case",
+      "text": "მოვაჭრემ ამანათი მოიტანა.",
+      "corrected": "მოვაჭრემ ამანათი მოიტანა.",
+      "edits": []
+    },
+    {
+      "id": "OC06",
+      "category": "clean_automatic_goods_object_case",
+      "text": "გუშინ ორი პროდუქტი მოვიტანე.",
+      "corrected": "გუშინ ორი პროდუქტი მოვიტანე.",
+      "edits": []
+    },
+    {
+      "id": "OC07",
+      "category": "clean_automatic_goods_object_case",
+      "text": "დღეს წიგნი ვიყიდე.",
+      "corrected": "დღეს წიგნი ვიყიდე.",
+      "edits": []
+    },
+    {
+      "id": "OC08",
+      "category": "clean_automatic_goods_object_case",
+      "text": "ჩემი პროდუქტი მოიტანეთ?",
+      "corrected": "ჩემი პროდუქტი მოიტანეთ?",
+      "edits": []
+    },
+    {
+      "id": "OC09",
+      "category": "clean_automatic_goods_object_case",
+      "text": "ამანათი მოვიტანო?",
+      "corrected": "ამანათი მოვიტანო?",
+      "edits": []
+    },
+    {
+      "id": "OC10",
+      "category": "clean_automatic_goods_object_case",
+      "text": "შენ ამანათი მოიტანე.",
+      "corrected": "შენ ამანათი მოიტანე.",
+      "edits": []
+    },
+    {
+      "id": "OC11",
+      "category": "clean_automatic_goods_object_case",
+      "text": "„ხუთი ნივთმა შევიძინე.“",
+      "corrected": "„ხუთი ნივთმა შევიძინე.“",
+      "edits": []
+    },
+    {
+      "id": "OC12",
+      "category": "clean_automatic_goods_object_case",
+      "text": "ნივთის შესახებ ინფორმაცია მოვიტანე.",
+      "corrected": "ნივთის შესახებ ინფორმაცია მოვიტანე.",
+      "edits": []
+    }
+  ]
+}

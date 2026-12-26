@@ -53,7 +53,7 @@
     "lexical": {
       "generated": "data/fst/lexical",
       "build_command": "python -m ufleba_lens.morphology.lexical data/raw NEW_OUTPUT_DIRECTORY",
-      "scope": "Source forms for other word classes, shared attributive adjective case rules, verbal-noun attributes and source/evidence-checked participial derivation."
+      "scope": "Source forms for other word classes; shared attributive adjective case rules; conservative adjective-to-adverb derivation for stable stem families or attested regular forms; verbal-noun attributes and source/evidence-checked participial derivation."
     },
     "combined": {
       "api": "ufleba_lens.morphology.analyzer.MorphologyAnalyzer",

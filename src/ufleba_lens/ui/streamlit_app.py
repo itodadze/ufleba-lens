@@ -8,6 +8,8 @@ import streamlit as st
 from ufleba_lens.morphology.analyzer import MorphologyAnalyzer
 from ufleba_lens.morphology.nouns.fst import CASES, NUMBERS
 from ufleba_lens.morphology.verbs.fst import SCREEVES
+from ufleba_lens.spelling.checker import SpellChecker
+from ufleba_lens.ui.spelling import spelling_view
 
 ROOT = Path(__file__).resolve().parents[3]
 _DEFAULT_LEMMAS = {
@@ -25,6 +27,7 @@ def resource_version(root):
     paths.extend((root / "data/fst/verbs/expanded").glob("*"))
     paths.extend((root / "data/fst/lexical").glob("*"))
     paths.extend((root / "src/ufleba_lens/morphology").rglob("*.py"))
+    paths.append(root / "src/ufleba_lens/text.py")
     return tuple(
         (str(p), p.stat().st_mtime_ns, p.stat().st_size)
         for p in sorted(paths)
@@ -46,6 +49,29 @@ def _analyzer():
     except (OSError, ValueError) as error:
         st.error(f"Could not load the local morphology resources: {error}")
         st.stop()
+
+
+def checker_version(root):
+    paths = [
+        root / "data/annotation_trial.json",
+        root / "data/lexicon/forms.jsonl.gz",
+        root / "data/spelling/lexical_reviews.json",
+    ]
+    paths.extend((root / "src/ufleba_lens/spelling").glob("*.py"))
+    return resource_version(root) + tuple(
+        (str(p), p.stat().st_mtime_ns, p.stat().st_size) for p in sorted(paths)
+    )
+
+
+@st.cache_resource(show_spinner="Loading spelling candidates and context statistics…")
+def load_checker(root, version):
+    return SpellChecker.from_project(
+        root, morphology=load_analyzer(root, resource_version(root))
+    )
+
+
+def _checker():
+    return load_checker(ROOT, checker_version(ROOT))
 
 
 def analysis_view():
@@ -155,8 +181,12 @@ def main():
     st.set_page_config(page_title="Ufleba Lens", layout="wide")
     st.title("Ufleba Lens")
     st.caption("ქართული მორფოლოგია · Georgian morphology")
-    analysis, generation = st.tabs(["Analyze text", "Generate word forms"])
+    analysis, generation, spelling = st.tabs(
+        ["Analyze text", "Generate word forms", "Check spelling & grammar"]
+    )
     with analysis:
         analysis_view()
     with generation:
         generation_view()
+    with spelling:
+        spelling_view(_checker)

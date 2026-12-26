@@ -2,10 +2,10 @@
   "schema_version": "1.0",
   "corpus_development_check": {
     "tokens": 2163,
-    "tokens_with_candidates": 2125,
+    "tokens_with_candidates": 2132,
     "components": 2336,
-    "lemma_and_pos_found": 2250,
-    "all_annotated_features_found": 1989,
+    "lemma_and_pos_found": 2257,
+    "all_annotated_features_found": 1996,
     "by_part_of_speech": {
       "noun": {
         "components": 885,
@@ -44,8 +44,8 @@
       },
       "adverb": {
         "components": 90,
-        "lemma_and_pos_found": 76,
-        "all_annotated_features_found": 76
+        "lemma_and_pos_found": 83,
+        "all_annotated_features_found": 83
       },
       "particle": {
         "components": 35,
@@ -1273,16 +1273,6 @@
       },
       {
         "sentence_id": "I09",
-        "token_id": 1,
-        "form": "დისტანციურად",
-        "component": "დისტანციურად",
-        "lemma": "დისტანციურად",
-        "part_of_speech": "adverb",
-        "features": {},
-        "reason": "missing_lemma_or_pos"
-      },
-      {
-        "sentence_id": "I09",
         "token_id": 2,
         "form": "შეძენილი",
         "component": "შეძენილი",
@@ -2009,16 +1999,6 @@
       },
       {
         "sentence_id": "L18",
-        "token_id": 2,
-        "form": "უფლებრივად",
-        "component": "უფლებრივად",
-        "lemma": "უფლებრივად",
-        "part_of_speech": "adverb",
-        "features": {},
-        "reason": "missing_lemma_or_pos"
-      },
-      {
-        "sentence_id": "L18",
         "token_id": 6,
         "form": "მესამე",
         "component": "მესამე",
@@ -2373,16 +2353,6 @@
           "verb_form": "verbal_noun"
         },
         "reason": "missing_features"
-      },
-      {
-        "sentence_id": "S19",
-        "token_id": 6,
-        "form": "ცალსახად",
-        "component": "ცალსახად",
-        "lemma": "ცალსახად",
-        "part_of_speech": "adverb",
-        "features": {},
-        "reason": "missing_lemma_or_pos"
       },
       {
         "sentence_id": "S19",
@@ -3516,16 +3486,6 @@
       },
       {
         "sentence_id": "I29",
-        "token_id": 13,
-        "form": "დისტანციურად",
-        "component": "დისტანციურად",
-        "lemma": "დისტანციურად",
-        "part_of_speech": "adverb",
-        "features": {},
-        "reason": "missing_lemma_or_pos"
-      },
-      {
-        "sentence_id": "I29",
         "token_id": 14,
         "form": "შეძენილი",
         "component": "შეძენილი",
@@ -3551,16 +3511,6 @@
           "verb_form": "verbal_noun"
         },
         "reason": "missing_features"
-      },
-      {
-        "sentence_id": "I30",
-        "token_id": 7,
-        "form": "დისტანციურად",
-        "component": "დისტანციურად",
-        "lemma": "დისტანციურად",
-        "part_of_speech": "adverb",
-        "features": {},
-        "reason": "missing_lemma_or_pos"
       },
       {
         "sentence_id": "I30",
@@ -3639,16 +3589,6 @@
           "number": "singular"
         },
         "reason": "missing_features"
-      },
-      {
-        "sentence_id": "S28",
-        "token_id": 8,
-        "form": "ელექტრონულად",
-        "component": "ელექტრონულად",
-        "lemma": "ელექტრონულად",
-        "part_of_speech": "adverb",
-        "features": {},
-        "reason": "missing_lemma_or_pos"
       },
       {
         "sentence_id": "S28",
@@ -4320,16 +4260,6 @@
       },
       {
         "sentence_id": "I34",
-        "token_id": 5,
-        "form": "ელექტრონულად",
-        "component": "ელექტრონულად",
-        "lemma": "ელექტრონულად",
-        "part_of_speech": "adverb",
-        "features": {},
-        "reason": "missing_lemma_or_pos"
-      },
-      {
-        "sentence_id": "I34",
         "token_id": 12,
         "form": "გაცნობოთ",
         "component": "გაცნობოთ",
@@ -4792,10 +4722,10 @@
       }
     ],
     "decomposition_availability": {
-      "complete": 1332,
+      "complete": 1365,
       "not_applicable": 306,
-      "unavailable": 474,
-      "unrecognized": 38,
+      "unavailable": 448,
+      "unrecognized": 31,
       "partial": 13
     },
     "decomposition_note": "Per token, the best available candidate explanation is counted once. Availability is not independently annotated segmentation accuracy.",
@@ -5807,7 +5737,7 @@
     "verb_rule_generation_cells_checked": 15544,
     "missing_verb_rule_generation_cells": [],
     "full_data_streamlit_analysis_and_generation": "passed",
-    "note": "Network/source conformance and round trips validate implementation, not linguistic correctness of every source annotation. Path-conformance counts are from the preceding complete source traversal; this pass checks added decomposition and the development corpus."
+    "note": "Earlier exhaustive source-path traversal counts are retained; this pass rechecks full-corpus candidate recall and spelling-checker integration. Source data has not changed."
   },
   "decomposition_check": {
     "noun_compiler_paths_explained": 743876,
@@ -6237,7 +6167,81 @@
         }
       ]
     },
-    "note": "Exact surface reconstruction and rule provenance were verified. This is not independent expert gold segmentation accuracy; unsupported lexical interiors remain unavailable or partial."
+    "note": "Exact surface reconstruction and rule provenance were verified. This is not independent expert gold segmentation accuracy; unsupported lexical interiors remain unavailable or partial.",
+    "derived_adverb_examples": {
+      "დისტანციურად": [
+        {
+          "lemma": "დისტანციურად",
+          "part_of_speech": "adverb",
+          "features": {
+            "derived_from": "დისტანციური"
+          },
+          "evidence": "rule_inferred",
+          "source": "adjective_derivation",
+          "lemma_convention": null,
+          "lemma_evidence": null,
+          "decomposition_status": "complete",
+          "decompositions": [
+            {
+              "status": "complete",
+              "rule": "adjective_to_adverb",
+              "evidence": "rule_inferred",
+              "morphemes": [
+                {
+                  "form": "დისტანციურ",
+                  "kind": "stem",
+                  "function": "adjective_stem",
+                  "underlying": null
+                },
+                {
+                  "form": "ად",
+                  "kind": "suffix",
+                  "function": "adverbial_derivation",
+                  "underlying": null
+                }
+              ]
+            }
+          ],
+          "components": []
+        }
+      ],
+      "ელექტრონულად": [
+        {
+          "lemma": "ელექტრონულად",
+          "part_of_speech": "adverb",
+          "features": {
+            "derived_from": "ელექტრონული"
+          },
+          "evidence": "rule_inferred",
+          "source": "adjective_derivation",
+          "lemma_convention": null,
+          "lemma_evidence": null,
+          "decomposition_status": "complete",
+          "decompositions": [
+            {
+              "status": "complete",
+              "rule": "adjective_to_adverb",
+              "evidence": "rule_inferred",
+              "morphemes": [
+                {
+                  "form": "ელექტრონულ",
+                  "kind": "stem",
+                  "function": "adjective_stem",
+                  "underlying": null
+                },
+                {
+                  "form": "ად",
+                  "kind": "suffix",
+                  "function": "adverbial_derivation",
+                  "underlying": null
+                }
+              ]
+            }
+          ],
+          "components": []
+        }
+      ]
+    }
   },
   "inputs": {
     "data/annotation_trial.json": "507b6d7e581b903f73de780be6e6060b3bcedfeb60903aabe496151f1eef34c3",
@@ -6247,10 +6251,10 @@
   },
   "implementation_inputs": {
     "src/ufleba_lens/morphology/models.py": "4590279a5d5edebc1a80129d1a13d5622a39498650ce2323fef135852acd0661",
-    "src/ufleba_lens/morphology/analyzer.py": "ab669c67333a43ae1e5b72c3fd7aaf2806f41b763d8777cf802d96bcb4b1e36e",
+    "src/ufleba_lens/morphology/analyzer.py": "2baea9314a93864608ceb7c26e96d8e84406028f292ea1456cd900f0ed4acd43",
     "src/ufleba_lens/morphology/__init__.py": "b1543f2a212083d91fd7dae7c55142ca4ba29b680c6f4b98dbc0abddf489833d",
     "src/ufleba_lens/morphology/decomposition.py": "377d20a5486e2ba23ba164dc74ae2fd879622ae44d0a6c634c26949411a31a08",
-    "src/ufleba_lens/morphology/lexical.py": "41b5122bcf03e891655af83c7359eefd83f597225fec3e1d321f9d352f323212",
+    "src/ufleba_lens/morphology/lexical.py": "acf70e82762b75d9e14c93ee968190f5f6dbe0aeda33d4215d4a2a13625e8fbe",
     "src/ufleba_lens/morphology/nouns/suffixes.py": "26f62523032feec8afe70ff8f9f05815e374b0068278fe67a368d8a5d9044455",
     "src/ufleba_lens/morphology/nouns/__init__.py": "fa03c52356a2fea906193f0d5225e197ca3937d8e4c1cc2f93871696a4931fb9",
     "src/ufleba_lens/morphology/nouns/lexicon.py": "d199cc7c9506f534645301be49a0ea808132b295829a08504558a75d9c10f1db",
@@ -6259,6 +6263,7 @@
     "src/ufleba_lens/morphology/verbs/__init__.py": "5145e3fac1d84a6c65b26d369e9bdeedf0d8282b69ddf09a158718b9a57dfb5d",
     "src/ufleba_lens/morphology/verbs/lexicon.py": "dbefbb336b39630a477ec07f581a6e5d9f182d0fe73ea5ad6991dcfc354b708d",
     "src/ufleba_lens/morphology/verbs/fst.py": "9356a262d7350da31463b7a3b29b961c0de99085f95c052f202377cea68159e0",
-    "src/ufleba_lens/morphology/verbs/mappings.py": "55bee5368ca6555e4dd778f9af3fe0953c062a4815f2d071999cd80c827ceedc"
+    "src/ufleba_lens/morphology/verbs/mappings.py": "55bee5368ca6555e4dd778f9af3fe0953c062a4815f2d071999cd80c827ceedc",
+    "src/ufleba_lens/text.py": "fcaf693fbe055efe588e0b0a943edf60542d90fc6e802843a3ad0bc7e2f787e6"
   }
 }

@@ -18,7 +18,18 @@ noun, verb and lexical FSTs. The first analysis compiles the local resources
 (about a minute); subsequent requests reuse them. Ambiguous readings remain visible.
 Analyses include rule-supported stem/affix breakdowns; unsupported lexical interiors
 stay explicitly marked as unavailable or partial.
+The checker tab ranks typo suggestions with edit distance and word n-grams, and
+checks supported agreement patterns. Short, clear purchase/delivery clauses have
+automatic goods-object case checks; other clause/modifier checks accept explicit
+syntax links. Edits are applied only to a user-selected preview.
+Cardinal–noun checks preserve case and allow up to two intervening adjectives;
+suggestions that depend on an adjective spelling repair are labelled conditional.
+Syntax coverage is partial. Checker metrics use authored development examples,
+so they should not be interpreted as general Georgian-language accuracy.
 
 To reproduce development coverage and source-held-out verb checks:
 `PYTHONPATH=src python -m ufleba_lens.evaluation.morphology . --output data/fst/evaluation.json`.
 Add `--check-sources` for an exhaustive FST path check (several minutes).
+
+Checker diagnostics:
+`PYTHONPATH=src python -m ufleba_lens.evaluation.spelling . --output data/spelling/evaluation.json`.

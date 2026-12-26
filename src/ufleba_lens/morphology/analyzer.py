@@ -21,6 +21,7 @@ from ufleba_lens.morphology.models import (
 )
 from ufleba_lens.morphology.nouns.fst import NounFST
 from ufleba_lens.morphology.verbs.fst import VerbFST
+from ufleba_lens.text import tokenize
 
 _NOMINAL = {"noun", "proper_noun", "pronoun", "numeral", "adjective"}
 _POSTPOSITIONS = {
@@ -70,10 +71,6 @@ _RANK = {
     "source_form_of": 2,
     "source_spelling_variant": 1,
 }
-_TOKEN = re.compile(
-    r"\d+(?:[.,]\d+)*(?:[-–]\d+)?%?(?:-[ა-ჰ]+)?|[^\W\d_]+(?:[-’'][^\W\d_]+)*|[^\s]",
-    re.UNICODE,
-)
 
 
 class MorphologyAnalyzer:
@@ -137,7 +134,11 @@ class MorphologyAnalyzer:
     def _atomic(self, form):
         lexical_readings = self.lexical.analyze(form)
         result = self._nominals(form, lexical_readings)
-        result.extend(a for a in lexical_readings if a.part_of_speech not in _NOMINAL)
+        result.extend(
+            replace(a, decompositions=self.lexical.decompose(form, a))
+            for a in lexical_readings
+            if a.part_of_speech not in _NOMINAL
+        )
         for reading in self.verbs.analyze(form):
             f = reading.features
             features = {
@@ -369,12 +370,12 @@ class MorphologyAnalyzer:
             raise TypeError("text must be a string")
         return [
             {
-                "form": match[0],
-                "start": match.start(),
-                "end": match.end(),
-                "analyses": [a.to_dict() for a in self.analyze_word(match[0])],
+                "form": token.form,
+                "start": token.start,
+                "end": token.end,
+                "analyses": [a.to_dict() for a in self.analyze_word(token.form)],
             }
-            for match in _TOKEN.finditer(text)
+            for token in tokenize(text)
         ]
 
     def generate(self, lemma, part_of_speech, **features):

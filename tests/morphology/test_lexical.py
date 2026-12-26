@@ -144,3 +144,42 @@ def test_participle_derivation_requires_an_attested_verbal_noun(tmp_path):
         for a in fst.analyze("გაყიდულ")
     )
     assert all(a.feature("verb_form") is None for a in fst.analyze("თბილი"))
+
+
+@pytest.mark.parametrize(
+    "lemma,adverb,stem,ending",
+    [
+        ("კარგი", "კარგად", "კარგ", "ად"),
+        ("მწვანე", "მწვანედ", "მწვანე", "დ"),
+        ("დისტანციური", "დისტანციურად", "დისტანციურ", "ად"),
+        ("ელექტრონული", "ელექტრონულად", "ელექტრონულ", "ად"),
+    ],
+)
+def test_shared_adverb_derivation_requires_a_known_adjective(
+    lemma, adverb, stem, ending
+):
+    attested = (
+        [(adverb, MorphAnalysis.create(adverb, "adverb"))] if lemma == "კარგი" else []
+    )
+    fst = LexicalFST(attested, adjectives=[lemma])
+    readings = [
+        a
+        for a in fst.analyze(adverb)
+        if a.part_of_speech == "adverb" and a.feature("derived_from") == lemma
+    ]
+    assert readings and all(a.feature("derived_from") == lemma for a in readings)
+    assert fst.generate(adverb, "adverb") == (adverb,)
+    (d,) = fst.decompose(adverb, readings[0])
+    assert [m.form for m in d.morphemes] == [stem, ending]
+    assert fst.analyze("უცნობულად") == ()
+
+
+def test_ambiguous_adjective_syncope_is_not_regularized_without_evidence():
+    fst = LexicalFST(
+        [("წითლად", MorphAnalysis.create("წითლად", "adverb"))],
+        adjectives=["წითელი", "მაღალი", "მნიშვნელოვანი"],
+    )
+    assert fst.analyze("წითელად") == ()
+    assert fst.analyze("მაღალად") == ()
+    assert fst.analyze("მნიშვნელოვანად") == ()
+    assert fst.analyze("წითლად")

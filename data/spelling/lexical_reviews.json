@@ -1,0 +1,16 @@
+{
+  "accepted_forms": [
+    {
+      "form": "გაიყო",
+      "reference": "https://www.ganmarteba.ge/word/გაყოფა/1",
+      "note": "The dictionary explicitly uses this valid verb form. Accept its spelling without inventing a complete morphological paradigm."
+    }
+  ],
+  "rejected_forms": [
+    {
+      "form": "განცხდება",
+      "reference": "https://www.ganmarteba.ge/word/განცხადება",
+      "note": "KaTag line 15941 incorrectly lists this as nominative singular of განცხადება. The standard noun retains -ხად-. Quarantine the imported spelling; discover proposals with edit distance and context."
+    }
+  ]
+}

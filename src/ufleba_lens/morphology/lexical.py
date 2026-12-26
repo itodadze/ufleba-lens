@@ -1,4 +1,4 @@
-"""Other-POS finite-state lexicon plus shared attributive-adjective case rules.
+"""Other-POS FST, attributive-adjective cases and adjective-to-adverb derivation.
 
 KATAG nominals are decoded only when their case/number slots are explicit.
 Compound tags are not misread as bare words. Kaikki supplies irregular pronoun,
@@ -59,6 +59,9 @@ _ADJECTIVE_ENDINGS = {
     "adverbial": "",
     "vocative": "ო",
 }
+# These productive stem tails are stable before adverbial -ად. Ambiguous
+# syncope classes (წითელი -> წითლად, მაღალი -> მაღლად) need source evidence.
+_STABLE_ADVERB_TAILS = ("ურ", "ულ", "ილ", "ივ", "ებ", "იან", "იერ", "ად")
 _PERSONAL_HEADS = {
     "მე": (1, "singular"),
     "შენ": (2, "singular"),
@@ -416,7 +419,11 @@ class LexicalFST:
         self._readings = {}
         self._generation = defaultdict(list)
         self._decompositions = defaultdict(set)
+        derived_adverbs = set()
+        attested_adverbs = set()
         for i, (word, analysis) in enumerate(forms):
+            if analysis.part_of_speech == "adverb":
+                attested_adverbs.add(word)
             key = f"f{i}"
             grammar["Start"].append(((_literal(key), _literal(word)), "#"))
             self._readings[key] = analysis
@@ -463,13 +470,51 @@ class LexicalFST:
                 self._decompositions[(stem + ending, a)].add(
                     Decomposition(parts, state, "rule_inferred")
                 )
+            # Distinguish bare attributive case from derived adverbs:
+            # კარგ კაცად / კარგად; მწვანე / მწვანედ.
+            ending = "ად" if stem != lemma else "დ"
+            if (
+                stem != lemma
+                and not stem.endswith(_STABLE_ADVERB_TAILS)
+                and stem + ending not in attested_adverbs
+            ):
+                continue
+            edge = (("+derived_adverb", _literal(ending)), "#")
+            if edge not in grammar[state]:
+                grammar[state].append(edge)
+            word = stem + ending
+            key = prefix + "+derived_adverb"
+            a = MorphAnalysis.create(
+                word,
+                "adverb",
+                {"derived_from": lemma},
+                evidence="rule_inferred",
+                source="adjective_derivation",
+            )
+            self._readings[key] = a
+            self._generation[(word, "adverb")].append((key, a))
+            self._decompositions[(word, a)].add(
+                Decomposition(
+                    (
+                        Morpheme(stem, "stem", "adjective_stem"),
+                        Morpheme(ending, "suffix", "adverbial_derivation"),
+                    ),
+                    "adjective_to_adverb",
+                    "rule_inferred",
+                )
+            )
+            derived_adverbs.add(word)
+        self.derived_adverbs = frozenset(derived_adverbs)
         if not grammar:
             raise ValueError("Empty lexical inventory")
         self._fst = (
             FST.rlg(
                 dict(grammar),
                 "Start",
-                multichar_symbols=[f"+case={case}" for case in _CASES.values()],
+                multichar_symbols=[
+                    *(f"+case={case}" for case in _CASES.values()),
+                    "+derived_adverb",
+                ],
             )
             .epsilon_remove()
             .determinize()
@@ -510,7 +555,7 @@ class LexicalFST:
         )
 
     def decompose(self, word, reading):
-        """Only shared adjective paths have a proven internal segmentation here."""
+        """Explain adjective/derived-adverb paths; lexical interiors stay opaque."""
         return tuple(sorted(self._decompositions.get((word, reading), ()), key=repr))
 
     def generate(self, lemma, part_of_speech, **features):
