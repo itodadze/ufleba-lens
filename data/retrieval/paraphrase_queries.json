@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "note": "Additional authored development paraphrases, labelled before model-ranking inspection. Compare lexical, vector and hybrid retrieval; this is a small domain-specific diagnostic, not held-out accuracy or QA performance.",
+  "queries": [
+    {
+      "id": "changed_mind",
+      "query": "ონლაინ ვიყიდე პროდუქტი და გადავიფიქრე. რამდენ ხანში შემიძლია მისი უკან გაგზავნა?",
+      "relevant_passage_ids": [
+        "P006"
+      ]
+    },
+    {
+      "id": "correct_checkout",
+      "query": "გამყიდველმა ვებსაიტზე ყიდვისას დაშვებული შეცდომის გასწორება როგორ უნდა შემაძლებინოს?",
+      "relevant_passage_ids": [
+        "P015"
+      ]
+    },
+    {
+      "id": "advertising_permission",
+      "query": "რეკლამისთვის ჩემი ინფორმაციის გამოყენებას ჩემი ნებართვა სჭირდება?",
+      "relevant_passage_ids": [
+        "P016"
+      ]
+    },
+    {
+      "id": "unsubscribe_cost",
+      "query": "სარეკლამო შეტყობინებებზე ნებართვის გაუქმებაში ფული უნდა გადავიხადო?",
+      "relevant_passage_ids": [
+        "P019"
+      ]
+    },
+    {
+      "id": "refund_after_cancellation",
+      "query": "დისტანციურ შენაძენზე უარი ვთქვი. გადახდილი ფული როდის დამიბრუნდება?",
+      "relevant_passage_ids": [
+        "P007"
+      ]
+    },
+    {
+      "id": "order_notification",
+      "query": "ონლაინ ყიდვის შემდეგ მაღაზიამ შეკვეთის მიღება უნდა შემატყობინოს?",
+      "relevant_passage_ids": [
+        "P013"
+      ]
+    },
+    {
+      "id": "extra_warranty",
+      "query": "ფასიანი საგარანტიო მომსახურება კანონით მოცემულ დაცვას აუქმებს?",
+      "relevant_passage_ids": [
+        "P001"
+      ]
+    },
+    {
+      "id": "early_defect",
+      "query": "პროდუქტი ნახევარ წელზე ადრე გაფუჭდა. ვინ ამტკიცებს, რომ თავიდანვე წუნდებული იყო?",
+      "relevant_passage_ids": [
+        "P004"
+      ]
+    }
+  ]
+}

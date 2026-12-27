@@ -442,7 +442,16 @@ class LexicalFST:
             else:
                 continue
             prefix = f"a{i}"
-            state = "adj_consonant" if stem != lemma else "adj_vowel"
+            base_state = "adj_consonant" if stem != lemma else "adj_vowel"
+            adverb_ending = "ად" if stem != lemma else "დ"
+            allows_adverb = (
+                stem == lemma
+                or stem.endswith(_STABLE_ADVERB_TAILS)
+                or stem + adverb_ending in attested_adverbs
+            )
+            # A shared suffix state must not expose derived-adverb transitions
+            # to adjectives for which that derivation was deliberately withheld.
+            state = base_state + ("_derived" if allows_adverb else "_plain")
             grammar["Start"].append(((_literal(prefix), _literal(stem)), state))
             for case, ending in endings.items():
                 edge = ((f"+case={case}", _literal(ending)), "#")
@@ -468,16 +477,12 @@ class LexicalFST:
                 if ending:
                     parts += (Morpheme(ending, "suffix", case),)
                 self._decompositions[(stem + ending, a)].add(
-                    Decomposition(parts, state, "rule_inferred")
+                    Decomposition(parts, base_state, "rule_inferred")
                 )
             # Distinguish bare attributive case from derived adverbs:
             # კარგ კაცად / კარგად; მწვანე / მწვანედ.
-            ending = "ად" if stem != lemma else "დ"
-            if (
-                stem != lemma
-                and not stem.endswith(_STABLE_ADVERB_TAILS)
-                and stem + ending not in attested_adverbs
-            ):
+            ending = adverb_ending
+            if not allows_adverb:
                 continue
             edge = (("+derived_adverb", _literal(ending)), "#")
             if edge not in grammar[state]:

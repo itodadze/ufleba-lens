@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "note": "Authored development cases for a bounded rule-based prototype. Expected values and evidence were written before the answerer. Iterative improvements use these cases, so these are not held-out or general Georgian accuracy estimates. Truth labels mean support or contradiction within the stored source snapshot, not current legal validity.",
+  "questions": [
+    {"id":"Q01","text":"ანაცვლებს თუ არა კომერციული გარანტია კანონისმიერ გარანტიას?","status":"answered","facts":{"guarantee_replaces":false},"passage_ids":["P001"]},
+    {"id":"Q02","text":"რამდენი წელია კანონისმიერი გარანტიის ხანგრძლივობა?","status":"answered","facts":{"guarantee_years":2},"passage_ids":["P001"]},
+    {"id":"Q03","text":"ვინ უნდა ამტკიცოს საქონლის ნაკლის არსებობა 6 თვის შემდეგ?","status":"answered","facts":{"late_defect_burden":"consumer"},"passage_ids":["P004"]},
+    {"id":"Q04","text":"დისტანციურად შეძენილი ნივთის დაბრუნების ვადა რამდენი დღეა და როდიდან იწყება ამ ვადის ათვლა?","status":"answered","facts":{"withdrawal_days":14,"withdrawal_start":"handover_or_service_contract"},"passage_ids":["P006"]},
+    {"id":"Q05","text":"თუ ხელშეკრულებით სხვა რამ არ არის გათვალისწინებული, საქონლის მიწოდების მაქსიმალური ვადა რამდენია?","status":"answered","facts":{"delivery_days":30},"passage_ids":["P008"]},
+    {"id":"Q06","text":"როდის უნდა მოხდეს ელექტრონული შეკვეთის მიღების დადასტურება?","status":"answered","facts":{"order_confirmation":"immediately"},"passage_ids":["P013"]},
+    {"id":"Q07","text":"სჭირდება თუ არა მაღაზიას ჩემი თანხმობა პირდაპირი მარკეტინგისთვის და შეიძლება მისი გამოხმობისთვის საფასური მომთხოვოს?","status":"answered","facts":{"marketing_consent":true,"marketing_fee":false},"passage_ids":["P016","P019"]},
+    {"id":"Q08","text":"შემიძლია თანხმობის ნებისმიერ დროს გამოხმობა და შემიძლია მისი იმავე ფორმით გამოხმობა?","status":"answered","facts":{"consent_anytime":true,"consent_same_form":true},"passage_ids":["P017","P018"]},
+    {"id":"Q09","text":"დისტანციური შეძენისას რამდენი დღე მაქვს საქონლის დაბრუნებისთვის და რა ვადაში უნდა დაბრუნდეს გადახდილი თანხა?","status":"answered","facts":{"withdrawal_days":14,"refund_days":14},"passage_ids":["P006","P007"]},
+    {"id":"Q10","text":"უნდა მქონდეს ელექტრონულ შეკვეთაში შეცდომის გამოსწორების საშუალება განთავსებამდე და შემდეგ დაუყოვნებლივ უნდა მოხდეს შეკვეთის დადასტურება?","status":"answered","facts":{"order_correction":true,"order_confirmation":"immediately"},"passage_ids":["P015","P013"]},
+    {"id":"Q11","text":"რამდენი წელია კანონისმიერი გარანტია და რამდენი წელია სააგენტოსთვის მიმართვის ვადა?","status":"answered","facts":{"guarantee_years":2,"complaint_years":2},"passage_ids":["P001","P012"]},
+    {"id":"Q12","text":"შემიძლია პირდაპირი მარკეტინგის თანხმობის იმავე ფორმით უფასოდ გამოხმობა?","status":"answered","facts":{"consent_anytime":true,"consent_same_form":true,"marketing_fee":false},"passage_ids":["P017","P018","P019"]},
+    {"id":"Q13","text":"შეიძლება ხელშეკრულებაზე უარი ვთქვა, თუ საქონლის ნაკლი უმნიშვნელოა?","status":"answered","facts":{"minor_defect_cancellation":false},"passage_ids":["P005"]},
+    {"id":"Q14","text":"რა ვადაში შეიძლება სააგენტოსთვის მიმართვა დარღვევის შემდეგ?","status":"answered","facts":{"complaint_years":2},"passage_ids":["P012"]},
+    {"id":"Q15","text":"როდიდან ითვლება დისტანციური შეძენის გაუქმებისას თანხის დაბრუნების ვადა?","status":"insufficient_evidence","facts":{},"passage_ids":[]},
+    {"id":"Q16","text":"როგორ ჩნდება შავი ხვრელი?","status":"unsupported","facts":{},"passage_ids":[]},
+    {"id":"Q17","text":"კომერციული გარანტია ანაცვლებს კანონისმიერ გარანტიას და რამდენია მაღაზიის ტელეფონის ნომერი?","status":"partial","facts":{"guarantee_replaces":false},"passage_ids":["P001"]},
+    {"id":"Q18","text":"რამდენია ბანკის ბარათის წლიური საფასური?","status":"unsupported","facts":{},"passage_ids":[]},
+    {"id":"Q19","text":"თანხმობის გამოხმობა ყოველთვის უფასოა?","status":"unsupported","facts":{},"passage_ids":[]},
+    {"id":"Q20","text":"დისტანციური შეძენის თანხის დაბრუნების ვადა რამდენია?","status":"answered","facts":{"refund_days":14},"passage_ids":["P007"]}
+  ],
+  "statements": [
+    {"id":"V01","text":"პირდაპირი მარკეტინგისთვის თანხმობა აუცილებელია და მარკეტინგის თანხმობის გამოხმობა უფასოა.","truth":"supported","passage_ids":["P016","P019"]},
+    {"id":"V02","text":"პირდაპირი მარკეტინგისთვის თანხმობა აუცილებელია და მარკეტინგის თანხმობის გამოხმობა ფასიანია.","truth":"contradicted","passage_ids":["P016","P019"]},
+    {"id":"V03","text":"პირდაპირი მარკეტინგისთვის თანხმობა საჭირო არ არის ან მარკეტინგის თანხმობის გამოხმობა უფასოა.","truth":"supported","passage_ids":["P016","P019"]},
+    {"id":"V04","text":"არა (პირდაპირი მარკეტინგისთვის თანხმობა საჭირო არ არის).","truth":"supported","passage_ids":["P016"]},
+    {"id":"V05","text":"კანონისმიერი გარანტიის ხანგრძლივობა 2 წელია და სააგენტოსთვის მიმართვის ვადა 2 წელია.","truth":"supported","passage_ids":["P001","P012"]},
+    {"id":"V06","text":"დისტანციური შეძენიდან გასვლის ვადა 30 დღეა.","truth":"contradicted","passage_ids":["P006"]},
+    {"id":"V07","text":"დისტანციური შეძენის თანხის დაბრუნების ვადა 14 დღეა.","truth":"supported","passage_ids":["P007"]},
+    {"id":"V08","text":"პირდაპირი მარკეტინგისთვის თანხმობა აუცილებელია და პენსია 500 ლარია.","truth":"unknown","passage_ids":["P016"]},
+    {"id":"V09","text":"პირდაპირი მარკეტინგისთვის თანხმობა აუცილებელია ან პენსია 500 ლარია.","truth":"supported","passage_ids":["P016"]},
+    {"id":"V10","text":"პირდაპირი მარკეტინგისთვის თანხმობა საჭირო არ არის და პენსია 500 ლარია.","truth":"contradicted","passage_ids":["P016"]},
+    {"id":"V11","text":"საქონლის მიწოდება ყოველთვის 30 დღეში ხდება.","truth":"unknown","passage_ids":[]},
+    {"id":"V12","text":"თანხმობის გამოხმობა ყოველთვის უფასოა.","truth":"unknown","passage_ids":[]},
+    {"id":"V13","text":"დისტანციური შეძენიდან გასვლის ვადა 2 კვირაა.","truth":"unknown","passage_ids":[]},
+    {"id":"V14","text":"თუ ხელშეკრულებით სხვა რამ არ არის გათვალისწინებული, მიწოდების მაქსიმალური ვადა 30 კალენდარული დღეა.","truth":"supported","passage_ids":["P008"]},
+    {"id":"V15","text":"კომერციული გარანტია ანაცვლებს კანონისმიერ გარანტიას.","truth":"contradicted","passage_ids":["P001"]}
+  ]
+}

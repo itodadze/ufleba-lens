@@ -7,10 +7,11 @@ name = "ufleba-lens"
 version = "0.1.0"
 description = "Georgian NLP for consumer rights and e-commerce"
 requires-python = ">=3.11"
-dependencies = ["streamlit>=1.50,<2", "pyfoma>=1.1.1,<2"]
+dependencies = ["streamlit>=1.50,<2", "pyfoma>=1.1.1,<2", "numpy>=1.26,<3"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8,<10"]
+semantic = ["sentence-transformers>=5.2,<6"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

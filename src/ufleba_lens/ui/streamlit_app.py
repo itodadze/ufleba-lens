@@ -8,7 +8,17 @@ import streamlit as st
 from ufleba_lens.morphology.analyzer import MorphologyAnalyzer
 from ufleba_lens.morphology.nouns.fst import CASES, NUMBERS
 from ufleba_lens.morphology.verbs.fst import SCREEVES
+from ufleba_lens.qa.engine import Answerer
+from ufleba_lens.retrieval.bm25 import BM25Index
+from ufleba_lens.retrieval.embeddings import MODEL_REVISION, E5Embedder
+from ufleba_lens.retrieval.evidence import EvidenceIndex, load_quality_config
+from ufleba_lens.retrieval.hybrid import HybridIndex
+from ufleba_lens.retrieval.passages import load_passages
+from ufleba_lens.retrieval.tokenizer import SearchTokenizer
+from ufleba_lens.retrieval.vector import VectorIndex
 from ufleba_lens.spelling.checker import SpellChecker
+from ufleba_lens.ui.qa import qa_view
+from ufleba_lens.ui.retrieval import search_view
 from ufleba_lens.ui.semantics import semantics_view
 from ufleba_lens.ui.spelling import spelling_view
 
@@ -76,6 +86,89 @@ def load_checker(root, version):
 
 def _checker():
     return load_checker(ROOT, checker_version(ROOT))
+
+
+def search_version(root):
+    paths = [
+        root / p
+        for p in (
+            "data/retrieval/passages.json",
+            "data/retrieval/quality_config.json",
+            "data/annotation_trial.json",
+            "src/ufleba_lens/corpus.py",
+        )
+    ]
+    paths.extend((root / "src/ufleba_lens/retrieval").glob("*.py"))
+    paths.extend((root / "src/ufleba_lens/summarization").glob("*.py"))
+    return resource_version(root) + tuple(
+        (str(p), p.stat().st_mtime_ns, p.stat().st_size)
+        for p in sorted(paths)
+        if p.is_file()
+    )
+
+
+@st.cache_resource(show_spinner="Building passage search…")
+def load_search(root, version, use_morphology):
+    passages = load_passages(
+        root / "data/retrieval/passages.json",
+        corpus_path=root / "data/annotation_trial.json",
+    )
+    morphology = load_analyzer(root, resource_version(root)) if use_morphology else None
+    return BM25Index(passages, tokenizer=SearchTokenizer(morphology))
+
+
+@st.cache_resource(show_spinner="Loading the local embedding model…")
+def load_embedder(root, revision):
+    return E5Embedder.from_project(root)
+
+
+@st.cache_resource(show_spinner="Embedding the source passages…")
+def load_vectors(root, version):
+    passages = load_passages(
+        root / "data/retrieval/passages.json",
+        corpus_path=root / "data/annotation_trial.json",
+    )
+    return VectorIndex(passages, load_embedder(root, MODEL_REVISION))
+
+
+@st.cache_resource(show_spinner="Combining keyword and vector rankings…")
+def load_hybrid(root, version, use_morphology):
+    vector = load_vectors(root, version)
+    weight, _ = load_quality_config(root, encoder_metadata=vector.encoder.metadata)
+    return HybridIndex(
+        load_search(root, version, use_morphology), vector, bm25_weight=weight
+    )
+
+
+@st.cache_resource(show_spinner="Preparing relevance checks…")
+def load_checked_search(root, version, use_morphology, method):
+    if method == "hybrid":
+        index = load_hybrid(root, version, use_morphology)
+    elif method == "vector":
+        index = load_vectors(root, version)
+    elif method == "bm25":
+        index = load_search(root, version, use_morphology)
+    else:
+        raise ValueError("Unknown search method")
+    vector = load_vectors(root, version)
+    _, policy = load_quality_config(root, encoder_metadata=vector.encoder.metadata)
+    return EvidenceIndex(index, load_search(root, version, True), vector, policy)
+
+
+def _searcher(use_morphology, method="bm25"):
+    version = search_version(ROOT)
+    return load_checked_search(ROOT, version, use_morphology, method)
+
+
+def qa_version(root):
+    return search_version(root) + tuple(
+        (str(p), p.stat().st_mtime_ns, p.stat().st_size)
+        for p in sorted((root / "src/ufleba_lens/qa").glob("*.py"))
+    )
+
+
+def _answerer():
+    return Answerer(_searcher(True, "hybrid"))
 
 
 def analysis_view():
@@ -185,12 +278,14 @@ def main():
     st.set_page_config(page_title="Ufleba Lens", layout="wide")
     st.title("Ufleba Lens")
     st.caption("ქართული მორფოლოგია · Georgian morphology")
-    analysis, generation, spelling, meaning = st.tabs(
+    analysis, generation, spelling, meaning, search, qa = st.tabs(
         [
             "Analyze text",
             "Generate word forms",
             "Check spelling & grammar",
             "Sentence meaning",
+            "Search passages",
+            "Questions & verification",
         ]
     )
     with analysis:
@@ -201,3 +296,7 @@ def main():
         spelling_view(_checker)
     with meaning:
         semantics_view(ROOT, _analyzer)
+    with search:
+        search_view(_searcher, search_version(ROOT))
+    with qa:
+        qa_view(_answerer, qa_version(ROOT))

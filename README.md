@@ -8,7 +8,8 @@ Start with [morphology/analyzer.py](src/ufleba_lens/morphology/analyzer.py), whi
 connects the morphology modules. Phase 1 language examples live in `prototypes/`.
 
 ```sh
-python -m pip install -e '.[dev]'
+python -m pip install -e '.[dev,semantic]'
+PYTHONPATH=src python -m ufleba_lens.retrieval.embeddings . --download
 python -m pytest
 PYTHONPATH=src streamlit run app.py
 ```
@@ -37,9 +38,40 @@ Checker diagnostics:
 The **Sentence meaning** tab accepts raw text through the FST → contextual selection
 → meaning graph pipeline. Seven construction patterns cover dependencies, roles,
 references and scoped conditions; other sentences may remain unsupported. The
-reviewed-annotation mode allows comparison. Search and QA remain.
+reviewed-annotation mode allows comparison.
 `PYTHONPATH=src python -m ufleba_lens.evaluation.semantics . --output data/semantics/evaluation.json`.
 Add `--input-mode automatic` and use `data/semantics/evaluation_raw.json` to evaluate
 the raw path separately. These five examples are development checks, not held-out accuracy.
 The automatic report also checks 24 authored cases for simple permissions and
 obligations, including role changes, action negation and cases requiring abstention.
+
+Search data starts with 20 source-linked passages in `data/retrieval/passages.json`.
+Their quoted text, citations and contextual qualifications are checked against the
+annotated corpus: `PYTHONPATH=src python -m ufleba_lens.retrieval.passages .`.
+The **Search passages** tab compares BM25, local E5 cosine similarity and hybrid
+reciprocal-rank fusion. BM25 supports exact forms or unambiguous FST lemmas;
+embeddings use original text. Citations and context accompany every result.
+Model preparation downloads a pinned revision into the ignored `.cache/` directory;
+subsequent app loading is offline. Nearest vectors do not establish that an answer exists.
+Retrieval diagnostics: `PYTHONPATH=src python -m ufleba_lens.evaluation.retrieval . --output data/retrieval/evaluation.json`.
+Add `--with-vectors --output data/retrieval/evaluation_hybrid.json` to compare all
+methods on the keyword queries and eight additional development paraphrases.
+
+Search now filters weak evidence and can return no matches. A stronger BM25 fusion
+weight regressed on fresh queries, so the original balance is retained.
+Reproduce the frozen-settings check with
+`PYTHONPATH=src python -m ufleba_lens.evaluation.retrieval_quality . --verify --output data/retrieval/quality_evaluation.json`.
+
+Search results include an extractive summary: select passages with the best query
+coverage, with TF-IDF cosine TextRank ranking ties. Quoted sentences retain source
+offsets and context; passage groups stay together, so the sentence target is soft.
+Only exact normalized repetitions are removed. This is a summary of retrieved
+evidence; retrieval mistakes can still affect it.
+
+The **Questions & verification** tab retrieves each requested fact separately,
+extracts quoted rules and composes supported answers. Its bounded Georgian
+patterns preserve missing parts and use three-valued AND/OR/NOT for statements.
+[Development checks](data/qa/checks.json) include 20 questions (six requiring
+multiple passages) and 15 statements; these are not general accuracy estimates.
+`PYTHONPATH=src python -m ufleba_lens.evaluation.qa . --output data/qa/evaluation.json`.
+Add `--with-vectors --output data/qa/evaluation_hybrid.json` for the deployed pipeline.

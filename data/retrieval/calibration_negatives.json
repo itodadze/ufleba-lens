@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "note": "Authored calibration negatives, including nearby topics absent from the 20 passages. Used for evidence-policy selection, never reported as unseen accuracy. The relevance decision concerns this collection, not whether an answer exists elsewhere.",
+  "queries": [
+    {
+      "id": "cal_astronomy",
+      "query": "როგორ წარმოიქმნება შავი ხვრელი და ვარსკვლავები?",
+      "relevant_passage_ids": []
+    },
+    {
+      "id": "cal_cooking",
+      "query": "როგორ მოვამზადო ხაჭაპურის ცომი?",
+      "relevant_passage_ids": []
+    },
+    {
+      "id": "cal_football",
+      "query": "რომელმა გუნდმა მოიგო საფეხბურთო ჩემპიონატი?",
+      "relevant_passage_ids": []
+    },
+    {
+      "id": "cal_weather",
+      "query": "ხვალ თბილისში წვიმა იქნება?",
+      "relevant_passage_ids": []
+    },
+    {
+      "id": "cal_mortgage",
+      "query": "იპოთეკური სესხის წლიური საპროცენტო განაკვეთი რამდენია?",
+      "relevant_passage_ids": []
+    },
+    {
+      "id": "cal_tax",
+      "query": "ონლაინ გაყიდვებზე საშემოსავლო გადასახადი რამდენი პროცენტია?",
+      "relevant_passage_ids": []
+    },
+    {
+      "id": "cal_customs",
+      "query": "უცხოეთიდან გამოწერილ ნივთზე საბაჟო გადასახადის განაკვეთი რამდენია?",
+      "relevant_passage_ids": []
+    },
+    {
+      "id": "cal_court_fee",
+      "query": "სამომხმარებლო დავაზე სასამართლოში სარჩელის შეტანის სახელმწიფო ბაჟი რამდენია?",
+      "relevant_passage_ids": []
+    },
+    {
+      "id": "cal_stock_price",
+      "query": "ონლაინ მაღაზიის აქციების საფონდო ფასი რამდენია?",
+      "relevant_passage_ids": []
+    },
+    {
+      "id": "cal_repair_rate",
+      "query": "დაზიანებული ნივთის შეკეთებისას ხელოსნის საათობრივი ანაზღაურება რამდენია?",
+      "relevant_passage_ids": []
+    }
+  ]
+}

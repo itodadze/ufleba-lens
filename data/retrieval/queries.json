@@ -1,0 +1,131 @@
+{
+  "schema_version": "1.0",
+  "note": "Authored development queries for the 20 selected passages. Relevance labels inspect this lexical search baseline; these are not independent held-out accuracy, QA scores or legal-validity judgments. An empty relevant-ID list denotes an explicit vocabulary no-match check.",
+  "queries": [
+    {
+      "id": "commercial_guarantee",
+      "query": "კომერციული გარანტია",
+      "relevant_passage_ids": [
+        "P001"
+      ]
+    },
+    {
+      "id": "defect_evidence",
+      "query": "საქონლის ნაკლის მტკიცება ექვსი თვის შემდეგ",
+      "relevant_passage_ids": [
+        "P004"
+      ]
+    },
+    {
+      "id": "withdrawal_clock",
+      "query": "დაბრუნების 14 დღის ვადა როდის იწყება",
+      "relevant_passage_ids": [
+        "P006"
+      ]
+    },
+    {
+      "id": "withdrawal_refund",
+      "query": "თანხის დაბრუნება მიტანის ხარჯი",
+      "relevant_passage_ids": [
+        "P007"
+      ]
+    },
+    {
+      "id": "delivery_deadline",
+      "query": "საქონლის მიწოდების ვადა",
+      "relevant_passage_ids": [
+        "P008"
+      ]
+    },
+    {
+      "id": "carrier_risk",
+      "query": "გადამზიდავი საქონლის რისკი",
+      "relevant_passage_ids": [
+        "P009"
+      ]
+    },
+    {
+      "id": "order_acknowledgment",
+      "query": "ელექტრონული შეკვეთის მიღების დადასტურება",
+      "relevant_passage_ids": [
+        "P013",
+        "P014"
+      ]
+    },
+    {
+      "id": "checkout_errors",
+      "query": "შეკვეთის შეცდომის გამოსწორება",
+      "relevant_passage_ids": [
+        "P015"
+      ]
+    },
+    {
+      "id": "marketing_consent",
+      "query": "პირდაპირი მარკეტინგის მიზნით მონაცემთა დამუშავება",
+      "relevant_passage_ids": [
+        "P016"
+      ]
+    },
+    {
+      "id": "withdrawal_fee",
+      "query": "თანხმობის გამოხმობის საფასური",
+      "relevant_passage_ids": [
+        "P019"
+      ]
+    },
+    {
+      "id": "complaint_window",
+      "query": "სააგენტოსთვის მიმართვის ვადა",
+      "relevant_passage_ids": [
+        "P012"
+      ]
+    },
+    {
+      "id": "payment_fee",
+      "query": "საგადახდო ინსტრუმენტის საფასური",
+      "relevant_passage_ids": [
+        "P020"
+      ]
+    },
+    {
+      "id": "minor_defect",
+      "query": "უმნიშვნელო ნაკლი ხელშეკრულებაზე უარი",
+      "relevant_passage_ids": [
+        "P005"
+      ]
+    },
+    {
+      "id": "repair_and_replacement",
+      "query": "საქონლის შეკეთება შეცვლა",
+      "relevant_passage_ids": [
+        "P003"
+      ]
+    },
+    {
+      "id": "first_complaint",
+      "query": "უფლებების დარღვევისას ვის მივმართო",
+      "relevant_passage_ids": [
+        "P011"
+      ]
+    },
+    {
+      "id": "consent_form",
+      "query": "რა ფორმით შემიძლია თანხმობის გამოხმობა",
+      "relevant_passage_ids": [
+        "P018"
+      ]
+    },
+    {
+      "id": "inflected_guarantee",
+      "query": "გარანტიით",
+      "relevant_passage_ids": [
+        "P001"
+      ]
+    },
+    {
+      "id": "unknown_topic",
+      "query": "ასტრომეტრია გალაქტიკა",
+      "relevant_passage_ids": []
+    }
+  ]
+}

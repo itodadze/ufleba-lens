@@ -1,0 +1,180 @@
+"""Retrieve each requested relation, extract evidence, then compose or abstain.
+
+Canonical subqueries are relation templates, not question or passage-ID lookups.
+Only facts extracted from the returned hits can support an answer. The proof
+trace records deterministic lookups and logical operations, not model thoughts.
+"""
+
+from ufleba_lens.qa.claims import parse_claim
+from ufleba_lens.qa.facts import RELATIONS, extract_facts, render_fact
+from ufleba_lens.qa.language import plan_question, validate_text
+from ufleba_lens.qa.logic import combine, parse_expression
+
+
+class Answerer:
+    def __init__(self, retriever, *, limit=5):
+        if type(limit) is not int or limit < 1:
+            raise ValueError("limit must be a positive integer")
+        self.retriever, self.limit = retriever, limit
+
+    def _resolve(self, relation):
+        rule = RELATIONS[relation]
+        hits = self.retriever.search(rule.query, limit=self.limit)
+        facts = extract_facts((h.passage for h in hits), relation)
+        values = {(type(f.value).__name__, f.value, f.unit) for f in facts}
+        status = (
+            "resolved"
+            if len(values) == 1
+            else "conflicting_evidence"
+            if values
+            else "missing_evidence"
+        )
+        return {
+            "relation": relation,
+            "label": rule.label,
+            "query": rule.query,
+            "retrieved_ids": [h.passage.id for h in hits],
+            "status": status,
+            "facts": facts,
+        }
+
+    @staticmethod
+    def _public_hop(hop):
+        return {**hop, "facts": [f.to_dict() for f in hop["facts"]]}
+
+    def answer(self, text):
+        plan = plan_question(text)
+        hops, parts = {}, []
+        for request in plan.requests:
+            if request.relation is None:
+                parts.append(
+                    {
+                        "request": request.text,
+                        "relation": None,
+                        "status": "unsupported",
+                        "answer": None,
+                        "value": None,
+                        "evidence": [],
+                    }
+                )
+                continue
+            relation = request.relation
+            if relation not in hops:
+                hops[relation] = self._resolve(relation)
+            hop = hops[relation]
+            resolved = hop["status"] == "resolved"
+            parts.append(
+                {
+                    "request": request.text,
+                    "relation": relation,
+                    "status": hop["status"],
+                    "answer": render_fact(hop["facts"][0]) if resolved else None,
+                    "value": hop["facts"][0].value if resolved else None,
+                    "unit": RELATIONS[relation].unit,
+                    "evidence": [f.to_dict() for f in hop["facts"]] if resolved else [],
+                }
+            )
+        count = sum(p["status"] == "resolved" for p in parts)
+        status = (
+            "answered"
+            if count == len(parts)
+            else "partial"
+            if count
+            else "insufficient_evidence"
+            if hops
+            else "unsupported"
+        )
+        composition = None
+        if plan.composition and status == "answered":
+            values = {p["relation"]: p["value"] for p in parts}
+            if values == {
+                "consent_anytime": True,
+                "consent_same_form": True,
+                "marketing_fee": False,
+            }:
+                composition = {
+                    "rule": "consent_scope_specialization_and_conjunction",
+                    "premises": list(values),
+                    "scope": "direct_marketing",
+                    "conclusion": "პირდაპირი მარკეტინგის თანხმობის გამოხმობა შეიძლება იმავე ფორმით და საფასურის გარეშე.",
+                }
+        return {
+            "text": validate_text(text),
+            "status": status,
+            "parts": parts,
+            "hops": [self._public_hop(h) for h in hops.values()],
+            "composition": composition,
+            "evidence_passage_ids": sorted(
+                {e["passage"]["id"] for p in parts for e in p["evidence"]}
+            ),
+        }
+
+    def verify(self, text):
+        text = validate_text(text)
+        try:
+            expression = parse_expression(text)
+        except ValueError as error:
+            return {
+                "text": text,
+                "truth": "unknown",
+                "reason": str(error),
+                "tree": None,
+                "hops": [],
+                "evidence_passage_ids": [],
+            }
+        hops = {}
+
+        def visit(node):
+            if node.op != "atom":
+                children = [visit(c) for c in node.children]
+                return {
+                    "operator": node.op,
+                    "truth": combine(node.op, [c["truth"] for c in children]),
+                    "children": children,
+                }
+            claim = parse_claim(node.text, context=text)
+            result = {
+                "operator": "atom",
+                "text": node.text,
+                "truth": "unknown",
+                "reason": "unsupported_claim",
+                "evidence": [],
+            }
+            if claim is None:
+                return result
+            if claim.relation not in hops:
+                hops[claim.relation] = self._resolve(claim.relation)
+            hop = hops[claim.relation]
+            result.update(
+                relation=claim.relation,
+                expected=claim.expected,
+                negated=claim.negated,
+                reason=hop["status"],
+            )
+            if hop["status"] != "resolved":
+                return result
+            actual = hop["facts"][0].value
+            equal = type(actual) is type(claim.expected) and actual == claim.expected
+            truth = "supported" if equal != claim.negated else "contradicted"
+            return {
+                **result,
+                "actual": actual,
+                "truth": truth,
+                "evidence": [f.to_dict() for f in hop["facts"]],
+            }
+
+        tree = visit(expression)
+        return {
+            "text": text,
+            "truth": tree["truth"],
+            "tree": tree,
+            "hops": [self._public_hop(h) for h in hops.values()],
+            "evidence_passage_ids": sorted(
+                {
+                    f.passage.id
+                    for h in hops.values()
+                    if h["status"] == "resolved"
+                    for f in h["facts"]
+                }
+            ),
+        }

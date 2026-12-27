@@ -1,0 +1,144 @@
+{
+  "schema_version": "1.0",
+  "note": "Fresh authored query holdout over the same 20 passages. Labels were frozen before any model output or parameter selection on these queries. Used once after tuning; do not tune on its errors or call this independent expert/general-domain accuracy. Empty relevance lists mean the requested information is absent from the supplied passages.",
+  "queries": [
+    {
+      "id": "fresh_warranty_limits",
+      "query": "დამატებითი კომერციული გარანტია კანონით გათვალისწინებულ უფლებებს ხომ არ ზღუდავს?",
+      "relevant_passage_ids": [
+        "P001"
+      ]
+    },
+    {
+      "id": "fresh_defect_burden",
+      "query": "თუ ნივთის ნაკლი ჩაბარებიდან ხუთ თვეში გამოჩნდა, ვინ უნდა ამტკიცოს როდის არსებობდა ნაკლი?",
+      "relevant_passage_ids": [
+        "P004"
+      ]
+    },
+    {
+      "id": "fresh_withdrawal_start",
+      "query": "ონლაინ ნაყიდ საქონელზე უარის თქმის თოთხმეტდღიანი პერიოდი როდის იწყება?",
+      "relevant_passage_ids": [
+        "P006"
+      ]
+    },
+    {
+      "id": "fresh_refund_start",
+      "query": "დისტანციური შეძენა გავაუქმე და გადახდილი თანხის დაბრუნებას ველოდები. რა ვადაა?",
+      "relevant_passage_ids": [
+        "P007"
+      ]
+    },
+    {
+      "id": "fresh_delivery_default",
+      "query": "ხელშეკრულებაში სხვა ვადა არ წერია. მოვაჭრემ საქონელი რამდენ კალენდარულ დღეში უნდა მიაწოდოს?",
+      "relevant_passage_ids": [
+        "P008"
+      ]
+    },
+    {
+      "id": "fresh_carrier_loss",
+      "query": "ჩემი დავალებით დაქირავებულმა გადამზიდავმა საქონელი მიიღო. შემთხვევითი გაფუჭების რისკი ვისზეა?",
+      "relevant_passage_ids": [
+        "P009"
+      ]
+    },
+    {
+      "id": "fresh_checkout_correction",
+      "query": "შეკვეთის საბოლოოდ გაგზავნამდე შეცდომის გასწორება უნდა შემეძლოს?",
+      "relevant_passage_ids": [
+        "P015"
+      ]
+    },
+    {
+      "id": "fresh_order_confirmation",
+      "query": "ელექტრონულად განთავსებული შეკვეთის მიღება გამყიდველმა დაუყოვნებლივ უნდა დაადასტუროს?",
+      "relevant_passage_ids": [
+        "P013"
+      ]
+    },
+    {
+      "id": "fresh_consent_same_form",
+      "query": "მონაცემთა დამუშავებაზე თანხმობის გამოხმობა იმავე ფორმით შემიძლია?",
+      "relevant_passage_ids": [
+        "P018"
+      ]
+    },
+    {
+      "id": "fresh_marketing_consent",
+      "query": "პირდაპირი მარკეტინგისთვის პერსონალური მონაცემების გამოყენებას თანხმობა სჭირდება?",
+      "relevant_passage_ids": [
+        "P016"
+      ]
+    },
+    {
+      "id": "fresh_marketing_withdraw_fee",
+      "query": "მარკეტინგზე თანხმობის გაუქმებისთვის საფასურის დაწესება შეიძლება?",
+      "relevant_passage_ids": [
+        "P019"
+      ]
+    },
+    {
+      "id": "fresh_payment_surcharge",
+      "query": "ბარათით გადახდის საფასური მოვაჭრის საკუთარ ხარჯზე მეტი შეიძლება იყოს?",
+      "relevant_passage_ids": [
+        "P020"
+      ]
+    },
+    {
+      "id": "fresh_complaint_limit",
+      "query": "სააგენტოსთვის მიმართვის ორწლიანი ვადა დარღვევიდან ითვლება?",
+      "relevant_passage_ids": [
+        "P012"
+      ]
+    },
+    {
+      "id": "fresh_minor_defect_limit",
+      "query": "მხოლოდ უმნიშვნელო ნაკლის გამო ხელშეკრულებაზე უარის თქმა შემიძლია?",
+      "relevant_passage_ids": [
+        "P005"
+      ]
+    },
+    {
+      "id": "fresh_no_evidence_cosmos",
+      "query": "რომელ პლანეტაზეა ყველაზე მეტი ბუნებრივი თანამგზავრი?",
+      "relevant_passage_ids": []
+    },
+    {
+      "id": "fresh_no_evidence_recipe",
+      "query": "ლობიანის გამოსაცხობად რამდენი გრამი ფქვილი დამჭირდება?",
+      "relevant_passage_ids": []
+    },
+    {
+      "id": "fresh_no_evidence_rent",
+      "query": "ბინის ქირავნობის ხელშეკრულების შეწყვეტისთვის რა ვადაა?",
+      "relevant_passage_ids": []
+    },
+    {
+      "id": "fresh_no_evidence_pension",
+      "query": "საპენსიო ფონდიდან თანხის გამოტანა როდის შემიძლია?",
+      "relevant_passage_ids": []
+    },
+    {
+      "id": "fresh_no_evidence_tariff",
+      "query": "ბანკის საერთაშორისო გადარიცხვის საკომისიოს ტარიფი რამდენია?",
+      "relevant_passage_ids": []
+    },
+    {
+      "id": "fresh_no_evidence_insurance",
+      "query": "კურიერის მიერ დაკარგული ამანათის სადაზღვევო პრემია რამდენია?",
+      "relevant_passage_ids": []
+    },
+    {
+      "id": "fresh_no_evidence_specific_shop",
+      "query": "ამ ონლაინ მაღაზიის მხარდაჭერის კონკრეტული ტელეფონის ნომერი რა არის?",
+      "relevant_passage_ids": []
+    },
+    {
+      "id": "fresh_no_evidence_penalty",
+      "query": "მიწოდების ყოველი დაგვიანებული დღისათვის ჯარიმის ზუსტი თანხა რამდენია?",
+      "relevant_passage_ids": []
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "bm25_weight": 1.0,
+  "evidence_policy": {
+    "min_coverage": 0.4,
+    "min_cosine": 0.8,
+    "min_contrast": 0.01
+  },
+  "selection": {
+    "keyword_top1_floor": 16,
+    "weight_candidates": [
+      {
+        "bm25_weight": 1.0,
+        "keyword_top1": 14,
+        "keyword_mrr": 0.9118,
+        "paraphrase_mrr": 0.5875,
+        "paraphrase_recall": 0.75
+      },
+      {
+        "bm25_weight": 1.5,
+        "keyword_top1": 15,
+        "keyword_mrr": 0.9412,
+        "paraphrase_mrr": 0.5875,
+        "paraphrase_recall": 0.75
+      },
+      {
+        "bm25_weight": 2.0,
+        "keyword_top1": 15,
+        "keyword_mrr": 0.9412,
+        "paraphrase_mrr": 0.5875,
+        "paraphrase_recall": 0.75
+      },
+      {
+        "bm25_weight": 3.0,
+        "keyword_top1": 16,
+        "keyword_mrr": 0.9706,
+        "paraphrase_mrr": 0.65,
+        "paraphrase_recall": 0.75
+      },
+      {
+        "bm25_weight": 5.0,
+        "keyword_top1": 16,
+        "keyword_mrr": 0.9706,
+        "paraphrase_mrr": 0.5875,
+        "paraphrase_recall": 0.75
+      },
+      {
+        "bm25_weight": 10.0,
+        "keyword_top1": 16,
+        "keyword_mrr": 0.9706,
+        "paraphrase_mrr": 0.5875,
+        "paraphrase_recall": 0.75
+      }
+    ],
+    "positive_cases": 25,
+    "negative_cases": 11,
+    "positive_retained": 22,
+    "negative_rejected": 6,
+    "retention_floor": 0.88,
+    "policy_candidates": 80,
+    "note": "Selected on earlier keyword/paraphrase queries and calibration negatives. Relevance filtering is a heuristic, not proof that a passage fully answers a question. Fresh queries are excluded from selection; corpus and model are unchanged."
+  },
+  "inputs": {
+    "queries.json": "3d1a7685cce916d22f4d01f793b632f27dee991092de00146288f0f2d43aadcb",
+    "paraphrase_queries.json": "afa24092340ba6c6a7b6e9bb6694b5a275d473dc40c682e87f761536560aae48",
+    "calibration_negatives.json": "5426e7a6238416c17f7c18821aced5adbd7b10c83ac398e9ec9b0e76292fa5b9",
+    "passages.json": "6bb4457c4b1c5e4e0ed970a24a87b12b1156da6d502e5ebf1b86dbb3b2e618a6",
+    "fresh_queries.json": "0cd8b3b19e6c4ede027769dea2062e8ab4d7f72acfa940ab7ca428e8cf25b2fb"
+  },
+  "encoder": {
+    "model_id": "intfloat/multilingual-e5-small",
+    "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "dimension": 384,
+    "max_tokens": 512,
+    "device": "cpu",
+    "query_prefix": "query: ",
+    "passage_prefix": "passage: ",
+    "packages": {
+      "sentence-transformers": "5.7.0",
+      "transformers": "5.27.1",
+      "torch": "2.16.0",
+      "numpy": "2.5.5"
+    }
+  },
+  "candidate_bm25_weight": 3.0,
+  "deployment": {
+    "choice": "original_fusion_with_calibrated_relevance_filter",
+    "note": "Candidate weight 3.0 improved development results but reduced fresh-query top-1 hits from 13/14 to 12/14. Keep baseline weight 1.0. Evidence thresholds and fresh labels were not retuned. This fresh set serves as change verification, not an untouched final test after deployment selection."
+  }
+}

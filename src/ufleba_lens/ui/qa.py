@@ -1,0 +1,149 @@
+"""Questions, statement verification and inspectable source evidence."""
+
+import json
+
+import streamlit as st
+
+from ufleba_lens.qa.facts import RELATIONS
+from ufleba_lens.retrieval.tokenizer import SearchTokenizer
+
+_QUESTION = "სჭირდება თუ არა მაღაზიას ჩემი თანხმობა პირდაპირი მარკეტინგისთვის და შეიძლება მისი გამოხმობისთვის საფასური მომთხოვოს?"
+_STATEMENT = "პირდაპირი მარკეტინგისთვის თანხმობა აუცილებელია და მარკეტინგის თანხმობის გამოხმობა ფასიანია."
+
+
+def _evidence_view(result):
+    grouped = {}
+    for hop in result["hops"]:
+        if hop["status"] != "resolved":
+            continue
+        for fact in hop["facts"]:
+            identifier = fact["passage"]["id"]
+            group = grouped.setdefault(
+                identifier, {"passage": fact["passage"], "quotes": []}
+            )
+            if fact["quote"] not in group["quotes"]:
+                group["quotes"].append(fact["quote"])
+    if not grouped:
+        return
+    with st.expander("QA evidence & source context"):
+        for identifier, group in grouped.items():
+            passage = group["passage"]
+            st.markdown(
+                f"**{identifier}** · [{passage['source']['title']}]({passage['source']['url']})"
+            )
+            for quote in group["quotes"]:
+                st.write(quote)
+            st.caption(" · ".join(passage["source_locations"]))
+            st.write(passage["context"])
+            st.caption(
+                "Source snapshot collected: " + passage["source"]["collected_on"]
+            )
+
+
+def qa_view(load_answerer, version):
+    st.subheader("Questions & statement verification")
+    st.caption(
+        "Uses the stored source snapshot and a small supported grammar. Each requested fact is retrieved separately; missing evidence stays unresolved."
+    )
+    mode = st.radio(
+        "QA mode", ("Ask a question", "Verify a statement"), horizontal=True
+    )
+    question_mode = mode == "Ask a question"
+    with st.form("qa_form"):
+        text = st.text_area(
+            "Question" if question_mode else "Statement",
+            value=_QUESTION if question_mode else _STATEMENT,
+            key="qa_question" if question_mode else "qa_statement",
+            max_chars=1500,
+        )
+        if not question_mode:
+            st.caption(
+                "Use short statements joined by და (AND) or ან (OR). Parentheses group clauses; არა (...) negates a group. Unsupported wording returns Unknown."
+            )
+        submitted = st.form_submit_button(
+            "Answer question" if question_mode else "Check statement"
+        )
+    request = (mode, text, version)
+    if submitted:
+        st.session_state.pop("qa_result", None)
+        if not SearchTokenizer()(text):
+            st.info("Enter a question or statement with useful words.")
+            return
+        try:
+            answerer = load_answerer()
+            result = answerer.answer(text) if question_mode else answerer.verify(text)
+        except (OSError, ValueError) as error:
+            st.error(f"Could not prepare QA evidence: {error}")
+            return
+        st.session_state["qa_result"] = result
+        st.session_state["qa_request"] = request
+    if st.session_state.get("qa_request") != request:
+        return
+    result = st.session_state.get("qa_result")
+    if result is None:
+        return
+    st.caption("Result for: " + result["text"])
+    if question_mode:
+        status = result["status"]
+        if status == "answered":
+            st.success("Answered from stored evidence.")
+        elif status == "partial":
+            st.warning("Partial answer: some requested information remains unresolved.")
+        elif status == "unsupported":
+            st.info("This topic or wording is outside the supported question patterns.")
+        else:
+            st.info("The retrieved quotations do not establish the requested answer.")
+        for part in result["parts"]:
+            if part["status"] == "resolved":
+                st.write(part["answer"])
+                st.caption(
+                    "Evidence: "
+                    + ", ".join(
+                        dict.fromkeys(e["passage"]["id"] for e in part["evidence"])
+                    )
+                )
+            else:
+                label = (
+                    RELATIONS[part["relation"]].label
+                    if part["relation"]
+                    else part["request"]
+                )
+                st.write("Unresolved: " + label)
+        if result["composition"]:
+            st.write(result["composition"]["conclusion"])
+            st.caption(
+                "Combined evidence: " + ", ".join(result["evidence_passage_ids"])
+            )
+    else:
+        truth = result["truth"]
+        if truth == "supported":
+            st.success("Supported by the stored evidence.")
+        elif truth == "contradicted":
+            st.warning("Contradicted by the stored evidence.")
+        else:
+            st.info(
+                "Unknown: the statement is unsupported, ambiguous, or lacks quoted evidence."
+            )
+        if result.get("reason"):
+            st.caption(result["reason"])
+    _evidence_view(result)
+    with st.expander("QA evidence steps"):
+        st.json(
+            [
+                {
+                    **{k: v for k, v in h.items() if k != "facts"},
+                    "supporting_passages": sorted(
+                        {f["passage"]["id"] for f in h["facts"]}
+                    ),
+                }
+                for h in result["hops"]
+            ]
+        )
+        if not question_mode and result.get("tree"):
+            st.json(result["tree"], expanded=False)
+    st.download_button(
+        "Download QA result (JSON)",
+        json.dumps(result, ensure_ascii=False, indent=2),
+        file_name="qa-result.json",
+        mime="application/json",
+    )

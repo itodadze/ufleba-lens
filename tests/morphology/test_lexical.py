@@ -209,3 +209,15 @@ def test_ambiguous_adjective_syncope_is_not_regularized_without_evidence():
     assert fst.analyze("მაღალად") == ()
     assert fst.analyze("მნიშვნელოვანად") == ()
     assert fst.analyze("წითლად")
+
+
+def test_shared_suffix_states_do_not_leak_derivations_to_ineligible_adjectives():
+    fst = LexicalFST(
+        [("კარგად", MorphAnalysis.create("კარგად", "adverb"))],
+        adjectives=["კარგი", "მაღალი", "გამოსაცხობი"],
+    )
+    assert fst.analyze("კარგად")
+    assert fst.analyze("მაღალად") == ()
+    assert fst.analyze("გამოსაცხობად") == ()
+    assert fst.generate("მაღალი", "adjective", case="dative") == ("მაღალ",)
+    assert fst.generate("გამოსაცხობად", "adverb") == ()

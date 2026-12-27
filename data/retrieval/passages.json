@@ -1,0 +1,359 @@
+{
+  "schema_version": "1.0",
+  "description": "Initial curated search passages from the existing annotated-corpus snapshot. Text contains unchanged quoted sentences in the listed order, with whitespace normalized. Titles are editorial labels; context retains the corpus interpretation and qualifications and must accompany excerpts used as answer evidence. Collection dates describe the stored corpus, not a fresh legal-validity check. Multi-sentence selections keep related source explanations together.",
+  "sources": [
+    {
+      "id": "GCCA_FAQ",
+      "title": "ხშირად დასმული კითხვები მომხმარებლის უფლებებზე",
+      "publisher": "საქართველოს კონკურენციისა და მომხმარებლის დაცვის სააგენტო",
+      "url": "https://gcca.gov.ge/index.php?m=375&mid=392",
+      "kind": "agency_guidance",
+      "collected_on": "2026-12-24",
+      "license": null
+    },
+    {
+      "id": "CONSUMER_RIGHTS",
+      "title": "მომხმარებლის უფლებების დაცვის შესახებ",
+      "publisher": "საქართველოს საკანონმდებლო მაცნე",
+      "url": "https://www.matsne.gov.ge/ka/document/view/5420598",
+      "kind": "law",
+      "collected_on": "2026-12-24",
+      "license": null
+    },
+    {
+      "id": "FINEDU_GUARANTEES",
+      "title": "სამომხმარებლო გარანტიები",
+      "publisher": "FinEdu",
+      "url": "https://finedu.gov.ge/ge/samomkhmareblo-garantiebi-1",
+      "kind": "educational",
+      "collected_on": "2026-12-24",
+      "license": null
+    },
+    {
+      "id": "FINEDU_WITHDRAWAL",
+      "title": "სამომხმარებლო ხელშეკრულებიდან გასვლა",
+      "publisher": "FinEdu",
+      "url": "https://finedu.gov.ge/ge/samomkhmareblo-khelshekrulebidan-gasvla-1",
+      "kind": "educational",
+      "collected_on": "2026-12-24",
+      "license": null
+    },
+    {
+      "id": "FINEDU_BASIC_RIGHTS",
+      "title": "მომხმარებელთა ძირითადი უფლებები",
+      "publisher": "FinEdu",
+      "url": "https://finedu.gov.ge/ge/momkhmarebelta-dziritadi-uflebebi-1",
+      "kind": "educational",
+      "collected_on": "2026-12-24",
+      "license": null
+    },
+    {
+      "id": "ECOMMERCE",
+      "title": "ელექტრონული კომერციის შესახებ",
+      "publisher": "საქართველოს საკანონმდებლო მაცნე",
+      "url": "https://www.matsne.gov.ge/ka/document/view/5825902",
+      "kind": "law",
+      "collected_on": "2026-12-24",
+      "license": null
+    },
+    {
+      "id": "PERSONAL_DATA",
+      "title": "პერსონალურ მონაცემთა დაცვის შესახებ",
+      "publisher": "საქართველოს საკანონმდებლო მაცნე",
+      "url": "https://www.matsne.gov.ge/ka/document/view/5827307",
+      "kind": "law",
+      "collected_on": "2026-12-24",
+      "license": null
+    }
+  ],
+  "passages": [
+    {
+      "id": "P001",
+      "title": "კომერციული და კანონისმიერი გარანტია",
+      "topic": "guarantees",
+      "text": "მოვაჭრეს შეუძლია დამატებითი ვალდებულებები იკისროს მომხმარებლის წინაშე და მას კომერციული გარანტია შესთავაზოს. კომერციული გარანტია არ ანაცვლებს კანონისმიერ გარანტიას, რომლის ხანგრძლივობაც 2 წელია. კომერციული გარანტიის პირობა, რომელიც ზღუდავს მომხმარებლის კანონით დადგენილ უფლებებს, ბათილია.",
+      "source_id": "GCCA_FAQ",
+      "source_locations": [
+        "Commercial guarantee FAQ, answer, first sentence",
+        "Commercial guarantee FAQ, answer, second sentence",
+        "Commercial guarantee FAQ, answer, third sentence"
+      ],
+      "corpus_sentence_ids": [
+        "I01",
+        "I02",
+        "I03"
+      ],
+      "context": "Agency explanation of commercial guarantees; I01, I02 and I03 are consecutive sentences from one answer. Agency explanation distinguishing commercial and statutory guarantees; retain FAQ context when interpreting. Same FAQ answer as I01 and I02; follows I02 directly in the original source."
+    },
+    {
+      "id": "P002",
+      "title": "საქონლის შესაბამისობა ხელშეკრულებასთან",
+      "topic": "defective_goods",
+      "text": "მოვაჭრე ვალდებულია მომხმარებელს გადასცეს ხელშეკრულებით გათვალისწინებული პირობების შესაბამისი საქონელი.",
+      "source_id": "CONSUMER_RIGHTS",
+      "source_locations": [
+        "Article 16(1)"
+      ],
+      "corpus_sentence_ids": [
+        "L02"
+      ],
+      "context": "Trader obligations concerning conformity of goods; same law and collected version as L01."
+    },
+    {
+      "id": "P003",
+      "title": "ნაკლის მქონე საქონლის შეკეთება და შეცვლა",
+      "topic": "defective_goods",
+      "text": "საქონლის შეკეთება და შეცვლა მომხმარებლის პირველი რიგის უფლებებია.",
+      "source_id": "CONSUMER_RIGHTS",
+      "source_locations": [
+        "Article 17(2), first sentence"
+      ],
+      "corpus_sentence_ids": [
+        "L16"
+      ],
+      "context": "Consumer Rights Law; hierarchy of remedies for defective goods. The following sentence qualifies repair/replacement by feasibility and proportional cost. This does not promise either remedy in every case."
+    },
+    {
+      "id": "P004",
+      "title": "საქონლის ნაკლის მტკიცება ექვს თვემდე და შემდეგ",
+      "topic": "guarantees",
+      "text": "თუ მომხმარებელი საქონლის ნაკლს საქონლის მისთვის ჩაბარებიდან 6 თვის განმავლობაში აღმოაჩენს, საწინააღმდეგოს დამტკიცებამდე იგულისხმება, რომ ნაკლი საქონლის მიწოდებისას არსებობდა. ნაკლის 6 თვის შემდეგ აღმოჩენის შემთხვევაში, მომხმარებელს თავად მოუწევს იმის მტკიცება, რომ საქონლის ნაკლი საქონლის მიწოდებისას არსებობდა.",
+      "source_id": "FINEDU_GUARANTEES",
+      "source_locations": [
+        "Statutory guarantee section; first sentence of paragraph on the six-month presumption",
+        "Statutory guarantee section; second sentence of paragraph on discovery of defects"
+      ],
+      "corpus_sentence_ids": [
+        "I16",
+        "I11"
+      ],
+      "context": "FinEdu explanation of a rebuttable presumption within six months from delivery. It complements I11's later-discovery evidence rule; six months is not the full statutory guarantee duration. FinEdu explanation of defect-evidence allocation. The preceding sentence counts six months from delivery; this is an evidence rule, not a six-month expiry of the statutory guarantee. It contrasts with the presumption for defects found within that period."
+    },
+    {
+      "id": "P005",
+      "title": "უმნიშვნელო ნაკლი და ხელშეკრულებაზე უარი",
+      "topic": "defective_goods",
+      "text": "მომხმარებელს არ აქვს უფლება, უარი თქვას ხელშეკრულებაზე, თუ საქონლის ნაკლი უმნიშვნელოა.",
+      "source_id": "FINEDU_WITHDRAWAL",
+      "source_locations": [
+        "Section on withdrawal because of defective goods; sentence immediately before the distance-contract section"
+      ],
+      "corpus_sentence_ids": [
+        "I07"
+      ],
+      "context": "FinEdu consumer explainer; this sentence concerns withdrawal because of defective goods. It does not describe the separate right to withdraw from a distance contract without giving a reason."
+    },
+    {
+      "id": "P006",
+      "title": "დისტანციური ხელშეკრულებიდან გასვლის ვადა და ათვლის დასაწყისი",
+      "topic": "withdrawal",
+      "text": "მომხმარებელს უფლება აქვს ყოველგვარი საფუძვლის მითითების გარეშე, 14 დღის განმავლობაში დააბრუნოს დისტანციურად შეძენილი საქონელი ან მომსახურება. ვადის ათვლა დაიწყება ნივთის ჩაბარებიდან ან მომსახურების ხელშეკრულების დადების მომენტიდან.",
+      "source_id": "FINEDU_WITHDRAWAL",
+      "source_locations": [
+        "Distance-contract withdrawal section; first answer sentence",
+        "Distance-contract withdrawal section; second sentence of the first answer paragraph"
+      ],
+      "corpus_sentence_ids": [
+        "I29",
+        "I23"
+      ],
+      "context": "FinEdu's simplified no-reason withdrawal explanation. Consumer Rights Law Chapter III scope, including the Article 10(3) monetary limit, and Article 14 exceptions apply. For services this means cancellation rather than physical return. Distinct from defect remedies and the separate refund-payment deadline. Whitespace normalized. FinEdu explanation of the preceding 14-day no-reason withdrawal window: goods count from handover, services from contract conclusion. This sentence is not about the separate refund-payment deadline. The chapter's monetary scope and withdrawal exceptions still apply."
+    },
+    {
+      "id": "P007",
+      "title": "დისტანციური შეძენის გაუქმებისას გადახდილი თანხის დაბრუნება",
+      "topic": "refunds",
+      "text": "დისტანციურად შეძენილი საქონლის დაბრუნების ან მომსახურებაზე უარის თქმის შემთხვევაში, მოვაჭრემ მომხმარებელს სრულად უნდა დაუბრუნოს გადახდილი თანხა, მიტანის ხარჯის ჩათვლით, 14 დღის განმავლობაში.",
+      "source_id": "FINEDU_WITHDRAWAL",
+      "source_locations": [
+        "Distance-contract withdrawal section; refund sentence"
+      ],
+      "corpus_sentence_ids": [
+        "I09"
+      ],
+      "context": "FinEdu's simplified explanation of withdrawal refunds. Consumer Rights Law Article 15(2)(a) starts the 14-calendar-day period at receipt of the withdrawal notice and excludes additional premium-delivery costs; Article 15(3) provides a withholding rule until goods or dispatch evidence arrive, unless the trader undertook collection. Chapter III scope limits and Article 14 exceptions also apply. Source whitespace normalized."
+    },
+    {
+      "id": "P008",
+      "title": "საქონლის მიწოდების ვადა და სახელშეკრულებო გამონაკლისი",
+      "topic": "delivery",
+      "text": "მოვაჭრე ვალდებულია მომხმარებელს მიაწოდოს საქონელი დაყოვნების გარეშე, მაგრამ ხელშეკრულების დადებიდან არაუგვიანეს 30 კალენდარული დღისა, თუ ხელშეკრულებით სხვა რამ არ არის გათვალისწინებული.",
+      "source_id": "CONSUMER_RIGHTS",
+      "source_locations": [
+        "Article 7(1)"
+      ],
+      "corpus_sentence_ids": [
+        "L04"
+      ],
+      "context": "Consumer Rights Law; default delivery deadline, with the contractual exception retained. Consolidated version displayed at collection."
+    },
+    {
+      "id": "P009",
+      "title": "მომხმარებლის დავალებით გადაზიდვა და საქონლის რისკი",
+      "topic": "delivery",
+      "text": "თუ გაყიდულ საქონელს მომხმარებლის დავალებით გადამზიდავი აგზავნის, საქონლის გადამზიდავისთვის მიწოდების მომენტიდან საქონლის შემთხვევით დაღუპვის ან გაფუჭების რისკი მომხმარებელზე გადადის.",
+      "source_id": "FINEDU_BASIC_RIGHTS",
+      "source_locations": [
+        "Accidental-loss risk section; paragraph on a consumer-instructed carrier"
+      ],
+      "corpus_sentence_ids": [
+        "I33"
+      ],
+      "context": "FinEdu explanation corresponding to Consumer Rights Law Article 8(3). This is the consumer-instructed carrier situation, not a general statement that every seller dispatch transfers risk. Contrast I19's handover rule and the surrounding delivery provisions."
+    },
+    {
+      "id": "P010",
+      "title": "ერთეულის ფასის მითითების გამონაკლისი",
+      "topic": "pricing",
+      "text": "ერთეულის ფასის მითითება აუცილებელი არ არის, თუ იგი გასაყიდი ფასის იდენტურია.",
+      "source_id": "CONSUMER_RIGHTS",
+      "source_locations": [
+        "Article 6(1), second sentence"
+      ],
+      "corpus_sentence_ids": [
+        "L03"
+      ],
+      "context": "Exception to the general unit-price display requirement in Article 6(1); the source paragraph also contains the general requirement."
+    },
+    {
+      "id": "P011",
+      "title": "უფლების დარღვევისას მოვაჭრისთვის მიმართვა",
+      "topic": "complaints",
+      "text": "თუ მომხმარებელი ფიქრობს, რომ მისი უფლებები დაირღვა, პირველ რიგში უნდა მიმართოს მოვაჭრეს და მისგან მოითხოვოს მდგომარეობის გამოსწორება.",
+      "source_id": "GCCA_FAQ",
+      "source_locations": [
+        "FAQ on how a consumer should act when rights are violated; first answer sentence"
+      ],
+      "corpus_sentence_ids": [
+        "I04"
+      ],
+      "context": "Agency's practical complaint guidance; a recommended first action, not an exhaustive statement of available legal remedies."
+    },
+    {
+      "id": "P012",
+      "title": "სააგენტოსთვის მიმართვის ორწლიანი ვადა",
+      "topic": "complaints",
+      "text": "მომხმარებელს კონკურენციის ეროვნული სააგენტოსთვის მიმართვა დარღვევის ჩადენიდან 2 წლის განმავლობაში შეუძლია.",
+      "source_id": "GCCA_FAQ",
+      "source_locations": [
+        "FAQ on action after a rights violation; final sentence of answer"
+      ],
+      "corpus_sentence_ids": [
+        "I14"
+      ],
+      "context": "GCCA's FAQ uses the older agency name. This is the agency-application period counted from the violation; it must not be conflated with a product warranty period or every possible court limitation period."
+    },
+    {
+      "id": "P013",
+      "title": "ელექტრონული შეკვეთის მიღების დადასტურება",
+      "topic": "online_orders",
+      "text": "თუ მომსახურების მიმღები შეკვეთას ელექტრონული საშუალებებით განათავსებს, მომსახურების მიმწოდებელმა მისი მიღება ასევე ელექტრონული საშუალებებით, დაუყოვნებლივ უნდა დაადასტუროს.",
+      "source_id": "ECOMMERCE",
+      "source_locations": [
+        "Article 9(1)"
+      ],
+      "corpus_sentence_ids": [
+        "L06"
+      ],
+      "context": "Electronic Commerce Law; electronic order acknowledgment. Article 9(4) permits a different agreement with a recipient who is not a consumer; Article 9(5) excludes contracts concluded exclusively by email or equivalent individual communications. Consolidated version displayed at collection."
+    },
+    {
+      "id": "P014",
+      "title": "ელექტრონული შეკვეთისა და დასტურის მიღების მომენტი",
+      "topic": "online_orders",
+      "text": "შეკვეთა ან შეკვეთის მიღების დადასტურება მიღებულად მიიჩნევა, თუ იგი მიმღები მხარისთვის ფაქტობრივად ხელმისაწვდომია.",
+      "source_id": "ECOMMERCE",
+      "source_locations": [
+        "Article 9(2)"
+      ],
+      "corpus_sentence_ids": [
+        "L24"
+      ],
+      "context": "Electronic Commerce Law; receipt of an order or its acknowledgment depends on actual availability to the receiving party. Article 9(4)-(5) contains non-consumer agreement and individual-communication qualifications; this sentence does not define every possible contract's receipt rules."
+    },
+    {
+      "id": "P015",
+      "title": "შეკვეთაში შეცდომის გამოსწორება საბოლოო განთავსებამდე",
+      "topic": "online_orders",
+      "text": "მომსახურების მიმწოდებელი ვალდებულია შეკვეთის საბოლოოდ განთავსებამდე უზრუნველყოს მომსახურების მიმღები შესაბამისი, შეცდომის იდენტიფიცირებისა და გამოსწორებისთვის აუცილებელი ტექნიკური საშუალებებით.",
+      "source_id": "ECOMMERCE",
+      "source_locations": [
+        "Article 9(3)"
+      ],
+      "corpus_sentence_ids": [
+        "L29"
+      ],
+      "context": "Electronic Commerce Law; technical means to identify and correct errors before final order placement. Article 9(4)-(5) separately qualifies non-consumer agreements and contracts concluded through individual communications; do not assume every contract shares this checkout process."
+    },
+    {
+      "id": "P016",
+      "title": "პირდაპირი მარკეტინგისთვის მონაცემების დამუშავების თანხმობა",
+      "topic": "personal_data",
+      "text": "მიუხედავად მონაცემთა შეგროვების/მოპოვების საფუძვლისა და მათი ხელმისაწვდომობისა, პირდაპირი მარკეტინგის მიზნით მონაცემთა დამუშავება შეიძლება მხოლოდ მონაცემთა სუბიექტის თანხმობით.",
+      "source_id": "PERSONAL_DATA",
+      "source_locations": [
+        "Article 12(1)"
+      ],
+      "corpus_sentence_ids": [
+        "L07"
+      ],
+      "context": "Personal Data Protection Law; consent rule specifically for direct marketing, relevant to e-commerce advertising. Consolidated version displayed at collection."
+    },
+    {
+      "id": "P017",
+      "title": "პერსონალური მონაცემების დამუშავებაზე თანხმობის გამოხმობა",
+      "topic": "personal_data",
+      "text": "მონაცემთა სუბიექტს უფლება აქვს, ნებისმიერ დროს, ყოველგვარი განმარტების ან დასაბუთების გარეშე გამოიხმოს მის მიერ გაცემული თანხმობა.",
+      "source_id": "PERSONAL_DATA",
+      "source_locations": [
+        "Article 20(1), first sentence"
+      ],
+      "corpus_sentence_ids": [
+        "L20"
+      ],
+      "context": "Personal Data Protection Law; general right to withdraw consent. The rest of paragraph 1 governs stopping/deleting processing where no other processing basis exists; withdrawal does not automatically erase all lawfully retained merchant records."
+    },
+    {
+      "id": "P018",
+      "title": "თანხმობის გამოხმობა იმავე ფორმით",
+      "topic": "personal_data",
+      "text": "მონაცემთა სუბიექტს უფლება აქვს, თანხმობა გამოიხმოს იმავე ფორმით, რომლითაც თანხმობა განაცხადა.",
+      "source_id": "PERSONAL_DATA",
+      "source_locations": [
+        "Article 20(2)"
+      ],
+      "corpus_sentence_ids": [
+        "L25"
+      ],
+      "context": "Personal Data Protection Law; right to withdraw consent in the form used to give it. Complements L20's general withdrawal right; this does not say another lawful processing basis necessarily disappears."
+    },
+    {
+      "id": "P019",
+      "title": "პირდაპირი მარკეტინგის თანხმობის გამოხმობის საფასურის აკრძალვა",
+      "topic": "personal_data",
+      "text": "დაუშვებელია, მონაცემთა სუბიექტის მიერ თანხმობის გამოხმობის უფლების განსახორციელებლად დაწესებულ იქნეს საფასური ან სხვა შეზღუდვა.",
+      "source_id": "PERSONAL_DATA",
+      "source_locations": [
+        "Article 12(7)"
+      ],
+      "corpus_sentence_ids": [
+        "L15"
+      ],
+      "context": "Personal Data Protection Law; this provision is in the direct-marketing article and concerns withdrawing consent in that setting. It complements L07's marketing-consent requirement."
+    },
+    {
+      "id": "P020",
+      "title": "საგადახდო ინსტრუმენტის გამოყენების საფასურის შეზღუდვა",
+      "topic": "pricing",
+      "text": "მოვაჭრეს ეკრძალება, საგადახდო ინსტრუმენტის გამოყენებისთვის მომხმარებელს იმაზე მეტი საფასური გადაახდევინოს, ვიდრე თვითონ იხდის.",
+      "source_id": "CONSUMER_RIGHTS",
+      "source_locations": [
+        "Article 9(1)"
+      ],
+      "corpus_sentence_ids": [
+        "L21"
+      ],
+      "context": "Consumer Rights Law; caps the consumer surcharge for using a payment instrument at the trader's own cost. This is not a ban on all transaction-related charges or a statement of a particular bank's tariff."
+    }
+  ]
+}

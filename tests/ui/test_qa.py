@@ -1,0 +1,110 @@
+import pytest
+from streamlit.testing.v1 import AppTest
+
+from tests import PROJECT_ROOT
+from ufleba_lens.qa.engine import Answerer
+from ufleba_lens.retrieval.bm25 import BM25Index
+from ufleba_lens.retrieval.passages import load_passages
+from ufleba_lens.ui import streamlit_app as demo
+
+
+@pytest.fixture
+def app(monkeypatch):
+    passages = load_passages(
+        PROJECT_ROOT / "data/retrieval/passages.json",
+        corpus_path=PROJECT_ROOT / "data/annotation_trial.json",
+    )
+    monkeypatch.setattr(demo, "_answerer", lambda: Answerer(BM25Index(passages)))
+    return AppTest.from_file(str(PROJECT_ROOT / "app.py")).run()
+
+
+def submit(app, text, *, verify=False):
+    next(w for w in app.radio if w.label == "QA mode").set_value(
+        "Verify a statement" if verify else "Ask a question"
+    ).run()
+    next(
+        w for w in app.text_area if w.label == ("Statement" if verify else "Question")
+    ).set_value(text)
+    next(
+        w
+        for w in app.button
+        if w.label == ("Check statement" if verify else "Answer question")
+    ).click().run()
+
+
+def test_question_tab_is_lazy_and_compound_answer_keeps_both_sources(app):
+    assert not app.exception and not app.get("download_button")
+    assert "Questions & verification" in [t.label for t in app.tabs]
+    submit(
+        app, "მჭირდება თანხმობა პირდაპირი მარკეტინგისთვის და მისი გამოხმობა ფასიანია?"
+    )
+    assert not app.exception
+    result = app.session_state["qa_result"]
+    assert result["status"] == "answered"
+    assert set(result["evidence_passage_ids"]) == {"P016", "P019"}
+    assert any("matsne.gov.ge" in m.value for m in app.markdown)
+    assert any("direct-marketing" in m.value for m in app.markdown)
+    assert len(app.get("download_button")) == 1
+    app.run()
+    assert app.session_state["qa_result"] == result
+
+
+def test_missing_quote_and_unsupported_request_do_not_leave_an_old_answer(app):
+    submit(app, "კომერციული გარანტია ანაცვლებს კანონისმიერ გარანტიას?")
+    submit(app, "როდიდან ითვლება დისტანციური შეძენის თანხის დაბრუნების ვადა?")
+    assert app.session_state["qa_result"]["status"] == "insufficient_evidence"
+    assert any("do not establish" in m.value for m in app.info)
+    assert not any("კომერციული გარანტია კანონისმიერს" in m.value for m in app.markdown)
+    submit(app, "გალაქტიკა?")
+    assert app.session_state["qa_result"]["status"] == "unsupported"
+
+
+def test_statement_mode_shows_contradiction_and_unknown_without_crashing(app):
+    submit(
+        app,
+        "პირდაპირი მარკეტინგისთვის თანხმობა აუცილებელია და მარკეტინგის თანხმობის გამოხმობა ფასიანია.",
+        verify=True,
+    )
+    assert app.session_state["qa_result"]["truth"] == "contradicted"
+    assert any("Contradicted" in w.value for w in app.warning)
+    submit(
+        app,
+        "პირდაპირი მარკეტინგისთვის თანხმობა აუცილებელია და პენსია 500 ლარია.",
+        verify=True,
+    )
+    assert app.session_state["qa_result"]["truth"] == "unknown"
+    assert any("Unknown:" in w.value for w in app.info)
+    assert not app.exception
+
+
+def test_partial_answer_does_not_hide_the_unresolved_question(app):
+    submit(
+        app,
+        "კომერციული გარანტია ანაცვლებს კანონისმიერ გარანტიას და რამდენია მაღაზიის ტელეფონის ნომერი?",
+    )
+    assert app.session_state["qa_result"]["status"] == "partial"
+    assert any("Partial answer" in w.value for w in app.warning)
+    assert any(
+        "ტელეფონის" in m.value and "Unresolved:" in m.value for m in app.markdown
+    )
+
+
+def test_blank_input_and_loading_error_clear_stale_results(app, monkeypatch):
+    def broken():
+        raise ValueError("Changed passage data")
+
+    monkeypatch.setattr(demo, "_answerer", broken)
+    submit(app, " ")
+    assert not app.exception and not app.error
+    submit(app, "გარანტია?")
+    assert any("Changed passage data" in e.value for e in app.error)
+    assert not app.get("download_button")
+
+
+def test_qa_cache_version_tracks_rule_edits(tmp_path):
+    rule = tmp_path / "src/ufleba_lens/qa/facts.py"
+    rule.parent.mkdir(parents=True)
+    rule.write_text("# first")
+    version = demo.qa_version(tmp_path)
+    rule.write_text("# changed extraction rule")
+    assert demo.qa_version(tmp_path) != version
