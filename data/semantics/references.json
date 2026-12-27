@@ -1,0 +1,1764 @@
+{
+  "schema_version": "1.0",
+  "note": "Manually authored development reference analyses, not an independent expert treebank. Dependencies use surface-token core graphs; bound components retain corpus annotation. Predicate actuality is not asserted. Runtime rules do not read these answers. Nominal and adjectival qualifiers are retained in meaning as well as syntax; generic nominal_modifier does not assert ownership. Readable interpretations are reference annotations, not runtime-generated summaries. Review retains the dative-subject convention for აქვს; L04 coordinates the contrasted adjuncts with conj/cc. These are simplified surface-token graphs, not expert-certified component-level UD trees. Clause and phrase boundary punctuation is attached to the relevant dependent unit, following UD punctuation conventions. Reference nodes display their source forms rather than choosing between synonymous or possessive lemma conventions.",
+  "references": [
+    "https://universaldependencies.org/ka/",
+    "https://universaldependencies.org/workgroups/newdoc/relative_clauses",
+    "https://universaldependencies.org/ka/dep/conj.html",
+    "https://universaldependencies.org/u/dep/xcomp.html",
+    "https://universaldependencies.org/u/dep/punct.html"
+  ],
+  "examples": [
+    {
+      "sentence_id": "I03",
+      "source_sha256": "456d81c8c3c11bdc4fb80c9c50fa479588d0c03e31a07211aa1e4650a9df7bda",
+      "construction": "restrictive_relative_judgment",
+      "expected": {
+        "dependencies": [
+          [
+            2,
+            1,
+            "amod"
+          ],
+          [
+            3,
+            2,
+            "nmod"
+          ],
+          [
+            12,
+            3,
+            "nsubj"
+          ],
+          [
+            6,
+            4,
+            "punct"
+          ],
+          [
+            6,
+            5,
+            "nsubj"
+          ],
+          [
+            3,
+            6,
+            "acl:relcl"
+          ],
+          [
+            10,
+            7,
+            "nmod"
+          ],
+          [
+            9,
+            8,
+            "obl"
+          ],
+          [
+            10,
+            9,
+            "acl"
+          ],
+          [
+            6,
+            10,
+            "obj"
+          ],
+          [
+            6,
+            11,
+            "punct"
+          ],
+          [
+            0,
+            12,
+            "root"
+          ],
+          [
+            12,
+            13,
+            "punct"
+          ]
+        ],
+        "nodes": [
+          {
+            "id": "e10",
+            "kind": "entity",
+            "label": "უფლება",
+            "tokens": [
+              10
+            ],
+            "properties": {}
+          },
+          {
+            "id": "e3",
+            "kind": "entity",
+            "label": "პირობა",
+            "tokens": [
+              3
+            ],
+            "properties": {}
+          },
+          {
+            "id": "e7",
+            "kind": "entity",
+            "label": "მომხმარებელი",
+            "tokens": [
+              7
+            ],
+            "properties": {}
+          },
+          {
+            "id": "e8",
+            "kind": "entity",
+            "label": "კანონი",
+            "tokens": [
+              8
+            ],
+            "properties": {}
+          },
+          {
+            "id": "o5",
+            "kind": "operator",
+            "label": "restrictive_relative",
+            "tokens": [
+              5
+            ],
+            "properties": {}
+          },
+          {
+            "id": "p12",
+            "kind": "predicate",
+            "label": "invalid",
+            "tokens": [
+              12
+            ],
+            "properties": {
+              "actuality": "not_asserted",
+              "polarity": "positive",
+              "scope": "generic"
+            }
+          },
+          {
+            "id": "p6",
+            "kind": "predicate",
+            "label": "restrict",
+            "tokens": [
+              6
+            ],
+            "properties": {
+              "actuality": "not_asserted",
+              "polarity": "positive",
+              "scope": "restrictive_relative"
+            }
+          },
+          {
+            "id": "p9",
+            "kind": "predicate",
+            "label": "establish",
+            "tokens": [
+              9
+            ],
+            "properties": {
+              "actuality": "not_asserted",
+              "polarity": "positive",
+              "scope": "nominal_modifier"
+            }
+          },
+          {
+            "id": "r5",
+            "kind": "reference",
+            "label": "რომელიც",
+            "tokens": [
+              5
+            ],
+            "properties": {}
+          },
+          {
+            "id": "e2",
+            "kind": "entity",
+            "label": "გარანტია",
+            "tokens": [
+              2
+            ],
+            "properties": {}
+          },
+          {
+            "id": "v1",
+            "kind": "value",
+            "label": "კომერციული",
+            "tokens": [
+              1
+            ],
+            "properties": {}
+          }
+        ],
+        "edges": [
+          [
+            "p12",
+            "e3",
+            "theme"
+          ],
+          [
+            "p6",
+            "e3",
+            "cause"
+          ],
+          [
+            "p6",
+            "e10",
+            "patient"
+          ],
+          [
+            "r5",
+            "e3",
+            "coreference"
+          ],
+          [
+            "o5",
+            "p6",
+            "restriction"
+          ],
+          [
+            "o5",
+            "p12",
+            "statement"
+          ],
+          [
+            "e10",
+            "e7",
+            "holder"
+          ],
+          [
+            "p9",
+            "e10",
+            "patient"
+          ],
+          [
+            "p9",
+            "e8",
+            "authority"
+          ],
+          [
+            "e2",
+            "v1",
+            "attribute"
+          ],
+          [
+            "e3",
+            "e2",
+            "nominal_modifier"
+          ]
+        ],
+        "decisions": [
+          [
+            [
+              5
+            ],
+            "relative_subject"
+          ],
+          [
+            [
+              12
+            ],
+            "invalidity_judgment"
+          ]
+        ]
+      },
+      "review": {
+        "status": "assistant_reviewed",
+        "meaning": [
+          "ბათილია describes პირობა (the condition), not the whole commercial guarantee.",
+          "რომელიც refers back to that condition.",
+          "The relative clause identifies conditions that restrict the consumer’s rights established by law.",
+          "The main clause classifies those conditions as invalid; it does not report a particular dispute or event."
+        ],
+        "notes": [
+          "Reviewed against sentence meaning and UD-inspired core dependency conventions. Bound components remain inside surface tokens."
+        ]
+      }
+    },
+    {
+      "sentence_id": "L06",
+      "source_sha256": "dc004110caf0d3dd1e5828964ba3e822444f3890a376ff14ae3c6f5f20a1ee53",
+      "construction": "conditional_confirmation",
+      "expected": {
+        "dependencies": [
+          [
+            7,
+            1,
+            "mark"
+          ],
+          [
+            3,
+            2,
+            "nmod"
+          ],
+          [
+            7,
+            3,
+            "nsubj"
+          ],
+          [
+            7,
+            4,
+            "obj"
+          ],
+          [
+            6,
+            5,
+            "amod"
+          ],
+          [
+            7,
+            6,
+            "obl"
+          ],
+          [
+            19,
+            7,
+            "advcl"
+          ],
+          [
+            7,
+            8,
+            "punct"
+          ],
+          [
+            10,
+            9,
+            "nmod"
+          ],
+          [
+            19,
+            10,
+            "nsubj"
+          ],
+          [
+            12,
+            11,
+            "det:poss"
+          ],
+          [
+            19,
+            12,
+            "obj"
+          ],
+          [
+            19,
+            13,
+            "advmod"
+          ],
+          [
+            15,
+            14,
+            "amod"
+          ],
+          [
+            19,
+            15,
+            "obl"
+          ],
+          [
+            15,
+            16,
+            "punct"
+          ],
+          [
+            19,
+            17,
+            "advmod"
+          ],
+          [
+            19,
+            18,
+            "aux"
+          ],
+          [
+            0,
+            19,
+            "root"
+          ],
+          [
+            19,
+            20,
+            "punct"
+          ]
+        ],
+        "nodes": [
+          {
+            "id": "e10",
+            "kind": "entity",
+            "label": "მიმწოდებელი",
+            "tokens": [
+              10
+            ],
+            "properties": {}
+          },
+          {
+            "id": "e12",
+            "kind": "entity",
+            "label": "მიღება",
+            "tokens": [
+              12
+            ],
+            "properties": {}
+          },
+          {
+            "id": "e15",
+            "kind": "entity",
+            "label": "საშუალება",
+            "tokens": [
+              15
+            ],
+            "properties": {}
+          },
+          {
+            "id": "e3",
+            "kind": "entity",
+            "label": "მიმღები",
+            "tokens": [
+              3
+            ],
+            "properties": {}
+          },
+          {
+            "id": "e4",
+            "kind": "entity",
+            "label": "შეკვეთა",
+            "tokens": [
+              4
+            ],
+            "properties": {}
+          },
+          {
+            "id": "e6",
+            "kind": "entity",
+            "label": "საშუალება",
+            "tokens": [
+              6
+            ],
+            "properties": {}
+          },
+          {
+            "id": "o1",
+            "kind": "operator",
+            "label": "condition",
+            "tokens": [
+              1
+            ],
+            "properties": {}
+          },
+          {
+            "id": "o18",
+            "kind": "operator",
+            "label": "obligation",
+            "tokens": [
+              18
+            ],
+            "properties": {}
+          },
+          {
+            "id": "p19",
+            "kind": "predicate",
+            "label": "confirm",
+            "tokens": [
+              19
+            ],
+            "properties": {
+              "actuality": "not_asserted",
+              "polarity": "positive",
+              "scope": "required"
+            }
+          },
+          {
+            "id": "p7",
+            "kind": "predicate",
+            "label": "place_order",
+            "tokens": [
+              7
+            ],
+            "properties": {
+              "actuality": "not_asserted",
+              "polarity": "positive",
+              "scope": "condition"
+            }
+          },
+          {
+            "id": "r11",
+            "kind": "reference",
+            "label": "მისი",
+            "tokens": [
+              11
+            ],
+            "properties": {}
+          },
+          {
+            "id": "v17",
+            "kind": "value",
+            "label": "immediate",
+            "tokens": [
+              17
+            ],
+            "properties": {}
+          },
+          {
+            "id": "e2",
+            "kind": "entity",
+            "label": "მომსახურება",
+            "tokens": [
+              2
+            ],
+            "properties": {}
+          },
+          {
+            "id": "e9",
+            "kind": "entity",
+            "label": "მომსახურება",
+            "tokens": [
+              9
+            ],
+            "properties": {}
+          },
+          {
+            "id": "v5",
+            "kind": "value",
+            "label": "ელექტრონული",
+            "tokens": [
+              5
+            ],
+            "properties": {}
+          },
+          {
+            "id": "v14",
+            "kind": "value",
+            "label": "ელექტრონული",
+            "tokens": [
+              14
+            ],
+            "properties": {}
+          }
+        ],
+        "edges": [
+          [
+            "p7",
+            "e3",
+            "agent"
+          ],
+          [
+            "p7",
+            "e4",
+            "patient"
+          ],
+          [
+            "p7",
+            "e6",
+            "instrument"
+          ],
+          [
+            "p19",
+            "e10",
+            "agent"
+          ],
+          [
+            "p19",
+            "e12",
+            "patient"
+          ],
+          [
+            "p19",
+            "e15",
+            "instrument"
+          ],
+          [
+            "e12",
+            "e4",
+            "theme"
+          ],
+          [
+            "r11",
+            "e4",
+            "coreference"
+          ],
+          [
+            "o18",
+            "p19",
+            "scope"
+          ],
+          [
+            "o18",
+            "e10",
+            "holder"
+          ],
+          [
+            "o1",
+            "p7",
+            "antecedent"
+          ],
+          [
+            "o1",
+            "o18",
+            "consequent"
+          ],
+          [
+            "p19",
+            "v17",
+            "timing"
+          ],
+          [
+            "e3",
+            "e2",
+            "nominal_modifier"
+          ],
+          [
+            "e10",
+            "e9",
+            "nominal_modifier"
+          ],
+          [
+            "e6",
+            "v5",
+            "attribute"
+          ],
+          [
+            "e15",
+            "v14",
+            "attribute"
+          ]
+        ],
+        "decisions": [
+          [
+            [
+              11
+            ],
+            "order_reference"
+          ],
+          [
+            [
+              18
+            ],
+            "conditional_obligation"
+          ]
+        ]
+      },
+      "review": {
+        "status": "assistant_reviewed",
+        "meaning": [
+          "If the service recipient places an order electronically, the service provider must immediately confirm receipt electronically.",
+          "მისი მიღება means receipt of the order; მისი refers to შეკვეთა.",
+          "The service recipient places the order; the service provider confirms it.",
+          "This is a conditional obligation, not a statement that either action has happened."
+        ],
+        "notes": [
+          "Reviewed against sentence meaning and UD-inspired core dependency conventions. Bound components remain inside surface tokens."
+        ]
+      }
+    },
+    {
+      "sentence_id": "L25",
+      "source_sha256": "b3a384a4246cf84b536ef310bfb87caadea0caf6a3d343778001aec23900832d",
+      "construction": "permission_same_method",
+      "expected": {
+        "dependencies": [
+          [
+            2,
+            1,
+            "nmod"
+          ],
+          [
+            4,
+            2,
+            "nsubj"
+          ],
+          [
+            4,
+            3,
+            "obj"
+          ],
+          [
+            0,
+            4,
+            "root"
+          ],
+          [
+            7,
+            5,
+            "punct"
+          ],
+          [
+            7,
+            6,
+            "obj"
+          ],
+          [
+            4,
+            7,
+            "xcomp"
+          ],
+          [
+            9,
+            8,
+            "det"
+          ],
+          [
+            7,
+            9,
+            "obl"
+          ],
+          [
+            13,
+            10,
+            "punct"
+          ],
+          [
+            13,
+            11,
+            "obl"
+          ],
+          [
+            13,
+            12,
+            "obj"
+          ],
+          [
+            9,
+            13,
+            "acl:relcl"
+          ],
+          [
+            4,
+            14,
+            "punct"
+          ]
+        ],
+        "nodes": [
+          {
+            "id": "e12",
+            "kind": "entity",
+            "label": "თანხმობა",
+            "tokens": [
+              12
+            ],
+            "properties": {}
+          },
+          {
+            "id": "e2",
+            "kind": "entity",
+            "label": "სუბიექტი",
+            "tokens": [
+              2
+            ],
+            "properties": {}
+          },
+          {
+            "id": "e6",
+            "kind": "entity",
+            "label": "თანხმობა",
+            "tokens": [
+              6
+            ],
+            "properties": {}
+          },
+          {
+            "id": "e9",
+            "kind": "entity",
+            "label": "ფორმა",
+            "tokens": [
+              9
+            ],
+            "properties": {}
+          },
+          {
+            "id": "o4",
+            "kind": "operator",
+            "label": "permission",
+            "tokens": [
+              3,
+              4
+            ],
+            "properties": {}
+          },
+          {
+            "id": "o8",
+            "kind": "operator",
+            "label": "same_method",
+            "tokens": [
+              8
+            ],
+            "properties": {}
+          },
+          {
+            "id": "p13",
+            "kind": "predicate",
+            "label": "give_consent",
+            "tokens": [
+              13
+            ],
+            "properties": {
+              "actuality": "not_asserted",
+              "polarity": "positive",
+              "scope": "relative_description"
+            }
+          },
+          {
+            "id": "p7",
+            "kind": "predicate",
+            "label": "withdraw_consent",
+            "tokens": [
+              7
+            ],
+            "properties": {
+              "actuality": "not_asserted",
+              "polarity": "positive",
+              "scope": "permitted"
+            }
+          },
+          {
+            "id": "r11",
+            "kind": "reference",
+            "label": "რომლითაც",
+            "tokens": [
+              11
+            ],
+            "properties": {}
+          },
+          {
+            "id": "e1",
+            "kind": "entity",
+            "label": "მონაცემი",
+            "tokens": [
+              1
+            ],
+            "properties": {}
+          }
+        ],
+        "edges": [
+          [
+            "o4",
+            "e2",
+            "holder"
+          ],
+          [
+            "o4",
+            "p7",
+            "scope"
+          ],
+          [
+            "p7",
+            "e2",
+            "agent"
+          ],
+          [
+            "p13",
+            "e2",
+            "agent"
+          ],
+          [
+            "p7",
+            "e6",
+            "patient"
+          ],
+          [
+            "p13",
+            "e12",
+            "patient"
+          ],
+          [
+            "p7",
+            "e9",
+            "instrument"
+          ],
+          [
+            "p13",
+            "e9",
+            "instrument"
+          ],
+          [
+            "e12",
+            "e6",
+            "coreference"
+          ],
+          [
+            "r11",
+            "e9",
+            "coreference"
+          ],
+          [
+            "o8",
+            "p7",
+            "first_event"
+          ],
+          [
+            "o8",
+            "p13",
+            "second_event"
+          ],
+          [
+            "o8",
+            "e9",
+            "method"
+          ],
+          [
+            "e2",
+            "e1",
+            "nominal_modifier"
+          ]
+        ],
+        "decisions": [
+          [
+            [
+              3,
+              4
+            ],
+            "permission"
+          ],
+          [
+            [
+              2,
+              7
+            ],
+            "controlled_agent"
+          ],
+          [
+            [
+              11
+            ],
+            "shared_instrument"
+          ]
+        ]
+      },
+      "review": {
+        "status": "assistant_reviewed",
+        "meaning": [
+          "The data subject may withdraw consent using the same form or method used to give it.",
+          "რომლითაც refers to ფორმით (the form or method).",
+          "The data subject is the intended actor of both giving and withdrawing consent in this sentence.",
+          "უფლება აქვს expresses permission. It does not say that withdrawal has happened."
+        ],
+        "notes": [
+          "Reviewed against sentence meaning and UD-inspired core dependency conventions. Bound components remain inside surface tokens."
+        ]
+      }
+    },
+    {
+      "sentence_id": "L04",
+      "source_sha256": "4ac07b266701ac100be11cb8bbae3191a09018c077c3c54de8b78332ff6afe52",
+      "construction": "delivery_deadline_exception",
+      "expected": {
+        "dependencies": [
+          [
+            2,
+            1,
+            "nsubj"
+          ],
+          [
+            0,
+            2,
+            "root"
+          ],
+          [
+            4,
+            3,
+            "iobj"
+          ],
+          [
+            2,
+            4,
+            "xcomp"
+          ],
+          [
+            4,
+            5,
+            "obj"
+          ],
+          [
+            4,
+            6,
+            "obl"
+          ],
+          [
+            6,
+            7,
+            "case"
+          ],
+          [
+            15,
+            8,
+            "punct"
+          ],
+          [
+            15,
+            9,
+            "cc"
+          ],
+          [
+            11,
+            10,
+            "nmod"
+          ],
+          [
+            15,
+            11,
+            "nmod"
+          ],
+          [
+            15,
+            12,
+            "advmod"
+          ],
+          [
+            15,
+            13,
+            "nummod"
+          ],
+          [
+            15,
+            14,
+            "amod"
+          ],
+          [
+            6,
+            15,
+            "conj"
+          ],
+          [
+            23,
+            16,
+            "punct"
+          ],
+          [
+            23,
+            17,
+            "mark"
+          ],
+          [
+            23,
+            18,
+            "obl"
+          ],
+          [
+            20,
+            19,
+            "det"
+          ],
+          [
+            23,
+            20,
+            "nsubj:pass"
+          ],
+          [
+            23,
+            21,
+            "advmod:neg"
+          ],
+          [
+            23,
+            22,
+            "cop"
+          ],
+          [
+            15,
+            23,
+            "advcl"
+          ],
+          [
+            2,
+            24,
+            "punct"
+          ]
+        ],
+        "nodes": [
+          {
+            "id": "e1",
+            "kind": "entity",
+            "label": "მოვაჭრე",
+            "tokens": [
+              1
+            ],
+            "properties": {}
+          },
+          {
+            "id": "e10",
+            "kind": "entity",
+            "label": "ხელშეკრულება",
+            "tokens": [
+              10
+            ],
+            "properties": {}
+          },
+          {
+            "id": "e18",
+            "kind": "entity",
+            "label": "ხელშეკრულება",
+            "tokens": [
+              18
+            ],
+            "properties": {}
+          },
+          {
+            "id": "e20",
+            "kind": "entity",
+            "label": "რამე",
+            "tokens": [
+              20
+            ],
+            "properties": {}
+          },
+          {
+            "id": "e3",
+            "kind": "entity",
+            "label": "მომხმარებელი",
+            "tokens": [
+              3
+            ],
+            "properties": {}
+          },
+          {
+            "id": "e5",
+            "kind": "entity",
+            "label": "საქონელი",
+            "tokens": [
+              5
+            ],
+            "properties": {}
+          },
+          {
+            "id": "o15",
+            "kind": "operator",
+            "label": "deadline",
+            "tokens": [
+              12,
+              13,
+              14,
+              15
+            ],
+            "properties": {
+              "maximum": 30,
+              "unit": "calendar_day"
+            }
+          },
+          {
+            "id": "o17",
+            "kind": "operator",
+            "label": "condition",
+            "tokens": [
+              17
+            ],
+            "properties": {}
+          },
+          {
+            "id": "o2",
+            "kind": "operator",
+            "label": "obligation",
+            "tokens": [
+              2
+            ],
+            "properties": {}
+          },
+          {
+            "id": "p11",
+            "kind": "predicate",
+            "label": "conclude_contract",
+            "tokens": [
+              11
+            ],
+            "properties": {
+              "actuality": "not_asserted",
+              "polarity": "positive",
+              "scope": "temporal_reference"
+            }
+          },
+          {
+            "id": "p23",
+            "kind": "predicate",
+            "label": "provide_other_terms",
+            "tokens": [
+              23
+            ],
+            "properties": {
+              "actuality": "not_asserted",
+              "polarity": "negative",
+              "scope": "condition"
+            }
+          },
+          {
+            "id": "p4",
+            "kind": "predicate",
+            "label": "deliver",
+            "tokens": [
+              4
+            ],
+            "properties": {
+              "actuality": "not_asserted",
+              "polarity": "positive",
+              "scope": "required"
+            }
+          },
+          {
+            "id": "v6",
+            "kind": "value",
+            "label": "without_delay",
+            "tokens": [
+              6,
+              7
+            ],
+            "properties": {}
+          }
+        ],
+        "edges": [
+          [
+            "p4",
+            "e1",
+            "agent"
+          ],
+          [
+            "p4",
+            "e3",
+            "recipient"
+          ],
+          [
+            "p4",
+            "e5",
+            "patient"
+          ],
+          [
+            "o2",
+            "p4",
+            "scope"
+          ],
+          [
+            "o2",
+            "e1",
+            "holder"
+          ],
+          [
+            "o15",
+            "p4",
+            "scope"
+          ],
+          [
+            "o15",
+            "p11",
+            "reference_event"
+          ],
+          [
+            "p23",
+            "e18",
+            "legal_basis"
+          ],
+          [
+            "p23",
+            "e20",
+            "theme"
+          ],
+          [
+            "o17",
+            "p23",
+            "antecedent"
+          ],
+          [
+            "o17",
+            "o15",
+            "consequent"
+          ],
+          [
+            "p11",
+            "e10",
+            "theme"
+          ],
+          [
+            "p4",
+            "v6",
+            "manner"
+          ]
+        ],
+        "decisions": [
+          [
+            [
+              2
+            ],
+            "obligation"
+          ],
+          [
+            [
+              17,
+              23
+            ],
+            "deadline_condition"
+          ]
+        ]
+      },
+      "review": {
+        "status": "assistant_reviewed",
+        "meaning": [
+          "The trader must deliver goods to the consumer without delay.",
+          "The stated default deadline is at most 30 calendar days from conclusion of the contract.",
+          "The condition “if the contract does not provide otherwise” qualifies that default timing rule.",
+          "Different contractual timing does not by itself remove the obligation to deliver.",
+          "მაგრამ contrasts the prompt-delivery wording with the outer time limit."
+        ],
+        "notes": [
+          "Reviewed against sentence meaning and UD-inspired core dependency conventions. Bound components remain inside surface tokens."
+        ]
+      }
+    },
+    {
+      "sentence_id": "L32",
+      "source_sha256": "846480952eb45b976874e3776cddb5867a9e7ea878eb4ed86719b8f0d2303ab2",
+      "construction": "conditional_quantity_refusal",
+      "expected": {
+        "dependencies": [
+          [
+            3,
+            1,
+            "nsubj"
+          ],
+          [
+            3,
+            2,
+            "obj"
+          ],
+          [
+            0,
+            3,
+            "root"
+          ],
+          [
+            5,
+            4,
+            "obj"
+          ],
+          [
+            3,
+            5,
+            "xcomp"
+          ],
+          [
+            7,
+            6,
+            "nmod"
+          ],
+          [
+            5,
+            7,
+            "obl"
+          ],
+          [
+            12,
+            8,
+            "punct"
+          ],
+          [
+            12,
+            9,
+            "mark"
+          ],
+          [
+            12,
+            10,
+            "nsubj"
+          ],
+          [
+            12,
+            11,
+            "iobj"
+          ],
+          [
+            3,
+            12,
+            "advcl"
+          ],
+          [
+            12,
+            13,
+            "obj"
+          ],
+          [
+            15,
+            14,
+            "obl"
+          ],
+          [
+            16,
+            15,
+            "amod"
+          ],
+          [
+            12,
+            16,
+            "obl"
+          ],
+          [
+            22,
+            17,
+            "punct"
+          ],
+          [
+            22,
+            18,
+            "mark"
+          ],
+          [
+            22,
+            19,
+            "nsubj:pass"
+          ],
+          [
+            22,
+            20,
+            "obl"
+          ],
+          [
+            22,
+            21,
+            "cop"
+          ],
+          [
+            15,
+            22,
+            "advcl"
+          ],
+          [
+            3,
+            23,
+            "punct"
+          ]
+        ],
+        "nodes": [
+          {
+            "id": "e1",
+            "kind": "entity",
+            "label": "მყიდველი",
+            "tokens": [
+              1
+            ],
+            "properties": {}
+          },
+          {
+            "id": "e10",
+            "kind": "entity",
+            "label": "გამყიდველი",
+            "tokens": [
+              10
+            ],
+            "properties": {}
+          },
+          {
+            "id": "e13",
+            "kind": "entity",
+            "label": "საქონელი",
+            "tokens": [
+              13
+            ],
+            "properties": {}
+          },
+          {
+            "id": "e20",
+            "kind": "entity",
+            "label": "ხელშეკრულება",
+            "tokens": [
+              20
+            ],
+            "properties": {}
+          },
+          {
+            "id": "e6",
+            "kind": "entity",
+            "label": "საქონელი",
+            "tokens": [
+              6
+            ],
+            "properties": {}
+          },
+          {
+            "id": "o15",
+            "kind": "operator",
+            "label": "less_than",
+            "tokens": [
+              15
+            ],
+            "properties": {}
+          },
+          {
+            "id": "o3",
+            "kind": "operator",
+            "label": "permission",
+            "tokens": [
+              2,
+              3
+            ],
+            "properties": {}
+          },
+          {
+            "id": "o9",
+            "kind": "operator",
+            "label": "condition",
+            "tokens": [
+              9
+            ],
+            "properties": {}
+          },
+          {
+            "id": "p12",
+            "kind": "predicate",
+            "label": "deliver",
+            "tokens": [
+              12
+            ],
+            "properties": {
+              "actuality": "not_asserted",
+              "polarity": "positive",
+              "scope": "condition"
+            }
+          },
+          {
+            "id": "p22",
+            "kind": "predicate",
+            "label": "specify_quantity",
+            "tokens": [
+              22
+            ],
+            "properties": {
+              "actuality": "not_asserted",
+              "polarity": "positive",
+              "scope": "comparison_standard"
+            }
+          },
+          {
+            "id": "p5",
+            "kind": "predicate",
+            "label": "refuse_receipt",
+            "tokens": [
+              5
+            ],
+            "properties": {
+              "actuality": "not_asserted",
+              "polarity": "positive",
+              "scope": "permitted"
+            }
+          },
+          {
+            "id": "p7",
+            "kind": "predicate",
+            "label": "receive",
+            "tokens": [
+              7
+            ],
+            "properties": {
+              "actuality": "not_asserted",
+              "polarity": "positive",
+              "scope": "refusal_target"
+            }
+          },
+          {
+            "id": "r11",
+            "kind": "reference",
+            "label": "მას",
+            "tokens": [
+              11
+            ],
+            "properties": {}
+          },
+          {
+            "id": "r14",
+            "kind": "reference",
+            "label": "იმაზე",
+            "tokens": [
+              14
+            ],
+            "properties": {}
+          },
+          {
+            "id": "r19",
+            "kind": "reference",
+            "label": "ეს",
+            "tokens": [
+              19
+            ],
+            "properties": {}
+          },
+          {
+            "id": "v16",
+            "kind": "value",
+            "label": "delivered_quantity",
+            "tokens": [
+              16
+            ],
+            "properties": {}
+          },
+          {
+            "id": "v19",
+            "kind": "value",
+            "label": "contractual_quantity",
+            "tokens": [
+              19
+            ],
+            "properties": {}
+          }
+        ],
+        "edges": [
+          [
+            "o3",
+            "e1",
+            "holder"
+          ],
+          [
+            "o3",
+            "p5",
+            "scope"
+          ],
+          [
+            "p5",
+            "e1",
+            "agent"
+          ],
+          [
+            "p7",
+            "e6",
+            "patient"
+          ],
+          [
+            "p7",
+            "e1",
+            "recipient"
+          ],
+          [
+            "p5",
+            "p7",
+            "theme"
+          ],
+          [
+            "p12",
+            "e10",
+            "agent"
+          ],
+          [
+            "p12",
+            "e13",
+            "patient"
+          ],
+          [
+            "e13",
+            "e6",
+            "coreference"
+          ],
+          [
+            "p12",
+            "e1",
+            "recipient"
+          ],
+          [
+            "r11",
+            "e1",
+            "coreference"
+          ],
+          [
+            "p12",
+            "v16",
+            "quantity"
+          ],
+          [
+            "p22",
+            "v19",
+            "theme"
+          ],
+          [
+            "p22",
+            "e20",
+            "legal_basis"
+          ],
+          [
+            "r14",
+            "v19",
+            "coreference"
+          ],
+          [
+            "r19",
+            "v19",
+            "coreference"
+          ],
+          [
+            "o15",
+            "v16",
+            "left"
+          ],
+          [
+            "o15",
+            "v19",
+            "right"
+          ],
+          [
+            "o15",
+            "p22",
+            "standard_description"
+          ],
+          [
+            "o9",
+            "p12",
+            "antecedent"
+          ],
+          [
+            "o9",
+            "o15",
+            "antecedent"
+          ],
+          [
+            "o9",
+            "o3",
+            "consequent"
+          ]
+        ],
+        "decisions": [
+          [
+            [
+              2,
+              3
+            ],
+            "permission"
+          ],
+          [
+            [
+              1,
+              5
+            ],
+            "controlled_agent"
+          ],
+          [
+            [
+              4,
+              5
+            ],
+            "refusal"
+          ],
+          [
+            [
+              11
+            ],
+            "buyer_recipient"
+          ],
+          [
+            [
+              14,
+              19
+            ],
+            "contractual_quantity"
+          ]
+        ]
+      },
+      "review": {
+        "status": "assistant_reviewed",
+        "meaning": [
+          "The buyer may refuse receipt if the seller delivered a smaller quantity than the contract specified.",
+          "მას refers to the buyer receiving the goods, not to the seller.",
+          "The delivered quantity and the contractual quantity are different comparison values.",
+          "იმაზე and ეს are interpreted in context as referring to the contractual comparison standard.",
+          "Permission to refuse receipt does not assert that the buyer has already refused it."
+        ],
+        "notes": [
+          "Reviewed against sentence meaning and UD-inspired core dependency conventions. Bound components remain inside surface tokens."
+        ]
+      }
+    }
+  ]
+}

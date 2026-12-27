@@ -83,7 +83,10 @@ class MorphologyAnalyzer:
         return cls(
             NounFST.from_csv(root / "data/fst/expanded/nouns.csv"),
             VerbFST.from_directory(root / "data/fst/verbs/expanded"),
-            LexicalFST.from_directory(root / "data/fst/lexical"),
+            LexicalFST.from_directory(
+                root / "data/fst/lexical",
+                reviews=root / "data/fst/lexical_reviews.json",
+            ),
         )
 
     def _nominals(self, form, lexical_readings=None):

@@ -522,7 +522,7 @@ class LexicalFST:
         )
 
     @classmethod
-    def from_directory(cls, directory):
+    def from_directory(cls, directory, *, reviews=None):
         directory = Path(directory)
         forms = []
         with gzip.open(directory / "forms.jsonl.gz", "rt", encoding="utf-8") as stream:
@@ -539,10 +539,38 @@ class LexicalFST:
                         ),
                     )
                 )
+        adjectives = json.loads((directory / "adjectives.json").read_text())
+        if reviews is not None:
+            reviewed = json.loads(Path(reviews).read_text(encoding="utf-8"))
+            if reviewed.get("schema_version") != "1.0":
+                raise ValueError("Expected version 1.0 lexical reviews")
+            for row in reviewed["adjectives"]:
+                if not _word(row["lemma"]) or not row["reference"] or not row["note"]:
+                    raise ValueError("Reviewed adjectives need a lemma and provenance")
+                adjectives.append(row["lemma"])
+            for row in reviewed["forms"]:
+                if (
+                    not all(_word(row[key]) for key in ("form", "lemma"))
+                    or not row["reference"]
+                    or not row["note"]
+                ):
+                    raise ValueError("Reviewed forms need valid words and provenance")
+                forms.append(
+                    (
+                        row["form"],
+                        MorphAnalysis.create(
+                            row["lemma"],
+                            row["part_of_speech"],
+                            row["features"],
+                            evidence="reviewed",
+                            source="lexical_review",
+                        ),
+                    )
+                )
         attributes = directory / "attributes.json"
         return cls(
             forms,
-            json.loads((directory / "adjectives.json").read_text()),
+            adjectives,
             json.loads(attributes.read_text()) if attributes.exists() else (),
         )
 

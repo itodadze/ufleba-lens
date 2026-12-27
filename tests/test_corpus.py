@@ -582,7 +582,9 @@ def test_unknown_feature_is_rejected(corpus):
         validate_corpus(corpus)
 
 
-@pytest.mark.parametrize("screeve", ["future", "aorist", "first_perfect"])
+@pytest.mark.parametrize(
+    "screeve", ["present", "future", "aorist", "first_perfect", "optative"]
+)
 def test_optional_screeve_is_valid_for_finite_forms(corpus, screeve):
     # Shape/vocabulary validation is independent of linguistic correctness.
     features = corpus["sentences"][0]["tokens"][1]["components"][1]["features"]

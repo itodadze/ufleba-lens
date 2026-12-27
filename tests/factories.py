@@ -74,3 +74,108 @@ def prepare_verb_sources(
         encoding="utf-8",
     )
     return raw, reviews
+
+
+def meaning_morphology():
+    """Small real FSTs for raw-text integration tests, independent of gold graphs."""
+    from ufleba_lens.morphology.analyzer import MorphologyAnalyzer
+    from ufleba_lens.morphology.lexical import LexicalFST
+    from ufleba_lens.morphology.models import MorphAnalysis
+    from ufleba_lens.morphology.nouns.fst import NounEntry, NounFST
+    from ufleba_lens.morphology.verbs.fst import VerbFST
+
+    nouns = NounFST(
+        [
+            NounEntry("გარანტია", "გარანტია", "გარანტი", "vowel_a_truncating"),
+            NounEntry("პირობა", "პირობა", "პირობ", "vowel_a_truncating"),
+            NounEntry(
+                "მომხმარებელი", "მომხმარებელ", "მომხმარებლ", "consonant_syncopating"
+            ),
+            NounEntry("კანონი", "კანონ", "კანონ", "consonant_stable"),
+            NounEntry("უფლება", "უფლება", "უფლებ", "vowel_a_truncating"),
+            NounEntry("მუხლი", "მუხლ", "მუხლ", "consonant_stable"),
+        ]
+    )
+    verbs = VerbFST(
+        rules=[
+            VerbRule("შეზღუდვა", "ზღუდავს", "present", "", "ზღუდავ", "v_s_en"),
+            VerbRule("რღვევა", "არღვევს", "present", "", "არღვევ", "v_s_en"),
+        ]
+    )
+    lexical = LexicalFST(
+        [
+            (
+                "რომელი",
+                MorphAnalysis.create("რომელი", "pronoun", {"case": "nominative"}),
+            ),
+            ("არ", MorphAnalysis.create("არ", "particle")),
+        ],
+        adjectives=["კომერციული", "დადგენილი", "ბათილი", "დამატებითი"],
+    )
+    return MorphologyAnalyzer(nouns, verbs, lexical)
+
+
+def modal_morphology():
+    """Real FSTs covering the vocabulary of authored modal development cases."""
+    from ufleba_lens.morphology.analyzer import MorphologyAnalyzer
+    from ufleba_lens.morphology.lexical import LexicalFST
+    from ufleba_lens.morphology.models import MorphAnalysis
+    from ufleba_lens.morphology.nouns.fst import NounEntry, NounFST
+    from ufleba_lens.morphology.verbs.fst import (
+        VerbAnalysis,
+        VerbFeatures,
+        VerbForm,
+        VerbFST,
+    )
+
+    stable = ["მყიდველი", "გამყიდველი", "მონაცემი", "სუბიექტი", "ნივთი"]
+    truncating = ["თანხა", "ანაზღაურება", "თანხმობა", "უფლება"]
+    nouns = NounFST(
+        [
+            *(NounEntry(w, w[:-1], w[:-1], "consonant_stable") for w in stable),
+            *(NounEntry(w, w, w[:-1], "vowel_a_truncating") for w in truncating),
+            NounEntry("მოვაჭრე", "მოვაჭრე", "მოვაჭრ", "vowel_e_truncating"),
+            NounEntry(
+                "მომხმარებელი", "მომხმარებელ", "მომხმარებლ", "consonant_syncopating"
+            ),
+            NounEntry("საქონელი", "საქონელ", "საქონლ", "consonant_syncopating"),
+        ]
+    )
+    verbs = VerbFST(
+        [
+            VerbForm(
+                form,
+                VerbAnalysis(
+                    lemma,
+                    "verbal_noun",
+                    form,
+                    VerbFeatures(screeve, person, "singular"),
+                ),
+            )
+            for form, lemma, screeve, person in [
+                ("აქვს", "ქონა", "present", 3),
+                ("მოითხოვოს", "მოთხოვნა", "optative", 3),
+                ("მოვითხოვო", "მოთხოვნა", "optative", 1),
+                ("გამოიხმოს", "გამოხმობა", "optative", 3),
+                ("მიაწოდოს", "მიწოდება", "optative", 3),
+                ("მიაწოდა", "მიწოდება", "aorist", 3),
+                ("დაიცვას", "დაცვა", "optative", 3),
+            ]
+        ]
+    )
+    lexical = LexicalFST(
+        [
+            ("არ", MorphAnalysis.create("არ", "particle")),
+            ("და", MorphAnalysis.create("და", "coordinating_conjunction")),
+            (
+                "არის",
+                MorphAnalysis.create(
+                    "ყოფნა",
+                    "auxiliary_verb",
+                    {"verb_form": "finite", "screeve": "present", "person": 3},
+                ),
+            ),
+        ],
+        adjectives=["ვალდებული", "პერსონალური", "მოვაჭრე"],
+    )
+    return MorphologyAnalyzer(nouns, verbs, lexical)

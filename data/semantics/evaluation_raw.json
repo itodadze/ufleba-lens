@@ -1,0 +1,374 @@
+{
+  "schema_version": "1.0",
+  "input_mode": "automatic_fst",
+  "cases": [
+    {
+      "sentence_id": "I03",
+      "status": "supported",
+      "unattached_tokens": [],
+      "exact": true,
+      "differences": {},
+      "selection": {
+        "method": "construction_constraint_consensus",
+        "combinations": 5,
+        "checked": 5,
+        "search_complete": true,
+        "note": "Only readings compatible with a unique complete graph are marked. Unused morphological features may remain unresolved; graph support does not certify grammaticality."
+      },
+      "notes": [
+        "FST readings selected by complete construction constraints; compatible alternatives remain in the morphology trace.",
+        "Construction rules infer structure and meaning from supplied word readings.",
+        "Surface-token graph: bound copulas/postpositions remain inside their hosts.",
+        "Events are not asserted to have occurred; scope operators must be preserved."
+      ]
+    },
+    {
+      "sentence_id": "L06",
+      "status": "supported",
+      "unattached_tokens": [],
+      "exact": true,
+      "differences": {},
+      "selection": {
+        "method": "construction_constraint_consensus",
+        "combinations": 72,
+        "checked": 72,
+        "search_complete": true,
+        "note": "Only readings compatible with a unique complete graph are marked. Unused morphological features may remain unresolved; graph support does not certify grammaticality."
+      },
+      "notes": [
+        "FST readings selected by complete construction constraints; compatible alternatives remain in the morphology trace.",
+        "Construction rules infer structure and meaning from supplied word readings.",
+        "Surface-token graph: bound copulas/postpositions remain inside their hosts.",
+        "Events are not asserted to have occurred; scope operators must be preserved."
+      ]
+    },
+    {
+      "sentence_id": "L25",
+      "status": "supported",
+      "unattached_tokens": [],
+      "exact": true,
+      "differences": {},
+      "selection": {
+        "method": "construction_constraint_consensus",
+        "combinations": 4,
+        "checked": 4,
+        "search_complete": true,
+        "note": "Only readings compatible with a unique complete graph are marked. Unused morphological features may remain unresolved; graph support does not certify grammaticality."
+      },
+      "notes": [
+        "FST readings selected by complete construction constraints; compatible alternatives remain in the morphology trace.",
+        "Construction rules infer structure and meaning from supplied word readings.",
+        "Surface-token graph: bound copulas/postpositions remain inside their hosts.",
+        "Events are not asserted to have occurred; scope operators must be preserved."
+      ]
+    },
+    {
+      "sentence_id": "L04",
+      "status": "supported",
+      "unattached_tokens": [],
+      "exact": true,
+      "differences": {},
+      "selection": {
+        "method": "construction_constraint_consensus",
+        "combinations": 1920,
+        "checked": 1920,
+        "search_complete": true,
+        "note": "Only readings compatible with a unique complete graph are marked. Unused morphological features may remain unresolved; graph support does not certify grammaticality."
+      },
+      "notes": [
+        "FST readings selected by complete construction constraints; compatible alternatives remain in the morphology trace.",
+        "Construction rules infer structure and meaning from supplied word readings.",
+        "Surface-token graph: bound copulas/postpositions remain inside their hosts.",
+        "Events are not asserted to have occurred; scope operators must be preserved."
+      ]
+    },
+    {
+      "sentence_id": "L32",
+      "status": "supported",
+      "unattached_tokens": [],
+      "exact": true,
+      "differences": {},
+      "selection": {
+        "method": "construction_constraint_consensus",
+        "combinations": 10800,
+        "checked": 10800,
+        "search_complete": true,
+        "note": "Only readings compatible with a unique complete graph are marked. Unused morphological features may remain unresolved; graph support does not certify grammaticality."
+      },
+      "notes": [
+        "FST readings selected by complete construction constraints; compatible alternatives remain in the morphology trace.",
+        "Construction rules infer structure and meaning from supplied word readings.",
+        "Surface-token graph: bound copulas/postpositions remain inside their hosts.",
+        "Events are not asserted to have occurred; scope operators must be preserved."
+      ]
+    }
+  ],
+  "metrics": {
+    "dependencies": {
+      "tp": 94,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "semantic_nodes": {
+      "tp": 67,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "semantic_edges": {
+      "tp": 77,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "roles": {
+      "tp": 39,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "references": {
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "sense_decisions": {
+      "tp": 14,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "coverage": {
+    "total": 24,
+    "matched": 24,
+    "cases": [
+      {
+        "id": "request_object_first",
+        "status": "supported",
+        "expected_status": "supported",
+        "matched": true,
+        "differences": []
+      },
+      {
+        "id": "request_verb_first",
+        "status": "supported",
+        "expected_status": "supported",
+        "matched": true,
+        "differences": []
+      },
+      {
+        "id": "different_holder_and_object",
+        "status": "supported",
+        "expected_status": "supported",
+        "matched": true,
+        "differences": []
+      },
+      {
+        "id": "withdraw_consent",
+        "status": "supported",
+        "expected_status": "supported",
+        "matched": true,
+        "differences": []
+      },
+      {
+        "id": "negative_action_object_first",
+        "status": "supported",
+        "expected_status": "supported",
+        "matched": true,
+        "differences": []
+      },
+      {
+        "id": "negative_action_verb_first",
+        "status": "supported",
+        "expected_status": "supported",
+        "matched": true,
+        "differences": []
+      },
+      {
+        "id": "delivery_verb_before_object",
+        "status": "supported",
+        "expected_status": "supported",
+        "matched": true,
+        "differences": []
+      },
+      {
+        "id": "delivery_verb_final",
+        "status": "supported",
+        "expected_status": "supported",
+        "matched": true,
+        "differences": []
+      },
+      {
+        "id": "delivery_new_participants",
+        "status": "supported",
+        "expected_status": "supported",
+        "matched": true,
+        "differences": []
+      },
+      {
+        "id": "separate_copula",
+        "status": "supported",
+        "expected_status": "supported",
+        "matched": true,
+        "differences": []
+      },
+      {
+        "id": "protection_verb_final",
+        "status": "supported",
+        "expected_status": "supported",
+        "matched": true,
+        "differences": []
+      },
+      {
+        "id": "protection_verb_first",
+        "status": "supported",
+        "expected_status": "supported",
+        "matched": true,
+        "differences": []
+      },
+      {
+        "id": "permission_denial",
+        "status": "unsupported",
+        "expected_status": "unresolved",
+        "matched": true,
+        "differences": []
+      },
+      {
+        "id": "negated_obligation",
+        "status": "unsupported",
+        "expected_status": "unresolved",
+        "matched": true,
+        "differences": []
+      },
+      {
+        "id": "past_action",
+        "status": "unsupported",
+        "expected_status": "unresolved",
+        "matched": true,
+        "differences": []
+      },
+      {
+        "id": "question",
+        "status": "unsupported",
+        "expected_status": "unresolved",
+        "matched": true,
+        "differences": []
+      },
+      {
+        "id": "wrong_subject_person",
+        "status": "unsupported",
+        "expected_status": "unresolved",
+        "matched": true,
+        "differences": []
+      },
+      {
+        "id": "literal_possession",
+        "status": "unsupported",
+        "expected_status": "unresolved",
+        "matched": true,
+        "differences": []
+      },
+      {
+        "id": "missing_recipient",
+        "status": "unsupported",
+        "expected_status": "unresolved",
+        "matched": true,
+        "differences": []
+      },
+      {
+        "id": "coordinated_actions",
+        "status": "unsupported",
+        "expected_status": "unresolved",
+        "matched": true,
+        "differences": []
+      },
+      {
+        "id": "competing_objects",
+        "status": "unsupported",
+        "expected_status": "unresolved",
+        "matched": true,
+        "differences": []
+      },
+      {
+        "id": "missing_object",
+        "status": "unsupported",
+        "expected_status": "unresolved",
+        "matched": true,
+        "differences": []
+      },
+      {
+        "id": "other_withdrawal_sense",
+        "status": "unsupported",
+        "expected_status": "unresolved",
+        "matched": true,
+        "differences": []
+      },
+      {
+        "id": "wrong_object_case",
+        "status": "unsupported",
+        "expected_status": "unresolved",
+        "matched": true,
+        "differences": []
+      }
+    ],
+    "note": "Authored development cases used to implement and check two simple modal constructions. They test roles, scope, polarity and deliberate abstention; they are not held-out accuracy, legal advice or independent expert gold. Runtime parsing does not read these expectations."
+  },
+  "inputs": {
+    "data/annotation_trial.json": "507b6d7e581b903f73de780be6e6060b3bcedfeb60903aabe496151f1eef34c3",
+    "data/semantics/references.json": "78a753e90e2fb00c570cf5f699be1897839061f7138c115141e6b444859f3896",
+    "src/ufleba_lens/evaluation/semantics.py": "691269e9b3381b6fca6e56c1f7ce5cffb92e09cd26003f6881426208521cdf5a",
+    "src/ufleba_lens/semantics/models.py": "46fb5d20f2d9ec195a2322000a5c8bcd3e1cfcf7652b7f24ac08b6d128866ec1",
+    "src/ufleba_lens/semantics/permission.py": "a124b19361eae7023174e48273eb4378ae5c5f482e08061e1901d8ea36e09919",
+    "src/ufleba_lens/semantics/raw.py": "3989bf56f2dc6e58fd0a60019b9669453c13589a26bbb9351066dcbe198a4c52",
+    "src/ufleba_lens/semantics/references.py": "437e5236e27409bf4cd387febaddff6db6abd6e610c351e613b4a80110309e2e",
+    "src/ufleba_lens/semantics/analyzer.py": "7cc5568d63295f4572b8d3d3d4b0fa2a1a99e841442a16a2488f5517b156a4bc",
+    "src/ufleba_lens/semantics/__init__.py": "aef73be113c8c94be6b067b15101d2186fa54344dfdb0ea97dc8896f0c8ba450",
+    "src/ufleba_lens/semantics/builder.py": "4508ccad75941277f8215ea964ac00d425ffe94aab206dc4043660c9f8294f37",
+    "src/ufleba_lens/semantics/relative.py": "d0031acb518139642a3d21e1d4588615b5df06c653c69430f51f9cea376a775d",
+    "src/ufleba_lens/semantics/input.py": "131e1be99ee5ef7e49cfcc3504af9f09637365677b423efabbf02e2c7bf3c5c7",
+    "src/ufleba_lens/semantics/modal.py": "5672ff74f3562e7eb7a3a788f2d018d506fb406faa3cdd53320c7cb30dc3a1fe",
+    "src/ufleba_lens/semantics/conditional.py": "382ccc2e40e30cb8dc8916489b886ca744fdaad8291a94ee7a543a5bc605fac8",
+    "data/semantics/coverage_cases.json": "26acff1347c6b350f80fa2032134c4e85286bfd20371582cff2449949d4c583b",
+    "src/ufleba_lens/morphology/models.py": "4590279a5d5edebc1a80129d1a13d5622a39498650ce2323fef135852acd0661",
+    "src/ufleba_lens/morphology/analyzer.py": "4aff45b01102af42d0cabfe13208ee3e3ea7ed1dd6cb02902b607a6b0791f704",
+    "src/ufleba_lens/morphology/__init__.py": "b1543f2a212083d91fd7dae7c55142ca4ba29b680c6f4b98dbc0abddf489833d",
+    "src/ufleba_lens/morphology/decomposition.py": "377d20a5486e2ba23ba164dc74ae2fd879622ae44d0a6c634c26949411a31a08",
+    "src/ufleba_lens/morphology/lexical.py": "9552be8f7ab28933985c94deb02acb6421aefee67e6ae578f26c8547b8202e98",
+    "src/ufleba_lens/morphology/nouns/suffixes.py": "26f62523032feec8afe70ff8f9f05815e374b0068278fe67a368d8a5d9044455",
+    "src/ufleba_lens/morphology/nouns/__init__.py": "fa03c52356a2fea906193f0d5225e197ca3937d8e4c1cc2f93871696a4931fb9",
+    "src/ufleba_lens/morphology/nouns/lexicon.py": "d199cc7c9506f534645301be49a0ea808132b295829a08504558a75d9c10f1db",
+    "src/ufleba_lens/morphology/nouns/fst.py": "c5e3693281fe963b17fff6aa02f44af3b9ae8c25abcd17915e7a4c4e6aa6d52f",
+    "src/ufleba_lens/morphology/verbs/patterns.py": "17827e831031dda97a648fca1ff5b0852c037762e48ed669f937bb45e556ff90",
+    "src/ufleba_lens/morphology/verbs/__init__.py": "5145e3fac1d84a6c65b26d369e9bdeedf0d8282b69ddf09a158718b9a57dfb5d",
+    "src/ufleba_lens/morphology/verbs/lexicon.py": "dbefbb336b39630a477ec07f581a6e5d9f182d0fe73ea5ad6991dcfc354b708d",
+    "src/ufleba_lens/morphology/verbs/fst.py": "9356a262d7350da31463b7a3b29b961c0de99085f95c052f202377cea68159e0",
+    "src/ufleba_lens/morphology/verbs/mappings.py": "55bee5368ca6555e4dd778f9af3fe0953c062a4815f2d071999cd80c827ceedc",
+    "data/fst/verbs/expanded/source.json": "59b724e3ead515b3d016b016af57d59719a822326ab9081d9fb1ae13e773c2bf",
+    "data/fst/verbs/expanded/mappings.csv": "39dd66122d268d842a3997fc32a7fd4ce71dfaa3f2119df0ca465819f6ffbe9f",
+    "data/fst/verbs/expanded/forms.jsonl.gz": "753c8ad516b33f726879279093e622cdd1373df3f4ec50337a49b0f95943ac42",
+    "data/fst/verbs/expanded/rules.csv": "57cc568e58f2b475b13adeffed143343311e5f57cc1604d89bc943c6652fc15a",
+    "data/fst/lexical/source.json": "925da0380899675f84a911c330e7473c3df396a38ef1028d39d67e29cef4f939",
+    "data/fst/lexical/forms.jsonl.gz": "40cba9fc84739d73afa1194bbbc359cea020d4b3dafba0a98fe0d51f587897f8",
+    "data/fst/lexical/adjectives.json": "4ea549716c978c30c702b9fa454c947da17cc3dd68a9463e32009063d3a18dd3",
+    "data/fst/lexical/attributes.json": "a0726fbbd5ac649fe069ec45283a68bf5b94d414288f5c82dbed176b81242275",
+    "data/fst/expanded/nouns.csv": "828cbc47a1628d44de752d573bf6c70447baaff754305fee5f404ea38711c72c",
+    "data/fst/lexical_reviews.json": "bdb8dab1ca640acce80771ceef844c267f5b50c283003f949e44e2d3c3c531a3",
+    "src/ufleba_lens/text.py": "518e3350d323651913fc2cc56d982367f46ec60b4a5f8bd0db760bfc86685a42"
+  },
+  "note": "Five authored development references with automatic FST morphology and construction-based selection. The lexicon and patterns were developed using these examples. Scores measure agreement with these references, not general parsing, independent expert accuracy, legal validity or QA performance. Core graphs use surface tokens, not component-level UD."
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "note": "Small manual lexical additions prompted by development coverage gaps. They add FST paths, not sentence answers; original source alternatives remain available. This is development-informed lexicon expansion, not held-out evaluation.",
+  "adjectives": [
+    {
+      "lemma": "კალენდარული",
+      "reference": "https://court.ge/1_dictionary",
+      "note": "Attested modifier in კალენდარული წელი. Reviewed adjective citation; the existing attributive paradigm supplies its forms."
+    }
+  ],
+  "forms": [
+    {
+      "form": "იმავე",
+      "lemma": "იგივე",
+      "part_of_speech": "determiner",
+      "features": {"usage": "attributive_oblique"},
+      "reference": "https://abituri.ge/learn/kartuli/3-5-natsvalsakheli-natsvalsakhelta-jgufebi-natsvalsakhelta-bruneba",
+      "note": "იგივე changes to იმავე before an oblique-case noun. Determiner is the project's attributive POS convention. The surface form alone does not identify a single case."
+    },
+    {
+      "form": "რამ",
+      "lemma": "რამე",
+      "part_of_speech": "pronoun",
+      "features": {"case": "nominative"},
+      "reference": "https://www.scribd.com/document/604424619",
+      "note": "Teteloshvili's discussion permits independent nominative რამ alongside რაიმე. This adds the indefinite reading; existing ergative რა readings are retained. No number is inferred."
+    }
+  ]
+}

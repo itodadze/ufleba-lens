@@ -1,0 +1,286 @@
+{
+  "schema_version": "1.0",
+  "note": "Authored development cases used to implement and check two simple modal constructions. They test roles, scope, polarity and deliberate abstention; they are not held-out accuracy, legal advice or independent expert gold. Runtime parsing does not read these expectations.",
+  "cases": [
+    {
+      "id": "request_object_first",
+      "text": "მომხმარებელს უფლება აქვს თანხა მოითხოვოს.",
+      "expected": {
+        "status": "supported",
+        "rule": "simple_permission",
+        "predicate": "request",
+        "operator": "permission",
+        "scope": "permitted",
+        "polarity": "positive",
+        "roles": {
+          "agent": "მომხმარებელი",
+          "patient": "თანხა"
+        }
+      }
+    },
+    {
+      "id": "request_verb_first",
+      "text": "მომხმარებელს უფლება აქვს მოითხოვოს თანხა.",
+      "expected": {
+        "status": "supported",
+        "rule": "simple_permission",
+        "predicate": "request",
+        "operator": "permission",
+        "scope": "permitted",
+        "polarity": "positive",
+        "roles": {
+          "agent": "მომხმარებელი",
+          "patient": "თანხა"
+        }
+      }
+    },
+    {
+      "id": "different_holder_and_object",
+      "text": "მყიდველს უფლება აქვს ანაზღაურება მოითხოვოს.",
+      "expected": {
+        "status": "supported",
+        "rule": "simple_permission",
+        "predicate": "request",
+        "operator": "permission",
+        "scope": "permitted",
+        "polarity": "positive",
+        "roles": {
+          "agent": "მყიდველი",
+          "patient": "ანაზღაურება"
+        }
+      }
+    },
+    {
+      "id": "withdraw_consent",
+      "text": "მონაცემთა სუბიექტს უფლება აქვს თანხმობა გამოიხმოს.",
+      "expected": {
+        "status": "supported",
+        "rule": "simple_permission",
+        "predicate": "withdraw_consent",
+        "operator": "permission",
+        "scope": "permitted",
+        "polarity": "positive",
+        "roles": {
+          "agent": "სუბიექტი",
+          "patient": "თანხმობა"
+        }
+      }
+    },
+    {
+      "id": "negative_action_object_first",
+      "text": "მომხმარებელს უფლება აქვს თანხა არ მოითხოვოს.",
+      "expected": {
+        "status": "supported",
+        "rule": "simple_permission",
+        "predicate": "request",
+        "operator": "permission",
+        "scope": "permitted",
+        "polarity": "negative",
+        "roles": {
+          "agent": "მომხმარებელი",
+          "patient": "თანხა"
+        }
+      }
+    },
+    {
+      "id": "negative_action_verb_first",
+      "text": "მომხმარებელს უფლება აქვს არ მოითხოვოს თანხა.",
+      "expected": {
+        "status": "supported",
+        "rule": "simple_permission",
+        "predicate": "request",
+        "operator": "permission",
+        "scope": "permitted",
+        "polarity": "negative",
+        "roles": {
+          "agent": "მომხმარებელი",
+          "patient": "თანხა"
+        }
+      }
+    },
+    {
+      "id": "delivery_verb_before_object",
+      "text": "მოვაჭრე ვალდებულია მომხმარებელს მიაწოდოს საქონელი.",
+      "expected": {
+        "status": "supported",
+        "rule": "simple_obligation",
+        "predicate": "deliver",
+        "operator": "obligation",
+        "scope": "required",
+        "polarity": "positive",
+        "roles": {
+          "agent": "მოვაჭრე",
+          "patient": "საქონელი",
+          "recipient": "მომხმარებელი"
+        }
+      }
+    },
+    {
+      "id": "delivery_verb_final",
+      "text": "მოვაჭრე ვალდებულია საქონელი მომხმარებელს მიაწოდოს.",
+      "expected": {
+        "status": "supported",
+        "rule": "simple_obligation",
+        "predicate": "deliver",
+        "operator": "obligation",
+        "scope": "required",
+        "polarity": "positive",
+        "roles": {
+          "agent": "მოვაჭრე",
+          "patient": "საქონელი",
+          "recipient": "მომხმარებელი"
+        }
+      }
+    },
+    {
+      "id": "delivery_new_participants",
+      "text": "გამყიდველი ვალდებულია მყიდველს მიაწოდოს ნივთი.",
+      "expected": {
+        "status": "supported",
+        "rule": "simple_obligation",
+        "predicate": "deliver",
+        "operator": "obligation",
+        "scope": "required",
+        "polarity": "positive",
+        "roles": {
+          "agent": "გამყიდველი",
+          "patient": "ნივთი",
+          "recipient": "მყიდველი"
+        }
+      }
+    },
+    {
+      "id": "separate_copula",
+      "text": "მოვაჭრე ვალდებული არის მომხმარებელს საქონელი მიაწოდოს.",
+      "expected": {
+        "status": "supported",
+        "rule": "simple_obligation",
+        "predicate": "deliver",
+        "operator": "obligation",
+        "scope": "required",
+        "polarity": "positive",
+        "roles": {
+          "agent": "მოვაჭრე",
+          "patient": "საქონელი",
+          "recipient": "მომხმარებელი"
+        }
+      }
+    },
+    {
+      "id": "protection_verb_final",
+      "text": "მოვაჭრე ვალდებულია პერსონალური მონაცემები დაიცვას.",
+      "expected": {
+        "status": "supported",
+        "rule": "simple_obligation",
+        "predicate": "protect",
+        "operator": "obligation",
+        "scope": "required",
+        "polarity": "positive",
+        "roles": {
+          "agent": "მოვაჭრე",
+          "patient": "მონაცემი"
+        }
+      }
+    },
+    {
+      "id": "protection_verb_first",
+      "text": "მოვაჭრე ვალდებულია დაიცვას პერსონალური მონაცემები.",
+      "expected": {
+        "status": "supported",
+        "rule": "simple_obligation",
+        "predicate": "protect",
+        "operator": "obligation",
+        "scope": "required",
+        "polarity": "positive",
+        "roles": {
+          "agent": "მოვაჭრე",
+          "patient": "მონაცემი"
+        }
+      }
+    },
+    {
+      "id": "permission_denial",
+      "text": "მომხმარებელს უფლება არ აქვს თანხა მოითხოვოს.",
+      "expected": {
+        "status": "unresolved"
+      }
+    },
+    {
+      "id": "negated_obligation",
+      "text": "მოვაჭრე არ არის ვალდებული მომხმარებელს საქონელი მიაწოდოს.",
+      "expected": {
+        "status": "unresolved"
+      }
+    },
+    {
+      "id": "past_action",
+      "text": "მოვაჭრე ვალდებულია მომხმარებელს საქონელი მიაწოდა.",
+      "expected": {
+        "status": "unresolved"
+      }
+    },
+    {
+      "id": "question",
+      "text": "მოვაჭრე ვალდებულია მომხმარებელს საქონელი მიაწოდოს?",
+      "expected": {
+        "status": "unresolved"
+      }
+    },
+    {
+      "id": "wrong_subject_person",
+      "text": "მომხმარებელს უფლება აქვს თანხა მოვითხოვო.",
+      "expected": {
+        "status": "unresolved"
+      }
+    },
+    {
+      "id": "literal_possession",
+      "text": "მომხმარებელს თანხა აქვს.",
+      "expected": {
+        "status": "unresolved"
+      }
+    },
+    {
+      "id": "missing_recipient",
+      "text": "მოვაჭრე ვალდებულია საქონელი მიაწოდოს.",
+      "expected": {
+        "status": "unresolved"
+      }
+    },
+    {
+      "id": "coordinated_actions",
+      "text": "მომხმარებელს უფლება აქვს თანხა მოითხოვოს და თანხმობა გამოიხმოს.",
+      "expected": {
+        "status": "unresolved"
+      }
+    },
+    {
+      "id": "competing_objects",
+      "text": "მოვაჭრე ვალდებულია მომხმარებელს საქონელი ნივთი მიაწოდოს.",
+      "expected": {
+        "status": "unresolved"
+      }
+    },
+    {
+      "id": "missing_object",
+      "text": "მომხმარებელს უფლება აქვს მოითხოვოს.",
+      "expected": {
+        "status": "unresolved"
+      }
+    },
+    {
+      "id": "other_withdrawal_sense",
+      "text": "მყიდველს უფლება აქვს თანხა გამოიხმოს.",
+      "expected": {
+        "status": "unresolved"
+      }
+    },
+    {
+      "id": "wrong_object_case",
+      "text": "მომხმარებელს უფლება აქვს თანხას მოითხოვოს.",
+      "expected": {
+        "status": "unresolved"
+      }
+    }
+  ]
+}

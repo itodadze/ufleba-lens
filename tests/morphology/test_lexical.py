@@ -4,11 +4,37 @@ import json
 
 import pytest
 
+from tests import PROJECT_ROOT
 from tests.factories import lexical_entry as entry
 from tests.factories import prepare_verb_sources as prepare
 from tests.factories import tagged_form as form
 from ufleba_lens.morphology.lexical import LexicalFST, _katag, build_lexical
 from ufleba_lens.morphology.models import MorphAnalysis
+
+
+def test_reviewed_lexical_additions_compile_to_fst_paths_with_sources(tmp_path):
+    import gzip
+
+    (tmp_path / "adjectives.json").write_text("[]")
+    with gzip.open(tmp_path / "forms.jsonl.gz", "wt") as stream:
+        stream.write("")
+    reviews = PROJECT_ROOT / "data/fst/lexical_reviews.json"
+    fst = LexicalFST.from_directory(tmp_path, reviews=reviews)
+    assert fst.generate("კალენდარული", "adjective", case="ergative") == (
+        "კალენდარულმა",
+    )
+    assert fst.analyze("კალენდარულ")
+    same = fst.analyze("იმავე")[0]
+    assert same.lemma == "იგივე" and same.feature("case") is None
+    assert same.evidence == "reviewed" and same.source == "lexical_review"
+    other = fst.analyze("რამ")[0]
+    assert other.lemma == "რამე" and other.feature("case") == "nominative"
+    data = json.loads(reviews.read_text())
+    data["forms"][0]["reference"] = ""
+    broken = tmp_path / "broken.json"
+    broken.write_text(json.dumps(data))
+    with pytest.raises(ValueError, match="provenance"):
+        LexicalFST.from_directory(tmp_path, reviews=broken)
 
 
 def test_attributive_adjectives_keep_syncretic_cases_separate():

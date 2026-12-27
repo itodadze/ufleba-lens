@@ -9,6 +9,7 @@ from ufleba_lens.morphology.analyzer import MorphologyAnalyzer
 from ufleba_lens.morphology.nouns.fst import CASES, NUMBERS
 from ufleba_lens.morphology.verbs.fst import SCREEVES
 from ufleba_lens.spelling.checker import SpellChecker
+from ufleba_lens.ui.semantics import semantics_view
 from ufleba_lens.ui.spelling import spelling_view
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -23,7 +24,10 @@ _DEFAULT_LEMMAS = {
 
 
 def resource_version(root):
-    paths = [root / "data/fst/expanded/nouns.csv"]
+    paths = [
+        root / "data/fst/expanded/nouns.csv",
+        root / "data/fst/lexical_reviews.json",
+    ]
     paths.extend((root / "data/fst/verbs/expanded").glob("*"))
     paths.extend((root / "data/fst/lexical").glob("*"))
     paths.extend((root / "src/ufleba_lens/morphology").rglob("*.py"))
@@ -181,8 +185,13 @@ def main():
     st.set_page_config(page_title="Ufleba Lens", layout="wide")
     st.title("Ufleba Lens")
     st.caption("ქართული მორფოლოგია · Georgian morphology")
-    analysis, generation, spelling = st.tabs(
-        ["Analyze text", "Generate word forms", "Check spelling & grammar"]
+    analysis, generation, spelling, meaning = st.tabs(
+        [
+            "Analyze text",
+            "Generate word forms",
+            "Check spelling & grammar",
+            "Sentence meaning",
+        ]
     )
     with analysis:
         analysis_view()
@@ -190,3 +199,5 @@ def main():
         generation_view()
     with spelling:
         spelling_view(_checker)
+    with meaning:
+        semantics_view(ROOT, _analyzer)

@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.0",
+  "input_mode": "reviewed_corpus_morphology",
+  "cases": [
+    {
+      "sentence_id": "I03",
+      "status": "supported",
+      "unattached_tokens": [],
+      "exact": true,
+      "differences": {}
+    },
+    {
+      "sentence_id": "L06",
+      "status": "supported",
+      "unattached_tokens": [],
+      "exact": true,
+      "differences": {}
+    },
+    {
+      "sentence_id": "L25",
+      "status": "supported",
+      "unattached_tokens": [],
+      "exact": true,
+      "differences": {}
+    },
+    {
+      "sentence_id": "L04",
+      "status": "supported",
+      "unattached_tokens": [],
+      "exact": true,
+      "differences": {}
+    },
+    {
+      "sentence_id": "L32",
+      "status": "supported",
+      "unattached_tokens": [],
+      "exact": true,
+      "differences": {}
+    }
+  ],
+  "metrics": {
+    "dependencies": {
+      "tp": 94,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "semantic_nodes": {
+      "tp": 67,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "semantic_edges": {
+      "tp": 77,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "roles": {
+      "tp": 39,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "references": {
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "sense_decisions": {
+      "tp": 14,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "inputs": {
+    "data/annotation_trial.json": "507b6d7e581b903f73de780be6e6060b3bcedfeb60903aabe496151f1eef34c3",
+    "data/semantics/references.json": "78a753e90e2fb00c570cf5f699be1897839061f7138c115141e6b444859f3896",
+    "src/ufleba_lens/evaluation/semantics.py": "691269e9b3381b6fca6e56c1f7ce5cffb92e09cd26003f6881426208521cdf5a",
+    "src/ufleba_lens/semantics/models.py": "46fb5d20f2d9ec195a2322000a5c8bcd3e1cfcf7652b7f24ac08b6d128866ec1",
+    "src/ufleba_lens/semantics/permission.py": "a124b19361eae7023174e48273eb4378ae5c5f482e08061e1901d8ea36e09919",
+    "src/ufleba_lens/semantics/raw.py": "3989bf56f2dc6e58fd0a60019b9669453c13589a26bbb9351066dcbe198a4c52",
+    "src/ufleba_lens/semantics/references.py": "437e5236e27409bf4cd387febaddff6db6abd6e610c351e613b4a80110309e2e",
+    "src/ufleba_lens/semantics/analyzer.py": "7cc5568d63295f4572b8d3d3d4b0fa2a1a99e841442a16a2488f5517b156a4bc",
+    "src/ufleba_lens/semantics/__init__.py": "aef73be113c8c94be6b067b15101d2186fa54344dfdb0ea97dc8896f0c8ba450",
+    "src/ufleba_lens/semantics/builder.py": "4508ccad75941277f8215ea964ac00d425ffe94aab206dc4043660c9f8294f37",
+    "src/ufleba_lens/semantics/relative.py": "d0031acb518139642a3d21e1d4588615b5df06c653c69430f51f9cea376a775d",
+    "src/ufleba_lens/semantics/input.py": "131e1be99ee5ef7e49cfcc3504af9f09637365677b423efabbf02e2c7bf3c5c7",
+    "src/ufleba_lens/semantics/modal.py": "5672ff74f3562e7eb7a3a788f2d018d506fb406faa3cdd53320c7cb30dc3a1fe",
+    "src/ufleba_lens/semantics/conditional.py": "382ccc2e40e30cb8dc8916489b886ca744fdaad8291a94ee7a543a5bc605fac8"
+  },
+  "note": "Five authored development references with supplied reviewed morphology. Scores measure agreement with these references, not general parsing, independent expert accuracy, legal validity or QA performance. Core graphs use surface tokens, not component-level UD."
+}

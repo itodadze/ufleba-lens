@@ -33,3 +33,13 @@ Add `--check-sources` for an exhaustive FST path check (several minutes).
 
 Checker diagnostics:
 `PYTHONPATH=src python -m ufleba_lens.evaluation.spelling . --output data/spelling/evaluation.json`.
+
+The **Sentence meaning** tab accepts raw text through the FST → contextual selection
+→ meaning graph pipeline. Seven construction patterns cover dependencies, roles,
+references and scoped conditions; other sentences may remain unsupported. The
+reviewed-annotation mode allows comparison. Search and QA remain.
+`PYTHONPATH=src python -m ufleba_lens.evaluation.semantics . --output data/semantics/evaluation.json`.
+Add `--input-mode automatic` and use `data/semantics/evaluation_raw.json` to evaluate
+the raw path separately. These five examples are development checks, not held-out accuracy.
+The automatic report also checks 24 authored cases for simple permissions and
+obligations, including role changes, action negation and cases requiring abstention.

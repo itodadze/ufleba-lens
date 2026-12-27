@@ -51,10 +51,12 @@ _FEATURE_VALUES = {
         "participle",  # მიმღეობა
         "verbal_noun",  # საწყისი (მასდარი)
     },
-    "screeve": {  # მწკრივი; საწყის ეტაპზე შერჩეული სამი მწკრივი
+    "screeve": {  # მწკრივი
+        "present",  # აწმყო
         "future",  # მყოფადი
         "aorist",  # წყვეტილი
         "first_perfect",  # I თურმეობითი
+        "optative",  # II კავშირებითი
     },
 }
 _PERSON_FEATURES = {
