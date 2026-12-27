@@ -1,0 +1,286 @@
+{
+  "schema_version": "1.0",
+  "note": "Forty assistant-authored reference pairs fixed before the first NLLB run: 8 development and 32 evaluation pairs. Evaluation inputs were selected from varied corpus genres and contrastive exercises independently of the controlled grammar. No fine-tuning. English references are not official legal translations and need independent Georgian/English human review. This is project evaluation, not an unbiased estimate over all Georgian text or a claim that the pretrained model never saw a source. Runtime never reads these references.",
+  "cases": [
+    {
+      "id": "M01",
+      "split": "development",
+      "corpus_id": "L01",
+      "ka": "რეკლამაში, რომელშიც მითითებულია გასაყიდი ფასი, უნდა მიეთითოს აგრეთვე ერთეულის ფასი.",
+      "en": "An advertisement that states the selling price must also state the unit price."
+    },
+    {
+      "id": "M02",
+      "split": "development",
+      "corpus_id": "L03",
+      "ka": "ერთეულის ფასის მითითება აუცილებელი არ არის, თუ იგი გასაყიდი ფასის იდენტურია.",
+      "en": "Stating the unit price is not necessary if it is identical to the selling price."
+    },
+    {
+      "id": "M03",
+      "split": "development",
+      "corpus_id": "I02",
+      "ka": "კომერციული გარანტია არ ანაცვლებს კანონისმიერ გარანტიას, რომლის ხანგრძლივობაც 2 წელია.",
+      "en": "The commercial guarantee does not replace the statutory guarantee, which lasts 2 years."
+    },
+    {
+      "id": "M04",
+      "split": "development",
+      "corpus_id": "S02",
+      "ka": "გაყიდული პროდუქციის უკან დაბრუნება ზოგადად ონლაინ გაყიდვების სუსტი მხარეა.",
+      "en": "Returning sold products is generally a weak point of online sales."
+    },
+    {
+      "id": "M05",
+      "split": "development",
+      "corpus_id": "C01",
+      "ka": "ინტერნეტით შეკვეთილი ნივთი დაზიანებული ჩამოვიდა.",
+      "en": "The item ordered online arrived damaged."
+    },
+    {
+      "id": "M06",
+      "split": "development",
+      "corpus_id": "C02",
+      "ka": "შეგიძლიათ დაზიანების ფოტო გამოგვიგზავნოთ?",
+      "en": "Can you send us a photo of the damage?"
+    },
+    {
+      "id": "M07",
+      "split": "development",
+      "corpus_id": "C06",
+      "ka": "შავი ყურსასმენები შევუკვეთე, მაგრამ გამყიდველმა თეთრი დინამიკი გამომიგზავნა.",
+      "en": "I ordered black headphones, but the seller sent me a white speaker."
+    },
+    {
+      "id": "M08",
+      "split": "development",
+      "corpus_id": "L08",
+      "ka": "აკრძალულია რეკლამაში ფიზიკური პირის გამოსახულების ან სახელის გამოყენება მისი ნებართვის გარეშე.",
+      "en": "Using an individual's image or name in advertising without their permission is prohibited."
+    },
+    {
+      "id": "M09",
+      "split": "evaluation",
+      "corpus_id": "L05",
+      "ka": "ვალდებულება უნდა შესრულდეს ჯეროვნად, კეთილსინდისიერად, დათქმულ დროსა და ადგილას.",
+      "en": "An obligation must be performed properly, in good faith, at the agreed time and place."
+    },
+    {
+      "id": "M10",
+      "split": "evaluation",
+      "corpus_id": "L06",
+      "ka": "თუ მომსახურების მიმღები შეკვეთას ელექტრონული საშუალებებით განათავსებს, მომსახურების მიმწოდებელმა მისი მიღება ასევე ელექტრონული საშუალებებით, დაუყოვნებლივ უნდა დაადასტუროს.",
+      "en": "If the service recipient places an order electronically, the service provider must also immediately confirm its receipt electronically."
+    },
+    {
+      "id": "M11",
+      "split": "evaluation",
+      "corpus_id": "L09",
+      "ka": "ამ თავით დადგენილი მოთხოვნები არ ვრცელდება იმ საქონელზე ან მომსახურებაზე, რომლის ფასი 30 ლარს არ აღემატება.",
+      "en": "The requirements established by this chapter do not apply to goods or services whose price does not exceed 30 lari."
+    },
+    {
+      "id": "M12",
+      "split": "evaluation",
+      "corpus_id": "L10",
+      "ka": "გამყიდველმა მყიდველს უნდა გადასცეს ნივთობრივი და უფლებრივი ნაკლისაგან თავისუფალი ნივთი.",
+      "en": "The seller must transfer to the buyer an item free from material and legal defects."
+    },
+    {
+      "id": "M13",
+      "split": "evaluation",
+      "corpus_id": "L12",
+      "ka": "გამყიდველმა უნდა აუნაზღაუროს მყიდველს გაწეული დანახარჯები.",
+      "en": "The seller must reimburse the buyer for the expenses incurred."
+    },
+    {
+      "id": "M14",
+      "split": "evaluation",
+      "corpus_id": "L13",
+      "ka": "მომსახურების მიმწოდებელი პასუხისმგებელია ამ მუხლით განსაზღვრული ინფორმაციის სიზუსტისა და ხელმისაწვდომობისთვის.",
+      "en": "The service provider is responsible for the accuracy and availability of the information specified in this article."
+    },
+    {
+      "id": "M15",
+      "split": "evaluation",
+      "corpus_id": "L15",
+      "ka": "დაუშვებელია, მონაცემთა სუბიექტის მიერ თანხმობის გამოხმობის უფლების განსახორციელებლად დაწესებულ იქნეს საფასური ან სხვა შეზღუდვა.",
+      "en": "No fee or other restriction may be imposed on the data subject's exercise of the right to withdraw consent."
+    },
+    {
+      "id": "M16",
+      "split": "evaluation",
+      "corpus_id": "L16",
+      "ka": "საქონლის შეკეთება და შეცვლა მომხმარებლის პირველი რიგის უფლებებია.",
+      "en": "Repair and replacement of goods are the consumer's primary rights."
+    },
+    {
+      "id": "M17",
+      "split": "evaluation",
+      "corpus_id": "L25",
+      "ka": "მონაცემთა სუბიექტს უფლება აქვს, თანხმობა გამოიხმოს იმავე ფორმით, რომლითაც თანხმობა განაცხადა.",
+      "en": "The data subject has the right to withdraw consent in the same form in which consent was given."
+    },
+    {
+      "id": "M18",
+      "split": "evaluation",
+      "corpus_id": "L33",
+      "ka": "კვალიფიციურ ელექტრონულ ხელმოწერას აქვს პირადი ხელმოწერის თანაბარი იურიდიული ძალა.",
+      "en": "A qualified electronic signature has the same legal force as a handwritten signature."
+    },
+    {
+      "id": "M19",
+      "split": "evaluation",
+      "corpus_id": "I03",
+      "ka": "კომერციული გარანტიის პირობა, რომელიც ზღუდავს მომხმარებლის კანონით დადგენილ უფლებებს, ბათილია.",
+      "en": "A commercial guarantee term that restricts the consumer's statutory rights is void."
+    },
+    {
+      "id": "M20",
+      "split": "evaluation",
+      "corpus_id": "I07",
+      "ka": "მომხმარებელს არ აქვს უფლება, უარი თქვას ხელშეკრულებაზე, თუ საქონლის ნაკლი უმნიშვნელოა.",
+      "en": "The consumer does not have the right to withdraw from the contract if the defect in the goods is minor."
+    },
+    {
+      "id": "M21",
+      "split": "evaluation",
+      "corpus_id": "I09",
+      "ka": "დისტანციურად შეძენილი საქონლის დაბრუნების ან მომსახურებაზე უარის თქმის შემთხვევაში, მოვაჭრემ მომხმარებელს სრულად უნდა დაუბრუნოს გადახდილი თანხა, მიტანის ხარჯის ჩათვლით, 14 დღის განმავლობაში.",
+      "en": "When goods purchased remotely are returned or a service is cancelled, the trader must refund the consumer the full amount paid, including delivery costs, within 14 days."
+    },
+    {
+      "id": "M22",
+      "split": "evaluation",
+      "corpus_id": "I11",
+      "ka": "ნაკლის 6 თვის შემდეგ აღმოჩენის შემთხვევაში, მომხმარებელს თავად მოუწევს იმის მტკიცება, რომ საქონლის ნაკლი საქონლის მიწოდებისას არსებობდა.",
+      "en": "If a defect is discovered after 6 months, the consumer will have to prove that the defect in the goods existed at the time of delivery."
+    },
+    {
+      "id": "M23",
+      "split": "evaluation",
+      "corpus_id": "I14",
+      "ka": "მომხმარებელს კონკურენციის ეროვნული სააგენტოსთვის მიმართვა დარღვევის ჩადენიდან 2 წლის განმავლობაში შეუძლია.",
+      "en": "The consumer can apply to the National Competition Agency within 2 years of the violation."
+    },
+    {
+      "id": "M24",
+      "split": "evaluation",
+      "corpus_id": "I25",
+      "ka": "ჯარიმის დაკისრება მოვაჭრეს არ ათავისუფლებს სააგენტოს გადაწყვეტილების შესრულების ვალდებულებისგან.",
+      "en": "Imposing a fine does not release the trader from the obligation to comply with the agency's decision."
+    },
+    {
+      "id": "M25",
+      "split": "evaluation",
+      "corpus_id": "I29",
+      "ka": "მომხმარებელს უფლება აქვს ყოველგვარი საფუძვლის მითითების გარეშე, 14 დღის განმავლობაში დააბრუნოს დისტანციურად შეძენილი საქონელი ან მომსახურება.",
+      "en": "The consumer has the right to return goods or services purchased remotely within 14 days without giving any reason."
+    },
+    {
+      "id": "M26",
+      "split": "evaluation",
+      "corpus_id": "S04",
+      "ka": "მიუხედავად ელექტრონული კომერციის ზრდისა, რესპონდენტთა 42% მომავალშიც ძირითადად ფიზიკურ მაღაზიებში შოპინგს ელოდება.",
+      "en": "Despite the growth of e-commerce, 42% of respondents still expect to shop mainly in physical stores in the future."
+    },
+    {
+      "id": "M27",
+      "split": "evaluation",
+      "corpus_id": "S14",
+      "ka": "მომხმარებლის მონაწილეობა ხელშეკრულების შინაარსის ფორმირებაში ფორმალური ხასიათისაა.",
+      "en": "The consumer's participation in shaping the content of the contract is formal in nature."
+    },
+    {
+      "id": "M28",
+      "split": "evaluation",
+      "corpus_id": "S21",
+      "ka": "მონაცემები შეგროვდა სტრუქტურირებული კითხვარების მეშვეობით 385 რესპონდენტიდან, რომელთა უმრავლესობა თბილისში ცხოვრობდა.",
+      "en": "Data were collected through structured questionnaires from 385 respondents, most of whom lived in Tbilisi."
+    },
+    {
+      "id": "M29",
+      "split": "evaluation",
+      "corpus_id": "S24",
+      "ka": "ქართული პორტალების ელექტრონული კომერციის წილი 23%-ს შეადგენს ჯამურ ონლაინ შესყიდვებში.",
+      "en": "Georgian portals account for 23% of total online purchases in e-commerce."
+    },
+    {
+      "id": "M30",
+      "split": "evaluation",
+      "corpus_id": "S29",
+      "ka": "ელექტრონული კომერციის ბრუნვამ 597 მლნ ლარი შეადგინა 2020 წელს, ერთ მომხარებელზე საშუალო წლიური ონლაინ დანახარჯი განისაზღვრა 950 ლარი.",
+      "en": "E-commerce turnover amounted to 597 million lari in 2020, and average annual online spending per user was 950 lari."
+    },
+    {
+      "id": "M31",
+      "split": "evaluation",
+      "corpus_id": "C04",
+      "ka": "კურიერმა შეკვეთა გუშინ მომიტანა, მაგრამ მიღებული ნივთი მაღაზიის აღწერას არ შეესაბამება.",
+      "en": "The courier brought my order yesterday, but the item I received does not match the store's description."
+    },
+    {
+      "id": "M32",
+      "split": "evaluation",
+      "corpus_id": "C08",
+      "ka": "ნივთის შეცვლას მოვითხოვ, რადგან გამყიდველმა შეკვეთილი პროდუქტი არ მომაწოდა.",
+      "en": "I request a replacement of the item because the seller did not deliver the product I ordered."
+    },
+    {
+      "id": "M33",
+      "split": "evaluation",
+      "corpus_id": "C09",
+      "ka": "ინტერნეტით ნაყიდი ქურთუკი გუშინ მივიღე, მაგრამ ზომა არ მომერგო და დაბრუნება გადავწყვიტე.",
+      "en": "I received the jacket I bought online yesterday, but it did not fit, so I decided to return it."
+    },
+    {
+      "id": "M34",
+      "split": "evaluation",
+      "corpus_id": "C10",
+      "ka": "ჩვენ თქვენი დაბრუნების მოთხოვნა მივიღეთ და შეკვეთის ნომერს ველოდებით.",
+      "en": "We have received your return request and are waiting for the order number."
+    },
+    {
+      "id": "M35",
+      "split": "evaluation",
+      "corpus_id": "C12",
+      "ka": "ჩვენ ნივთის დაბრუნების მისამართს წერილობით გამოგიგზავნით, რათა ამანათი სწორ მიმღებთან მიიტანოთ.",
+      "en": "We will send you the return address in writing so that you can deliver the parcel to the correct recipient."
+    },
+    {
+      "id": "M36",
+      "split": "evaluation",
+      "corpus_id": "C25",
+      "ka": "შეკვეთის ისტორიის წაშლა არ მომითხოვია; მხოლოდ სარეკლამო შეტყობინებების მიღებაზე ვამბობ უარს.",
+      "en": "I did not request deletion of my order history; I am only refusing to receive advertising messages."
+    },
+    {
+      "id": "M37",
+      "split": "evaluation",
+      "corpus_id": null,
+      "ka": "მყიდველმა გამყიდველს თანხა დაუბრუნა.",
+      "en": "The buyer returned the money to the seller."
+    },
+    {
+      "id": "M38",
+      "split": "evaluation",
+      "corpus_id": null,
+      "ka": "გამყიდველმა მყიდველს თანხა არ დაუბრუნა.",
+      "en": "The seller did not return the money to the buyer."
+    },
+    {
+      "id": "M39",
+      "split": "evaluation",
+      "corpus_id": null,
+      "ka": "კურიერმა ორი ამანათი მიიტანა და სამი უკან დააბრუნა.",
+      "en": "The courier delivered two parcels and returned three."
+    },
+    {
+      "id": "M40",
+      "split": "evaluation",
+      "corpus_id": null,
+      "ka": "თუ ამანათი დაიკარგა, მომხმარებელი შეტყობინებას მიიღებს.",
+      "en": "If the parcel is lost, the consumer will receive a notification."
+    }
+  ]
+}

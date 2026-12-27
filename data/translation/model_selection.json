@@ -1,0 +1,365 @@
+{
+  "schema_version": "1.0",
+  "benchmark_sha256": "79deefb1dc399dfe7ce317146ec1f9ec98430bef57a0e296670fc5133d5b3684",
+  "selection_set": "M01–M08, development only; no fine-tuning or reference lookup at inference",
+  "note": "The initial diagnostic set was inspected and revealed serious NLLB semantic errors. A Georgian-specific counterpart was then compared on the original eight development inputs. Final choices and exact-repetition postprocessing were fixed before running the separate, newly frozen 20-pair check. The original 40-pair set is diagnostic/development evidence, not held-out final accuracy. References and reviews are assistant-authored; pretraining overlap is unknown.",
+  "chosen": {
+    "ka_to_en": "tbilisi-ai-lab/georgian-english-translation",
+    "en_to_ka": "tbilisi-ai-lab/english-georgian-translation"
+  },
+  "candidates": [
+    {
+      "model": {
+        "model_id": "facebook/nllb-200-distilled-600M",
+        "revision": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+        "license": "CC-BY-NC-4.0",
+        "device": "cpu",
+        "dtype": "float32",
+        "language_codes": {
+          "ka": "kat_Geor",
+          "en": "eng_Latn"
+        },
+        "max_input_tokens": 512,
+        "max_new_tokens": 512,
+        "num_beams": 4,
+        "do_sample": false,
+        "local_inference": true,
+        "packages": {
+          "torch": "2.16.0",
+          "transformers": "5.27.1",
+          "tokenizers": "0.23.3"
+        }
+      },
+      "direction": "ka_to_en",
+      "metrics": {
+        "cases": 8,
+        "nonempty_outputs": 8,
+        "bleu": 41.0815,
+        "chrf": 68.2699,
+        "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+        "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0",
+        "numeric_mismatches": 1,
+        "meaning_comparisons_available": 0,
+        "meaning_mismatches": 0
+      },
+      "observations": "Generally readable development translations; a digit quantity can be written as a word, triggering a conservative digit warning."
+    },
+    {
+      "model": {
+        "model_id": "facebook/nllb-200-distilled-600M",
+        "revision": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+        "license": "CC-BY-NC-4.0",
+        "device": "cpu",
+        "dtype": "float32",
+        "language_codes": {
+          "ka": "kat_Geor",
+          "en": "eng_Latn"
+        },
+        "max_input_tokens": 512,
+        "max_new_tokens": 512,
+        "num_beams": 4,
+        "do_sample": false,
+        "local_inference": true,
+        "packages": {
+          "torch": "2.16.0",
+          "transformers": "5.27.1",
+          "tokenizers": "0.23.3"
+        }
+      },
+      "direction": "en_to_ka",
+      "metrics": {
+        "cases": 8,
+        "nonempty_outputs": 8,
+        "bleu": 9.191,
+        "chrf": 56.0034,
+        "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+        "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0",
+        "numeric_mismatches": 0,
+        "meaning_comparisons_available": 0,
+        "meaning_mismatches": 0
+      },
+      "observations": "M05 used ნაყოფი for item; M06 was garbled; M07 had first-person agreement errors. Kept for comparison, not selected for this direction.",
+      "cases": [
+        {
+          "id": "M01",
+          "source": "An advertisement that states the selling price must also state the unit price.",
+          "reference": "რეკლამაში, რომელშიც მითითებულია გასაყიდი ფასი, უნდა მიეთითოს აგრეთვე ერთეულის ფასი.",
+          "translation": "რეკლამაში, სადაც მითითებულია გაყიდვის ფასი, ასევე უნდა იყოს მითითებული ერთეული ფასი."
+        },
+        {
+          "id": "M02",
+          "source": "Stating the unit price is not necessary if it is identical to the selling price.",
+          "reference": "ერთეულის ფასის მითითება აუცილებელი არ არის, თუ იგი გასაყიდი ფასის იდენტურია.",
+          "translation": "ერთეული ფასის მითითება არ არის აუცილებელი, თუ იგი იდენტურია გაყიდვის ფასთან."
+        },
+        {
+          "id": "M03",
+          "source": "The commercial guarantee does not replace the statutory guarantee, which lasts 2 years.",
+          "reference": "კომერციული გარანტია არ ანაცვლებს კანონისმიერ გარანტიას, რომლის ხანგრძლივობაც 2 წელია.",
+          "translation": "კომერციული გარანტია არ შეცვლის კანონიერი გარანტია, რომელიც 2 წლის განმავლობაში გრძელდება."
+        },
+        {
+          "id": "M04",
+          "source": "Returning sold products is generally a weak point of online sales.",
+          "reference": "გაყიდული პროდუქციის უკან დაბრუნება ზოგადად ონლაინ გაყიდვების სუსტი მხარეა.",
+          "translation": "გაყიდული პროდუქციის დაბრუნება, როგორც წესი, ონლაინ გაყიდვების სუსტი წერტილია."
+        },
+        {
+          "id": "M05",
+          "source": "The item ordered online arrived damaged.",
+          "reference": "ინტერნეტით შეკვეთილი ნივთი დაზიანებული ჩამოვიდა.",
+          "translation": "ნაყოფი, რომელიც ონლაინ შეკვეთა, დაზიანებული მივიდა."
+        },
+        {
+          "id": "M06",
+          "source": "Can you send us a photo of the damage?",
+          "reference": "შეგიძლიათ დაზიანების ფოტო გამოგვიგზავნოთ?",
+          "translation": "მჲზვ ლთ ეა ნაპაგვქ ფჲთჲრა ნა ნა ნაპაგვრა?"
+        },
+        {
+          "id": "M07",
+          "source": "I ordered black headphones, but the seller sent me a white speaker.",
+          "reference": "შავი ყურსასმენები შევუკვეთე, მაგრამ გამყიდველმა თეთრი დინამიკი გამომიგზავნა.",
+          "translation": "მე შევიკვეთა შავი ყურსასმენები, მაგრამ გამყიდველმა გამომიგზავნა თეთრი სპიკერი."
+        },
+        {
+          "id": "M08",
+          "source": "Using an individual's image or name in advertising without their permission is prohibited.",
+          "reference": "აკრძალულია რეკლამაში ფიზიკური პირის გამოსახულების ან სახელის გამოყენება მისი ნებართვის გარეშე.",
+          "translation": "აკრძალულია პიროვნების სურათის ან სახელის გამოყენება რეკლამაში მათი ნებართვის გარეშე."
+        }
+      ]
+    },
+    {
+      "model": {
+        "model_id": "tbilisi-ai-lab/english-georgian-translation",
+        "revision": "37f5c6925d3ab6144c2f0909074750059c024bec",
+        "license": "Apache-2.0",
+        "device": "cpu",
+        "dtype": "float32",
+        "max_input_tokens": 128,
+        "max_new_tokens": 256,
+        "num_beams": 5,
+        "do_sample": false,
+        "prepend_input_id": 0,
+        "minimum_stop_probability": 0.001,
+        "local_inference": true,
+        "packages": {
+          "torch": "2.16.0",
+          "transformers": "5.27.1",
+          "sentencepiece": "0.2.3",
+          "sacremoses": "0.2.0"
+        }
+      },
+      "direction": "en_to_ka",
+      "metrics": {
+        "bleu": 20.679451712742285,
+        "chrf": 64.46584597349174
+      },
+      "observations": "Selected: better development chrF, readable question and first-person agreement. Still has legal-term, case and arrival/aspect errors; not certified or independently human reviewed.",
+      "cases": [
+        {
+          "id": "M01",
+          "source": "An advertisement that states the selling price must also state the unit price.",
+          "reference": "რეკლამაში, რომელშიც მითითებულია გასაყიდი ფასი, უნდა მიეთითოს აგრეთვე ერთეულის ფასი.",
+          "translation": "რეკლამაში, რომელშიც ნათქვამია, რომ გასაყიდი ფასი ასევე უნდა მიუთითებდეს ერთეულის ფასს."
+        },
+        {
+          "id": "M02",
+          "source": "Stating the unit price is not necessary if it is identical to the selling price.",
+          "reference": "ერთეულის ფასის მითითება აუცილებელი არ არის, თუ იგი გასაყიდი ფასის იდენტურია.",
+          "translation": "ერთეული ფასი არ არის საჭირო, თუ იგი იდენტურია გასაყიდი ფასი."
+        },
+        {
+          "id": "M03",
+          "source": "The commercial guarantee does not replace the statutory guarantee, which lasts 2 years.",
+          "reference": "კომერციული გარანტია არ ანაცვლებს კანონისმიერ გარანტიას, რომლის ხანგრძლივობაც 2 წელია.",
+          "translation": "კომერციული გარანტია არ ცვლის ნორმატიულ გარანტიას, რომელიც გრძელდება 2 წელი."
+        },
+        {
+          "id": "M04",
+          "source": "Returning sold products is generally a weak point of online sales.",
+          "reference": "გაყიდული პროდუქციის უკან დაბრუნება ზოგადად ონლაინ გაყიდვების სუსტი მხარეა.",
+          "translation": "გაყიდული პროდუქტების დაბრუნება ზოგადად ონლაინ გაყიდვების სუსტი წერტილია."
+        },
+        {
+          "id": "M05",
+          "source": "The item ordered online arrived damaged.",
+          "reference": "ინტერნეტით შეკვეთილი ნივთი დაზიანებული ჩამოვიდა.",
+          "translation": "ონლაინ შეკვეთილი ნივთი დაზიანდა."
+        },
+        {
+          "id": "M06",
+          "source": "Can you send us a photo of the damage?",
+          "reference": "შეგიძლიათ დაზიანების ფოტო გამოგვიგზავნოთ?",
+          "translation": "შეგიძლიათ გამოგვიგზავნოთ დაზიანების ფოტო?"
+        },
+        {
+          "id": "M07",
+          "source": "I ordered black headphones, but the seller sent me a white speaker.",
+          "reference": "შავი ყურსასმენები შევუკვეთე, მაგრამ გამყიდველმა თეთრი დინამიკი გამომიგზავნა.",
+          "translation": "მე შევუკვეთე შავი ყურსასმენები, მაგრამ გამყიდველმა გამომიგზავნა თეთრი სპიკერი."
+        },
+        {
+          "id": "M08",
+          "source": "Using an individual's image or name in advertising without their permission is prohibited.",
+          "reference": "აკრძალულია რეკლამაში ფიზიკური პირის გამოსახულების ან სახელის გამოყენება მისი ნებართვის გარეშე.",
+          "translation": "აკრძალულია ინდივიდუალური გამოსახულების ან სახელის გამოყენება რეკლამაში მათი ნებართვის გარეშე."
+        }
+      ]
+    },
+    {
+      "model": {
+        "model_id": "tbilisi-ai-lab/georgian-english-translation",
+        "revision": "cf482de60bc927b209c8117a5b5e9e647c37642f",
+        "license": "Apache-2.0",
+        "device": "cpu",
+        "dtype": "float32",
+        "max_input_tokens": 128,
+        "max_new_tokens": 256,
+        "num_beams": 5,
+        "do_sample": false,
+        "input_frame": "[0, source_bos] + ids + [source_eos]",
+        "minimum_stop_probability": 0.001,
+        "collapse_exact_sentence_repetition": true,
+        "local_inference": true,
+        "packages": {
+          "torch": "2.16.0",
+          "transformers": "5.27.1",
+          "sentencepiece": "0.2.3",
+          "sacremoses": "0.2.0"
+        }
+      },
+      "direction": "ka_to_en",
+      "metrics_before_repetition_fix": {
+        "bleu": 50.91492352225727,
+        "chrf": 74.58221623397984
+      },
+      "metrics": {
+        "bleu": 57.7939,
+        "chrf": 76.3802,
+        "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+        "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0"
+      },
+      "cases": [
+        {
+          "id": "M01",
+          "source": "რეკლამაში, რომელშიც მითითებულია გასაყიდი ფასი, უნდა მიეთითოს აგრეთვე ერთეულის ფასი.",
+          "reference": "An advertisement that states the selling price must also state the unit price.",
+          "translation": "An advertisement indicating the selling price should also indicate the unit price. An advertisement indicating the selling price should also indicate the unit price.",
+          "translation_after_repetition_fix": "An advertisement indicating the selling price should also indicate the unit price."
+        },
+        {
+          "id": "M02",
+          "source": "ერთეულის ფასის მითითება აუცილებელი არ არის, თუ იგი გასაყიდი ფასის იდენტურია.",
+          "reference": "Stating the unit price is not necessary if it is identical to the selling price.",
+          "translation": "It is not necessary to indicate the unit price if it is identical to the selling price.",
+          "translation_after_repetition_fix": "It is not necessary to indicate the unit price if it is identical to the selling price."
+        },
+        {
+          "id": "M03",
+          "source": "კომერციული გარანტია არ ანაცვლებს კანონისმიერ გარანტიას, რომლის ხანგრძლივობაც 2 წელია.",
+          "reference": "The commercial guarantee does not replace the statutory guarantee, which lasts 2 years.",
+          "translation": "A commercial guarantee does not replace a legal guarantee whose duration is 2 years.",
+          "translation_after_repetition_fix": "A commercial guarantee does not replace a legal guarantee whose duration is 2 years."
+        },
+        {
+          "id": "M04",
+          "source": "გაყიდული პროდუქციის უკან დაბრუნება ზოგადად ონლაინ გაყიდვების სუსტი მხარეა.",
+          "reference": "Returning sold products is generally a weak point of online sales.",
+          "translation": "Returning sold products is generally a weak side of online sales.",
+          "translation_after_repetition_fix": "Returning sold products is generally a weak side of online sales."
+        },
+        {
+          "id": "M05",
+          "source": "ინტერნეტით შეკვეთილი ნივთი დაზიანებული ჩამოვიდა.",
+          "reference": "The item ordered online arrived damaged.",
+          "translation": "The item ordered online arrived damaged.",
+          "translation_after_repetition_fix": "The item ordered online arrived damaged."
+        },
+        {
+          "id": "M06",
+          "source": "შეგიძლიათ დაზიანების ფოტო გამოგვიგზავნოთ?",
+          "reference": "Can you send us a photo of the damage?",
+          "translation": "Can you send us a photo of the damage?",
+          "translation_after_repetition_fix": "Can you send us a photo of the damage?"
+        },
+        {
+          "id": "M07",
+          "source": "შავი ყურსასმენები შევუკვეთე, მაგრამ გამყიდველმა თეთრი დინამიკი გამომიგზავნა.",
+          "reference": "I ordered black headphones, but the seller sent me a white speaker.",
+          "translation": "I ordered black headphones, but the seller sent me a white speaker.",
+          "translation_after_repetition_fix": "I ordered black headphones, but the seller sent me a white speaker."
+        },
+        {
+          "id": "M08",
+          "source": "აკრძალულია რეკლამაში ფიზიკური პირის გამოსახულების ან სახელის გამოყენება მისი ნებართვის გარეშე.",
+          "reference": "Using an individual's image or name in advertising without their permission is prohibited.",
+          "translation": "It is prohibited to use an image or name of a natural person in an advertisement without his permission.",
+          "translation_after_repetition_fix": "It is prohibited to use an image or name of a natural person in an advertisement without his permission."
+        }
+      ],
+      "observations": "Selected using original development inputs. Corrected wrong product/order senses seen in the NLLB development case. Exact whole-sentence repetition fix was developed only on the repeated M01 development output."
+    }
+  ],
+  "not_evaluated": [
+    {
+      "model": "Helsinki-NLP/opus-mt-synthetic-en-ka",
+      "revision": "a6ce8b81bfb8ada72c208493ecc1bce50650cd47",
+      "reason": "Legacy checkpoint was incompatible with the restricted weights-only loader in this environment; no translation quality comparison was obtained."
+    },
+    {
+      "model": "Helsinki-NLP/opus-mt-ka-en",
+      "revision": "b609b8bb802c0402e296ee3cd3ec3d3cc3ae813a",
+      "reason": "Downloaded for development comparison, but comparison script stopped at the preceding legacy English-to-Georgian checkpoint; no inference performed."
+    }
+  ],
+  "final_check_sha256": "3a8b639912150d9d4c2042e525150962ad7215bc4ed6870acb640fd7a8c5ff8a",
+  "final_models": {
+    "selection": "Direction-specific Tbilisi AI Lab encoder-decoders selected using the original 8 development pairs; a fresh 20-pair final check follows the earlier inspected diagnostic evaluation.",
+    "directions": {
+      "ka_to_en": {
+        "model_id": "tbilisi-ai-lab/georgian-english-translation",
+        "revision": "cf482de60bc927b209c8117a5b5e9e647c37642f",
+        "license": "Apache-2.0",
+        "device": "cpu",
+        "dtype": "float32",
+        "max_input_tokens": 128,
+        "max_new_tokens": 256,
+        "num_beams": 5,
+        "do_sample": false,
+        "input_frame": "[0, source_bos] + ids + [source_eos]",
+        "minimum_stop_probability": 0.001,
+        "collapse_exact_sentence_repetition": true,
+        "local_inference": true,
+        "packages": {
+          "torch": "2.16.0",
+          "transformers": "5.27.1",
+          "sentencepiece": "0.2.3",
+          "sacremoses": "0.2.0"
+        }
+      },
+      "en_to_ka": {
+        "model_id": "tbilisi-ai-lab/english-georgian-translation",
+        "revision": "37f5c6925d3ab6144c2f0909074750059c024bec",
+        "license": "Apache-2.0",
+        "device": "cpu",
+        "dtype": "float32",
+        "max_input_tokens": 128,
+        "max_new_tokens": 256,
+        "num_beams": 5,
+        "do_sample": false,
+        "input_frame": "[0] + ids",
+        "minimum_stop_probability": 0.001,
+        "collapse_exact_sentence_repetition": true,
+        "local_inference": true,
+        "packages": {
+          "torch": "2.16.0",
+          "transformers": "5.27.1",
+          "sentencepiece": "0.2.3",
+          "sacremoses": "0.2.0"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1302 @@
+{
+  "schema_version": "1.0",
+  "reviewer": "assistant; no independent human reviewer",
+  "scope": "Fresh 20-pair final project check, both directions: 40 hybrid outputs. Earlier diagnostic findings are retained separately to explain model selection and remaining errors.",
+  "criteria": {
+    "meaning_preserved": "No material meaning change identified; wording may differ.",
+    "minor_error": "Local grammar, terminology, tense or specificity issue without a clear reversal of the main claim.",
+    "major_error": "Changed action, participant, condition, numerical fact or legal effect.",
+    "uncertain_reference": "The source/reference interpretation needs independent review.",
+    "abstained": "Hybrid deliberately produced no output; it remains empty in overlap-metric denominators."
+  },
+  "limits": "Subjective assistant-authored error analysis, not independently validated accuracy. References also need bilingual human review. Final model choice/decoding were frozen before this fresh check. No translation or diagnostic tuning on these fresh outputs. Automatic meaning comparison is unavailable for all these broad constructions; no numeric warning is not a correctness guarantee.",
+  "evaluation_file": "data/translation/final_evaluation.json",
+  "evaluation_sha256": "8097c1d5effb43893bceac8c58cfcab1a24e13a4a47e1724b0e1be988d4323ea",
+  "summary": {
+    "ka_to_en": {
+      "major_error": 5,
+      "meaning_preserved": 8,
+      "minor_error": 5,
+      "uncertain_reference": 1,
+      "abstained": 1
+    },
+    "en_to_ka": {
+      "minor_error": 8,
+      "meaning_preserved": 9,
+      "uncertain_reference": 1,
+      "major_error": 2
+    }
+  },
+  "cases": [
+    {
+      "id": "F01",
+      "direction": "ka_to_en",
+      "rating": "major_error",
+      "issues": [
+        "legal_terminology"
+      ],
+      "note": "Burden of proving becomes burden of asserting; withdraw becomes waive. The consumer remains the burden bearer, but the legal action/standard changes.",
+      "output_sha256": "8f77c84907df1a1d33b2c95c6b978a4282d866d967edf5933bfda5765dbbbdde"
+    },
+    {
+      "id": "F01",
+      "direction": "en_to_ka",
+      "rating": "minor_error",
+      "issues": [
+        "legal_terminology"
+      ],
+      "note": "The proof-burden construction is understandable, but დასადასტურებლად is less exact than the corpus legal დამტკიცების ტვირთი.",
+      "output_sha256": "b94dcd5c67e4aa45119478ca113dd644a2385a8329f70400489b5756b1810869"
+    },
+    {
+      "id": "F02",
+      "direction": "ka_to_en",
+      "rating": "major_error",
+      "issues": [
+        "action"
+      ],
+      "note": "Withdrawing previously given consent becomes issuing consent, reversing the action.",
+      "output_sha256": "36e30d4b56de4b1b457794d855707962283047fb44fa5681d3d4721b6bf88a3a"
+    },
+    {
+      "id": "F02",
+      "direction": "en_to_ka",
+      "rating": "minor_error",
+      "issues": [
+        "legal_terminology"
+      ],
+      "note": "Consent withdrawal uses cancelling consent instead of the corpus გამოხმობა; any-time and no-justification qualifiers remain.",
+      "output_sha256": "ec1cda4f1aec9ccc27facaa0aef17e6fd11c17408adbbdc36f9373da5dc5c3f7"
+    },
+    {
+      "id": "F03",
+      "direction": "ka_to_en",
+      "rating": "meaning_preserved",
+      "issues": [],
+      "note": "No material meaning change identified in this assistant review; independent bilingual review is still needed.",
+      "output_sha256": "4abb03ed43106e1d5cc95372be65ce82b22fa68feb08e6752398e7d8d0a9386b"
+    },
+    {
+      "id": "F03",
+      "direction": "en_to_ka",
+      "rating": "meaning_preserved",
+      "issues": [],
+      "note": "No material meaning change identified in this assistant review; independent bilingual review is still needed.",
+      "output_sha256": "1ec03b286fd2af4e0327d782af2f0e0b78622293c6305972eb8d4fb7b0684e22"
+    },
+    {
+      "id": "F04",
+      "direction": "ka_to_en",
+      "rating": "meaning_preserved",
+      "issues": [],
+      "note": "No material meaning change identified in this assistant review; independent bilingual review is still needed.",
+      "output_sha256": "d2cb2152c26c84ca80420dae076b65c45b4c2b25c6cdc4a01effdf3028519bcc"
+    },
+    {
+      "id": "F04",
+      "direction": "en_to_ka",
+      "rating": "minor_error",
+      "issues": [
+        "terminology"
+      ],
+      "note": "Trader is rendered ტრეიდერი rather than მოვაჭრე; service duty and contract qualification remain.",
+      "output_sha256": "f15cd86cd0bb99328718531cc61176afcbf7f274021b35efd163d0972a2cc967"
+    },
+    {
+      "id": "F05",
+      "direction": "ka_to_en",
+      "rating": "meaning_preserved",
+      "issues": [],
+      "note": "No material meaning change identified in this assistant review; independent bilingual review is still needed.",
+      "output_sha256": "5a27c503e07f334429f87330b62685892fcbeaefbd58f571291bfd840bc93529"
+    },
+    {
+      "id": "F05",
+      "direction": "en_to_ka",
+      "rating": "minor_error",
+      "issues": [
+        "grammar"
+      ],
+      "note": "The quantity comparison ends with an incomplete Georgian contract phrase, while the refusal condition remains understandable.",
+      "output_sha256": "b0987bedd09958258eafc03d8bca6e0196907eb6662abb3f9fcc9739e3236f60"
+    },
+    {
+      "id": "F06",
+      "direction": "ka_to_en",
+      "rating": "minor_error",
+      "issues": [
+        "grammar"
+      ],
+      "note": "The fine condition and trader role remain, but improperly fulfillment and trader is imposed a fine are ungrammatical.",
+      "output_sha256": "cc00f89985d070621f5a7770c63cb4ebabdd75339a56d425d472dbe8830c7e18"
+    },
+    {
+      "id": "F06",
+      "direction": "en_to_ka",
+      "rating": "minor_error",
+      "issues": [
+        "terminology",
+        "time_wording"
+      ],
+      "note": "Finance-oriented ტრეიდერი and appointed-time wording are less precise than the source legal wording.",
+      "output_sha256": "3ff47fb83a9594df0bc1979919c9d4d6bc3b09f75cbed1e64653500e8e6cdc4e"
+    },
+    {
+      "id": "F07",
+      "direction": "ka_to_en",
+      "rating": "minor_error",
+      "issues": [
+        "grammar",
+        "temporal_wording"
+      ],
+      "note": "The 6-month discovery window and rebuttable inference remain, but delivery wording is awkward.",
+      "output_sha256": "98f6cb9589f178001508456546579303a5460596a0c83ad0f1a550c4a99926ba"
+    },
+    {
+      "id": "F07",
+      "direction": "en_to_ka",
+      "rating": "minor_error",
+      "issues": [
+        "legal_terminology"
+      ],
+      "note": "Presumed is rendered probabilistically as სავარაუდოდ; unless proven otherwise remains. The legal evidentiary wording needs review.",
+      "output_sha256": "daf78f0c497914c7838b9f90ff883665304121f09699ee33f64f4ff801a21035"
+    },
+    {
+      "id": "F08",
+      "direction": "ka_to_en",
+      "rating": "uncertain_reference",
+      "issues": [
+        "duration_scope"
+      ],
+      "note": "The assistant-authored reference says extended by three months; the Georgian can also be read as lasting no more than three months. Do not count this as confidently correct or wrong before independent review.",
+      "output_sha256": "84219012c5b0bf9c2bcd31d49320f6abe5b2ba5263678d2664e9e86572dce28f"
+    },
+    {
+      "id": "F08",
+      "direction": "en_to_ka",
+      "rating": "uncertain_reference",
+      "issues": [
+        "duration_scope"
+      ],
+      "note": "The reference specifies an extension by up to three months, while the Georgian output can also mean total duration. Review the reference interpretation before assigning correctness.",
+      "output_sha256": "1947333f64a71b73b9c5f8dcf700fef36997ffb692d98cdcdc132e8f14ca91c6"
+    },
+    {
+      "id": "F09",
+      "direction": "ka_to_en",
+      "rating": "major_error",
+      "issues": [
+        "deadline_anchor",
+        "terminology"
+      ],
+      "note": "The start of a period becomes the start of an expiration date, with surrender/issuing replacing delivery/conclusion.",
+      "output_sha256": "424057f93f5acf429da6c80b1253dc6cdffda54d5d44e6c1fe8b87b713a7ec56"
+    },
+    {
+      "id": "F09",
+      "direction": "en_to_ka",
+      "rating": "meaning_preserved",
+      "issues": [],
+      "note": "No material meaning change identified in this assistant review; independent bilingual review is still needed.",
+      "output_sha256": "5755a82881840853ca87c6efabd0ea2f080cde4a4b31b64866d5293a02a46c39"
+    },
+    {
+      "id": "F10",
+      "direction": "ka_to_en",
+      "rating": "abstained",
+      "issues": [
+        "scope"
+      ],
+      "note": "The controlled grammar flags the source არ უნდა scope and hybrid returns no text. The neural output exists; this is a conservative rule abstention, not failed generation.",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "F10",
+      "direction": "en_to_ka",
+      "rating": "minor_error",
+      "issues": [
+        "grammar"
+      ],
+      "note": "The final taken-literally phrase is incomplete/unnatural in Georgian; the unfairness negation and alternative conditions remain recognizable.",
+      "output_sha256": "28e5c4bbc624d1eca7d27c355ab26b08932c0764512bc8e3e319af3b10f224b0"
+    },
+    {
+      "id": "F11",
+      "direction": "ka_to_en",
+      "rating": "major_error",
+      "issues": [
+        "domain_term"
+      ],
+      "note": "E-commerce becomes electronics.",
+      "output_sha256": "0d9d19e764c3a6685d80b833174947f86f4c017fdfd4792ae9f7a87797d7b731"
+    },
+    {
+      "id": "F11",
+      "direction": "en_to_ka",
+      "rating": "meaning_preserved",
+      "issues": [],
+      "note": "No material meaning change identified in this assistant review; independent bilingual review is still needed.",
+      "output_sha256": "723c9b84857943f64367e5b46fdb7446d3d87fcd974c0c451edb6f0140432e79"
+    },
+    {
+      "id": "F12",
+      "direction": "ka_to_en",
+      "rating": "major_error",
+      "issues": [
+        "word_sense"
+      ],
+      "note": "Promotions becomes shares, choosing the wrong sense of აქციები.",
+      "output_sha256": "4b7467b9095f0486c92459e322a22a22ff6c6ce7e2d49ec54abb0cbfc8ceab22"
+    },
+    {
+      "id": "F12",
+      "direction": "en_to_ka",
+      "rating": "meaning_preserved",
+      "issues": [],
+      "note": "No material meaning change identified in this assistant review; independent bilingual review is still needed.",
+      "output_sha256": "efebfbbeaf2429b0f5826fc4ce14afab752fd1a0f769f91421696dde15775f5b"
+    },
+    {
+      "id": "F13",
+      "direction": "ka_to_en",
+      "rating": "meaning_preserved",
+      "issues": [],
+      "note": "No material meaning change identified in this assistant review; independent bilingual review is still needed.",
+      "output_sha256": "8d3b0d7a43ce3949871d8632028b82f97e0b6c488541acccab8c7e6b0a6b53f1"
+    },
+    {
+      "id": "F13",
+      "direction": "en_to_ka",
+      "rating": "minor_error",
+      "issues": [
+        "agreement"
+      ],
+      "note": "Plural agreement ახდენენ with inanimate ტექნოლოგიები is nonstandard here; the comparative claim remains.",
+      "output_sha256": "41e25cb832ae63d9acfd5cbff708e5db31241fc9a3576bf7e747ebd3267d94c3"
+    },
+    {
+      "id": "F14",
+      "direction": "ka_to_en",
+      "rating": "minor_error",
+      "issues": [
+        "relation"
+      ],
+      "note": "Purchased in a retail store becomes returned to the retail store, shifting the explicit relation.",
+      "output_sha256": "1e8cf6cfede5ca8a86c67d56eae0a00b4158abc2322b75db3657126c22405f7e"
+    },
+    {
+      "id": "F14",
+      "direction": "en_to_ka",
+      "rating": "meaning_preserved",
+      "issues": [],
+      "note": "No material meaning change identified in this assistant review; independent bilingual review is still needed.",
+      "output_sha256": "b5058791804d78ea1ef4955b46fb46af5c452feb09d9c5960651cec74e8d7369"
+    },
+    {
+      "id": "F15",
+      "direction": "ka_to_en",
+      "rating": "meaning_preserved",
+      "issues": [],
+      "note": "The years and 40.3% are preserved. The unit warning is a false positive: 2021 წლის explicitly says year in Georgian whereas English 2021 report does not.",
+      "output_sha256": "26eba7ab10595d114f9c092b7132a606ec730189073a88fd1375f4209a9edec2"
+    },
+    {
+      "id": "F15",
+      "direction": "en_to_ka",
+      "rating": "major_error",
+      "issues": [
+        "number_format",
+        "repetition"
+      ],
+      "note": "40.3% is split into 40. 3% and the year range is repeated. Numeric diagnostics flag the output for review.",
+      "output_sha256": "5ba28e0223b79840be246e79375e2cf316d86410c48af5df6da504d2c4933dcb"
+    },
+    {
+      "id": "F16",
+      "direction": "ka_to_en",
+      "rating": "meaning_preserved",
+      "issues": [],
+      "note": "No material meaning change identified in this assistant review; independent bilingual review is still needed.",
+      "output_sha256": "ee4e4a2ee6bc6b562e5257535e5237c89297599ca5e7125d9709f88bec4c8aec"
+    },
+    {
+      "id": "F16",
+      "direction": "en_to_ka",
+      "rating": "meaning_preserved",
+      "issues": [],
+      "note": "No material meaning change identified in this assistant review; independent bilingual review is still needed.",
+      "output_sha256": "93ded07c76d285e3e310181c57925e715f09904d11589ab59b933314dac041c4"
+    },
+    {
+      "id": "F17",
+      "direction": "ka_to_en",
+      "rating": "meaning_preserved",
+      "issues": [],
+      "note": "No material meaning change identified in this assistant review; independent bilingual review is still needed.",
+      "output_sha256": "fe138621ad8a5f56f0e6e480d7ee2657e083a771c7e006550c857ee2b1970882"
+    },
+    {
+      "id": "F17",
+      "direction": "en_to_ka",
+      "rating": "meaning_preserved",
+      "issues": [],
+      "note": "No material meaning change identified in this assistant review; independent bilingual review is still needed.",
+      "output_sha256": "acf43c7ddbd49a0859bfb8aafa333fb8a5eb9ad677fa834c5100fd684fbbaee2"
+    },
+    {
+      "id": "F18",
+      "direction": "ka_to_en",
+      "rating": "minor_error",
+      "issues": [
+        "legal_terminology"
+      ],
+      "note": "Refuse the contract is less precise than withdraw from an existing contract; the refund request remains.",
+      "output_sha256": "b25f8d77600c7b12f4cf3d506d46e240c467d641920c4fdc550b250a903d544d"
+    },
+    {
+      "id": "F18",
+      "direction": "en_to_ka",
+      "rating": "major_error",
+      "issues": [
+        "action"
+      ],
+      "note": "Withdrawing from a contract becomes ვხსნი კონტრაქტს, which can mean opening a contract rather than terminating it.",
+      "output_sha256": "213e687ee2173b277a378a56109519ef31ba422d3d7632512e24bc0f15e72c6f"
+    },
+    {
+      "id": "F19",
+      "direction": "ka_to_en",
+      "rating": "meaning_preserved",
+      "issues": [],
+      "note": "No material meaning change identified in this assistant review; independent bilingual review is still needed.",
+      "output_sha256": "c47c0bb79455e432af4511c2784ee59e0097d4ac63dee8f693726f7a1c945f45"
+    },
+    {
+      "id": "F19",
+      "direction": "en_to_ka",
+      "rating": "meaning_preserved",
+      "issues": [],
+      "note": "No material meaning change identified in this assistant review; independent bilingual review is still needed.",
+      "output_sha256": "f18bbcd014e7442a46069e97757c8942b577cf9083a83c8dbf8b9d768779af39"
+    },
+    {
+      "id": "F20",
+      "direction": "ka_to_en",
+      "rating": "minor_error",
+      "issues": [
+        "word_choice"
+      ],
+      "note": "Incorrectly entering an apartment number becomes misspelling it, narrowing the description of the mistake.",
+      "output_sha256": "c5cd527ac1a6d0567656dab885dbeac20849fdccb61eb998c14aae9f33ca0ed5"
+    },
+    {
+      "id": "F20",
+      "direction": "en_to_ka",
+      "rating": "meaning_preserved",
+      "issues": [],
+      "note": "No material meaning change identified in this assistant review; independent bilingual review is still needed.",
+      "output_sha256": "97a2dd7660e1b13e6025f2b3940fbc0923a90f7a281c1fc2c08484a4938397c7"
+    }
+  ],
+  "earlier_baseline_review": {
+    "models": {
+      "selection": "NLLB for ka→en; Tbilisi AI Lab for en→ka. English→Georgian choice fixed on 8 development examples before selected-backend evaluation.",
+      "directions": {
+        "ka_to_en": {
+          "model_id": "facebook/nllb-200-distilled-600M",
+          "revision": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+          "license": "CC-BY-NC-4.0",
+          "device": "cpu",
+          "dtype": "float32",
+          "language_codes": {
+            "ka": "kat_Geor",
+            "en": "eng_Latn"
+          },
+          "max_input_tokens": 512,
+          "max_new_tokens": 512,
+          "num_beams": 4,
+          "do_sample": false,
+          "local_inference": true,
+          "packages": {
+            "torch": "2.16.0",
+            "transformers": "5.27.1",
+            "tokenizers": "0.23.3"
+          }
+        },
+        "en_to_ka": {
+          "model_id": "tbilisi-ai-lab/english-georgian-translation",
+          "revision": "37f5c6925d3ab6144c2f0909074750059c024bec",
+          "license": "Apache-2.0",
+          "device": "cpu",
+          "dtype": "float32",
+          "max_input_tokens": 128,
+          "max_new_tokens": 256,
+          "num_beams": 5,
+          "do_sample": false,
+          "prepend_input_id": 0,
+          "minimum_stop_probability": 0.001,
+          "local_inference": true,
+          "packages": {
+            "torch": "2.16.0",
+            "transformers": "5.27.1",
+            "sentencepiece": "0.2.3",
+            "sacremoses": "0.2.0"
+          }
+        }
+      }
+    },
+    "scope": "All 32 reserved pairs in both directions: 64 hybrid outputs. The hybrid uses pretrained output on these broad constructions; controlled-grammar development checks are separate.",
+    "summary": {
+      "ka_to_en": {
+        "meaning_preserved": 15,
+        "major_error": 13,
+        "minor_error": 4
+      },
+      "en_to_ka": {
+        "meaning_preserved": 24,
+        "minor_error": 7,
+        "major_error": 1
+      }
+    },
+    "cases": [
+      {
+        "id": "M09",
+        "direction": "ka_to_en",
+        "rating": "meaning_preserved",
+        "issues": [],
+        "note": "No material meaning change identified in this assistant review; this is not independent bilingual certification.",
+        "output_sha256": "34caf0578cfbfcd3bb4cc1d90c17625251acd29872ece62ec48f9f8214bdebe9",
+        "source": "ვალდებულება უნდა შესრულდეს ჯეროვნად, კეთილსინდისიერად, დათქმულ დროსა და ადგილას.",
+        "reference": "An obligation must be performed properly, in good faith, at the agreed time and place.",
+        "output": "A duty must be performed properly, in good faith, at the appointed time and place."
+      },
+      {
+        "id": "M09",
+        "direction": "en_to_ka",
+        "rating": "meaning_preserved",
+        "issues": [],
+        "note": "No material meaning change identified in this assistant review; this is not independent bilingual certification.",
+        "output_sha256": "c2540c9d2fe84a8127a0b17412982a309564549b1d9284290967d19a5eb169eb",
+        "source": "An obligation must be performed properly, in good faith, at the agreed time and place.",
+        "reference": "ვალდებულება უნდა შესრულდეს ჯეროვნად, კეთილსინდისიერად, დათქმულ დროსა და ადგილას.",
+        "output": "ვალდებულება უნდა შესრულდეს სწორად, კეთილსინდისიერად, შეთანხმებულ დროსა და ადგილას."
+      },
+      {
+        "id": "M10",
+        "direction": "ka_to_en",
+        "rating": "meaning_preserved",
+        "issues": [],
+        "note": "No material meaning change identified in this assistant review; this is not independent bilingual certification.",
+        "output_sha256": "f0b2f7d55662a78ea3ad8dfe6de96654088ef79467a5e9052bd8af3a5429b418",
+        "source": "თუ მომსახურების მიმღები შეკვეთას ელექტრონული საშუალებებით განათავსებს, მომსახურების მიმწოდებელმა მისი მიღება ასევე ელექტრონული საშუალებებით, დაუყოვნებლივ უნდა დაადასტუროს.",
+        "reference": "If the service recipient places an order electronically, the service provider must also immediately confirm its receipt electronically.",
+        "output": "If the service receiver places an order by electronic means, the service provider shall immediately confirm receipt of the order by electronic means as well."
+      },
+      {
+        "id": "M10",
+        "direction": "en_to_ka",
+        "rating": "meaning_preserved",
+        "issues": [],
+        "note": "No material meaning change identified in this assistant review; this is not independent bilingual certification.",
+        "output_sha256": "52b428cd5fd09419b12f4221ac8c9cd888870a805e76b8e3ea45b0dddb7b0cb7",
+        "source": "If the service recipient places an order electronically, the service provider must also immediately confirm its receipt electronically.",
+        "reference": "თუ მომსახურების მიმღები შეკვეთას ელექტრონული საშუალებებით განათავსებს, მომსახურების მიმწოდებელმა მისი მიღება ასევე ელექტრონული საშუალებებით, დაუყოვნებლივ უნდა დაადასტუროს.",
+        "output": "თუ მომსახურების მიმღები განათავსებს შეკვეთას ელექტრონულად, მომსახურების მიმწოდებელმა ასევე დაუყოვნებლივ უნდა დაადასტუროს მისი მიღება ელექტრონულად."
+      },
+      {
+        "id": "M11",
+        "direction": "ka_to_en",
+        "rating": "major_error",
+        "issues": [
+          "currency"
+        ],
+        "note": "30 lari becomes EUR 30. Digit preservation alone misses the changed currency.",
+        "output_sha256": "cfc3d755983d8a72b3768b6ad5256a8a0d0c7865470d698d719e3284859013e5",
+        "source": "ამ თავით დადგენილი მოთხოვნები არ ვრცელდება იმ საქონელზე ან მომსახურებაზე, რომლის ფასი 30 ლარს არ აღემატება.",
+        "reference": "The requirements established by this chapter do not apply to goods or services whose price does not exceed 30 lari.",
+        "output": "The requirements set out in this Chapter shall not apply to goods or services of a value not exceeding EUR 30."
+      },
+      {
+        "id": "M11",
+        "direction": "en_to_ka",
+        "rating": "meaning_preserved",
+        "issues": [],
+        "note": "No material meaning change identified in this assistant review; this is not independent bilingual certification.",
+        "output_sha256": "2809c1127dbef876c36c1a29a80cd723937a7bddb3c00772b9fe93bf02bf8536",
+        "source": "The requirements established by this chapter do not apply to goods or services whose price does not exceed 30 lari.",
+        "reference": "ამ თავით დადგენილი მოთხოვნები არ ვრცელდება იმ საქონელზე ან მომსახურებაზე, რომლის ფასი 30 ლარს არ აღემატება.",
+        "output": "ამ თავით დადგენილი მოთხოვნები არ ვრცელდება საქონელზე ან მომსახურებაზე, რომელთა ფასი არ აღემატება 30 ლარს."
+      },
+      {
+        "id": "M12",
+        "direction": "ka_to_en",
+        "rating": "meaning_preserved",
+        "issues": [],
+        "note": "No material meaning change identified in this assistant review; this is not independent bilingual certification.",
+        "output_sha256": "f9ae87f5848fad0359a12a0bba25079af667252340e999a965713e21e9bc810b",
+        "source": "გამყიდველმა მყიდველს უნდა გადასცეს ნივთობრივი და უფლებრივი ნაკლისაგან თავისუფალი ნივთი.",
+        "reference": "The seller must transfer to the buyer an item free from material and legal defects.",
+        "output": "The seller must hand over to the buyer an item free from material and legal deficiency."
+      },
+      {
+        "id": "M12",
+        "direction": "en_to_ka",
+        "rating": "minor_error",
+        "issues": [
+          "terminology"
+        ],
+        "note": "Material and legal defects are rendered literally, rather than using the standard Georgian ნივთობრივი/უფლებრივი terms.",
+        "output_sha256": "3543250248719b28bc803d3f58f75d508ba4dbf41604aab3694934dea9122858",
+        "source": "The seller must transfer to the buyer an item free from material and legal defects.",
+        "reference": "გამყიდველმა მყიდველს უნდა გადასცეს ნივთობრივი და უფლებრივი ნაკლისაგან თავისუფალი ნივთი.",
+        "output": "გამყიდველმა მყიდველს უნდა გადასცეს ნივთი მატერიალური და იურიდიული დეფექტებისგან თავისუფალი."
+      },
+      {
+        "id": "M13",
+        "direction": "ka_to_en",
+        "rating": "meaning_preserved",
+        "issues": [],
+        "note": "No material meaning change identified in this assistant review; this is not independent bilingual certification.",
+        "output_sha256": "d764d54ff05f2a35d99355097221560f2b4670d1fcd2a9868d2395c5cbc71f9b",
+        "source": "გამყიდველმა უნდა აუნაზღაუროს მყიდველს გაწეული დანახარჯები.",
+        "reference": "The seller must reimburse the buyer for the expenses incurred.",
+        "output": "The seller must reimburse the buyer for the expenses incurred."
+      },
+      {
+        "id": "M13",
+        "direction": "en_to_ka",
+        "rating": "meaning_preserved",
+        "issues": [],
+        "note": "No material meaning change identified in this assistant review; this is not independent bilingual certification.",
+        "output_sha256": "937b7eed74a27fb8c6767e952860cb37b704123bf2f93e69cf76151c24e1caef",
+        "source": "The seller must reimburse the buyer for the expenses incurred.",
+        "reference": "გამყიდველმა უნდა აუნაზღაუროს მყიდველს გაწეული დანახარჯები.",
+        "output": "გამყიდველმა მყიდველს უნდა აუნაზღაუროს გაწეული ხარჯები."
+      },
+      {
+        "id": "M14",
+        "direction": "ka_to_en",
+        "rating": "meaning_preserved",
+        "issues": [],
+        "note": "No material meaning change identified in this assistant review; this is not independent bilingual certification.",
+        "output_sha256": "3fcac89474a1d5668bfb69400e604e45c83d98876865ac2a3c4d7d5f430e2b4c",
+        "source": "მომსახურების მიმწოდებელი პასუხისმგებელია ამ მუხლით განსაზღვრული ინფორმაციის სიზუსტისა და ხელმისაწვდომობისთვის.",
+        "reference": "The service provider is responsible for the accuracy and availability of the information specified in this article.",
+        "output": "The service provider shall be responsible for the accuracy and availability of the information provided for in this Article."
+      },
+      {
+        "id": "M14",
+        "direction": "en_to_ka",
+        "rating": "minor_error",
+        "issues": [
+          "legal_reference"
+        ],
+        "note": "Legal article is rendered სტატია rather than მუხლი.",
+        "output_sha256": "4f6e19c27cbe5d5de1a6282d4ff980c430468612ad9460979a49e2be63fc19e4",
+        "source": "The service provider is responsible for the accuracy and availability of the information specified in this article.",
+        "reference": "მომსახურების მიმწოდებელი პასუხისმგებელია ამ მუხლით განსაზღვრული ინფორმაციის სიზუსტისა და ხელმისაწვდომობისთვის.",
+        "output": "მომსახურების მიმწოდებელი პასუხისმგებელია ამ სტატიაში მითითებული ინფორმაციის სიზუსტესა და ხელმისაწვდომობაზე."
+      },
+      {
+        "id": "M15",
+        "direction": "ka_to_en",
+        "rating": "major_error",
+        "issues": [
+          "roles"
+        ],
+        "note": "The English output attaches imposing the restriction to the data subject, changing the participant role.",
+        "output_sha256": "a283f67f841510c6fe92be0555e92c106e5686abdbb7b499a7bf8c3f3d0ed509",
+        "source": "დაუშვებელია, მონაცემთა სუბიექტის მიერ თანხმობის გამოხმობის უფლების განსახორციელებლად დაწესებულ იქნეს საფასური ან სხვა შეზღუდვა.",
+        "reference": "No fee or other restriction may be imposed on the data subject's exercise of the right to withdraw consent.",
+        "output": "A fee or other restriction may not be imposed by the data subject to exercise the right to withdraw consent."
+      },
+      {
+        "id": "M15",
+        "direction": "en_to_ka",
+        "rating": "minor_error",
+        "issues": [
+          "terminology"
+        ],
+        "note": "Withdrawal of consent uses მოხსნა rather than the corpus legal term გამოხმობა; the prohibition is retained.",
+        "output_sha256": "f205716428d7a825e064342509e00521eeabe2d285306ecb04a6a66f6d5aa49c",
+        "source": "No fee or other restriction may be imposed on the data subject's exercise of the right to withdraw consent.",
+        "reference": "დაუშვებელია, მონაცემთა სუბიექტის მიერ თანხმობის გამოხმობის უფლების განსახორციელებლად დაწესებულ იქნეს საფასური ან სხვა შეზღუდვა.",
+        "output": "არ შეიძლება დაწესდეს საფასური ან სხვა შეზღუდვა მონაცემთა სუბიექტის მიერ თანხმობის მოხსნის უფლების გამოყენებაზე."
+      },
+      {
+        "id": "M16",
+        "direction": "ka_to_en",
+        "rating": "major_error",
+        "issues": [
+          "action"
+        ],
+        "note": "Repair and replacement become making and changing goods.",
+        "output_sha256": "3ea030a86a8fc5cc5a053d230d7c0797429a86ce1c4e5d483e0ac54437a43af8",
+        "source": "საქონლის შეკეთება და შეცვლა მომხმარებლის პირველი რიგის უფლებებია.",
+        "reference": "Repair and replacement of goods are the consumer's primary rights.",
+        "output": "Making and changing goods is a consumer's primary right."
+      },
+      {
+        "id": "M16",
+        "direction": "en_to_ka",
+        "rating": "meaning_preserved",
+        "issues": [],
+        "note": "No material meaning change identified in this assistant review; this is not independent bilingual certification.",
+        "output_sha256": "625229c177ddf6c7344f123754862e2b5970572763cfea2f7110d9645b4795f4",
+        "source": "Repair and replacement of goods are the consumer's primary rights.",
+        "reference": "საქონლის შეკეთება და შეცვლა მომხმარებლის პირველი რიგის უფლებებია.",
+        "output": "საქონლის შეკეთება და ჩანაცვლება მომხმარებლის ძირითადი უფლებებია."
+      },
+      {
+        "id": "M17",
+        "direction": "ka_to_en",
+        "rating": "meaning_preserved",
+        "issues": [],
+        "note": "No material meaning change identified in this assistant review; this is not independent bilingual certification.",
+        "output_sha256": "b4851060fb25c150bc93d270f12ce19e4b84410a8ff9b0e34d24ae978e782336",
+        "source": "მონაცემთა სუბიექტს უფლება აქვს, თანხმობა გამოიხმოს იმავე ფორმით, რომლითაც თანხმობა განაცხადა.",
+        "reference": "The data subject has the right to withdraw consent in the same form in which consent was given.",
+        "output": "The data subject has the right to withdraw consent in the same way that he or she has consented."
+      },
+      {
+        "id": "M17",
+        "direction": "en_to_ka",
+        "rating": "minor_error",
+        "issues": [
+          "terminology"
+        ],
+        "note": "Withdrawal of consent is rendered cancelling consent; exact legal terminology needs review.",
+        "output_sha256": "1d7ac0fd30fee8c210957d79f9de1d2687b6274abc794de444cc92d852be9327",
+        "source": "The data subject has the right to withdraw consent in the same form in which consent was given.",
+        "reference": "მონაცემთა სუბიექტს უფლება აქვს, თანხმობა გამოიხმოს იმავე ფორმით, რომლითაც თანხმობა განაცხადა.",
+        "output": "მონაცემთა სუბიექტს უფლება აქვს გააუქმოს თანხმობა იმავე ფორმით, რომლითაც თანხმობა იყო გაცემული."
+      },
+      {
+        "id": "M18",
+        "direction": "ka_to_en",
+        "rating": "minor_error",
+        "issues": [
+          "terminology"
+        ],
+        "note": "Personal signature is literal but less explicit than the reference handwritten signature; legal equivalence needs review.",
+        "output_sha256": "c4ec2b897390aa262885f14bba9ee3f2501df4121fb415e8f4719683c145d306",
+        "source": "კვალიფიციურ ელექტრონულ ხელმოწერას აქვს პირადი ხელმოწერის თანაბარი იურიდიული ძალა.",
+        "reference": "A qualified electronic signature has the same legal force as a handwritten signature.",
+        "output": "A qualified electronic signature has the same legal force as a personal signature."
+      },
+      {
+        "id": "M18",
+        "direction": "en_to_ka",
+        "rating": "meaning_preserved",
+        "issues": [],
+        "note": "No material meaning change identified in this assistant review; this is not independent bilingual certification.",
+        "output_sha256": "b427a151cdc57829d1e8b934e97fec34d8549562e3d674ceb43ee5162e177c53",
+        "source": "A qualified electronic signature has the same legal force as a handwritten signature.",
+        "reference": "კვალიფიციურ ელექტრონულ ხელმოწერას აქვს პირადი ხელმოწერის თანაბარი იურიდიული ძალა.",
+        "output": "კვალიფიციურ ელექტრონულ ხელმოწერას აქვს იგივე იურიდიული ძალა, რაც ხელნაწერ ხელმოწერას."
+      },
+      {
+        "id": "M19",
+        "direction": "ka_to_en",
+        "rating": "major_error",
+        "issues": [
+          "legal_effect"
+        ],
+        "note": "The void guarantee term becomes a warranty; invalidity is lost.",
+        "output_sha256": "b05e99a57cfa43d3eb281a3f5654043b2133f7c6a0223faec330106fcfad137e",
+        "source": "კომერციული გარანტიის პირობა, რომელიც ზღუდავს მომხმარებლის კანონით დადგენილ უფლებებს, ბათილია.",
+        "reference": "A commercial guarantee term that restricts the consumer's statutory rights is void.",
+        "output": "A commercial warranty that restricts the consumer's legal rights is a warranty."
+      },
+      {
+        "id": "M19",
+        "direction": "en_to_ka",
+        "rating": "major_error",
+        "issues": [
+          "terminology",
+          "legal_effect"
+        ],
+        "note": "Guarantee term is translated ვადა (duration) instead of პირობა (condition); ძალადაკარგულია also changes the legal-effect nuance.",
+        "output_sha256": "0343649e4b8fa246310f995702f6c7f0787ddd2924ef6cbad1709325b8ebd494",
+        "source": "A commercial guarantee term that restricts the consumer's statutory rights is void.",
+        "reference": "კომერციული გარანტიის პირობა, რომელიც ზღუდავს მომხმარებლის კანონით დადგენილ უფლებებს, ბათილია.",
+        "output": "კომერციული გარანტიის ვადა, რომელიც ზღუდავს მომხმარებლის ნორმატიულ უფლებებს, ძალადაკარგულია."
+      },
+      {
+        "id": "M20",
+        "direction": "ka_to_en",
+        "rating": "major_error",
+        "issues": [
+          "terminology"
+        ],
+        "note": "Defect is rendered as shortfall, which can narrow the condition to an insufficient quantity.",
+        "output_sha256": "549f9171e52248867f67b26ec48fe204faff8d1c9fb0dc140f865cc91da780c4",
+        "source": "მომხმარებელს არ აქვს უფლება, უარი თქვას ხელშეკრულებაზე, თუ საქონლის ნაკლი უმნიშვნელოა.",
+        "reference": "The consumer does not have the right to withdraw from the contract if the defect in the goods is minor.",
+        "output": "The consumer has no right to withdraw from the contract if the shortfall is insignificant."
+      },
+      {
+        "id": "M20",
+        "direction": "en_to_ka",
+        "rating": "meaning_preserved",
+        "issues": [],
+        "note": "No material meaning change identified in this assistant review; this is not independent bilingual certification.",
+        "output_sha256": "a032cfe38c17acd1e22710d440acfb581e672de88883892b5b68b39ebfea6392",
+        "source": "The consumer does not have the right to withdraw from the contract if the defect in the goods is minor.",
+        "reference": "მომხმარებელს არ აქვს უფლება, უარი თქვას ხელშეკრულებაზე, თუ საქონლის ნაკლი უმნიშვნელოა.",
+        "output": "მომხმარებელს არ აქვს კონტრაქტიდან გასვლის უფლება, თუ საქონლის დეფექტი უმნიშვნელოა."
+      },
+      {
+        "id": "M21",
+        "direction": "ka_to_en",
+        "rating": "major_error",
+        "issues": [
+          "condition"
+        ],
+        "note": "The refund condition becomes refusal to return goods rather than returning goods or cancelling a service.",
+        "output_sha256": "d2c19b4225afa06a839900079d48894763c31c8266dd954b95817842f01fd1c4",
+        "source": "დისტანციურად შეძენილი საქონლის დაბრუნების ან მომსახურებაზე უარის თქმის შემთხვევაში, მოვაჭრემ მომხმარებელს სრულად უნდა დაუბრუნოს გადახდილი თანხა, მიტანის ხარჯის ჩათვლით, 14 დღის განმავლობაში.",
+        "reference": "When goods purchased remotely are returned or a service is cancelled, the trader must refund the consumer the full amount paid, including delivery costs, within 14 days.",
+        "output": "In the event of a refusal to return a remotely purchased goods or service, the merchant shall refund the customer in full, including the cost of delivery, within 14 days."
+      },
+      {
+        "id": "M21",
+        "direction": "en_to_ka",
+        "rating": "minor_error",
+        "issues": [
+          "terminology"
+        ],
+        "note": "Trader is rendered ტრეიდერი, a finance-oriented loanword, instead of მოვაჭრე; refund amount, inclusion and deadline remain.",
+        "output_sha256": "a62b68bd8efc9362639c644d083924c8ed73de8ffecad801b2b8e6a83abdaf09",
+        "source": "When goods purchased remotely are returned or a service is cancelled, the trader must refund the consumer the full amount paid, including delivery costs, within 14 days.",
+        "reference": "დისტანციურად შეძენილი საქონლის დაბრუნების ან მომსახურებაზე უარის თქმის შემთხვევაში, მოვაჭრემ მომხმარებელს სრულად უნდა დაუბრუნოს გადახდილი თანხა, მიტანის ხარჯის ჩათვლით, 14 დღის განმავლობაში.",
+        "output": "დისტანციურად შეძენილი საქონლის დაბრუნების ან მომსახურების გაუქმებისას, ტრეიდერმა მომხმარებელს უნდა დაუბრუნოს სრულად გადახდილი თანხა, მიწოდების ხარჯების ჩათვლით, 14 დღის განმავლობაში."
+      },
+      {
+        "id": "M22",
+        "direction": "ka_to_en",
+        "rating": "major_error",
+        "issues": [
+          "terminology"
+        ],
+        "note": "Defect becomes shortage of goods. Six months is preserved as words, a false positive for the conservative digit warning.",
+        "output_sha256": "bec4dcfd002c9e70fac28dc01c032f6b6a718a72fda462977e24c1be29fd02c9",
+        "source": "ნაკლის 6 თვის შემდეგ აღმოჩენის შემთხვევაში, მომხმარებელს თავად მოუწევს იმის მტკიცება, რომ საქონლის ნაკლი საქონლის მიწოდებისას არსებობდა.",
+        "reference": "If a defect is discovered after 6 months, the consumer will have to prove that the defect in the goods existed at the time of delivery.",
+        "output": "If a shortage is detected after six months, the customer must prove that the shortage of goods existed when the goods were delivered."
+      },
+      {
+        "id": "M22",
+        "direction": "en_to_ka",
+        "rating": "meaning_preserved",
+        "issues": [],
+        "note": "No material meaning change identified in this assistant review; this is not independent bilingual certification.",
+        "output_sha256": "c0955faed4e5a9fda94243ec369b97b320ea4924399cf9e9ab1fe14eb4616c09",
+        "source": "If a defect is discovered after 6 months, the consumer will have to prove that the defect in the goods existed at the time of delivery.",
+        "reference": "ნაკლის 6 თვის შემდეგ აღმოჩენის შემთხვევაში, მომხმარებელს თავად მოუწევს იმის მტკიცება, რომ საქონლის ნაკლი საქონლის მიწოდებისას არსებობდა.",
+        "output": "თუ დეფექტი აღმოჩენილია 6 თვის შემდეგ, მომხმარებელმა უნდა დაამტკიცოს, რომ დეფექტი საქონელში არსებობდა მიწოდების დროს."
+      },
+      {
+        "id": "M23",
+        "direction": "ka_to_en",
+        "rating": "meaning_preserved",
+        "issues": [],
+        "note": "The 2-year limit and starting event are preserved; writing two instead of 2 triggers a conservative digit/unit warning.",
+        "output_sha256": "ab9ed26914090152d839470c0258f26975d1230edf43181224342b7a7c760a61",
+        "source": "მომხმარებელს კონკურენციის ეროვნული სააგენტოსთვის მიმართვა დარღვევის ჩადენიდან 2 წლის განმავლობაში შეუძლია.",
+        "reference": "The consumer can apply to the National Competition Agency within 2 years of the violation.",
+        "output": "The consumer may apply to the National Competition Agency within two years of the infringement being committed."
+      },
+      {
+        "id": "M23",
+        "direction": "en_to_ka",
+        "rating": "meaning_preserved",
+        "issues": [],
+        "note": "No material meaning change identified in this assistant review; this is not independent bilingual certification.",
+        "output_sha256": "add656b2a8149589b02b56b622054be70554000aa7903e2f75b1df286168a037",
+        "source": "The consumer can apply to the National Competition Agency within 2 years of the violation.",
+        "reference": "მომხმარებელს კონკურენციის ეროვნული სააგენტოსთვის მიმართვა დარღვევის ჩადენიდან 2 წლის განმავლობაში შეუძლია.",
+        "output": "მომხმარებელს შეუძლია მიმართოს კონკურენციის ეროვნულ სააგენტოს დარღვევიდან 2 წლის განმავლობაში."
+      },
+      {
+        "id": "M24",
+        "direction": "ka_to_en",
+        "rating": "major_error",
+        "issues": [
+          "roles"
+        ],
+        "note": "The agency replaces the trader as the party whose obligation remains.",
+        "output_sha256": "b0c9aa1003a1468e05e309bf73c3557711217647d5154e52ce1283f340465c5d",
+        "source": "ჯარიმის დაკისრება მოვაჭრეს არ ათავისუფლებს სააგენტოს გადაწყვეტილების შესრულების ვალდებულებისგან.",
+        "reference": "Imposing a fine does not release the trader from the obligation to comply with the agency's decision.",
+        "output": "The imposition of a fine on the trader does not relieve the agency of its obligation to comply with the decision."
+      },
+      {
+        "id": "M24",
+        "direction": "en_to_ka",
+        "rating": "minor_error",
+        "issues": [
+          "terminology"
+        ],
+        "note": "Trader is rendered ტრეიდერი; agency and trader roles and negation otherwise remain.",
+        "output_sha256": "cd9ebe1d46732b044165b0858b2938e44b5d8cc602463dbcfa536e9743b893ed",
+        "source": "Imposing a fine does not release the trader from the obligation to comply with the agency's decision.",
+        "reference": "ჯარიმის დაკისრება მოვაჭრეს არ ათავისუფლებს სააგენტოს გადაწყვეტილების შესრულების ვალდებულებისგან.",
+        "output": "ჯარიმის დაკისრება არ ათავისუფლებს ტრეიდერს სააგენტოს გადაწყვეტილების შესრულების ვალდებულებისგან."
+      },
+      {
+        "id": "M25",
+        "direction": "ka_to_en",
+        "rating": "meaning_preserved",
+        "issues": [],
+        "note": "No material meaning change identified in this assistant review; this is not independent bilingual certification.",
+        "output_sha256": "311e4937afc9c70ea0fbee0181fce24174fac03c8e91ccc786af3ea52ecbfa0f",
+        "source": "მომხმარებელს უფლება აქვს ყოველგვარი საფუძვლის მითითების გარეშე, 14 დღის განმავლობაში დააბრუნოს დისტანციურად შეძენილი საქონელი ან მომსახურება.",
+        "reference": "The consumer has the right to return goods or services purchased remotely within 14 days without giving any reason.",
+        "output": "The consumer has the right to return remotely purchased goods or services within 14 days without giving any reason whatsoever."
+      },
+      {
+        "id": "M25",
+        "direction": "en_to_ka",
+        "rating": "meaning_preserved",
+        "issues": [],
+        "note": "No material meaning change identified in this assistant review; this is not independent bilingual certification.",
+        "output_sha256": "afba6e61dbd4edbcf6bddfcf4b8cf5ec6705f59354ef04430388d78f047da354",
+        "source": "The consumer has the right to return goods or services purchased remotely within 14 days without giving any reason.",
+        "reference": "მომხმარებელს უფლება აქვს ყოველგვარი საფუძვლის მითითების გარეშე, 14 დღის განმავლობაში დააბრუნოს დისტანციურად შეძენილი საქონელი ან მომსახურება.",
+        "output": "მომხმარებელს უფლება აქვს 14 დღის განმავლობაში დისტანციურად შეძენილი საქონელი ან მომსახურება დააბრუნოს ყოველგვარი მიზეზის გარეშე."
+      },
+      {
+        "id": "M26",
+        "direction": "ka_to_en",
+        "rating": "meaning_preserved",
+        "issues": [],
+        "note": "No material meaning change identified in this assistant review; this is not independent bilingual certification.",
+        "output_sha256": "fd60b3d1a3f48f6c5a6e9f5d984cf817d9e89c90be5c969be4bd5d01975d8ad7",
+        "source": "მიუხედავად ელექტრონული კომერციის ზრდისა, რესპონდენტთა 42% მომავალშიც ძირითადად ფიზიკურ მაღაზიებში შოპინგს ელოდება.",
+        "reference": "Despite the growth of e-commerce, 42% of respondents still expect to shop mainly in physical stores in the future.",
+        "output": "Despite the growth of e-commerce, 42% of respondents will continue to expect to shop mostly in physical stores in the future."
+      },
+      {
+        "id": "M26",
+        "direction": "en_to_ka",
+        "rating": "meaning_preserved",
+        "issues": [],
+        "note": "No material meaning change identified in this assistant review; this is not independent bilingual certification.",
+        "output_sha256": "c7d3985bb15897bada1260c2bd6795dbfce2d99bbb63c03c0a41deacdf7d2ba7",
+        "source": "Despite the growth of e-commerce, 42% of respondents still expect to shop mainly in physical stores in the future.",
+        "reference": "მიუხედავად ელექტრონული კომერციის ზრდისა, რესპონდენტთა 42% მომავალშიც ძირითადად ფიზიკურ მაღაზიებში შოპინგს ელოდება.",
+        "output": "ელექტრონული კომერციის ზრდის მიუხედავად, რესპონდენტთა 42% მაინც მოელის, რომ მომავალში ძირითადად ფიზიკურ მაღაზიებში შეიძინოს."
+      },
+      {
+        "id": "M27",
+        "direction": "ka_to_en",
+        "rating": "meaning_preserved",
+        "issues": [],
+        "note": "No material meaning change identified in this assistant review; this is not independent bilingual certification.",
+        "output_sha256": "58028105b3b0ba1ed4dbb5b374b5d802e4ff64db53c1430f63db4c1861ab8612",
+        "source": "მომხმარებლის მონაწილეობა ხელშეკრულების შინაარსის ფორმირებაში ფორმალური ხასიათისაა.",
+        "reference": "The consumer's participation in shaping the content of the contract is formal in nature.",
+        "output": "The participation of the customer in the formulation of the content of the contract is of a formal nature."
+      },
+      {
+        "id": "M27",
+        "direction": "en_to_ka",
+        "rating": "meaning_preserved",
+        "issues": [],
+        "note": "No material meaning change identified in this assistant review; this is not independent bilingual certification.",
+        "output_sha256": "3084ddb002af7e8dac42498fe45ad3089af04fda877f7fd8a7a12658cb040f74",
+        "source": "The consumer's participation in shaping the content of the contract is formal in nature.",
+        "reference": "მომხმარებლის მონაწილეობა ხელშეკრულების შინაარსის ფორმირებაში ფორმალური ხასიათისაა.",
+        "output": "კონტრაქტის შინაარსის ფორმირებაში მომხმარებლის მონაწილეობა ფორმალური ხასიათისაა."
+      },
+      {
+        "id": "M28",
+        "direction": "ka_to_en",
+        "rating": "meaning_preserved",
+        "issues": [],
+        "note": "No material meaning change identified in this assistant review; this is not independent bilingual certification.",
+        "output_sha256": "281a258d8b242db48e68d0487dfc57a79036f434729a6da01e634fc7d027b658",
+        "source": "მონაცემები შეგროვდა სტრუქტურირებული კითხვარების მეშვეობით 385 რესპონდენტიდან, რომელთა უმრავლესობა თბილისში ცხოვრობდა.",
+        "reference": "Data were collected through structured questionnaires from 385 respondents, most of whom lived in Tbilisi.",
+        "output": "The data was collected through structured questionnaires from 385 respondents, most of whom lived in Tbilisi."
+      },
+      {
+        "id": "M28",
+        "direction": "en_to_ka",
+        "rating": "meaning_preserved",
+        "issues": [],
+        "note": "No material meaning change identified in this assistant review; this is not independent bilingual certification.",
+        "output_sha256": "dab3896e940d6643676af44ebd36fc1f3ea57e5c3152bcd67ef12d8e9dc7bd27",
+        "source": "Data were collected through structured questionnaires from 385 respondents, most of whom lived in Tbilisi.",
+        "reference": "მონაცემები შეგროვდა სტრუქტურირებული კითხვარების მეშვეობით 385 რესპონდენტიდან, რომელთა უმრავლესობა თბილისში ცხოვრობდა.",
+        "output": "მონაცემები სტრუქტურირებული კითხვარების საშუალებით შეგროვდა 385 რესპონდენტისგან, რომელთა უმეტესობა ცხოვრობდა თბილისში."
+      },
+      {
+        "id": "M29",
+        "direction": "ka_to_en",
+        "rating": "meaning_preserved",
+        "issues": [],
+        "note": "No material meaning change identified in this assistant review; this is not independent bilingual certification.",
+        "output_sha256": "834307519a6b3ae7bfa0413b97d922d033bb2666273d523dc105ff8b80335331",
+        "source": "ქართული პორტალების ელექტრონული კომერციის წილი 23%-ს შეადგენს ჯამურ ონლაინ შესყიდვებში.",
+        "reference": "Georgian portals account for 23% of total online purchases in e-commerce.",
+        "output": "Georgian e-commerce portals account for 23% of total online purchases."
+      },
+      {
+        "id": "M29",
+        "direction": "en_to_ka",
+        "rating": "minor_error",
+        "issues": [
+          "grammar"
+        ],
+        "note": "Georgian case/agreement is awkward, while the 23% share and online-purchase relation remain understandable.",
+        "output_sha256": "243c0a731df7c245562380d6a1be01f5ff53e9a64be92c8fc902adfc01d2fdee",
+        "source": "Georgian portals account for 23% of total online purchases in e-commerce.",
+        "reference": "ქართული პორტალების ელექტრონული კომერციის წილი 23%-ს შეადგენს ჯამურ ონლაინ შესყიდვებში.",
+        "output": "ქართული პორტალები ელექტრონული კომერციის მთლიანი ონლაინ შესყიდვების 23% შეადგენს."
+      },
+      {
+        "id": "M30",
+        "direction": "ka_to_en",
+        "rating": "major_error",
+        "issues": [
+          "currency",
+          "scale"
+        ],
+        "note": "Lari becomes rupees and annual spending of 950 becomes 950 million.",
+        "output_sha256": "e33227505c4d146cba410e42222cfd7f6e73cf10806077801ef78fd0954a2627",
+        "source": "ელექტრონული კომერციის ბრუნვამ 597 მლნ ლარი შეადგინა 2020 წელს, ერთ მომხარებელზე საშუალო წლიური ონლაინ დანახარჯი განისაზღვრა 950 ლარი.",
+        "reference": "E-commerce turnover amounted to 597 million lari in 2020, and average annual online spending per user was 950 lari.",
+        "output": "E-commerce turnover amounted to ₹597 million in 2020, with an average annual online spending per consumer of ₹950 million."
+      },
+      {
+        "id": "M30",
+        "direction": "en_to_ka",
+        "rating": "meaning_preserved",
+        "issues": [],
+        "note": "No material meaning change identified in this assistant review; this is not independent bilingual certification.",
+        "output_sha256": "9f615cfe068c17ecf649ecc28878779ec5d15d265eac86b2921f09dccdb03d21",
+        "source": "E-commerce turnover amounted to 597 million lari in 2020, and average annual online spending per user was 950 lari.",
+        "reference": "ელექტრონული კომერციის ბრუნვამ 597 მლნ ლარი შეადგინა 2020 წელს, ერთ მომხარებელზე საშუალო წლიური ონლაინ დანახარჯი განისაზღვრა 950 ლარი.",
+        "output": "ელექტრონული კომერციის ბრუნვამ შეადგინა 597 მილიონი ლარი 2020 წელს, ხოლო საშუალო წლიური ონლაინ ხარჯები თითო მომხმარებელზე შეადგენდა 950 ლარს."
+      },
+      {
+        "id": "M31",
+        "direction": "ka_to_en",
+        "rating": "minor_error",
+        "issues": [
+          "number",
+          "roles"
+        ],
+        "note": "Singular item becomes plural items and first-person delivery is less explicit.",
+        "output_sha256": "2f3fccc3b93aa4c4299740094adeb2f99d47c44aff3cbba2917c531879b8f73e",
+        "source": "კურიერმა შეკვეთა გუშინ მომიტანა, მაგრამ მიღებული ნივთი მაღაზიის აღწერას არ შეესაბამება.",
+        "reference": "The courier brought my order yesterday, but the item I received does not match the store's description.",
+        "output": "The courier delivered the order yesterday, but the items received do not match the description of the store."
+      },
+      {
+        "id": "M31",
+        "direction": "en_to_ka",
+        "rating": "meaning_preserved",
+        "issues": [],
+        "note": "No material meaning change identified in this assistant review; this is not independent bilingual certification.",
+        "output_sha256": "c766ec1e1d4ff0a1ef160bde0d4129d2e777d148d398c1f5847bb4c9d3857640",
+        "source": "The courier brought my order yesterday, but the item I received does not match the store's description.",
+        "reference": "კურიერმა შეკვეთა გუშინ მომიტანა, მაგრამ მიღებული ნივთი მაღაზიის აღწერას არ შეესაბამება.",
+        "output": "კურიერმა გუშინ მოიტანა ჩემი შეკვეთა, მაგრამ ნივთი, რომელიც მე მივიღე, არ ემთხვევა მაღაზიის აღწერას."
+      },
+      {
+        "id": "M32",
+        "direction": "ka_to_en",
+        "rating": "major_error",
+        "issues": [
+          "action",
+          "speech_act"
+        ],
+        "note": "Did not deliver becomes did not offer; the current request becomes an intention to ask.",
+        "output_sha256": "31d19e22f790d3bf749fe944e948bf5a934467de7a0881fa4a89c9eef9f5ab6e",
+        "source": "ნივთის შეცვლას მოვითხოვ, რადგან გამყიდველმა შეკვეთილი პროდუქტი არ მომაწოდა.",
+        "reference": "I request a replacement of the item because the seller did not deliver the product I ordered.",
+        "output": "I'm going to ask for a replacement because the seller didn't offer the product I ordered."
+      },
+      {
+        "id": "M32",
+        "direction": "en_to_ka",
+        "rating": "meaning_preserved",
+        "issues": [],
+        "note": "No material meaning change identified in this assistant review; this is not independent bilingual certification.",
+        "output_sha256": "3bab95cd097a0fafc7bebce32c09e92b470e3a2a389a54c4a630c8413112a865",
+        "source": "I request a replacement of the item because the seller did not deliver the product I ordered.",
+        "reference": "ნივთის შეცვლას მოვითხოვ, რადგან გამყიდველმა შეკვეთილი პროდუქტი არ მომაწოდა.",
+        "output": "მე ვითხოვ ნივთის ჩანაცვლებას, რადგან გამყიდველმა არ მიაწოდა პროდუქტი, რომელიც მე შევუკვეთე."
+      },
+      {
+        "id": "M33",
+        "direction": "ka_to_en",
+        "rating": "major_error",
+        "issues": [
+          "item",
+          "event"
+        ],
+        "note": "Jacket becomes shirt and receiving yesterday becomes buying yesterday.",
+        "output_sha256": "000e836cf6ea9398a30d3f3449f805662def66ecb55d4be3b38342faf77869ff",
+        "source": "ინტერნეტით ნაყიდი ქურთუკი გუშინ მივიღე, მაგრამ ზომა არ მომერგო და დაბრუნება გადავწყვიტე.",
+        "reference": "I received the jacket I bought online yesterday, but it did not fit, so I decided to return it.",
+        "output": "I bought a shirt online yesterday, but it didn't fit my size, so I decided to return it."
+      },
+      {
+        "id": "M33",
+        "direction": "en_to_ka",
+        "rating": "meaning_preserved",
+        "issues": [],
+        "note": "No material meaning change identified in this assistant review; this is not independent bilingual certification.",
+        "output_sha256": "ab017e3fb0515122842c172e686c7dd64543b606004cd0cd50f1925f82434c08",
+        "source": "I received the jacket I bought online yesterday, but it did not fit, so I decided to return it.",
+        "reference": "ინტერნეტით ნაყიდი ქურთუკი გუშინ მივიღე, მაგრამ ზომა არ მომერგო და დაბრუნება გადავწყვიტე.",
+        "output": "გუშინ მივიღე ქურთუკი, რომელიც ონლაინ ვიყიდე, მაგრამ ის არ ერგებოდა, ამიტომ გადავწყვიტე მისი დაბრუნება."
+      },
+      {
+        "id": "M34",
+        "direction": "ka_to_en",
+        "rating": "meaning_preserved",
+        "issues": [],
+        "note": "No material meaning change identified in this assistant review; this is not independent bilingual certification.",
+        "output_sha256": "dc9d6d09e84d56f39764af70e6604612163879eff89c712318df72b258653683",
+        "source": "ჩვენ თქვენი დაბრუნების მოთხოვნა მივიღეთ და შეკვეთის ნომერს ველოდებით.",
+        "reference": "We have received your return request and are waiting for the order number.",
+        "output": "We've received your return request and are waiting for your order number."
+      },
+      {
+        "id": "M34",
+        "direction": "en_to_ka",
+        "rating": "meaning_preserved",
+        "issues": [],
+        "note": "No material meaning change identified in this assistant review; this is not independent bilingual certification.",
+        "output_sha256": "f8afab76719d78f9f683f16b984a1a1de491eb5d0619d3da78fe6a66b40f193e",
+        "source": "We have received your return request and are waiting for the order number.",
+        "reference": "ჩვენ თქვენი დაბრუნების მოთხოვნა მივიღეთ და შეკვეთის ნომერს ველოდებით.",
+        "output": "ჩვენ მივიღეთ თქვენი დაბრუნების მოთხოვნა და ველოდებით შეკვეთის ნომერს."
+      },
+      {
+        "id": "M35",
+        "direction": "ka_to_en",
+        "rating": "minor_error",
+        "issues": [
+          "roles",
+          "number"
+        ],
+        "note": "Purpose no longer explicitly identifies the addressee as the parcel deliverer; recipient also becomes plural.",
+        "output_sha256": "fca660bde198cbc0105239fa09a7f239d6d99bfa46dc1d213f50ed2fae6b9719",
+        "source": "ჩვენ ნივთის დაბრუნების მისამართს წერილობით გამოგიგზავნით, რათა ამანათი სწორ მიმღებთან მიიტანოთ.",
+        "reference": "We will send you the return address in writing so that you can deliver the parcel to the correct recipient.",
+        "output": "We will send you the return address in writing to deliver the item to the correct recipients."
+      },
+      {
+        "id": "M35",
+        "direction": "en_to_ka",
+        "rating": "meaning_preserved",
+        "issues": [],
+        "note": "No material meaning change identified in this assistant review; this is not independent bilingual certification.",
+        "output_sha256": "b4d64ce42b851ee8ff4effb9ff4260db2fe8b5b8795f6330c235bb8aece17892",
+        "source": "We will send you the return address in writing so that you can deliver the parcel to the correct recipient.",
+        "reference": "ჩვენ ნივთის დაბრუნების მისამართს წერილობით გამოგიგზავნით, რათა ამანათი სწორ მიმღებთან მიიტანოთ.",
+        "output": "ჩვენ გამოგიგზავნით დაბრუნების მისამართს წერილობით, რათა ამანათი მიაწოდოთ სწორ მიმღებს."
+      },
+      {
+        "id": "M36",
+        "direction": "ka_to_en",
+        "rating": "minor_error",
+        "issues": [
+          "tense"
+        ],
+        "note": "Past non-request becomes present not asking; the main negation and advertising refusal remain.",
+        "output_sha256": "78f407b68e6fb18a383bceedc814998639b70b967060242e870018e3395f8e85",
+        "source": "შეკვეთის ისტორიის წაშლა არ მომითხოვია; მხოლოდ სარეკლამო შეტყობინებების მიღებაზე ვამბობ უარს.",
+        "reference": "I did not request deletion of my order history; I am only refusing to receive advertising messages.",
+        "output": "I'm not asking to delete my order history; I'm just refusing to receive any promotional messages."
+      },
+      {
+        "id": "M36",
+        "direction": "en_to_ka",
+        "rating": "meaning_preserved",
+        "issues": [],
+        "note": "No material meaning change identified in this assistant review; this is not independent bilingual certification.",
+        "output_sha256": "24e955cb0f5a3300f6be2a3ac8a79df6652b89a2c8efb8230aa25c3db3c1e8ee",
+        "source": "I did not request deletion of my order history; I am only refusing to receive advertising messages.",
+        "reference": "შეკვეთის ისტორიის წაშლა არ მომითხოვია; მხოლოდ სარეკლამო შეტყობინებების მიღებაზე ვამბობ უარს.",
+        "output": "მე არ მოვითხოვე ჩემი შეკვეთის ისტორიის წაშლა; მე მხოლოდ სარეკლამო შეტყობინებების მიღებაზე უარს ვამბობ."
+      },
+      {
+        "id": "M37",
+        "direction": "ka_to_en",
+        "rating": "meaning_preserved",
+        "issues": [],
+        "note": "No material meaning change identified in this assistant review; this is not independent bilingual certification.",
+        "output_sha256": "8139301df7413503155de2d94797c93ddc57b2f00e8a83e904f0edbb7a541de4",
+        "source": "მყიდველმა გამყიდველს თანხა დაუბრუნა.",
+        "reference": "The buyer returned the money to the seller.",
+        "output": "The buyer returned the money to the seller."
+      },
+      {
+        "id": "M37",
+        "direction": "en_to_ka",
+        "rating": "meaning_preserved",
+        "issues": [],
+        "note": "No material meaning change identified in this assistant review; this is not independent bilingual certification.",
+        "output_sha256": "c817cb89b0d2acd9d3665e372e2b7b78c43b5781dc4435d9cd89c744876efe29",
+        "source": "The buyer returned the money to the seller.",
+        "reference": "მყიდველმა გამყიდველს თანხა დაუბრუნა.",
+        "output": "მყიდველმა ფული გამყიდველს დაუბრუნა."
+      },
+      {
+        "id": "M38",
+        "direction": "ka_to_en",
+        "rating": "meaning_preserved",
+        "issues": [],
+        "note": "No material meaning change identified in this assistant review; this is not independent bilingual certification.",
+        "output_sha256": "37322e60e65a4303a9567b3c60cc749e0c563927301b4fd92205891e3987d45f",
+        "source": "გამყიდველმა მყიდველს თანხა არ დაუბრუნა.",
+        "reference": "The seller did not return the money to the buyer.",
+        "output": "The seller did not refund the buyer."
+      },
+      {
+        "id": "M38",
+        "direction": "en_to_ka",
+        "rating": "meaning_preserved",
+        "issues": [],
+        "note": "No material meaning change identified in this assistant review; this is not independent bilingual certification.",
+        "output_sha256": "c9a3e38451510531700ce6bf046eccc1864cf77fcc6890f9c5593e3355a1e7ad",
+        "source": "The seller did not return the money to the buyer.",
+        "reference": "გამყიდველმა მყიდველს თანხა არ დაუბრუნა.",
+        "output": "გამყიდველმა ფული მყიდველს არ დაუბრუნა."
+      },
+      {
+        "id": "M39",
+        "direction": "ka_to_en",
+        "rating": "major_error",
+        "issues": [
+          "item",
+          "action"
+        ],
+        "note": "Parcels become messages and delivery becomes sending; the written quantities remain unchanged.",
+        "output_sha256": "f84ac0c90693ca594e91161af5be339e7a0732c35234a7fb02c72974a5b41646",
+        "source": "კურიერმა ორი ამანათი მიიტანა და სამი უკან დააბრუნა.",
+        "reference": "The courier delivered two parcels and returned three.",
+        "output": "The courier sent two messages and returned three."
+      },
+      {
+        "id": "M39",
+        "direction": "en_to_ka",
+        "rating": "meaning_preserved",
+        "issues": [],
+        "note": "No material meaning change identified in this assistant review; this is not independent bilingual certification.",
+        "output_sha256": "f409040edc12705d941912de571feea1f1eb04d24d04f5c2d65893fd915fe407",
+        "source": "The courier delivered two parcels and returned three.",
+        "reference": "კურიერმა ორი ამანათი მიიტანა და სამი უკან დააბრუნა.",
+        "output": "კურიერმა ორი ამანათი მიიტანა და სამი დააბრუნა."
+      },
+      {
+        "id": "M40",
+        "direction": "ka_to_en",
+        "rating": "major_error",
+        "issues": [
+          "item",
+          "terminology"
+        ],
+        "note": "Parcel becomes device, and consumer becomes user; conditional direction remains.",
+        "output_sha256": "b4504006f81b3c621c36302dd1594c5bbf2dbb26db24f70411731759a56105a7",
+        "source": "თუ ამანათი დაიკარგა, მომხმარებელი შეტყობინებას მიიღებს.",
+        "reference": "If the parcel is lost, the consumer will receive a notification.",
+        "output": "If the device is lost, the user receives a message."
+      },
+      {
+        "id": "M40",
+        "direction": "en_to_ka",
+        "rating": "meaning_preserved",
+        "issues": [],
+        "note": "No material meaning change identified in this assistant review; this is not independent bilingual certification.",
+        "output_sha256": "0deffb0cb921ac48721732c33c9f97f92b74dd8b3735a9e30ae25e08b6d70747",
+        "source": "If the parcel is lost, the consumer will receive a notification.",
+        "reference": "თუ ამანათი დაიკარგა, მომხმარებელი შეტყობინებას მიიღებს.",
+        "output": "თუ ამანათი დაიკარგა, მომხმარებელი მიიღებს შეტყობინებას."
+      }
+    ]
+  },
+  "diagnostic_recheck": {
+    "scope": "Only the 13 previously major Georgian-to-English errors are rechecked here. This targeted comparison is diagnostic, not an overall accuracy measurement; new errors can occur elsewhere.",
+    "cases": [
+      {
+        "id": "M11",
+        "output": "The requirements set out in this Chapter do not apply to goods or services whose price does not exceed 30 GEL.",
+        "finding": "GEL is now retained instead of EUR."
+      },
+      {
+        "id": "M15",
+        "output": "A fee or other restriction cannot be imposed to exercise the right to withdraw consent by the data subject.",
+        "finding": "The data subject is now attached to exercising withdrawal, although the sentence remains awkward."
+      },
+      {
+        "id": "M16",
+        "output": "Repair and replacement of goods are first-order rights.",
+        "finding": "Repair/replacement senses are corrected, but the consumer as rights holder is omitted."
+      },
+      {
+        "id": "M19",
+        "output": "The condition of a commercial guarantee that limits the rights of a consumer by law is invalid.",
+        "finding": "Invalidity and condition are now expressed."
+      },
+      {
+        "id": "M20",
+        "output": "A consumer does not have the right to refuse a contract if the drawbacks of the goods are insignificant.",
+        "finding": "Drawbacks is closer to defects than shortfall; contract-refusal wording remains imprecise."
+      },
+      {
+        "id": "M21",
+        "output": "In case of refusal to refund the paid amount, including the delivery cost, within 14 days.",
+        "finding": "A fragment still loses the trigger, trader and obligation; this remains a major failure."
+      },
+      {
+        "id": "M22",
+        "output": "If a shortcoming of the goods is discovered after 6 months of supply, the customer will have to prove himself that the shortcoming of the goods existed in the supply of the goods.",
+        "finding": "Shortcoming replaces shortage, but temporal/grammar wording remains awkward."
+      },
+      {
+        "id": "M24",
+        "output": "A fine does not exempt the trader from the obligation to carry out the agency's decision.",
+        "finding": "The trader remains the obligated party; the earlier agency/trader role swap is corrected."
+      },
+      {
+        "id": "M30",
+        "output": "The turnover of e-commerce was 597 million in 2020, the average annual online cost per consumer was 950 GEL.",
+        "finding": "950 GEL and its scale are corrected, but the currency for 597 million is omitted."
+      },
+      {
+        "id": "M32",
+        "output": "I am asking to change the item because the seller did not provide me with the ordered product.",
+        "finding": "The ordered-product non-delivery and change request are now expressed."
+      },
+      {
+        "id": "M33",
+        "output": "I got the jacket bought online yesterday, but it didn't fit my size and I decided to return it. I received the jacket yesterday, but it didn't fit my size and decided to return it.",
+        "finding": "Jacket/receipt are corrected, but nonidentical repetition and attachment remain."
+      },
+      {
+        "id": "M39",
+        "output": "The courier delivered two packages and returned three.",
+        "finding": "Parcels and delivery are now correct; both quantities remain."
+      },
+      {
+        "id": "M40",
+        "output": "If the parcel is lost, the user will receive a message.",
+        "finding": "Parcel is now correct, while consumer still becomes user."
+      }
+    ]
+  },
+  "next_improvements": [
+    "Independent bilingual review of references, especially F08, and major failures.",
+    "Context-sensitive translation of Georgian legal senses and consent withdrawal; stronger obligation/role diagnostics.",
+    "Study conservative scope abstentions and decimal/year formatting on development data before collecting another fresh check."
+  ]
+}

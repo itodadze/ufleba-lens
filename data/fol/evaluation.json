@@ -1,0 +1,101 @@
+{
+  "schema_version": "1.0",
+  "note": "Exact matches to five development references, not held-out semantic accuracy. Three quantifier exercises are authored; two sentences are corpus quotations. Generic closure and the first-order obligation relation are explicit modeling choices. Finite-structure unit checks test scope behavior, not general logical validity.",
+  "metrics": {
+    "examples": 5,
+    "formula_and_construction_matches": 5,
+    "corpus_quotations": 2,
+    "authored_exercises": 3
+  },
+  "examples": [
+    {
+      "id": "F01",
+      "origin": "authored",
+      "sentence_id": null,
+      "text": "ყველა დაზიანებული ნივთი ნაკლიანია.",
+      "construction": "universal",
+      "status": "supported",
+      "expected_ascii": "forall x. ((Item(x) & Damaged(x)) -> Defective(x))",
+      "actual_ascii": "forall x. ((Item(x) & Damaged(x)) -> Defective(x))",
+      "matched": true,
+      "source": null,
+      "context": null
+    },
+    {
+      "id": "F02",
+      "origin": "authored",
+      "sentence_id": null,
+      "text": "არსებობს დაზიანებული ნივთი.",
+      "construction": "existential",
+      "status": "supported",
+      "expected_ascii": "exists x. (Item(x) & Damaged(x))",
+      "actual_ascii": "exists x. (Item(x) & Damaged(x))",
+      "matched": true,
+      "source": null,
+      "context": null
+    },
+    {
+      "id": "F03",
+      "origin": "authored",
+      "sentence_id": null,
+      "text": "არცერთი დაზიანებული ნივთი არ არის უნაკლო.",
+      "construction": "negative_universal",
+      "status": "supported",
+      "expected_ascii": "not (exists x. (Item(x) & Damaged(x) & DefectFree(x)))",
+      "actual_ascii": "not (exists x. (Item(x) & Damaged(x) & DefectFree(x)))",
+      "matched": true,
+      "source": null,
+      "context": null
+    },
+    {
+      "id": "F04",
+      "origin": "corpus",
+      "sentence_id": "L11",
+      "text": "ნივთი ნივთობრივად უნაკლოა, თუ იგი შეთანხმებული ხარისხისაა.",
+      "construction": "conditional",
+      "status": "supported",
+      "expected_ascii": "forall x. ((Item(x) & AgreedQuality(x)) -> MateriallyDefectFree(x))",
+      "actual_ascii": "forall x. ((Item(x) & AgreedQuality(x)) -> MateriallyDefectFree(x))",
+      "matched": true,
+      "source": {
+        "url": "https://www.matsne.gov.ge/ka/document/view/31702",
+        "location": "Article 488(1), first sentence",
+        "provenance": "quoted",
+        "license": null,
+        "collected_on": "2026-12-24"
+      },
+      "context": "Civil Code; agreed quality is the stated conformity standard. The following sentence provides a different test where quality was not agreed in advance; this quote is not that fallback rule."
+    },
+    {
+      "id": "F05",
+      "origin": "corpus",
+      "sentence_id": "L14",
+      "text": "ელექტრონული კომერციის მონაწილე მხარე ვალდებულია დაიცვას პერსონალური მონაცემები.",
+      "construction": "obligation",
+      "status": "supported",
+      "expected_ascii": "forall x. (ECommerceParty(x) -> ObligedTo(x, protect_personal_data))",
+      "actual_ascii": "forall x. (ECommerceParty(x) -> ObligedTo(x, protect_personal_data))",
+      "matched": true,
+      "source": {
+        "url": "https://www.matsne.gov.ge/ka/document/view/5825902",
+        "location": "Article 6(1)",
+        "provenance": "quoted",
+        "license": null,
+        "collected_on": "2026-12-24"
+      },
+      "context": "Electronic Commerce Law; general personal-data protection duty. Article 6(2) refers to the Personal Data Protection Law for processing rules; this sentence does not enumerate those rules."
+    }
+  ],
+  "inputs": {
+    "data/fol/examples.json": "c538320622c45d970b5f0ecdef2f62e94b1faf5f8baf2ca15761570f0393e834",
+    "data/annotation_trial.json": "507b6d7e581b903f73de780be6e6060b3bcedfeb60903aabe496151f1eef34c3",
+    "src/ufleba_lens/corpus.py": "b7334332a5f5c5f3bbf92d492ea58aa96282db731e9a6f29fc4a5767fdbc7ce4",
+    "src/ufleba_lens/text.py": "518e3350d323651913fc2cc56d982367f46ec60b4a5f8bd0db760bfc86685a42",
+    "src/ufleba_lens/evaluation/fol.py": "f85e2a66932b7b4cecf6f12650a32b3c646d57db13867285df4c868ecf387242",
+    "src/ufleba_lens/fol/formula.py": "7bbe04650346352fde6e18bc304e39f0a69bf47261c4c1ef51b86b12d7df5cea",
+    "src/ufleba_lens/fol/__init__.py": "29c4635f44213a7a109031bd763a1acd81a6451d0128326acb5d4ef0e2b5bdc7",
+    "src/ufleba_lens/fol/grammar.py": "4090ab104764a14d7557913c384c503e1907ae275e2f23126543884293708d43",
+    "src/ufleba_lens/fol/examples.py": "24545f340f44b661660c64ae89c226f5a0b2a7a69e2d70735814d03c13e1d1f1",
+    "src/ufleba_lens/fol/translator.py": "4bd11d3d42df77da8f86a5cc7da8c5a01853ce676089ee8f07b43772a89c8bb2"
+  }
+}

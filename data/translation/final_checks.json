@@ -1,0 +1,146 @@
+{
+  "schema_version": "1.0",
+  "note": "Twenty additional corpus pairs, fixed before inference with the final Georgian-to-English candidate. Five examples from each corpus genre. Created after inspecting the first 40-pair diagnostic evaluation, so those earlier evaluation cases are now development/error-analysis evidence. This fresh project check is reserved for reporting the final selected models, not model selection or decoding tuning. References are assistant-authored, not official translations or independent human judgments; pretraining overlap is unknown.",
+  "cases": [
+    {
+      "id": "F01",
+      "split": "evaluation",
+      "corpus_id": "L17",
+      "ka": "იმის მტკიცების ტვირთი, რომ ხელშეკრულებაზე უარის თქმის უფლება ამ მუხლის შესაბამისად განხორციელდა, მომხმარებელს ეკისრება.",
+      "en": "The consumer bears the burden of proving that the right to withdraw from the contract was exercised in accordance with this article."
+    },
+    {
+      "id": "F02",
+      "split": "evaluation",
+      "corpus_id": "L20",
+      "ka": "მონაცემთა სუბიექტს უფლება აქვს, ნებისმიერ დროს, ყოველგვარი განმარტების ან დასაბუთების გარეშე გამოიხმოს მის მიერ გაცემული თანხმობა.",
+      "en": "The data subject has the right to withdraw previously given consent at any time without any explanation or justification."
+    },
+    {
+      "id": "F03",
+      "split": "evaluation",
+      "corpus_id": "L22",
+      "ka": "საჯაროდ შეთავაზებული საქონლის ან მომსახურების ხელმისაწვდომობის ან მიწოდების დროს მომხმარებლის დისკრიმინაცია დაუშვებელია.",
+      "en": "Discrimination against consumers in access to or delivery of publicly offered goods or services is prohibited."
+    },
+    {
+      "id": "F04",
+      "split": "evaluation",
+      "corpus_id": "L26",
+      "ka": "მოვაჭრე ვალდებულია მომხმარებელს მომსახურების ხელშეკრულებით გათვალისწინებული პირობების შესაბამისი მომსახურება გაუწიოს.",
+      "en": "The trader must provide the consumer with a service that complies with the terms of the service contract."
+    },
+    {
+      "id": "F05",
+      "split": "evaluation",
+      "corpus_id": "L32",
+      "ka": "მყიდველს უფლება აქვს უარი თქვას საქონლის მიღებაზე, თუ გამყიდველმა მას მიაწოდა საქონელი იმაზე ნაკლები რაოდენობით, ვიდრე ეს ხელშეკრულებით იყო გათვალისწინებული.",
+      "en": "The buyer has the right to refuse to accept the goods if the seller delivers a smaller quantity than the contract specified."
+    },
+    {
+      "id": "F06",
+      "split": "evaluation",
+      "corpus_id": "I08",
+      "ka": "სააგენტოს გადაწყვეტილების დადგენილ ვადაში შეუსრულებლობის ან არაჯეროვნად შესრულების შემთხვევაში, მოვაჭრეს ეკისრება ჯარიმა.",
+      "en": "The trader is subject to a fine if the agency's decision is not implemented, or is implemented improperly, within the prescribed time."
+    },
+    {
+      "id": "F07",
+      "split": "evaluation",
+      "corpus_id": "I16",
+      "ka": "თუ მომხმარებელი საქონლის ნაკლს საქონლის მისთვის ჩაბარებიდან 6 თვის განმავლობაში აღმოაჩენს, საწინააღმდეგოს დამტკიცებამდე იგულისხმება, რომ ნაკლი საქონლის მიწოდებისას არსებობდა.",
+      "en": "If the consumer discovers a defect within 6 months of receiving the goods, the defect is presumed to have existed at delivery unless proven otherwise."
+    },
+    {
+      "id": "F08",
+      "split": "evaluation",
+      "corpus_id": "I18",
+      "ka": "საქმის შესწავლა შეიძლება გაგრძელდეს არაუმეტეს 3 თვისა.",
+      "en": "The examination of the case may be extended by no more than 3 months."
+    },
+    {
+      "id": "F09",
+      "split": "evaluation",
+      "corpus_id": "I23",
+      "ka": "ვადის ათვლა დაიწყება ნივთის ჩაბარებიდან ან მომსახურების ხელშეკრულების დადების მომენტიდან.",
+      "en": "The period will start from delivery of the item or conclusion of the service contract."
+    },
+    {
+      "id": "F10",
+      "split": "evaluation",
+      "corpus_id": "I28",
+      "ka": "კომერციული საქმიანობა უსამართლოდ არ მიიჩნევა, თუ რეკლამაში მოცემული ინფორმაცია გაზვიადებულია ან პირდაპირ არ უნდა იქნეს გაგებული.",
+      "en": "A commercial practice is not considered unfair if the information in the advertisement is exaggerated or is not meant to be taken literally."
+    },
+    {
+      "id": "F11",
+      "split": "evaluation",
+      "corpus_id": "S05",
+      "ka": "მიუხედავად ელექტრონული ვაჭრობის განვითარებისა, ფიზიკური საცალო ვაჭრობა კვლავ მდგრად პოზიციებს ინარჩუნებს.",
+      "en": "Despite the development of e-commerce, physical retail continues to maintain a strong position."
+    },
+    {
+      "id": "F12",
+      "split": "evaluation",
+      "corpus_id": "S06",
+      "ka": "აქციები და ფასების ცვლილება ასევე წარმოადგენს ონლაინ გაყიდვების უპირატესობას.",
+      "en": "Promotions and price changes are also advantages of online sales."
+    },
+    {
+      "id": "F13",
+      "split": "evaluation",
+      "corpus_id": "S09",
+      "ka": "ტექნოლოგიები მნიშვნელოვნად ახდენს გავლენას მომხმარებელთა ქცევაზე, ხოლო მობილური აპლიკაციების გამოყენება უფრო მაღალია ქალებში.",
+      "en": "Technologies significantly influence consumer behaviour, while mobile application use is higher among women."
+    },
+    {
+      "id": "F14",
+      "split": "evaluation",
+      "corpus_id": "S10",
+      "ka": "გაცილებით ადვილია საცალო მაღაზიაში შეძენილი პროდუქტის უკან დაბრუნება.",
+      "en": "It is much easier to return a product purchased in a retail store."
+    },
+    {
+      "id": "F15",
+      "split": "evaluation",
+      "corpus_id": "S13",
+      "ka": "Galt and Taggart-ის 2021 წლის ანგარიშის მიხედვით საქართველოში ელექტრონული კომერცია 2018-2020 წლების განმავლობაში 40.3%-ით არის გაზრდილი.",
+      "en": "According to Galt and Taggart's 2021 report, e-commerce in Georgia grew by 40.3% during 2018-2020."
+    },
+    {
+      "id": "F16",
+      "split": "evaluation",
+      "corpus_id": "C16",
+      "ka": "შეკვეთილი მაცივრის მიწოდების ვადა ორჯერ გადაიდო და ნივთი ჯერ არ მიმიღია.",
+      "en": "The delivery date for the refrigerator I ordered has been postponed twice, and I have not received it yet."
+    },
+    {
+      "id": "F17",
+      "split": "evaluation",
+      "corpus_id": "C17",
+      "ka": "ჩვენ გადამზიდავისგან მიწოდების ახალ თარიღს ველოდებით და პასუხს წერილობით მოგაწვდით.",
+      "en": "We are waiting for a new delivery date from the carrier and will provide you with a reply in writing."
+    },
+    {
+      "id": "F18",
+      "split": "evaluation",
+      "corpus_id": "C18",
+      "ka": "დამატებითი ვადაც გავიდა, ამიტომ ხელშეკრულებაზე უარს ვამბობ და გადახდილი თანხის დაბრუნებას მოვითხოვ.",
+      "en": "The additional deadline has also passed, so I am withdrawing from the contract and requesting a refund of the amount paid."
+    },
+    {
+      "id": "F19",
+      "split": "evaluation",
+      "corpus_id": "C20",
+      "ka": "საბუთის ასლი უკვე გამოგიგზავნეთ; თანხა იმავე ანგარიშზე დამიბრუნეთ, საიდანაც გადახდა შევასრულე.",
+      "en": "I have already sent you a copy of the document; refund the money to the same account from which I made the payment."
+    },
+    {
+      "id": "F20",
+      "split": "evaluation",
+      "corpus_id": "C26",
+      "ka": "გადახდამდე შევამჩნიე, რომ მიწოდების მისამართში ბინის ნომერი არასწორად მაქვს მითითებული.",
+      "en": "Before paying, I noticed that I had entered the apartment number incorrectly in the delivery address."
+    }
+  ]
+}

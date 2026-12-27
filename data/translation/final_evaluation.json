@@ -1,0 +1,2998 @@
+{
+  "schema_version": "1.0",
+  "note": "Twenty additional corpus pairs, fixed before inference with the final Georgian-to-English candidate. Five examples from each corpus genre. Created after inspecting the first 40-pair diagnostic evaluation, so those earlier evaluation cases are now development/error-analysis evidence. This fresh project check is reserved for reporting the final selected models, not model selection or decoding tuning. References are assistant-authored, not official translations or independent human judgments; pretraining overlap is unknown.",
+  "identity": {
+    "benchmark_sha256": "3a8b639912150d9d4c2042e525150962ad7215bc4ed6870acb640fd7a8c5ff8a",
+    "model": {
+      "selection": "Direction-specific Tbilisi AI Lab encoder-decoders selected using the original 8 development pairs; a fresh 20-pair final check follows the earlier inspected diagnostic evaluation.",
+      "directions": {
+        "ka_to_en": {
+          "model_id": "tbilisi-ai-lab/georgian-english-translation",
+          "revision": "cf482de60bc927b209c8117a5b5e9e647c37642f",
+          "license": "Apache-2.0",
+          "device": "cpu",
+          "dtype": "float32",
+          "max_input_tokens": 128,
+          "max_new_tokens": 256,
+          "num_beams": 5,
+          "do_sample": false,
+          "input_frame": "[0, source_bos] + ids + [source_eos]",
+          "minimum_stop_probability": 0.001,
+          "collapse_exact_sentence_repetition": true,
+          "local_inference": true,
+          "packages": {
+            "torch": "2.16.0",
+            "transformers": "5.27.1",
+            "sentencepiece": "0.2.3",
+            "sacremoses": "0.2.0"
+          }
+        },
+        "en_to_ka": {
+          "model_id": "tbilisi-ai-lab/english-georgian-translation",
+          "revision": "37f5c6925d3ab6144c2f0909074750059c024bec",
+          "license": "Apache-2.0",
+          "device": "cpu",
+          "dtype": "float32",
+          "max_input_tokens": 128,
+          "max_new_tokens": 256,
+          "num_beams": 5,
+          "do_sample": false,
+          "input_frame": "[0] + ids",
+          "minimum_stop_probability": 0.001,
+          "collapse_exact_sentence_repetition": true,
+          "local_inference": true,
+          "packages": {
+            "torch": "2.16.0",
+            "transformers": "5.27.1",
+            "sentencepiece": "0.2.3",
+            "sacremoses": "0.2.0"
+          }
+        }
+      }
+    },
+    "inference_code_sha256": {
+      "neural": "c4fad0a0478fe006507118d74fea2bd9bed18ed77c9d7dab0d32bb3004e4848e",
+      "georgian_model": "08dd7e75f998f11359de811ca3cb87877187e0cca0cf559d5d79bcc6a638205f",
+      "pretrained": "806d5e373e2371f7b2451f85ba0cc2dc4e8d034d9fdcd1e8e7ed995acd5a2c31"
+    }
+  },
+  "limits": "Assistant-authored references, one reference per sentence, no independent human quality score. BLEU/chrF cannot establish preserved legal meaning. No claims about unseen pretraining data. Numerical checks cover digits and a few unit types; meaning comparison availability is reported separately. Diagnostic checks were developed during error analysis, including evaluation errors; their counts are not held-out detector accuracy. Translation model choice and decoding were fixed using development inputs only.",
+  "sets": {
+    "evaluation": {
+      "ka_to_en": {
+        "controlled": {
+          "cases": 20,
+          "nonempty_outputs": 0,
+          "ambiguous_rule_abstentions": 1,
+          "bleu": 0.0,
+          "chrf": 0.0,
+          "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+          "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0",
+          "numeric_mismatches": 0,
+          "quantity_unit_mismatches": 0,
+          "meaning_comparisons_available": 0,
+          "meaning_mismatches": 0
+        },
+        "neural": {
+          "cases": 20,
+          "nonempty_outputs": 20,
+          "ambiguous_rule_abstentions": 0,
+          "bleu": 40.7447,
+          "chrf": 63.0151,
+          "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+          "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0",
+          "numeric_mismatches": 0,
+          "quantity_unit_mismatches": 1,
+          "meaning_comparisons_available": 0,
+          "meaning_mismatches": 0
+        },
+        "hybrid": {
+          "cases": 20,
+          "nonempty_outputs": 19,
+          "ambiguous_rule_abstentions": 1,
+          "bleu": 38.5248,
+          "chrf": 59.2438,
+          "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+          "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0",
+          "numeric_mismatches": 0,
+          "quantity_unit_mismatches": 1,
+          "meaning_comparisons_available": 0,
+          "meaning_mismatches": 0
+        }
+      },
+      "en_to_ka": {
+        "controlled": {
+          "cases": 20,
+          "nonempty_outputs": 0,
+          "ambiguous_rule_abstentions": 0,
+          "bleu": 0.0,
+          "chrf": 0.0,
+          "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+          "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0",
+          "numeric_mismatches": 0,
+          "quantity_unit_mismatches": 0,
+          "meaning_comparisons_available": 0,
+          "meaning_mismatches": 0
+        },
+        "neural": {
+          "cases": 20,
+          "nonempty_outputs": 20,
+          "ambiguous_rule_abstentions": 0,
+          "bleu": 24.9728,
+          "chrf": 63.4709,
+          "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+          "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0",
+          "numeric_mismatches": 1,
+          "quantity_unit_mismatches": 1,
+          "meaning_comparisons_available": 0,
+          "meaning_mismatches": 0
+        },
+        "hybrid": {
+          "cases": 20,
+          "nonempty_outputs": 20,
+          "ambiguous_rule_abstentions": 0,
+          "bleu": 24.9728,
+          "chrf": 63.4709,
+          "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+          "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0",
+          "numeric_mismatches": 1,
+          "quantity_unit_mismatches": 1,
+          "meaning_comparisons_available": 0,
+          "meaning_mismatches": 0
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "F01",
+      "split": "evaluation",
+      "corpus_id": "L17",
+      "direction": "ka_to_en",
+      "source": "იმის მტკიცების ტვირთი, რომ ხელშეკრულებაზე უარის თქმის უფლება ამ მუხლის შესაბამისად განხორციელდა, მომხმარებელს ეკისრება.",
+      "reference": "The consumer bears the burden of proving that the right to withdraw from the contract was exercised in accordance with this article.",
+      "outputs": {
+        "controlled": "",
+        "neural": "The burden of asserting that the right to waive a contract was exercised in accordance with this article is imposed on the consumer.",
+        "hybrid": "The burden of asserting that the right to waive a contract was exercised in accordance with this article is imposed on the consumer."
+      },
+      "neural_error": null,
+      "controlled_status": "unsupported",
+      "controlled_reason": "No complete supported clause parse",
+      "hybrid_method": "pretrained",
+      "checks": {
+        "controlled": null,
+        "neural": {
+          "numbers": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        },
+        "hybrid": {
+          "numbers": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        }
+      }
+    },
+    {
+      "id": "F01",
+      "split": "evaluation",
+      "corpus_id": "L17",
+      "direction": "en_to_ka",
+      "source": "The consumer bears the burden of proving that the right to withdraw from the contract was exercised in accordance with this article.",
+      "reference": "იმის მტკიცების ტვირთი, რომ ხელშეკრულებაზე უარის თქმის უფლება ამ მუხლის შესაბამისად განხორციელდა, მომხმარებელს ეკისრება.",
+      "outputs": {
+        "controlled": "",
+        "neural": "მომხმარებელს ეკისრება ტვირთი იმის დასადასტურებლად, რომ ხელშეკრულებიდან გასვლის უფლება განხორციელდა ამ მუხლის შესაბამისად.",
+        "hybrid": "მომხმარებელს ეკისრება ტვირთი იმის დასადასტურებლად, რომ ხელშეკრულებიდან გასვლის უფლება განხორციელდა ამ მუხლის შესაბამისად."
+      },
+      "neural_error": null,
+      "controlled_status": "unsupported",
+      "controlled_reason": "No complete supported clause parse",
+      "hybrid_method": "pretrained",
+      "checks": {
+        "controlled": null,
+        "neural": {
+          "numbers": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        },
+        "hybrid": {
+          "numbers": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        }
+      }
+    },
+    {
+      "id": "F02",
+      "split": "evaluation",
+      "corpus_id": "L20",
+      "direction": "ka_to_en",
+      "source": "მონაცემთა სუბიექტს უფლება აქვს, ნებისმიერ დროს, ყოველგვარი განმარტების ან დასაბუთების გარეშე გამოიხმოს მის მიერ გაცემული თანხმობა.",
+      "reference": "The data subject has the right to withdraw previously given consent at any time without any explanation or justification.",
+      "outputs": {
+        "controlled": "",
+        "neural": "The data subject has the right, at any time, to issue the consent it has issued without any clarification or justification.",
+        "hybrid": "The data subject has the right, at any time, to issue the consent it has issued without any clarification or justification."
+      },
+      "neural_error": null,
+      "controlled_status": "unsupported",
+      "controlled_reason": "No complete supported clause parse",
+      "hybrid_method": "pretrained",
+      "checks": {
+        "controlled": null,
+        "neural": {
+          "numbers": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        },
+        "hybrid": {
+          "numbers": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        }
+      }
+    },
+    {
+      "id": "F02",
+      "split": "evaluation",
+      "corpus_id": "L20",
+      "direction": "en_to_ka",
+      "source": "The data subject has the right to withdraw previously given consent at any time without any explanation or justification.",
+      "reference": "მონაცემთა სუბიექტს უფლება აქვს, ნებისმიერ დროს, ყოველგვარი განმარტების ან დასაბუთების გარეშე გამოიხმოს მის მიერ გაცემული თანხმობა.",
+      "outputs": {
+        "controlled": "",
+        "neural": "მონაცემთა სუბიექტს უფლება აქვს ნებისმიერ დროს გააუქმოს ადრე მოცემული თანხმობა ყოველგვარი ახსნისა და დასაბუთების გარეშე.",
+        "hybrid": "მონაცემთა სუბიექტს უფლება აქვს ნებისმიერ დროს გააუქმოს ადრე მოცემული თანხმობა ყოველგვარი ახსნისა და დასაბუთების გარეშე."
+      },
+      "neural_error": null,
+      "controlled_status": "unsupported",
+      "controlled_reason": "No complete supported clause parse",
+      "hybrid_method": "pretrained",
+      "checks": {
+        "controlled": null,
+        "neural": {
+          "numbers": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        },
+        "hybrid": {
+          "numbers": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        }
+      }
+    },
+    {
+      "id": "F03",
+      "split": "evaluation",
+      "corpus_id": "L22",
+      "direction": "ka_to_en",
+      "source": "საჯაროდ შეთავაზებული საქონლის ან მომსახურების ხელმისაწვდომობის ან მიწოდების დროს მომხმარებლის დისკრიმინაცია დაუშვებელია.",
+      "reference": "Discrimination against consumers in access to or delivery of publicly offered goods or services is prohibited.",
+      "outputs": {
+        "controlled": "",
+        "neural": "Discrimination of a consumer during the availability or supply of publicly offered goods or services is not allowed.",
+        "hybrid": "Discrimination of a consumer during the availability or supply of publicly offered goods or services is not allowed."
+      },
+      "neural_error": null,
+      "controlled_status": "unsupported",
+      "controlled_reason": "No complete supported clause parse",
+      "hybrid_method": "pretrained",
+      "checks": {
+        "controlled": null,
+        "neural": {
+          "numbers": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        },
+        "hybrid": {
+          "numbers": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        }
+      }
+    },
+    {
+      "id": "F03",
+      "split": "evaluation",
+      "corpus_id": "L22",
+      "direction": "en_to_ka",
+      "source": "Discrimination against consumers in access to or delivery of publicly offered goods or services is prohibited.",
+      "reference": "საჯაროდ შეთავაზებული საქონლის ან მომსახურების ხელმისაწვდომობის ან მიწოდების დროს მომხმარებლის დისკრიმინაცია დაუშვებელია.",
+      "outputs": {
+        "controlled": "",
+        "neural": "აკრძალულია მომხმარებელთა დისკრიმინაცია საჯაროდ შეთავაზებული საქონლის ან მომსახურების ხელმისაწვდომობის ან მიწოდების დროს.",
+        "hybrid": "აკრძალულია მომხმარებელთა დისკრიმინაცია საჯაროდ შეთავაზებული საქონლის ან მომსახურების ხელმისაწვდომობის ან მიწოდების დროს."
+      },
+      "neural_error": null,
+      "controlled_status": "unsupported",
+      "controlled_reason": "No complete supported clause parse",
+      "hybrid_method": "pretrained",
+      "checks": {
+        "controlled": null,
+        "neural": {
+          "numbers": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        },
+        "hybrid": {
+          "numbers": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        }
+      }
+    },
+    {
+      "id": "F04",
+      "split": "evaluation",
+      "corpus_id": "L26",
+      "direction": "ka_to_en",
+      "source": "მოვაჭრე ვალდებულია მომხმარებელს მომსახურების ხელშეკრულებით გათვალისწინებული პირობების შესაბამისი მომსახურება გაუწიოს.",
+      "reference": "The trader must provide the consumer with a service that complies with the terms of the service contract.",
+      "outputs": {
+        "controlled": "",
+        "neural": "The trader is obliged to provide services to the customer in accordance with the terms of the service contract.",
+        "hybrid": "The trader is obliged to provide services to the customer in accordance with the terms of the service contract."
+      },
+      "neural_error": null,
+      "controlled_status": "unsupported",
+      "controlled_reason": "No complete supported clause parse",
+      "hybrid_method": "pretrained",
+      "checks": {
+        "controlled": null,
+        "neural": {
+          "numbers": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        },
+        "hybrid": {
+          "numbers": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        }
+      }
+    },
+    {
+      "id": "F04",
+      "split": "evaluation",
+      "corpus_id": "L26",
+      "direction": "en_to_ka",
+      "source": "The trader must provide the consumer with a service that complies with the terms of the service contract.",
+      "reference": "მოვაჭრე ვალდებულია მომხმარებელს მომსახურების ხელშეკრულებით გათვალისწინებული პირობების შესაბამისი მომსახურება გაუწიოს.",
+      "outputs": {
+        "controlled": "",
+        "neural": "ტრეიდერმა მომხმარებელს უნდა მიაწოდოს მომსახურება, რომელიც შეესაბამება მომსახურების ხელშეკრულების პირობებს.",
+        "hybrid": "ტრეიდერმა მომხმარებელს უნდა მიაწოდოს მომსახურება, რომელიც შეესაბამება მომსახურების ხელშეკრულების პირობებს."
+      },
+      "neural_error": null,
+      "controlled_status": "unsupported",
+      "controlled_reason": "No complete supported clause parse",
+      "hybrid_method": "pretrained",
+      "checks": {
+        "controlled": null,
+        "neural": {
+          "numbers": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        },
+        "hybrid": {
+          "numbers": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        }
+      }
+    },
+    {
+      "id": "F05",
+      "split": "evaluation",
+      "corpus_id": "L32",
+      "direction": "ka_to_en",
+      "source": "მყიდველს უფლება აქვს უარი თქვას საქონლის მიღებაზე, თუ გამყიდველმა მას მიაწოდა საქონელი იმაზე ნაკლები რაოდენობით, ვიდრე ეს ხელშეკრულებით იყო გათვალისწინებული.",
+      "reference": "The buyer has the right to refuse to accept the goods if the seller delivers a smaller quantity than the contract specified.",
+      "outputs": {
+        "controlled": "",
+        "neural": "The buyer has the right to refuse to receive the goods if the seller supplied him with less goods than the agreement provided for.",
+        "hybrid": "The buyer has the right to refuse to receive the goods if the seller supplied him with less goods than the agreement provided for."
+      },
+      "neural_error": null,
+      "controlled_status": "unsupported",
+      "controlled_reason": "No complete supported clause parse",
+      "hybrid_method": "pretrained",
+      "checks": {
+        "controlled": null,
+        "neural": {
+          "numbers": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        },
+        "hybrid": {
+          "numbers": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        }
+      }
+    },
+    {
+      "id": "F05",
+      "split": "evaluation",
+      "corpus_id": "L32",
+      "direction": "en_to_ka",
+      "source": "The buyer has the right to refuse to accept the goods if the seller delivers a smaller quantity than the contract specified.",
+      "reference": "მყიდველს უფლება აქვს უარი თქვას საქონლის მიღებაზე, თუ გამყიდველმა მას მიაწოდა საქონელი იმაზე ნაკლები რაოდენობით, ვიდრე ეს ხელშეკრულებით იყო გათვალისწინებული.",
+      "outputs": {
+        "controlled": "",
+        "neural": "მყიდველს უფლება აქვს უარი თქვას საქონლის მიღებაზე, თუ გამყიდველი აწვდის უფრო მცირე რაოდენობას, ვიდრე მითითებული ხელშეკრულება.",
+        "hybrid": "მყიდველს უფლება აქვს უარი თქვას საქონლის მიღებაზე, თუ გამყიდველი აწვდის უფრო მცირე რაოდენობას, ვიდრე მითითებული ხელშეკრულება."
+      },
+      "neural_error": null,
+      "controlled_status": "unsupported",
+      "controlled_reason": "No complete supported clause parse",
+      "hybrid_method": "pretrained",
+      "checks": {
+        "controlled": null,
+        "neural": {
+          "numbers": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        },
+        "hybrid": {
+          "numbers": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        }
+      }
+    },
+    {
+      "id": "F06",
+      "split": "evaluation",
+      "corpus_id": "I08",
+      "direction": "ka_to_en",
+      "source": "სააგენტოს გადაწყვეტილების დადგენილ ვადაში შეუსრულებლობის ან არაჯეროვნად შესრულების შემთხვევაში, მოვაჭრეს ეკისრება ჯარიმა.",
+      "reference": "The trader is subject to a fine if the agency's decision is not implemented, or is implemented improperly, within the prescribed time.",
+      "outputs": {
+        "controlled": "",
+        "neural": "In case of failure to comply with the agency's decision within the prescribed period or improperly fulfillment, the trader is imposed a fine.",
+        "hybrid": "In case of failure to comply with the agency's decision within the prescribed period or improperly fulfillment, the trader is imposed a fine."
+      },
+      "neural_error": null,
+      "controlled_status": "unsupported",
+      "controlled_reason": "No complete supported clause parse",
+      "hybrid_method": "pretrained",
+      "checks": {
+        "controlled": null,
+        "neural": {
+          "numbers": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        },
+        "hybrid": {
+          "numbers": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        }
+      }
+    },
+    {
+      "id": "F06",
+      "split": "evaluation",
+      "corpus_id": "I08",
+      "direction": "en_to_ka",
+      "source": "The trader is subject to a fine if the agency's decision is not implemented, or is implemented improperly, within the prescribed time.",
+      "reference": "სააგენტოს გადაწყვეტილების დადგენილ ვადაში შეუსრულებლობის ან არაჯეროვნად შესრულების შემთხვევაში, მოვაჭრეს ეკისრება ჯარიმა.",
+      "outputs": {
+        "controlled": "",
+        "neural": "ტრეიდერი დაჯარიმდება, თუ სააგენტოს გადაწყვეტილება არ განხორციელდება, ან არასწორად განხორციელდება, დანიშნულ დროს.",
+        "hybrid": "ტრეიდერი დაჯარიმდება, თუ სააგენტოს გადაწყვეტილება არ განხორციელდება, ან არასწორად განხორციელდება, დანიშნულ დროს."
+      },
+      "neural_error": null,
+      "controlled_status": "unsupported",
+      "controlled_reason": "No complete supported clause parse",
+      "hybrid_method": "pretrained",
+      "checks": {
+        "controlled": null,
+        "neural": {
+          "numbers": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        },
+        "hybrid": {
+          "numbers": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        }
+      }
+    },
+    {
+      "id": "F07",
+      "split": "evaluation",
+      "corpus_id": "I16",
+      "direction": "ka_to_en",
+      "source": "თუ მომხმარებელი საქონლის ნაკლს საქონლის მისთვის ჩაბარებიდან 6 თვის განმავლობაში აღმოაჩენს, საწინააღმდეგოს დამტკიცებამდე იგულისხმება, რომ ნაკლი საქონლის მიწოდებისას არსებობდა.",
+      "reference": "If the consumer discovers a defect within 6 months of receiving the goods, the defect is presumed to have existed at delivery unless proven otherwise.",
+      "outputs": {
+        "controlled": "",
+        "neural": "If a consumer finds a defect within 6 months after passing the goods to him, before proving the contrary, it is assumed that the defect existed in the supply of the goods.",
+        "hybrid": "If a consumer finds a defect within 6 months after passing the goods to him, before proving the contrary, it is assumed that the defect existed in the supply of the goods."
+      },
+      "neural_error": null,
+      "controlled_status": "unsupported",
+      "controlled_reason": "No complete supported clause parse",
+      "hybrid_method": "pretrained",
+      "checks": {
+        "controlled": null,
+        "neural": {
+          "numbers": {
+            "status": "matched",
+            "source": {
+              "6": 1
+            },
+            "target": {
+              "6": 1
+            },
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "matched",
+            "source": {
+              "6 month": 1
+            },
+            "target": {
+              "6 month": 1
+            },
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        },
+        "hybrid": {
+          "numbers": {
+            "status": "matched",
+            "source": {
+              "6": 1
+            },
+            "target": {
+              "6": 1
+            },
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "matched",
+            "source": {
+              "6 month": 1
+            },
+            "target": {
+              "6 month": 1
+            },
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        }
+      }
+    },
+    {
+      "id": "F07",
+      "split": "evaluation",
+      "corpus_id": "I16",
+      "direction": "en_to_ka",
+      "source": "If the consumer discovers a defect within 6 months of receiving the goods, the defect is presumed to have existed at delivery unless proven otherwise.",
+      "reference": "თუ მომხმარებელი საქონლის ნაკლს საქონლის მისთვის ჩაბარებიდან 6 თვის განმავლობაში აღმოაჩენს, საწინააღმდეგოს დამტკიცებამდე იგულისხმება, რომ ნაკლი საქონლის მიწოდებისას არსებობდა.",
+      "outputs": {
+        "controlled": "",
+        "neural": "თუ მომხმარებელი აღმოაჩენს დეფექტს საქონლის მიღებიდან 6 თვის განმავლობაში, სავარაუდოდ, დეფექტი არსებობდა მიწოდების დროს, თუ სხვაგვარად არ არის დადასტურებული.",
+        "hybrid": "თუ მომხმარებელი აღმოაჩენს დეფექტს საქონლის მიღებიდან 6 თვის განმავლობაში, სავარაუდოდ, დეფექტი არსებობდა მიწოდების დროს, თუ სხვაგვარად არ არის დადასტურებული."
+      },
+      "neural_error": null,
+      "controlled_status": "unsupported",
+      "controlled_reason": "No complete supported subject–property parse",
+      "hybrid_method": "pretrained",
+      "checks": {
+        "controlled": null,
+        "neural": {
+          "numbers": {
+            "status": "matched",
+            "source": {
+              "6": 1
+            },
+            "target": {
+              "6": 1
+            },
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "matched",
+            "source": {
+              "6 month": 1
+            },
+            "target": {
+              "6 month": 1
+            },
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        },
+        "hybrid": {
+          "numbers": {
+            "status": "matched",
+            "source": {
+              "6": 1
+            },
+            "target": {
+              "6": 1
+            },
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "matched",
+            "source": {
+              "6 month": 1
+            },
+            "target": {
+              "6 month": 1
+            },
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        }
+      }
+    },
+    {
+      "id": "F08",
+      "split": "evaluation",
+      "corpus_id": "I18",
+      "direction": "ka_to_en",
+      "source": "საქმის შესწავლა შეიძლება გაგრძელდეს არაუმეტეს 3 თვისა.",
+      "reference": "The examination of the case may be extended by no more than 3 months.",
+      "outputs": {
+        "controlled": "",
+        "neural": "The case study can last no more than 3 months.",
+        "hybrid": "The case study can last no more than 3 months."
+      },
+      "neural_error": null,
+      "controlled_status": "unsupported",
+      "controlled_reason": "No complete supported clause parse",
+      "hybrid_method": "pretrained",
+      "checks": {
+        "controlled": null,
+        "neural": {
+          "numbers": {
+            "status": "matched",
+            "source": {
+              "3": 1
+            },
+            "target": {
+              "3": 1
+            },
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "matched",
+            "source": {
+              "3 month": 1
+            },
+            "target": {
+              "3 month": 1
+            },
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        },
+        "hybrid": {
+          "numbers": {
+            "status": "matched",
+            "source": {
+              "3": 1
+            },
+            "target": {
+              "3": 1
+            },
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "matched",
+            "source": {
+              "3 month": 1
+            },
+            "target": {
+              "3 month": 1
+            },
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        }
+      }
+    },
+    {
+      "id": "F08",
+      "split": "evaluation",
+      "corpus_id": "I18",
+      "direction": "en_to_ka",
+      "source": "The examination of the case may be extended by no more than 3 months.",
+      "reference": "საქმის შესწავლა შეიძლება გაგრძელდეს არაუმეტეს 3 თვისა.",
+      "outputs": {
+        "controlled": "",
+        "neural": "საქმის განხილვა შეიძლება გაგრძელდეს არა უმეტეს 3 თვისა.",
+        "hybrid": "საქმის განხილვა შეიძლება გაგრძელდეს არა უმეტეს 3 თვისა."
+      },
+      "neural_error": null,
+      "controlled_status": "unsupported",
+      "controlled_reason": "No complete supported clause parse",
+      "hybrid_method": "pretrained",
+      "checks": {
+        "controlled": null,
+        "neural": {
+          "numbers": {
+            "status": "matched",
+            "source": {
+              "3": 1
+            },
+            "target": {
+              "3": 1
+            },
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "matched",
+            "source": {
+              "3 month": 1
+            },
+            "target": {
+              "3 month": 1
+            },
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        },
+        "hybrid": {
+          "numbers": {
+            "status": "matched",
+            "source": {
+              "3": 1
+            },
+            "target": {
+              "3": 1
+            },
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "matched",
+            "source": {
+              "3 month": 1
+            },
+            "target": {
+              "3 month": 1
+            },
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        }
+      }
+    },
+    {
+      "id": "F09",
+      "split": "evaluation",
+      "corpus_id": "I23",
+      "direction": "ka_to_en",
+      "source": "ვადის ათვლა დაიწყება ნივთის ჩაბარებიდან ან მომსახურების ხელშეკრულების დადების მომენტიდან.",
+      "reference": "The period will start from delivery of the item or conclusion of the service contract.",
+      "outputs": {
+        "controlled": "",
+        "neural": "The expiration date will begin from the moment of surrender of the item or the moment of issuing a service contract.",
+        "hybrid": "The expiration date will begin from the moment of surrender of the item or the moment of issuing a service contract."
+      },
+      "neural_error": null,
+      "controlled_status": "unsupported",
+      "controlled_reason": "No complete supported clause parse",
+      "hybrid_method": "pretrained",
+      "checks": {
+        "controlled": null,
+        "neural": {
+          "numbers": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        },
+        "hybrid": {
+          "numbers": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        }
+      }
+    },
+    {
+      "id": "F09",
+      "split": "evaluation",
+      "corpus_id": "I23",
+      "direction": "en_to_ka",
+      "source": "The period will start from delivery of the item or conclusion of the service contract.",
+      "reference": "ვადის ათვლა დაიწყება ნივთის ჩაბარებიდან ან მომსახურების ხელშეკრულების დადების მომენტიდან.",
+      "outputs": {
+        "controlled": "",
+        "neural": "პერიოდი დაიწყება ნივთის მიწოდებიდან ან მომსახურების ხელშეკრულების დადებიდან.",
+        "hybrid": "პერიოდი დაიწყება ნივთის მიწოდებიდან ან მომსახურების ხელშეკრულების დადებიდან."
+      },
+      "neural_error": null,
+      "controlled_status": "unsupported",
+      "controlled_reason": "No complete supported clause parse",
+      "hybrid_method": "pretrained",
+      "checks": {
+        "controlled": null,
+        "neural": {
+          "numbers": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        },
+        "hybrid": {
+          "numbers": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        }
+      }
+    },
+    {
+      "id": "F10",
+      "split": "evaluation",
+      "corpus_id": "I28",
+      "direction": "ka_to_en",
+      "source": "კომერციული საქმიანობა უსამართლოდ არ მიიჩნევა, თუ რეკლამაში მოცემული ინფორმაცია გაზვიადებულია ან პირდაპირ არ უნდა იქნეს გაგებული.",
+      "reference": "A commercial practice is not considered unfair if the information in the advertisement is exaggerated or is not meant to be taken literally.",
+      "outputs": {
+        "controlled": "",
+        "neural": "Commercial activities are not considered unfair if the information in the advertisement is exaggerated or should not be read directly.",
+        "hybrid": ""
+      },
+      "neural_error": null,
+      "controlled_status": "ambiguous",
+      "controlled_reason": "არ უნდა needs explicit modal/negation scope; no reading was chosen",
+      "hybrid_method": "controlled",
+      "checks": {
+        "controlled": null,
+        "neural": {
+          "numbers": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        },
+        "hybrid": null
+      }
+    },
+    {
+      "id": "F10",
+      "split": "evaluation",
+      "corpus_id": "I28",
+      "direction": "en_to_ka",
+      "source": "A commercial practice is not considered unfair if the information in the advertisement is exaggerated or is not meant to be taken literally.",
+      "reference": "კომერციული საქმიანობა უსამართლოდ არ მიიჩნევა, თუ რეკლამაში მოცემული ინფორმაცია გაზვიადებულია ან პირდაპირ არ უნდა იქნეს გაგებული.",
+      "outputs": {
+        "controlled": "",
+        "neural": "კომერციული პრაქტიკა არ განიხილება უსამართლოდ, თუ რეკლამაში მოცემული ინფორმაცია გაზვიადებულია ან არ არის განკუთვნილი სიტყვასიტყვით.",
+        "hybrid": "კომერციული პრაქტიკა არ განიხილება უსამართლოდ, თუ რეკლამაში მოცემული ინფორმაცია გაზვიადებულია ან არ არის განკუთვნილი სიტყვასიტყვით."
+      },
+      "neural_error": null,
+      "controlled_status": "unsupported",
+      "controlled_reason": "No complete supported clause parse",
+      "hybrid_method": "pretrained",
+      "checks": {
+        "controlled": null,
+        "neural": {
+          "numbers": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        },
+        "hybrid": {
+          "numbers": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        }
+      }
+    },
+    {
+      "id": "F11",
+      "split": "evaluation",
+      "corpus_id": "S05",
+      "direction": "ka_to_en",
+      "source": "მიუხედავად ელექტრონული ვაჭრობის განვითარებისა, ფიზიკური საცალო ვაჭრობა კვლავ მდგრად პოზიციებს ინარჩუნებს.",
+      "reference": "Despite the development of e-commerce, physical retail continues to maintain a strong position.",
+      "outputs": {
+        "controlled": "",
+        "neural": "Despite the development of electronics, physical retail trade still maintains stable positions.",
+        "hybrid": "Despite the development of electronics, physical retail trade still maintains stable positions."
+      },
+      "neural_error": null,
+      "controlled_status": "unsupported",
+      "controlled_reason": "No complete supported clause parse",
+      "hybrid_method": "pretrained",
+      "checks": {
+        "controlled": null,
+        "neural": {
+          "numbers": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        },
+        "hybrid": {
+          "numbers": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        }
+      }
+    },
+    {
+      "id": "F11",
+      "split": "evaluation",
+      "corpus_id": "S05",
+      "direction": "en_to_ka",
+      "source": "Despite the development of e-commerce, physical retail continues to maintain a strong position.",
+      "reference": "მიუხედავად ელექტრონული ვაჭრობის განვითარებისა, ფიზიკური საცალო ვაჭრობა კვლავ მდგრად პოზიციებს ინარჩუნებს.",
+      "outputs": {
+        "controlled": "",
+        "neural": "ელექტრონული კომერციის განვითარების მიუხედავად, ფიზიკური საცალო ვაჭრობა აგრძელებს ძლიერი პოზიციის შენარჩუნებას.",
+        "hybrid": "ელექტრონული კომერციის განვითარების მიუხედავად, ფიზიკური საცალო ვაჭრობა აგრძელებს ძლიერი პოზიციის შენარჩუნებას."
+      },
+      "neural_error": null,
+      "controlled_status": "unsupported",
+      "controlled_reason": "No complete supported clause parse",
+      "hybrid_method": "pretrained",
+      "checks": {
+        "controlled": null,
+        "neural": {
+          "numbers": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        },
+        "hybrid": {
+          "numbers": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        }
+      }
+    },
+    {
+      "id": "F12",
+      "split": "evaluation",
+      "corpus_id": "S06",
+      "direction": "ka_to_en",
+      "source": "აქციები და ფასების ცვლილება ასევე წარმოადგენს ონლაინ გაყიდვების უპირატესობას.",
+      "reference": "Promotions and price changes are also advantages of online sales.",
+      "outputs": {
+        "controlled": "",
+        "neural": "Shares and price changes are also an advantage of online sales.",
+        "hybrid": "Shares and price changes are also an advantage of online sales."
+      },
+      "neural_error": null,
+      "controlled_status": "unsupported",
+      "controlled_reason": "No complete supported clause parse",
+      "hybrid_method": "pretrained",
+      "checks": {
+        "controlled": null,
+        "neural": {
+          "numbers": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        },
+        "hybrid": {
+          "numbers": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        }
+      }
+    },
+    {
+      "id": "F12",
+      "split": "evaluation",
+      "corpus_id": "S06",
+      "direction": "en_to_ka",
+      "source": "Promotions and price changes are also advantages of online sales.",
+      "reference": "აქციები და ფასების ცვლილება ასევე წარმოადგენს ონლაინ გაყიდვების უპირატესობას.",
+      "outputs": {
+        "controlled": "",
+        "neural": "აქციები და ფასების ცვლილებები ასევე ონლაინ გაყიდვების უპირატესობებია.",
+        "hybrid": "აქციები და ფასების ცვლილებები ასევე ონლაინ გაყიდვების უპირატესობებია."
+      },
+      "neural_error": null,
+      "controlled_status": "unsupported",
+      "controlled_reason": "No complete supported clause parse",
+      "hybrid_method": "pretrained",
+      "checks": {
+        "controlled": null,
+        "neural": {
+          "numbers": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        },
+        "hybrid": {
+          "numbers": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        }
+      }
+    },
+    {
+      "id": "F13",
+      "split": "evaluation",
+      "corpus_id": "S09",
+      "direction": "ka_to_en",
+      "source": "ტექნოლოგიები მნიშვნელოვნად ახდენს გავლენას მომხმარებელთა ქცევაზე, ხოლო მობილური აპლიკაციების გამოყენება უფრო მაღალია ქალებში.",
+      "reference": "Technologies significantly influence consumer behaviour, while mobile application use is higher among women.",
+      "outputs": {
+        "controlled": "",
+        "neural": "Technology significantly affects the behavior of consumers, and the use of mobile applications is higher in women.",
+        "hybrid": "Technology significantly affects the behavior of consumers, and the use of mobile applications is higher in women."
+      },
+      "neural_error": null,
+      "controlled_status": "unsupported",
+      "controlled_reason": "No complete supported clause parse",
+      "hybrid_method": "pretrained",
+      "checks": {
+        "controlled": null,
+        "neural": {
+          "numbers": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        },
+        "hybrid": {
+          "numbers": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        }
+      }
+    },
+    {
+      "id": "F13",
+      "split": "evaluation",
+      "corpus_id": "S09",
+      "direction": "en_to_ka",
+      "source": "Technologies significantly influence consumer behaviour, while mobile application use is higher among women.",
+      "reference": "ტექნოლოგიები მნიშვნელოვნად ახდენს გავლენას მომხმარებელთა ქცევაზე, ხოლო მობილური აპლიკაციების გამოყენება უფრო მაღალია ქალებში.",
+      "outputs": {
+        "controlled": "",
+        "neural": "ტექნოლოგიები მნიშვნელოვან გავლენას ახდენენ მომხმარებელთა ქცევაზე, ხოლო მობილური აპლიკაციის გამოყენება უფრო მაღალია ქალებში.",
+        "hybrid": "ტექნოლოგიები მნიშვნელოვან გავლენას ახდენენ მომხმარებელთა ქცევაზე, ხოლო მობილური აპლიკაციის გამოყენება უფრო მაღალია ქალებში."
+      },
+      "neural_error": null,
+      "controlled_status": "unsupported",
+      "controlled_reason": "No complete supported clause parse",
+      "hybrid_method": "pretrained",
+      "checks": {
+        "controlled": null,
+        "neural": {
+          "numbers": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        },
+        "hybrid": {
+          "numbers": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        }
+      }
+    },
+    {
+      "id": "F14",
+      "split": "evaluation",
+      "corpus_id": "S10",
+      "direction": "ka_to_en",
+      "source": "გაცილებით ადვილია საცალო მაღაზიაში შეძენილი პროდუქტის უკან დაბრუნება.",
+      "reference": "It is much easier to return a product purchased in a retail store.",
+      "outputs": {
+        "controlled": "",
+        "neural": "It is much easier to return the purchased product to the retail store.",
+        "hybrid": "It is much easier to return the purchased product to the retail store."
+      },
+      "neural_error": null,
+      "controlled_status": "unsupported",
+      "controlled_reason": "No complete supported clause parse",
+      "hybrid_method": "pretrained",
+      "checks": {
+        "controlled": null,
+        "neural": {
+          "numbers": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        },
+        "hybrid": {
+          "numbers": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        }
+      }
+    },
+    {
+      "id": "F14",
+      "split": "evaluation",
+      "corpus_id": "S10",
+      "direction": "en_to_ka",
+      "source": "It is much easier to return a product purchased in a retail store.",
+      "reference": "გაცილებით ადვილია საცალო მაღაზიაში შეძენილი პროდუქტის უკან დაბრუნება.",
+      "outputs": {
+        "controlled": "",
+        "neural": "საცალო მაღაზიაში შეძენილი პროდუქტის დაბრუნება ბევრად უფრო ადვილია.",
+        "hybrid": "საცალო მაღაზიაში შეძენილი პროდუქტის დაბრუნება ბევრად უფრო ადვილია."
+      },
+      "neural_error": null,
+      "controlled_status": "unsupported",
+      "controlled_reason": "No complete supported clause parse",
+      "hybrid_method": "pretrained",
+      "checks": {
+        "controlled": null,
+        "neural": {
+          "numbers": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        },
+        "hybrid": {
+          "numbers": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        }
+      }
+    },
+    {
+      "id": "F15",
+      "split": "evaluation",
+      "corpus_id": "S13",
+      "direction": "ka_to_en",
+      "source": "Galt and Taggart-ის 2021 წლის ანგარიშის მიხედვით საქართველოში ელექტრონული კომერცია 2018-2020 წლების განმავლობაში 40.3%-ით არის გაზრდილი.",
+      "reference": "According to Galt and Taggart's 2021 report, e-commerce in Georgia grew by 40.3% during 2018-2020.",
+      "outputs": {
+        "controlled": "",
+        "neural": "According to Galt and Taggart's 2021 report, e-commerce in Georgia has increased by 40.3% in 2018-2020.",
+        "hybrid": "According to Galt and Taggart's 2021 report, e-commerce in Georgia has increased by 40.3% in 2018-2020."
+      },
+      "neural_error": null,
+      "controlled_status": "unsupported",
+      "controlled_reason": "No complete supported clause parse",
+      "hybrid_method": "pretrained",
+      "checks": {
+        "controlled": null,
+        "neural": {
+          "numbers": {
+            "status": "matched",
+            "source": {
+              "2021": 1,
+              "2018": 1,
+              "2020": 1,
+              "40.3%": 1
+            },
+            "target": {
+              "2021": 1,
+              "40.3%": 1,
+              "2018": 1,
+              "2020": 1
+            },
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "mismatch",
+            "source": {
+              "2021 year": 1,
+              "40.3 percent": 1
+            },
+            "target": {
+              "40.3 percent": 1
+            },
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Recognized quantity/unit expressions differ; check currencies, time units and numbers written as words.",
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        },
+        "hybrid": {
+          "numbers": {
+            "status": "matched",
+            "source": {
+              "2021": 1,
+              "2018": 1,
+              "2020": 1,
+              "40.3%": 1
+            },
+            "target": {
+              "2021": 1,
+              "40.3%": 1,
+              "2018": 1,
+              "2020": 1
+            },
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "mismatch",
+            "source": {
+              "2021 year": 1,
+              "40.3 percent": 1
+            },
+            "target": {
+              "40.3 percent": 1
+            },
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Recognized quantity/unit expressions differ; check currencies, time units and numbers written as words.",
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        }
+      }
+    },
+    {
+      "id": "F15",
+      "split": "evaluation",
+      "corpus_id": "S13",
+      "direction": "en_to_ka",
+      "source": "According to Galt and Taggart's 2021 report, e-commerce in Georgia grew by 40.3% during 2018-2020.",
+      "reference": "Galt and Taggart-ის 2021 წლის ანგარიშის მიხედვით საქართველოში ელექტრონული კომერცია 2018-2020 წლების განმავლობაში 40.3%-ით არის გაზრდილი.",
+      "outputs": {
+        "controlled": "",
+        "neural": "გალტისა და ტაგარტის 2021 წლის ანგარიშის მიხედვით, ელექტრონული კომერცია საქართველოში 2018 - 2020 წლებში 40. 3% - ით გაიზარდა 2018 - 2020.",
+        "hybrid": "გალტისა და ტაგარტის 2021 წლის ანგარიშის მიხედვით, ელექტრონული კომერცია საქართველოში 2018 - 2020 წლებში 40. 3% - ით გაიზარდა 2018 - 2020."
+      },
+      "neural_error": null,
+      "controlled_status": "unsupported",
+      "controlled_reason": "No complete supported clause parse",
+      "hybrid_method": "pretrained",
+      "checks": {
+        "controlled": null,
+        "neural": {
+          "numbers": {
+            "status": "mismatch",
+            "source": {
+              "2021": 1,
+              "40.3%": 1,
+              "2018": 1,
+              "2020": 1
+            },
+            "target": {
+              "2021": 1,
+              "2018": 2,
+              "2020": 2,
+              "40": 1,
+              "3%": 1
+            },
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "mismatch",
+            "source": {
+              "40.3 percent": 1
+            },
+            "target": {
+              "2021 year": 1,
+              "3 percent": 1
+            },
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Digit quantities changed or disappeared; check the translation against the source.",
+            "Recognized quantity/unit expressions differ; check currencies, time units and numbers written as words.",
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        },
+        "hybrid": {
+          "numbers": {
+            "status": "mismatch",
+            "source": {
+              "2021": 1,
+              "40.3%": 1,
+              "2018": 1,
+              "2020": 1
+            },
+            "target": {
+              "2021": 1,
+              "2018": 2,
+              "2020": 2,
+              "40": 1,
+              "3%": 1
+            },
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "mismatch",
+            "source": {
+              "40.3 percent": 1
+            },
+            "target": {
+              "2021 year": 1,
+              "3 percent": 1
+            },
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Digit quantities changed or disappeared; check the translation against the source.",
+            "Recognized quantity/unit expressions differ; check currencies, time units and numbers written as words.",
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        }
+      }
+    },
+    {
+      "id": "F16",
+      "split": "evaluation",
+      "corpus_id": "C16",
+      "direction": "ka_to_en",
+      "source": "შეკვეთილი მაცივრის მიწოდების ვადა ორჯერ გადაიდო და ნივთი ჯერ არ მიმიღია.",
+      "reference": "The delivery date for the refrigerator I ordered has been postponed twice, and I have not received it yet.",
+      "outputs": {
+        "controlled": "",
+        "neural": "The delivery period of the ordered refrigerator was delayed twice and I haven't received the item yet.",
+        "hybrid": "The delivery period of the ordered refrigerator was delayed twice and I haven't received the item yet."
+      },
+      "neural_error": null,
+      "controlled_status": "unsupported",
+      "controlled_reason": "No complete supported clause parse",
+      "hybrid_method": "pretrained",
+      "checks": {
+        "controlled": null,
+        "neural": {
+          "numbers": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        },
+        "hybrid": {
+          "numbers": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        }
+      }
+    },
+    {
+      "id": "F16",
+      "split": "evaluation",
+      "corpus_id": "C16",
+      "direction": "en_to_ka",
+      "source": "The delivery date for the refrigerator I ordered has been postponed twice, and I have not received it yet.",
+      "reference": "შეკვეთილი მაცივრის მიწოდების ვადა ორჯერ გადაიდო და ნივთი ჯერ არ მიმიღია.",
+      "outputs": {
+        "controlled": "",
+        "neural": "მაცივრის მიწოდების თარიღი, რომელიც მე შევუკვეთე, ორჯერ გადაიდო და ჯერ არ მიმიღია.",
+        "hybrid": "მაცივრის მიწოდების თარიღი, რომელიც მე შევუკვეთე, ორჯერ გადაიდო და ჯერ არ მიმიღია."
+      },
+      "neural_error": null,
+      "controlled_status": "unsupported",
+      "controlled_reason": "No complete supported clause parse",
+      "hybrid_method": "pretrained",
+      "checks": {
+        "controlled": null,
+        "neural": {
+          "numbers": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        },
+        "hybrid": {
+          "numbers": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        }
+      }
+    },
+    {
+      "id": "F17",
+      "split": "evaluation",
+      "corpus_id": "C17",
+      "direction": "ka_to_en",
+      "source": "ჩვენ გადამზიდავისგან მიწოდების ახალ თარიღს ველოდებით და პასუხს წერილობით მოგაწვდით.",
+      "reference": "We are waiting for a new delivery date from the carrier and will provide you with a reply in writing.",
+      "outputs": {
+        "controlled": "",
+        "neural": "We are waiting for a new delivery date from the carrier and will provide the answer in writing.",
+        "hybrid": "We are waiting for a new delivery date from the carrier and will provide the answer in writing."
+      },
+      "neural_error": null,
+      "controlled_status": "unsupported",
+      "controlled_reason": "No complete supported clause parse",
+      "hybrid_method": "pretrained",
+      "checks": {
+        "controlled": null,
+        "neural": {
+          "numbers": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        },
+        "hybrid": {
+          "numbers": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        }
+      }
+    },
+    {
+      "id": "F17",
+      "split": "evaluation",
+      "corpus_id": "C17",
+      "direction": "en_to_ka",
+      "source": "We are waiting for a new delivery date from the carrier and will provide you with a reply in writing.",
+      "reference": "ჩვენ გადამზიდავისგან მიწოდების ახალ თარიღს ველოდებით და პასუხს წერილობით მოგაწვდით.",
+      "outputs": {
+        "controlled": "",
+        "neural": "ჩვენ ველოდებით ახალ მიწოდების თარიღს გადამზიდავისგან და მოგაწვდით პასუხს წერილობით.",
+        "hybrid": "ჩვენ ველოდებით ახალ მიწოდების თარიღს გადამზიდავისგან და მოგაწვდით პასუხს წერილობით."
+      },
+      "neural_error": null,
+      "controlled_status": "unsupported",
+      "controlled_reason": "No complete supported clause parse",
+      "hybrid_method": "pretrained",
+      "checks": {
+        "controlled": null,
+        "neural": {
+          "numbers": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        },
+        "hybrid": {
+          "numbers": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        }
+      }
+    },
+    {
+      "id": "F18",
+      "split": "evaluation",
+      "corpus_id": "C18",
+      "direction": "ka_to_en",
+      "source": "დამატებითი ვადაც გავიდა, ამიტომ ხელშეკრულებაზე უარს ვამბობ და გადახდილი თანხის დაბრუნებას მოვითხოვ.",
+      "reference": "The additional deadline has also passed, so I am withdrawing from the contract and requesting a refund of the amount paid.",
+      "outputs": {
+        "controlled": "",
+        "neural": "An additional deadline has passed, so I refuse the contract and ask for a refund.",
+        "hybrid": "An additional deadline has passed, so I refuse the contract and ask for a refund."
+      },
+      "neural_error": null,
+      "controlled_status": "unsupported",
+      "controlled_reason": "No complete supported clause parse",
+      "hybrid_method": "pretrained",
+      "checks": {
+        "controlled": null,
+        "neural": {
+          "numbers": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        },
+        "hybrid": {
+          "numbers": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        }
+      }
+    },
+    {
+      "id": "F18",
+      "split": "evaluation",
+      "corpus_id": "C18",
+      "direction": "en_to_ka",
+      "source": "The additional deadline has also passed, so I am withdrawing from the contract and requesting a refund of the amount paid.",
+      "reference": "დამატებითი ვადაც გავიდა, ამიტომ ხელშეკრულებაზე უარს ვამბობ და გადახდილი თანხის დაბრუნებას მოვითხოვ.",
+      "outputs": {
+        "controlled": "",
+        "neural": "დამატებითი ვადა ასევე გავიდა, ამიტომ მე ვხსნი კონტრაქტს და ვითხოვ გადახდილი თანხის დაბრუნებას.",
+        "hybrid": "დამატებითი ვადა ასევე გავიდა, ამიტომ მე ვხსნი კონტრაქტს და ვითხოვ გადახდილი თანხის დაბრუნებას."
+      },
+      "neural_error": null,
+      "controlled_status": "unsupported",
+      "controlled_reason": "No complete supported clause parse",
+      "hybrid_method": "pretrained",
+      "checks": {
+        "controlled": null,
+        "neural": {
+          "numbers": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        },
+        "hybrid": {
+          "numbers": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        }
+      }
+    },
+    {
+      "id": "F19",
+      "split": "evaluation",
+      "corpus_id": "C20",
+      "direction": "ka_to_en",
+      "source": "საბუთის ასლი უკვე გამოგიგზავნეთ; თანხა იმავე ანგარიშზე დამიბრუნეთ, საიდანაც გადახდა შევასრულე.",
+      "reference": "I have already sent you a copy of the document; refund the money to the same account from which I made the payment.",
+      "outputs": {
+        "controlled": "",
+        "neural": "I have already sent you a copy of the document; return the money to the same account from which I performed the payment.",
+        "hybrid": "I have already sent you a copy of the document; return the money to the same account from which I performed the payment."
+      },
+      "neural_error": null,
+      "controlled_status": "unsupported",
+      "controlled_reason": "No complete supported clause parse",
+      "hybrid_method": "pretrained",
+      "checks": {
+        "controlled": null,
+        "neural": {
+          "numbers": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        },
+        "hybrid": {
+          "numbers": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        }
+      }
+    },
+    {
+      "id": "F19",
+      "split": "evaluation",
+      "corpus_id": "C20",
+      "direction": "en_to_ka",
+      "source": "I have already sent you a copy of the document; refund the money to the same account from which I made the payment.",
+      "reference": "საბუთის ასლი უკვე გამოგიგზავნეთ; თანხა იმავე ანგარიშზე დამიბრუნეთ, საიდანაც გადახდა შევასრულე.",
+      "outputs": {
+        "controlled": "",
+        "neural": "მე უკვე გამოგიგზავნეთ დოკუმენტის ასლი; დააბრუნეთ ფული იმავე ანგარიშზე, საიდანაც გადავიხადე.",
+        "hybrid": "მე უკვე გამოგიგზავნეთ დოკუმენტის ასლი; დააბრუნეთ ფული იმავე ანგარიშზე, საიდანაც გადავიხადე."
+      },
+      "neural_error": null,
+      "controlled_status": "unsupported",
+      "controlled_reason": "No complete supported clause parse",
+      "hybrid_method": "pretrained",
+      "checks": {
+        "controlled": null,
+        "neural": {
+          "numbers": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        },
+        "hybrid": {
+          "numbers": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        }
+      }
+    },
+    {
+      "id": "F20",
+      "split": "evaluation",
+      "corpus_id": "C26",
+      "direction": "ka_to_en",
+      "source": "გადახდამდე შევამჩნიე, რომ მიწოდების მისამართში ბინის ნომერი არასწორად მაქვს მითითებული.",
+      "reference": "Before paying, I noticed that I had entered the apartment number incorrectly in the delivery address.",
+      "outputs": {
+        "controlled": "",
+        "neural": "Before paying, I noticed that I misspelled the apartment number in the delivery address.",
+        "hybrid": "Before paying, I noticed that I misspelled the apartment number in the delivery address."
+      },
+      "neural_error": null,
+      "controlled_status": "unsupported",
+      "controlled_reason": "No complete supported clause parse",
+      "hybrid_method": "pretrained",
+      "checks": {
+        "controlled": null,
+        "neural": {
+          "numbers": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        },
+        "hybrid": {
+          "numbers": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        }
+      }
+    },
+    {
+      "id": "F20",
+      "split": "evaluation",
+      "corpus_id": "C26",
+      "direction": "en_to_ka",
+      "source": "Before paying, I noticed that I had entered the apartment number incorrectly in the delivery address.",
+      "reference": "გადახდამდე შევამჩნიე, რომ მიწოდების მისამართში ბინის ნომერი არასწორად მაქვს მითითებული.",
+      "outputs": {
+        "controlled": "",
+        "neural": "გადახდის წინ შევამჩნიე, რომ ბინის ნომერი არასწორად შევიტანე მიწოდების მისამართზე.",
+        "hybrid": "გადახდის წინ შევამჩნიე, რომ ბინის ნომერი არასწორად შევიტანე მიწოდების მისამართზე."
+      },
+      "neural_error": null,
+      "controlled_status": "unsupported",
+      "controlled_reason": "No complete supported clause parse",
+      "hybrid_method": "pretrained",
+      "checks": {
+        "controlled": null,
+        "neural": {
+          "numbers": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        },
+        "hybrid": {
+          "numbers": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Digit quantities only; written-out numbers, units and deadline scope require review."
+          },
+          "quantities": {
+            "status": "not_applicable",
+            "source": {},
+            "target": {},
+            "note": "Recognized digit quantities with time/currency units only. Written numbers, other units, comparisons and deadline scope still require review; matching is not proof of numerical meaning."
+          },
+          "meaning": {
+            "status": "unavailable",
+            "differences": [],
+            "source_parsed": false,
+            "target_parsed": false,
+            "note": "Full meaning comparison requires both sentences to fit the controlled grammar. Unavailable is not passed."
+          },
+          "warnings": [
+            "Roles, negation, obligations, units and conditions have not been automatically verified for this wording."
+          ]
+        }
+      }
+    }
+  ],
+  "inputs": {
+    "data/translation/final_checks.json": "3a8b639912150d9d4c2042e525150962ad7215bc4ed6870acb640fd7a8c5ff8a",
+    "data/annotation_trial.json": "507b6d7e581b903f73de780be6e6060b3bcedfeb60903aabe496151f1eef34c3",
+    "pyproject.toml": "1dc500b25e38a680ed211b9e45cf852c5a63dfbe212e76bedefbc95acfc98860",
+    "src/ufleba_lens/evaluation/translation_neural.py": "7b901ef076372049a078d4a3187bc5095c350ff0abdc963bbf2fdfeac2acf375",
+    "src/ufleba_lens/translation/service.py": "3074940249429a12d3a50a5af43874d7dd5aa75e8872ec07a2e0608f5b4f97b2",
+    "src/ufleba_lens/translation/pretrained.py": "806d5e373e2371f7b2451f85ba0cc2dc4e8d034d9fdcd1e8e7ed995acd5a2c31",
+    "src/ufleba_lens/translation/neural.py": "c4fad0a0478fe006507118d74fea2bd9bed18ed77c9d7dab0d32bb3004e4848e",
+    "src/ufleba_lens/translation/generation.py": "05475f5b27662136ed728abc17dfa143139d89e09417086af3d82d63664c33fb",
+    "src/ufleba_lens/translation/benchmark.py": "c1ce303c74d393a15293fb26ca9c631f6772dc072e9a6fa8a7ff0e5c1b0742d8",
+    "src/ufleba_lens/translation/models.py": "86195dbc158fdad03dd10fbd346cfdadfee7fbcf0e576fc4afc3d6d84e8f3af0",
+    "src/ufleba_lens/translation/references.py": "9b44fff6933c53c46518a0e486d9a3cfdc8a52a3eb8c76d775564cf979b94ffa",
+    "src/ufleba_lens/translation/__init__.py": "ad388e6fc492e6bcf2f2ac8b0f99109d807221cec075adee10c1d685b34f12ff",
+    "src/ufleba_lens/translation/quantities.py": "18e6d6effa3c78fa305401757dc6bb329e614563bb3233802f7fa8f5375c1dcf",
+    "src/ufleba_lens/translation/lexicon.py": "5503e67aa211014d3bbdfdaf7ef6e1b2660abb85f9d09549f5e85857c3cbf1fb",
+    "src/ufleba_lens/translation/engine.py": "25675616aa0f8f612f7e020514498e98a903dbbb480c76bcbfb9601fe01beb71",
+    "src/ufleba_lens/translation/english.py": "fdaaa688ca20d789b1b62d1bf61e92c27ab23b73d0e038b7ee943d634633eb08",
+    "src/ufleba_lens/translation/georgian.py": "036292e673b876ee89fcd5735d4dd976527681f2c2d8d357e875c05d58dbadfc",
+    "src/ufleba_lens/translation/georgian_model.py": "08dd7e75f998f11359de811ca3cb87877187e0cca0cf559d5d79bcc6a638205f",
+    "src/ufleba_lens/translation/quality.py": "e591095a42b0ec446ea7a4807e31c5d12ba1788437474fa79008a8d6e4f27905"
+  }
+}

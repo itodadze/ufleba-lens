@@ -17,10 +17,12 @@ from ufleba_lens.retrieval.passages import load_passages
 from ufleba_lens.retrieval.tokenizer import SearchTokenizer
 from ufleba_lens.retrieval.vector import VectorIndex
 from ufleba_lens.spelling.checker import SpellChecker
+from ufleba_lens.ui.fol import fol_view
 from ufleba_lens.ui.qa import qa_view
 from ufleba_lens.ui.retrieval import search_view
 from ufleba_lens.ui.semantics import semantics_view
 from ufleba_lens.ui.spelling import spelling_view
+from ufleba_lens.ui.translation import translation_view
 
 ROOT = Path(__file__).resolve().parents[3]
 _DEFAULT_LEMMAS = {
@@ -171,6 +173,40 @@ def _answerer():
     return Answerer(_searcher(True, "hybrid"))
 
 
+def fol_version(root):
+    paths = [
+        root / "data/fol/examples.json",
+        root / "data/annotation_trial.json",
+        root / "src/ufleba_lens/text.py",
+        root / "src/ufleba_lens/corpus.py",
+        root / "src/ufleba_lens/ui/fol.py",
+    ]
+    paths.extend((root / "src/ufleba_lens/fol").glob("*.py"))
+    return tuple(
+        (str(p), p.stat().st_mtime_ns, p.stat().st_size)
+        for p in sorted(paths)
+        if p.is_file()
+    )
+
+
+def translation_version(root):
+    paths = [
+        root / "data/translation/checks.json",
+        root / "data/annotation_trial.json",
+        root / "src/ufleba_lens/text.py",
+        root / "src/ufleba_lens/corpus.py",
+        root / "src/ufleba_lens/fol/grammar.py",
+        root / "src/ufleba_lens/ui/translation.py",
+    ]
+    paths.extend((root / "src/ufleba_lens/translation").glob("*.py"))
+    paths.extend((root / "src/ufleba_lens/morphology/nouns").glob("*.py"))
+    return tuple(
+        (str(p), p.stat().st_mtime_ns, p.stat().st_size)
+        for p in sorted(paths)
+        if p.is_file()
+    )
+
+
 def analysis_view():
     with st.form("analysis"):
         text = st.text_area(
@@ -278,7 +314,7 @@ def main():
     st.set_page_config(page_title="Ufleba Lens", layout="wide")
     st.title("Ufleba Lens")
     st.caption("ქართული მორფოლოგია · Georgian morphology")
-    analysis, generation, spelling, meaning, search, qa = st.tabs(
+    analysis, generation, spelling, meaning, search, qa, fol, translation = st.tabs(
         [
             "Analyze text",
             "Generate word forms",
@@ -286,6 +322,8 @@ def main():
             "Sentence meaning",
             "Search passages",
             "Questions & verification",
+            "Logic formulas",
+            "Text translation",
         ]
     )
     with analysis:
@@ -300,3 +338,7 @@ def main():
         search_view(_searcher, search_version(ROOT))
     with qa:
         qa_view(_answerer, qa_version(ROOT))
+    with fol:
+        fol_view(ROOT, fol_version(ROOT))
+    with translation:
+        translation_view(ROOT, translation_version(ROOT))

@@ -10,8 +10,9 @@ requires-python = ">=3.11"
 dependencies = ["streamlit>=1.50,<2", "pyfoma>=1.1.1,<2", "numpy>=1.26,<3"]
 
 [project.optional-dependencies]
-dev = ["pytest>=8,<10"]
+dev = ["pytest>=8,<10", "sacrebleu>=2.5,<3"]
 semantic = ["sentence-transformers>=5.2,<6"]
+translation = ["transformers>=5.27,<6", "torch>=2.6,<3", "sentencepiece>=0.2,<1", "sacremoses>=0.1,<1"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

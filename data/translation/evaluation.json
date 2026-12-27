@@ -1,0 +1,1526 @@
+{
+  "schema_version": "1.0",
+  "note": "Authored development references and constructed generalization checks for a controlled semantic-transfer grammar. English references are authored translations, not official English legal texts. Quoted Georgian examples are checked against the stored corpus. The runtime translator never reads this file. Iterative tests use these examples; scores are not independent general Georgian–English accuracy. The grammars check represented distinctions, while English articles use canonical wording.",
+  "method": "controlled_semantic_transfer_with_noun_fst",
+  "metric_packages": {
+    "sacrebleu": "2.6.0",
+    "pyfoma": "1.1.1"
+  },
+  "sets": {
+    "development": {
+      "ka_to_en": {
+        "metrics": {
+          "cases": 20,
+          "translated": 20,
+          "expected_slot_matches": 20,
+          "reference_meaning_matches": 20,
+          "bleu": 96.4826,
+          "chrf": 99.0651,
+          "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+          "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0"
+        },
+        "cases": [
+          {
+            "id": "D01",
+            "corpus_id": null,
+            "source": "ყველა დაზიანებული ნივთი ნაკლიანია.",
+            "reference": "Every damaged item is defective.",
+            "status": "supported",
+            "hypothesis": "Every damaged item is defective.",
+            "reason": null,
+            "expected_slot_match": true,
+            "reference_meaning_match": true
+          },
+          {
+            "id": "D02",
+            "corpus_id": null,
+            "source": "არსებობს დაზიანებული ნივთი.",
+            "reference": "There is a damaged item.",
+            "status": "supported",
+            "hypothesis": "There is a damaged item.",
+            "reason": null,
+            "expected_slot_match": true,
+            "reference_meaning_match": true
+          },
+          {
+            "id": "D03",
+            "corpus_id": null,
+            "source": "არცერთი დაზიანებული ნივთი არ არის უნაკლო.",
+            "reference": "No damaged item is defect-free.",
+            "status": "supported",
+            "hypothesis": "No damaged item is defect-free.",
+            "reason": null,
+            "expected_slot_match": true,
+            "reference_meaning_match": true
+          },
+          {
+            "id": "D04",
+            "corpus_id": "L11",
+            "source": "ნივთი ნივთობრივად უნაკლოა, თუ იგი შეთანხმებული ხარისხისაა.",
+            "reference": "The item is free from material defects if it is of the agreed quality.",
+            "status": "supported",
+            "hypothesis": "If the item is of the agreed quality, it is free from material defects.",
+            "reason": null,
+            "expected_slot_match": true,
+            "reference_meaning_match": true
+          },
+          {
+            "id": "D05",
+            "corpus_id": "L14",
+            "source": "ელექტრონული კომერციის მონაწილე მხარე ვალდებულია დაიცვას პერსონალური მონაცემები.",
+            "reference": "The e-commerce party must protect personal data.",
+            "status": "supported",
+            "hypothesis": "The e-commerce party must protect personal data.",
+            "reason": null,
+            "expected_slot_match": true,
+            "reference_meaning_match": true
+          },
+          {
+            "id": "D06",
+            "corpus_id": "L02",
+            "source": "მოვაჭრე ვალდებულია მომხმარებელს გადასცეს ხელშეკრულებით გათვალისწინებული პირობების შესაბამისი საქონელი.",
+            "reference": "The trader must hand over the goods conforming to the contractual terms to the consumer.",
+            "status": "supported",
+            "hypothesis": "The trader must hand over the goods conforming to the contractual terms to the consumer.",
+            "reason": null,
+            "expected_slot_match": true,
+            "reference_meaning_match": true
+          },
+          {
+            "id": "D07",
+            "corpus_id": "L04",
+            "source": "მოვაჭრე ვალდებულია მომხმარებელს მიაწოდოს საქონელი დაყოვნების გარეშე, მაგრამ ხელშეკრულების დადებიდან არაუგვიანეს 30 კალენდარული დღისა, თუ ხელშეკრულებით სხვა რამ არ არის გათვალისწინებული.",
+            "reference": "The trader must deliver the goods to the consumer without delay; unless the contract provides otherwise, the deadline is 30 calendar days after conclusion of the contract.",
+            "status": "supported",
+            "hypothesis": "The trader must deliver the goods to the consumer without delay; unless the contract provides otherwise, the deadline is 30 calendar days after conclusion of the contract.",
+            "reason": null,
+            "expected_slot_match": true,
+            "reference_meaning_match": true
+          },
+          {
+            "id": "D08",
+            "corpus_id": null,
+            "source": "მოვაჭრე ვალდებულია მომხმარებელს საქონელი მიაწოდოს.",
+            "reference": "The trader must deliver the goods to the consumer.",
+            "status": "supported",
+            "hypothesis": "The trader must deliver the goods to the consumer.",
+            "reason": null,
+            "expected_slot_match": true,
+            "reference_meaning_match": true
+          },
+          {
+            "id": "D09",
+            "corpus_id": null,
+            "source": "მომხმარებელს უფლება აქვს თანხა მოითხოვოს.",
+            "reference": "The consumer may request the money.",
+            "status": "supported",
+            "hypothesis": "The consumer may request the money.",
+            "reason": null,
+            "expected_slot_match": true,
+            "reference_meaning_match": true
+          },
+          {
+            "id": "D10",
+            "corpus_id": null,
+            "source": "მოვაჭრე არ არის ვალდებული მომხმარებელს თანხა დაუბრუნოს.",
+            "reference": "The trader is not required to return the money to the consumer.",
+            "status": "supported",
+            "hypothesis": "The trader is not required to return the money to the consumer.",
+            "reason": null,
+            "expected_slot_match": true,
+            "reference_meaning_match": true
+          },
+          {
+            "id": "D11",
+            "corpus_id": null,
+            "source": "მოვაჭრეს ეკრძალება მომხმარებელს დაზიანებული საქონელი მიაწოდოს.",
+            "reference": "The trader is forbidden to deliver the damaged goods to the consumer.",
+            "status": "supported",
+            "hypothesis": "The trader is forbidden to deliver the damaged goods to the consumer.",
+            "reason": null,
+            "expected_slot_match": true,
+            "reference_meaning_match": true
+          },
+          {
+            "id": "D12",
+            "corpus_id": null,
+            "source": "მომხმარებელს არ აქვს უფლება თანხმობა გამოიხმოს.",
+            "reference": "The consumer is not permitted to withdraw the consent.",
+            "status": "supported",
+            "hypothesis": "The consumer is not permitted to withdraw the consent.",
+            "reason": null,
+            "expected_slot_match": true,
+            "reference_meaning_match": true
+          },
+          {
+            "id": "D13",
+            "corpus_id": null,
+            "source": "ნივთი დაზიანებულია.",
+            "reference": "The item is damaged.",
+            "status": "supported",
+            "hypothesis": "The item is damaged.",
+            "reason": null,
+            "expected_slot_match": true,
+            "reference_meaning_match": true
+          },
+          {
+            "id": "D14",
+            "corpus_id": null,
+            "source": "ნივთი არ არის უნაკლო.",
+            "reference": "The item is not defect-free.",
+            "status": "supported",
+            "hypothesis": "The item is not defect-free.",
+            "reason": null,
+            "expected_slot_match": true,
+            "reference_meaning_match": true
+          },
+          {
+            "id": "D15",
+            "corpus_id": null,
+            "source": "მოვაჭრე ვალდებულია მომხმარებელს თანხა 14 დღის განმავლობაში დაუბრუნოს.",
+            "reference": "The trader must return the money to the consumer within 14 days.",
+            "status": "supported",
+            "hypothesis": "The trader must return the money to the consumer within 14 days.",
+            "reason": null,
+            "expected_slot_match": true,
+            "reference_meaning_match": true
+          },
+          {
+            "id": "D16",
+            "corpus_id": null,
+            "source": "გამყიდველი ვალდებულია მყიდველს ნივთი 1 კალენდარული დღის განმავლობაში მიაწოდოს.",
+            "reference": "The seller must deliver the item to the buyer within 1 calendar day.",
+            "status": "supported",
+            "hypothesis": "The seller must deliver the item to the buyer within 1 calendar day.",
+            "reason": null,
+            "expected_slot_match": true,
+            "reference_meaning_match": true
+          },
+          {
+            "id": "D17",
+            "corpus_id": null,
+            "source": "თუ საქონელი დაზიანებულია, მოვაჭრე ვალდებულია მომხმარებელს თანხა დაუბრუნოს.",
+            "reference": "If the goods are damaged, the trader must return the money to the consumer.",
+            "status": "supported",
+            "hypothesis": "If the goods are damaged, the trader must return the money to the consumer.",
+            "reason": null,
+            "expected_slot_match": true,
+            "reference_meaning_match": true
+          },
+          {
+            "id": "D18",
+            "corpus_id": null,
+            "source": "არ არსებობს ნაკლიანი საქონელი.",
+            "reference": "There are no defective goods.",
+            "status": "supported",
+            "hypothesis": "There are no defective goods.",
+            "reason": null,
+            "expected_slot_match": true,
+            "reference_meaning_match": true
+          },
+          {
+            "id": "D19",
+            "corpus_id": null,
+            "source": "მომხმარებელს უფლება აქვს თანხის დაბრუნება 2 თვის განმავლობაში მოითხოვოს.",
+            "reference": "The consumer may request the refund within 2 months.",
+            "status": "supported",
+            "hypothesis": "The consumer may request the refund within 2 months.",
+            "reason": null,
+            "expected_slot_match": true,
+            "reference_meaning_match": true
+          },
+          {
+            "id": "D20",
+            "corpus_id": null,
+            "source": "მოვაჭრე ვალდებულია არაზუსტი პერსონალური მონაცემები გაასწოროს.",
+            "reference": "The trader must correct inaccurate personal data.",
+            "status": "supported",
+            "hypothesis": "The trader must correct inaccurate personal data.",
+            "reason": null,
+            "expected_slot_match": true,
+            "reference_meaning_match": true
+          }
+        ]
+      },
+      "en_to_ka": {
+        "metrics": {
+          "cases": 20,
+          "translated": 20,
+          "expected_slot_matches": 20,
+          "reference_meaning_matches": 20,
+          "bleu": 85.3869,
+          "chrf": 97.1169,
+          "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+          "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0"
+        },
+        "cases": [
+          {
+            "id": "D01",
+            "corpus_id": null,
+            "source": "Every damaged item is defective.",
+            "reference": "ყველა დაზიანებული ნივთი ნაკლიანია.",
+            "status": "supported",
+            "hypothesis": "ყველა დაზიანებული ნივთი ნაკლიანია.",
+            "reason": null,
+            "expected_slot_match": true,
+            "reference_meaning_match": true
+          },
+          {
+            "id": "D02",
+            "corpus_id": null,
+            "source": "There is a damaged item.",
+            "reference": "არსებობს დაზიანებული ნივთი.",
+            "status": "supported",
+            "hypothesis": "არსებობს დაზიანებული ნივთი.",
+            "reason": null,
+            "expected_slot_match": true,
+            "reference_meaning_match": true
+          },
+          {
+            "id": "D03",
+            "corpus_id": null,
+            "source": "No damaged item is defect-free.",
+            "reference": "არცერთი დაზიანებული ნივთი არ არის უნაკლო.",
+            "status": "supported",
+            "hypothesis": "არცერთი დაზიანებული ნივთი არ არის უნაკლო.",
+            "reason": null,
+            "expected_slot_match": true,
+            "reference_meaning_match": true
+          },
+          {
+            "id": "D04",
+            "corpus_id": "L11",
+            "source": "The item is free from material defects if it is of the agreed quality.",
+            "reference": "ნივთი ნივთობრივად უნაკლოა, თუ იგი შეთანხმებული ხარისხისაა.",
+            "status": "supported",
+            "hypothesis": "თუ ნივთი შეთანხმებული ხარისხისაა, მაშინ იგი ნივთობრივად უნაკლოა.",
+            "reason": null,
+            "expected_slot_match": true,
+            "reference_meaning_match": true
+          },
+          {
+            "id": "D05",
+            "corpus_id": "L14",
+            "source": "The e-commerce party must protect personal data.",
+            "reference": "ელექტრონული კომერციის მონაწილე მხარე ვალდებულია დაიცვას პერსონალური მონაცემები.",
+            "status": "supported",
+            "hypothesis": "ელექტრონული კომერციის მონაწილე მხარე ვალდებულია პერსონალური მონაცემები დაიცვას.",
+            "reason": null,
+            "expected_slot_match": true,
+            "reference_meaning_match": true
+          },
+          {
+            "id": "D06",
+            "corpus_id": "L02",
+            "source": "The trader must hand over the goods conforming to the contractual terms to the consumer.",
+            "reference": "მოვაჭრე ვალდებულია მომხმარებელს გადასცეს ხელშეკრულებით გათვალისწინებული პირობების შესაბამისი საქონელი.",
+            "status": "supported",
+            "hypothesis": "მოვაჭრე ვალდებულია მომხმარებელს ხელშეკრულებით გათვალისწინებული პირობების შესაბამისი საქონელი გადასცეს.",
+            "reason": null,
+            "expected_slot_match": true,
+            "reference_meaning_match": true
+          },
+          {
+            "id": "D07",
+            "corpus_id": "L04",
+            "source": "The trader must deliver the goods to the consumer without delay; unless the contract provides otherwise, the deadline is 30 calendar days after conclusion of the contract.",
+            "reference": "მოვაჭრე ვალდებულია მომხმარებელს მიაწოდოს საქონელი დაყოვნების გარეშე, მაგრამ ხელშეკრულების დადებიდან არაუგვიანეს 30 კალენდარული დღისა, თუ ხელშეკრულებით სხვა რამ არ არის გათვალისწინებული.",
+            "status": "supported",
+            "hypothesis": "მოვაჭრე ვალდებულია მომხმარებელს საქონელი მიაწოდოს დაყოვნების გარეშე, მაგრამ ხელშეკრულების დადებიდან არაუგვიანეს 30 კალენდარული დღისა, თუ ხელშეკრულებით სხვა რამ არ არის გათვალისწინებული.",
+            "reason": null,
+            "expected_slot_match": true,
+            "reference_meaning_match": true
+          },
+          {
+            "id": "D08",
+            "corpus_id": null,
+            "source": "The trader must deliver the goods to the consumer.",
+            "reference": "მოვაჭრე ვალდებულია მომხმარებელს საქონელი მიაწოდოს.",
+            "status": "supported",
+            "hypothesis": "მოვაჭრე ვალდებულია მომხმარებელს საქონელი მიაწოდოს.",
+            "reason": null,
+            "expected_slot_match": true,
+            "reference_meaning_match": true
+          },
+          {
+            "id": "D09",
+            "corpus_id": null,
+            "source": "The consumer may request the money.",
+            "reference": "მომხმარებელს უფლება აქვს თანხა მოითხოვოს.",
+            "status": "supported",
+            "hypothesis": "მომხმარებელს უფლება აქვს თანხა მოითხოვოს.",
+            "reason": null,
+            "expected_slot_match": true,
+            "reference_meaning_match": true
+          },
+          {
+            "id": "D10",
+            "corpus_id": null,
+            "source": "The trader is not required to return the money to the consumer.",
+            "reference": "მოვაჭრე არ არის ვალდებული მომხმარებელს თანხა დაუბრუნოს.",
+            "status": "supported",
+            "hypothesis": "მოვაჭრე არ არის ვალდებული მომხმარებელს თანხა დაუბრუნოს.",
+            "reason": null,
+            "expected_slot_match": true,
+            "reference_meaning_match": true
+          },
+          {
+            "id": "D11",
+            "corpus_id": null,
+            "source": "The trader is forbidden to deliver the damaged goods to the consumer.",
+            "reference": "მოვაჭრეს ეკრძალება მომხმარებელს დაზიანებული საქონელი მიაწოდოს.",
+            "status": "supported",
+            "hypothesis": "მოვაჭრეს ეკრძალება მომხმარებელს დაზიანებული საქონელი მიაწოდოს.",
+            "reason": null,
+            "expected_slot_match": true,
+            "reference_meaning_match": true
+          },
+          {
+            "id": "D12",
+            "corpus_id": null,
+            "source": "The consumer is not permitted to withdraw the consent.",
+            "reference": "მომხმარებელს არ აქვს უფლება თანხმობა გამოიხმოს.",
+            "status": "supported",
+            "hypothesis": "მომხმარებელს არ აქვს უფლება თანხმობა გამოიხმოს.",
+            "reason": null,
+            "expected_slot_match": true,
+            "reference_meaning_match": true
+          },
+          {
+            "id": "D13",
+            "corpus_id": null,
+            "source": "The item is damaged.",
+            "reference": "ნივთი დაზიანებულია.",
+            "status": "supported",
+            "hypothesis": "ნივთი დაზიანებულია.",
+            "reason": null,
+            "expected_slot_match": true,
+            "reference_meaning_match": true
+          },
+          {
+            "id": "D14",
+            "corpus_id": null,
+            "source": "The item is not defect-free.",
+            "reference": "ნივთი არ არის უნაკლო.",
+            "status": "supported",
+            "hypothesis": "ნივთი არ არის უნაკლო.",
+            "reason": null,
+            "expected_slot_match": true,
+            "reference_meaning_match": true
+          },
+          {
+            "id": "D15",
+            "corpus_id": null,
+            "source": "The trader must return the money to the consumer within 14 days.",
+            "reference": "მოვაჭრე ვალდებულია მომხმარებელს თანხა 14 დღის განმავლობაში დაუბრუნოს.",
+            "status": "supported",
+            "hypothesis": "მოვაჭრე ვალდებულია მომხმარებელს თანხა 14 დღის განმავლობაში დაუბრუნოს.",
+            "reason": null,
+            "expected_slot_match": true,
+            "reference_meaning_match": true
+          },
+          {
+            "id": "D16",
+            "corpus_id": null,
+            "source": "The seller must deliver the item to the buyer within 1 calendar day.",
+            "reference": "გამყიდველი ვალდებულია მყიდველს ნივთი 1 კალენდარული დღის განმავლობაში მიაწოდოს.",
+            "status": "supported",
+            "hypothesis": "გამყიდველი ვალდებულია მყიდველს ნივთი 1 კალენდარული დღის განმავლობაში მიაწოდოს.",
+            "reason": null,
+            "expected_slot_match": true,
+            "reference_meaning_match": true
+          },
+          {
+            "id": "D17",
+            "corpus_id": null,
+            "source": "If the goods are damaged, the trader must return the money to the consumer.",
+            "reference": "თუ საქონელი დაზიანებულია, მოვაჭრე ვალდებულია მომხმარებელს თანხა დაუბრუნოს.",
+            "status": "supported",
+            "hypothesis": "თუ საქონელი დაზიანებულია, მაშინ მოვაჭრე ვალდებულია მომხმარებელს თანხა დაუბრუნოს.",
+            "reason": null,
+            "expected_slot_match": true,
+            "reference_meaning_match": true
+          },
+          {
+            "id": "D18",
+            "corpus_id": null,
+            "source": "There are no defective goods.",
+            "reference": "არ არსებობს ნაკლიანი საქონელი.",
+            "status": "supported",
+            "hypothesis": "არ არსებობს ნაკლიანი საქონელი.",
+            "reason": null,
+            "expected_slot_match": true,
+            "reference_meaning_match": true
+          },
+          {
+            "id": "D19",
+            "corpus_id": null,
+            "source": "The consumer may request the refund within 2 months.",
+            "reference": "მომხმარებელს უფლება აქვს თანხის დაბრუნება 2 თვის განმავლობაში მოითხოვოს.",
+            "status": "supported",
+            "hypothesis": "მომხმარებელს უფლება აქვს თანხის დაბრუნება 2 თვის განმავლობაში მოითხოვოს.",
+            "reason": null,
+            "expected_slot_match": true,
+            "reference_meaning_match": true
+          },
+          {
+            "id": "D20",
+            "corpus_id": null,
+            "source": "The trader must correct inaccurate personal data.",
+            "reference": "მოვაჭრე ვალდებულია არაზუსტი პერსონალური მონაცემები გაასწოროს.",
+            "status": "supported",
+            "hypothesis": "მოვაჭრე ვალდებულია არაზუსტი პერსონალური მონაცემები გაასწოროს.",
+            "reason": null,
+            "expected_slot_match": true,
+            "reference_meaning_match": true
+          }
+        ]
+      }
+    },
+    "generalization": {
+      "ka_to_en": {
+        "metrics": {
+          "cases": 12,
+          "translated": 12,
+          "expected_slot_matches": 12,
+          "reference_meaning_matches": 12,
+          "bleu": 80.8149,
+          "chrf": 90.6767,
+          "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+          "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0"
+        },
+        "cases": [
+          {
+            "id": "G01",
+            "corpus_id": null,
+            "source": "გამყიდველი ვალდებულია მყიდველს დაზიანებული ნივთი დაუბრუნოს.",
+            "reference": "The seller must return the damaged item to the buyer.",
+            "status": "supported",
+            "hypothesis": "The seller must return the damaged item to the buyer.",
+            "reason": null,
+            "expected_slot_match": true,
+            "reference_meaning_match": true
+          },
+          {
+            "id": "G02",
+            "corpus_id": null,
+            "source": "მყიდველს უფლება აქვს თანხის დაბრუნება მოითხოვოს.",
+            "reference": "The buyer has the right to request a refund.",
+            "status": "supported",
+            "hypothesis": "The buyer may request the refund.",
+            "reason": null,
+            "expected_slot_match": true,
+            "reference_meaning_match": true
+          },
+          {
+            "id": "G03",
+            "corpus_id": null,
+            "source": "მოვაჭრე ვალდებული არის მომხმარებელს ნივთი 7 დღის განმავლობაში მიაწოდოს.",
+            "reference": "The trader must deliver the item to the consumer within 7 days.",
+            "status": "supported",
+            "hypothesis": "The trader must deliver the item to the consumer within 7 days.",
+            "reason": null,
+            "expected_slot_match": true,
+            "reference_meaning_match": true
+          },
+          {
+            "id": "G04",
+            "corpus_id": null,
+            "source": "ნივთი ნაკლიანია, თუ იგი არ არის უნაკლო.",
+            "reference": "The item is defective if it is not defect-free.",
+            "status": "supported",
+            "hypothesis": "If the item is not defect-free, it is defective.",
+            "reason": null,
+            "expected_slot_match": true,
+            "reference_meaning_match": true
+          },
+          {
+            "id": "G05",
+            "corpus_id": null,
+            "source": "ყველა არასრული პერსონალური მონაცემი მცდარია.",
+            "reference": "Every incomplete personal datum is incorrect.",
+            "status": "supported",
+            "hypothesis": "Every incomplete personal datum is incorrect.",
+            "reason": null,
+            "expected_slot_match": true,
+            "reference_meaning_match": true
+          },
+          {
+            "id": "G06",
+            "corpus_id": null,
+            "source": "მომხმარებელი ვალდებულია გამყიდველს ნივთი 1 წლის განმავლობაში დაუბრუნოს.",
+            "reference": "The consumer must return the item to the seller within 1 year.",
+            "status": "supported",
+            "hypothesis": "The consumer must return the item to the seller within 1 year.",
+            "reason": null,
+            "expected_slot_match": true,
+            "reference_meaning_match": true
+          },
+          {
+            "id": "G07",
+            "corpus_id": null,
+            "source": "მყიდველს უფლება აქვს ანაზღაურება მოითხოვოს.",
+            "reference": "The buyer has the right to request compensation.",
+            "status": "supported",
+            "hypothesis": "The buyer may request the compensation.",
+            "reason": null,
+            "expected_slot_match": true,
+            "reference_meaning_match": true
+          },
+          {
+            "id": "G08",
+            "corpus_id": null,
+            "source": "გამყიდველი ვალდებულია მყიდველს ნივთი მიაწოდოს დაყოვნების გარეშე, მაგრამ ხელშეკრულების დადებიდან არაუგვიანეს 45 კალენდარული დღისა, თუ ხელშეკრულებით სხვა რამ არის გათვალისწინებული.",
+            "reference": "The seller must deliver the item to the buyer without delay; if the contract provides otherwise, the deadline is 45 calendar days after conclusion of the contract.",
+            "status": "supported",
+            "hypothesis": "The seller must deliver the item to the buyer without delay; if the contract provides otherwise, the deadline is 45 calendar days after conclusion of the contract.",
+            "reason": null,
+            "expected_slot_match": true,
+            "reference_meaning_match": true
+          },
+          {
+            "id": "G09",
+            "corpus_id": null,
+            "source": "დაზიანებული ნივთი არ არის უნაკლო.",
+            "reference": "The damaged item is not defect-free.",
+            "status": "supported",
+            "hypothesis": "The damaged item is not defect-free.",
+            "reason": null,
+            "expected_slot_match": true,
+            "reference_meaning_match": true
+          },
+          {
+            "id": "G10",
+            "corpus_id": null,
+            "source": "არსებობს არაზუსტი მონაცემები.",
+            "reference": "There are some inaccurate data.",
+            "status": "supported",
+            "hypothesis": "There are some inaccurate data.",
+            "reason": null,
+            "expected_slot_match": true,
+            "reference_meaning_match": true
+          },
+          {
+            "id": "G11",
+            "corpus_id": null,
+            "source": "ყველა დაზიანებული ნივთი ნაკლიანია.",
+            "reference": "All damaged items are defective.",
+            "status": "supported",
+            "hypothesis": "Every damaged item is defective.",
+            "reason": null,
+            "expected_slot_match": true,
+            "reference_meaning_match": true
+          },
+          {
+            "id": "G12",
+            "corpus_id": null,
+            "source": "ყველა ნაკლიანი ნივთი დაზიანებულია.",
+            "reference": "Every defective item is damaged.",
+            "status": "supported",
+            "hypothesis": "Every defective item is damaged.",
+            "reason": null,
+            "expected_slot_match": true,
+            "reference_meaning_match": true
+          }
+        ]
+      },
+      "en_to_ka": {
+        "metrics": {
+          "cases": 12,
+          "translated": 12,
+          "expected_slot_matches": 12,
+          "reference_meaning_matches": 12,
+          "bleu": 89.9434,
+          "chrf": 97.4876,
+          "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+          "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0"
+        },
+        "cases": [
+          {
+            "id": "G01",
+            "corpus_id": null,
+            "source": "The seller must return the damaged item to the buyer.",
+            "reference": "გამყიდველი ვალდებულია მყიდველს დაზიანებული ნივთი დაუბრუნოს.",
+            "status": "supported",
+            "hypothesis": "გამყიდველი ვალდებულია მყიდველს დაზიანებული ნივთი დაუბრუნოს.",
+            "reason": null,
+            "expected_slot_match": true,
+            "reference_meaning_match": true
+          },
+          {
+            "id": "G02",
+            "corpus_id": null,
+            "source": "The buyer has the right to request a refund.",
+            "reference": "მყიდველს უფლება აქვს თანხის დაბრუნება მოითხოვოს.",
+            "status": "supported",
+            "hypothesis": "მყიდველს უფლება აქვს თანხის დაბრუნება მოითხოვოს.",
+            "reason": null,
+            "expected_slot_match": true,
+            "reference_meaning_match": true
+          },
+          {
+            "id": "G03",
+            "corpus_id": null,
+            "source": "The trader must deliver the item to the consumer within 7 days.",
+            "reference": "მოვაჭრე ვალდებული არის მომხმარებელს ნივთი 7 დღის განმავლობაში მიაწოდოს.",
+            "status": "supported",
+            "hypothesis": "მოვაჭრე ვალდებულია მომხმარებელს ნივთი 7 დღის განმავლობაში მიაწოდოს.",
+            "reason": null,
+            "expected_slot_match": true,
+            "reference_meaning_match": true
+          },
+          {
+            "id": "G04",
+            "corpus_id": null,
+            "source": "The item is defective if it is not defect-free.",
+            "reference": "ნივთი ნაკლიანია, თუ იგი არ არის უნაკლო.",
+            "status": "supported",
+            "hypothesis": "თუ ნივთი არ არის უნაკლო, მაშინ იგი ნაკლიანია.",
+            "reason": null,
+            "expected_slot_match": true,
+            "reference_meaning_match": true
+          },
+          {
+            "id": "G05",
+            "corpus_id": null,
+            "source": "Every incomplete personal datum is incorrect.",
+            "reference": "ყველა არასრული პერსონალური მონაცემი მცდარია.",
+            "status": "supported",
+            "hypothesis": "ყველა არასრული პერსონალური მონაცემი მცდარია.",
+            "reason": null,
+            "expected_slot_match": true,
+            "reference_meaning_match": true
+          },
+          {
+            "id": "G06",
+            "corpus_id": null,
+            "source": "The consumer must return the item to the seller within 1 year.",
+            "reference": "მომხმარებელი ვალდებულია გამყიდველს ნივთი 1 წლის განმავლობაში დაუბრუნოს.",
+            "status": "supported",
+            "hypothesis": "მომხმარებელი ვალდებულია გამყიდველს ნივთი 1 წლის განმავლობაში დაუბრუნოს.",
+            "reason": null,
+            "expected_slot_match": true,
+            "reference_meaning_match": true
+          },
+          {
+            "id": "G07",
+            "corpus_id": null,
+            "source": "The buyer has the right to request compensation.",
+            "reference": "მყიდველს უფლება აქვს ანაზღაურება მოითხოვოს.",
+            "status": "supported",
+            "hypothesis": "მყიდველს უფლება აქვს ანაზღაურება მოითხოვოს.",
+            "reason": null,
+            "expected_slot_match": true,
+            "reference_meaning_match": true
+          },
+          {
+            "id": "G08",
+            "corpus_id": null,
+            "source": "The seller must deliver the item to the buyer without delay; if the contract provides otherwise, the deadline is 45 calendar days after conclusion of the contract.",
+            "reference": "გამყიდველი ვალდებულია მყიდველს ნივთი მიაწოდოს დაყოვნების გარეშე, მაგრამ ხელშეკრულების დადებიდან არაუგვიანეს 45 კალენდარული დღისა, თუ ხელშეკრულებით სხვა რამ არის გათვალისწინებული.",
+            "status": "supported",
+            "hypothesis": "გამყიდველი ვალდებულია მყიდველს ნივთი მიაწოდოს დაყოვნების გარეშე, მაგრამ ხელშეკრულების დადებიდან არაუგვიანეს 45 კალენდარული დღისა, თუ ხელშეკრულებით სხვა რამ არის გათვალისწინებული.",
+            "reason": null,
+            "expected_slot_match": true,
+            "reference_meaning_match": true
+          },
+          {
+            "id": "G09",
+            "corpus_id": null,
+            "source": "The damaged item is not defect-free.",
+            "reference": "დაზიანებული ნივთი არ არის უნაკლო.",
+            "status": "supported",
+            "hypothesis": "დაზიანებული ნივთი არ არის უნაკლო.",
+            "reason": null,
+            "expected_slot_match": true,
+            "reference_meaning_match": true
+          },
+          {
+            "id": "G10",
+            "corpus_id": null,
+            "source": "There are some inaccurate data.",
+            "reference": "არსებობს არაზუსტი მონაცემები.",
+            "status": "supported",
+            "hypothesis": "არსებობს არაზუსტი მონაცემები.",
+            "reason": null,
+            "expected_slot_match": true,
+            "reference_meaning_match": true
+          },
+          {
+            "id": "G11",
+            "corpus_id": null,
+            "source": "All damaged items are defective.",
+            "reference": "ყველა დაზიანებული ნივთი ნაკლიანია.",
+            "status": "supported",
+            "hypothesis": "ყველა დაზიანებული ნივთი ნაკლიანია.",
+            "reason": null,
+            "expected_slot_match": true,
+            "reference_meaning_match": true
+          },
+          {
+            "id": "G12",
+            "corpus_id": null,
+            "source": "Every defective item is damaged.",
+            "reference": "ყველა ნაკლიანი ნივთი დაზიანებულია.",
+            "status": "supported",
+            "hypothesis": "ყველა ნაკლიანი ნივთი დაზიანებულია.",
+            "reason": null,
+            "expected_slot_match": true,
+            "reference_meaning_match": true
+          }
+        ]
+      }
+    }
+  },
+  "rejections": {
+    "cases": 16,
+    "matched": 16,
+    "details": [
+      {
+        "id": "U01",
+        "language": "ka",
+        "text": "ყველა უცნობნივთი ნაკლიანია.",
+        "status": "unsupported",
+        "actual_status": "unsupported",
+        "translation": null,
+        "matched": true
+      },
+      {
+        "id": "U02",
+        "language": "en",
+        "text": "The trader must recklessly return the money to the consumer.",
+        "status": "unsupported",
+        "actual_status": "unsupported",
+        "translation": null,
+        "matched": true
+      },
+      {
+        "id": "U03",
+        "language": "ka",
+        "text": "ყველა მოვაჭრე არ არის ვალდებული მომხმარებელს თანხა დაუბრუნოს.",
+        "status": "ambiguous",
+        "actual_status": "ambiguous",
+        "translation": null,
+        "matched": true
+      },
+      {
+        "id": "U04",
+        "language": "en",
+        "text": "Every trader is not required to return the money to the consumer.",
+        "status": "ambiguous",
+        "actual_status": "ambiguous",
+        "translation": null,
+        "matched": true
+      },
+      {
+        "id": "U05",
+        "language": "en",
+        "text": "The consumer may not withdraw the consent.",
+        "status": "ambiguous",
+        "actual_status": "ambiguous",
+        "translation": null,
+        "matched": true
+      },
+      {
+        "id": "U06",
+        "language": "ka",
+        "text": "მოვაჭრემ არ უნდა მომხმარებელს თანხა დაუბრუნოს.",
+        "status": "ambiguous",
+        "actual_status": "ambiguous",
+        "translation": null,
+        "matched": true
+      },
+      {
+        "id": "U07",
+        "language": "en",
+        "text": "The item is defective only if it is damaged.",
+        "status": "unsupported",
+        "actual_status": "unsupported",
+        "translation": null,
+        "matched": true
+      },
+      {
+        "id": "U08",
+        "language": "ka",
+        "text": "მოვაჭრე ვალდებულია მომხმარებელს საქონელი მიაწოდოს და თანხა დაუბრუნოს.",
+        "status": "unsupported",
+        "actual_status": "unsupported",
+        "translation": null,
+        "matched": true
+      },
+      {
+        "id": "U09",
+        "language": "en",
+        "text": "The trader must return the money within 14 days after receipt of the withdrawal notice.",
+        "status": "unsupported",
+        "actual_status": "unsupported",
+        "translation": null,
+        "matched": true
+      },
+      {
+        "id": "U10",
+        "language": "en",
+        "text": "The trader is not necessarily required to return the money.",
+        "status": "unsupported",
+        "actual_status": "unsupported",
+        "translation": null,
+        "matched": true
+      },
+      {
+        "id": "U11",
+        "language": "en",
+        "text": "The items is damaged.",
+        "status": "unsupported",
+        "actual_status": "unsupported",
+        "translation": null,
+        "matched": true
+      },
+      {
+        "id": "U12",
+        "language": "ka",
+        "text": "მომხმარებელს უფლება აქვს თანხა გამოიხმოს.",
+        "status": "unsupported",
+        "actual_status": "unsupported",
+        "translation": null,
+        "matched": true
+      },
+      {
+        "id": "U13",
+        "language": "en",
+        "text": "The trader must return the money within 0 days.",
+        "status": "unsupported",
+        "actual_status": "unsupported",
+        "translation": null,
+        "matched": true
+      },
+      {
+        "id": "U14",
+        "language": "en",
+        "text": "The trader must deliver the goods within 1 days.",
+        "status": "unsupported",
+        "actual_status": "unsupported",
+        "translation": null,
+        "matched": true
+      },
+      {
+        "id": "U15",
+        "language": "ka",
+        "text": "მოვაჭრე ვალდებულია მომხმარებელს საქონელი მიაწოდოს?",
+        "status": "unsupported",
+        "actual_status": "unsupported",
+        "translation": null,
+        "matched": true
+      },
+      {
+        "id": "U16",
+        "language": "en",
+        "text": "The consumer already received the money.",
+        "status": "unsupported",
+        "actual_status": "unsupported",
+        "translation": null,
+        "matched": true
+      }
+    ]
+  },
+  "corpus_coverage": {
+    "note": "Coverage only: a complete parse and target-meaning check do not establish translation accuracy. The full 140-sentence corpus is outside this limited grammar's coverage target; unsupported items remain visible.",
+    "total": 140,
+    "translated": 4,
+    "supported_ids": [
+      "L02",
+      "L04",
+      "L11",
+      "L14"
+    ],
+    "cases": [
+      {
+        "id": "L01",
+        "status": "unsupported"
+      },
+      {
+        "id": "L02",
+        "status": "supported"
+      },
+      {
+        "id": "L03",
+        "status": "unsupported"
+      },
+      {
+        "id": "I01",
+        "status": "unsupported"
+      },
+      {
+        "id": "I02",
+        "status": "unsupported"
+      },
+      {
+        "id": "I03",
+        "status": "unsupported"
+      },
+      {
+        "id": "S01",
+        "status": "unsupported"
+      },
+      {
+        "id": "S02",
+        "status": "unsupported"
+      },
+      {
+        "id": "S03",
+        "status": "unsupported"
+      },
+      {
+        "id": "C01",
+        "status": "unsupported"
+      },
+      {
+        "id": "C02",
+        "status": "unsupported"
+      },
+      {
+        "id": "C03",
+        "status": "unsupported"
+      },
+      {
+        "id": "L04",
+        "status": "supported"
+      },
+      {
+        "id": "L05",
+        "status": "unsupported"
+      },
+      {
+        "id": "L06",
+        "status": "unsupported"
+      },
+      {
+        "id": "L07",
+        "status": "unsupported"
+      },
+      {
+        "id": "L08",
+        "status": "unsupported"
+      },
+      {
+        "id": "I04",
+        "status": "unsupported"
+      },
+      {
+        "id": "I05",
+        "status": "unsupported"
+      },
+      {
+        "id": "I06",
+        "status": "unsupported"
+      },
+      {
+        "id": "I07",
+        "status": "unsupported"
+      },
+      {
+        "id": "I08",
+        "status": "unsupported"
+      },
+      {
+        "id": "S04",
+        "status": "unsupported"
+      },
+      {
+        "id": "S05",
+        "status": "unsupported"
+      },
+      {
+        "id": "S06",
+        "status": "unsupported"
+      },
+      {
+        "id": "S07",
+        "status": "unsupported"
+      },
+      {
+        "id": "S08",
+        "status": "unsupported"
+      },
+      {
+        "id": "C04",
+        "status": "unsupported"
+      },
+      {
+        "id": "C05",
+        "status": "unsupported"
+      },
+      {
+        "id": "C06",
+        "status": "unsupported"
+      },
+      {
+        "id": "C07",
+        "status": "unsupported"
+      },
+      {
+        "id": "C08",
+        "status": "unsupported"
+      },
+      {
+        "id": "L09",
+        "status": "unsupported"
+      },
+      {
+        "id": "L10",
+        "status": "unsupported"
+      },
+      {
+        "id": "L11",
+        "status": "supported"
+      },
+      {
+        "id": "L12",
+        "status": "unsupported"
+      },
+      {
+        "id": "L13",
+        "status": "unsupported"
+      },
+      {
+        "id": "L14",
+        "status": "supported"
+      },
+      {
+        "id": "L15",
+        "status": "unsupported"
+      },
+      {
+        "id": "I09",
+        "status": "unsupported"
+      },
+      {
+        "id": "I10",
+        "status": "unsupported"
+      },
+      {
+        "id": "I11",
+        "status": "unsupported"
+      },
+      {
+        "id": "I12",
+        "status": "unsupported"
+      },
+      {
+        "id": "I13",
+        "status": "unsupported"
+      },
+      {
+        "id": "I14",
+        "status": "unsupported"
+      },
+      {
+        "id": "I15",
+        "status": "unsupported"
+      },
+      {
+        "id": "S09",
+        "status": "unsupported"
+      },
+      {
+        "id": "S10",
+        "status": "unsupported"
+      },
+      {
+        "id": "S11",
+        "status": "unsupported"
+      },
+      {
+        "id": "S12",
+        "status": "unsupported"
+      },
+      {
+        "id": "S13",
+        "status": "unsupported"
+      },
+      {
+        "id": "S14",
+        "status": "unsupported"
+      },
+      {
+        "id": "S15",
+        "status": "unsupported"
+      },
+      {
+        "id": "C09",
+        "status": "unsupported"
+      },
+      {
+        "id": "C10",
+        "status": "unsupported"
+      },
+      {
+        "id": "C11",
+        "status": "unsupported"
+      },
+      {
+        "id": "C12",
+        "status": "unsupported"
+      },
+      {
+        "id": "C13",
+        "status": "unsupported"
+      },
+      {
+        "id": "C14",
+        "status": "unsupported"
+      },
+      {
+        "id": "C15",
+        "status": "unsupported"
+      },
+      {
+        "id": "L16",
+        "status": "unsupported"
+      },
+      {
+        "id": "L17",
+        "status": "unsupported"
+      },
+      {
+        "id": "L18",
+        "status": "unsupported"
+      },
+      {
+        "id": "L19",
+        "status": "unsupported"
+      },
+      {
+        "id": "L20",
+        "status": "unsupported"
+      },
+      {
+        "id": "I16",
+        "status": "unsupported"
+      },
+      {
+        "id": "I17",
+        "status": "unsupported"
+      },
+      {
+        "id": "I18",
+        "status": "unsupported"
+      },
+      {
+        "id": "I19",
+        "status": "unsupported"
+      },
+      {
+        "id": "I20",
+        "status": "unsupported"
+      },
+      {
+        "id": "S16",
+        "status": "unsupported"
+      },
+      {
+        "id": "S17",
+        "status": "unsupported"
+      },
+      {
+        "id": "S18",
+        "status": "unsupported"
+      },
+      {
+        "id": "S19",
+        "status": "unsupported"
+      },
+      {
+        "id": "S20",
+        "status": "unsupported"
+      },
+      {
+        "id": "C16",
+        "status": "unsupported"
+      },
+      {
+        "id": "C17",
+        "status": "unsupported"
+      },
+      {
+        "id": "C18",
+        "status": "unsupported"
+      },
+      {
+        "id": "C19",
+        "status": "unsupported"
+      },
+      {
+        "id": "C20",
+        "status": "unsupported"
+      },
+      {
+        "id": "L21",
+        "status": "unsupported"
+      },
+      {
+        "id": "L22",
+        "status": "unsupported"
+      },
+      {
+        "id": "L23",
+        "status": "unsupported"
+      },
+      {
+        "id": "L24",
+        "status": "unsupported"
+      },
+      {
+        "id": "L25",
+        "status": "unsupported"
+      },
+      {
+        "id": "I21",
+        "status": "unsupported"
+      },
+      {
+        "id": "I22",
+        "status": "unsupported"
+      },
+      {
+        "id": "I23",
+        "status": "unsupported"
+      },
+      {
+        "id": "I24",
+        "status": "unsupported"
+      },
+      {
+        "id": "I25",
+        "status": "unsupported"
+      },
+      {
+        "id": "S21",
+        "status": "unsupported"
+      },
+      {
+        "id": "S22",
+        "status": "unsupported"
+      },
+      {
+        "id": "S23",
+        "status": "unsupported"
+      },
+      {
+        "id": "S24",
+        "status": "unsupported"
+      },
+      {
+        "id": "S25",
+        "status": "unsupported"
+      },
+      {
+        "id": "C21",
+        "status": "unsupported"
+      },
+      {
+        "id": "C22",
+        "status": "unsupported"
+      },
+      {
+        "id": "C23",
+        "status": "unsupported"
+      },
+      {
+        "id": "C24",
+        "status": "unsupported"
+      },
+      {
+        "id": "C25",
+        "status": "unsupported"
+      },
+      {
+        "id": "L26",
+        "status": "unsupported"
+      },
+      {
+        "id": "L27",
+        "status": "unsupported"
+      },
+      {
+        "id": "L28",
+        "status": "unsupported"
+      },
+      {
+        "id": "L29",
+        "status": "unsupported"
+      },
+      {
+        "id": "L30",
+        "status": "unsupported"
+      },
+      {
+        "id": "I26",
+        "status": "unsupported"
+      },
+      {
+        "id": "I27",
+        "status": "unsupported"
+      },
+      {
+        "id": "I28",
+        "status": "ambiguous"
+      },
+      {
+        "id": "I29",
+        "status": "unsupported"
+      },
+      {
+        "id": "I30",
+        "status": "unsupported"
+      },
+      {
+        "id": "S26",
+        "status": "unsupported"
+      },
+      {
+        "id": "S27",
+        "status": "unsupported"
+      },
+      {
+        "id": "S28",
+        "status": "unsupported"
+      },
+      {
+        "id": "S29",
+        "status": "unsupported"
+      },
+      {
+        "id": "S30",
+        "status": "unsupported"
+      },
+      {
+        "id": "C26",
+        "status": "unsupported"
+      },
+      {
+        "id": "C27",
+        "status": "unsupported"
+      },
+      {
+        "id": "C28",
+        "status": "unsupported"
+      },
+      {
+        "id": "C29",
+        "status": "unsupported"
+      },
+      {
+        "id": "C30",
+        "status": "unsupported"
+      },
+      {
+        "id": "L31",
+        "status": "unsupported"
+      },
+      {
+        "id": "L32",
+        "status": "unsupported"
+      },
+      {
+        "id": "L33",
+        "status": "unsupported"
+      },
+      {
+        "id": "L34",
+        "status": "unsupported"
+      },
+      {
+        "id": "L35",
+        "status": "unsupported"
+      },
+      {
+        "id": "I31",
+        "status": "unsupported"
+      },
+      {
+        "id": "I32",
+        "status": "unsupported"
+      },
+      {
+        "id": "I33",
+        "status": "unsupported"
+      },
+      {
+        "id": "I34",
+        "status": "unsupported"
+      },
+      {
+        "id": "I35",
+        "status": "unsupported"
+      },
+      {
+        "id": "S31",
+        "status": "unsupported"
+      },
+      {
+        "id": "S32",
+        "status": "unsupported"
+      },
+      {
+        "id": "S33",
+        "status": "unsupported"
+      },
+      {
+        "id": "S34",
+        "status": "unsupported"
+      },
+      {
+        "id": "S35",
+        "status": "unsupported"
+      },
+      {
+        "id": "C31",
+        "status": "unsupported"
+      },
+      {
+        "id": "C32",
+        "status": "unsupported"
+      },
+      {
+        "id": "C33",
+        "status": "unsupported"
+      },
+      {
+        "id": "C34",
+        "status": "unsupported"
+      },
+      {
+        "id": "C35",
+        "status": "unsupported"
+      }
+    ]
+  },
+  "inputs": {
+    "data/translation/checks.json": "da64f029ec69643bb8103619160671f80e3e28a1beebc873733f37dd65c43724",
+    "data/annotation_trial.json": "507b6d7e581b903f73de780be6e6060b3bcedfeb60903aabe496151f1eef34c3",
+    "pyproject.toml": "1dc500b25e38a680ed211b9e45cf852c5a63dfbe212e76bedefbc95acfc98860",
+    "src/ufleba_lens/text.py": "518e3350d323651913fc2cc56d982367f46ec60b4a5f8bd0db760bfc86685a42",
+    "src/ufleba_lens/corpus.py": "b7334332a5f5c5f3bbf92d492ea58aa96282db731e9a6f29fc4a5767fdbc7ce4",
+    "src/ufleba_lens/fol/grammar.py": "4090ab104764a14d7557913c384c503e1907ae275e2f23126543884293708d43",
+    "src/ufleba_lens/evaluation/translation.py": "bd16479e63d1a92831462d8f7b6a9e19c78b0e4521f83eb4472bc362a7e41bc8",
+    "src/ufleba_lens/translation/service.py": "3074940249429a12d3a50a5af43874d7dd5aa75e8872ec07a2e0608f5b4f97b2",
+    "src/ufleba_lens/translation/pretrained.py": "806d5e373e2371f7b2451f85ba0cc2dc4e8d034d9fdcd1e8e7ed995acd5a2c31",
+    "src/ufleba_lens/translation/neural.py": "c4fad0a0478fe006507118d74fea2bd9bed18ed77c9d7dab0d32bb3004e4848e",
+    "src/ufleba_lens/translation/generation.py": "05475f5b27662136ed728abc17dfa143139d89e09417086af3d82d63664c33fb",
+    "src/ufleba_lens/translation/benchmark.py": "c1ce303c74d393a15293fb26ca9c631f6772dc072e9a6fa8a7ff0e5c1b0742d8",
+    "src/ufleba_lens/translation/models.py": "86195dbc158fdad03dd10fbd346cfdadfee7fbcf0e576fc4afc3d6d84e8f3af0",
+    "src/ufleba_lens/translation/references.py": "9b44fff6933c53c46518a0e486d9a3cfdc8a52a3eb8c76d775564cf979b94ffa",
+    "src/ufleba_lens/translation/__init__.py": "ad388e6fc492e6bcf2f2ac8b0f99109d807221cec075adee10c1d685b34f12ff",
+    "src/ufleba_lens/translation/quantities.py": "18e6d6effa3c78fa305401757dc6bb329e614563bb3233802f7fa8f5375c1dcf",
+    "src/ufleba_lens/translation/lexicon.py": "5503e67aa211014d3bbdfdaf7ef6e1b2660abb85f9d09549f5e85857c3cbf1fb",
+    "src/ufleba_lens/translation/engine.py": "25675616aa0f8f612f7e020514498e98a903dbbb480c76bcbfb9601fe01beb71",
+    "src/ufleba_lens/translation/english.py": "fdaaa688ca20d789b1b62d1bf61e92c27ab23b73d0e038b7ee943d634633eb08",
+    "src/ufleba_lens/translation/georgian.py": "036292e673b876ee89fcd5735d4dd976527681f2c2d8d357e875c05d58dbadfc",
+    "src/ufleba_lens/translation/georgian_model.py": "08dd7e75f998f11359de811ca3cb87877187e0cca0cf559d5d79bcc6a638205f",
+    "src/ufleba_lens/translation/quality.py": "e591095a42b0ec446ea7a4807e31c5d12ba1788437474fa79008a8d6e4f27905",
+    "src/ufleba_lens/morphology/nouns/suffixes.py": "26f62523032feec8afe70ff8f9f05815e374b0068278fe67a368d8a5d9044455",
+    "src/ufleba_lens/morphology/nouns/__init__.py": "fa03c52356a2fea906193f0d5225e197ca3937d8e4c1cc2f93871696a4931fb9",
+    "src/ufleba_lens/morphology/nouns/lexicon.py": "d199cc7c9506f534645301be49a0ea808132b295829a08504558a75d9c10f1db",
+    "src/ufleba_lens/morphology/nouns/fst.py": "c5e3693281fe963b17fff6aa02f44af3b9ae8c25abcd17915e7a4c4e6aa6d52f"
+  }
+}

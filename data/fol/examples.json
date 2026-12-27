@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "note": "Five development examples for controlled syntax-directed translation. The three authored quantifier exercises are not corpus quotations or statements of Georgian law. The two corpus examples retain their original source context. Formulas express the selected reading; translation does not establish truth or legal validity.",
+  "examples": [
+    {
+      "id": "F01",
+      "construction": "universal",
+      "origin": "authored",
+      "sentence_id": null,
+      "text": "ყველა დაზიანებული ნივთი ნაკლიანია.",
+      "expected_ascii": "forall x. ((Item(x) & Damaged(x)) -> Defective(x))",
+      "explanation": "Every object that is both an item and damaged is defective. This does not assert that damaged items exist."
+    },
+    {
+      "id": "F02",
+      "construction": "existential",
+      "origin": "authored",
+      "sentence_id": null,
+      "text": "არსებობს დაზიანებული ნივთი.",
+      "expected_ascii": "exists x. (Item(x) & Damaged(x))",
+      "explanation": "At least one object is an item and damaged. Existence belongs inside the formula, rather than being inferred from a universal rule."
+    },
+    {
+      "id": "F03",
+      "construction": "negative_universal",
+      "origin": "authored",
+      "sentence_id": null,
+      "text": "არცერთი დაზიანებული ნივთი არ არის უნაკლო.",
+      "expected_ascii": "not (exists x. (Item(x) & Damaged(x) & DefectFree(x)))",
+      "explanation": "There is no damaged item that is defect-free. Georgian არცერთი ... არ is negative concord: it contributes one logical negation."
+    },
+    {
+      "id": "F04",
+      "construction": "conditional",
+      "origin": "corpus",
+      "sentence_id": "L11",
+      "text": "ნივთი ნივთობრივად უნაკლოა, თუ იგი შეთანხმებული ხარისხისაა.",
+      "expected_ascii": "forall x. ((Item(x) & AgreedQuality(x)) -> MateriallyDefectFree(x))",
+      "explanation": "A generic item meeting the agreed quality is materially defect-free. In P, თუ Q the direction is Q -> P. Neither the converse nor a biconditional is asserted."
+    },
+    {
+      "id": "F05",
+      "construction": "obligation",
+      "origin": "corpus",
+      "sentence_id": "L14",
+      "text": "ელექტრონული კომერციის მონაწილე მხარე ვალდებულია დაიცვას პერსონალური მონაცემები.",
+      "expected_ascii": "forall x. (ECommerceParty(x) -> ObligedTo(x, protect_personal_data))",
+      "explanation": "Under the generic normative reading, every e-commerce party bears the personal-data protection duty. protect_personal_data is an action-type constant. ObligedTo is a first-order relation; no completed protection event is asserted, and full deontic semantics are not claimed."
+    }
+  ]
+}

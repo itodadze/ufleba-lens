@@ -75,3 +75,28 @@ patterns preserve missing parts and use three-valued AND/OR/NOT for statements.
 multiple passages) and 15 statements; these are not general accuracy estimates.
 `PYTHONPATH=src python -m ufleba_lens.evaluation.qa . --output data/qa/evaluation.json`.
 Add `--with-vectors --output data/qa/evaluation_hybrid.json` for the deployed pipeline.
+
+The **Logic formulas** tab uses a controlled syntax-directed grammar for universal,
+existential, negative, conditional and obligation constructions. Five references
+include two corpus quotations and three labelled exercises. Obligations use a
+first-order relation over action types; execution and unresolved negation scope
+are not inferred. `PYTHONPATH=src python -m ufleba_lens.evaluation.fol . --output data/fol/evaluation.json`.
+
+The **Text translation** tab combines checked semantic transfer with local
+[Tbilisi AI Lab models](https://huggingface.co/tbilisi-ai-lab/english-georgian-translation)
+for both directions, selected through development comparisons. Install `.[translation]`,
+then prepare the pinned models:
+`PYTHONPATH=src python -m ufleba_lens.translation.pretrained . --download` (about 3.3 GB).
+The app then runs offline. Digit, currency and time-unit changes are flagged; full meaning checks require
+both sentences to fit the controlled grammar. The selected models use Apache-2.0.
+Outputs are not official legal translations.
+Broad evaluation: `PYTHONPATH=src python -m ufleba_lens.evaluation.translation_neural . --output data/translation/evaluation_neural.json`.
+The original 40 pairs are now diagnostic/development evidence. A fresh 20-pair check
+was frozen before final-model inference: add `--benchmark final_checks.json --output data/translation/final_evaluation.json`.
+References and manual error notes are assistant-authored
+and need independent bilingual review. BLEU/chrF do not establish legal accuracy.
+[Error analysis](data/translation/error_analysis.json) records the remaining role,
+legal-term and numerical failures; diagnostic checks do not catch all of them.
+Controlled-grammar diagnostics:
+`PYTHONPATH=src python -m ufleba_lens.evaluation.translation . --output data/translation/evaluation.json`
+records directional BLEU/chrF, meaning checks, rejection cases and corpus coverage.
