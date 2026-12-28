@@ -6,6 +6,7 @@ import streamlit as st
 
 from ufleba_lens.morphology.nouns.fst import CASES, NUMBERS
 from ufleba_lens.morphology.verbs.fst import SCREEVES
+from ufleba_lens.semantics.context import inspect_context
 
 _DEFAULT_LEMMAS = {
     "verb": "მიღება",
@@ -72,6 +73,13 @@ def analysis_view(get_analyzer):
     unknown = list(dict.fromkeys(t["form"] for t in tokens if not t["analyses"]))
     if unknown:
         st.info("No lexical analysis: " + ", ".join(unknown))
+    context = inspect_context(tokens)
+    if context["verbs"] or context["references"]:
+        with st.expander("Participants, polite plural & possible references"):
+            st.caption(
+                "Derived from the actual word analyses. Agreement can describe an unexpressed participant; it does not identify a person. A plural addressee can be one person addressed politely. Reference candidates are not resolved identities."
+            )
+            st.json(context, expanded=2)
     st.download_button(
         "Download analyses (JSON)",
         data=json.dumps(tokens, ensure_ascii=False, indent=2),

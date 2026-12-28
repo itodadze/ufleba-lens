@@ -50,6 +50,10 @@ All Python modules below live in `src/ufleba_lens/`.
 source dictionaries, while `data/lexicon/` and `data/fst/` hold built resources.
 The other domain folders contain reference cases, settings and evaluation reports.
 
+The checker lists its named rules and examples in **Supported grammar rules**.
+Search uses 42 passages from 52 corpus sentences, including scoped research findings.
+The [Georgian difficulties](docs/georgian_difficulties.md) distinguish implemented behavior from remaining limits.
+
 ## Check and evaluate
 
 ```sh

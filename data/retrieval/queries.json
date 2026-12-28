@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "note": "Authored development queries for the 20 selected passages. Relevance labels inspect this lexical search baseline; these are not independent held-out accuracy, QA scores or legal-validity judgments. An empty relevant-ID list denotes an explicit vocabulary no-match check.",
+  "note": "Authored development queries over the expanded consumer-rights and research collection. These are not independent held-out accuracy or legal-validity judgments. Empty relevant-ID lists denote explicit vocabulary no-match checks.",
   "queries": [
     {
       "id": "commercial_guarantee",
@@ -126,6 +126,91 @@
       "id": "unknown_topic",
       "query": "ასტრომეტრია გალაქტიკა",
       "relevant_passage_ids": []
+    },
+    {
+      "id": "expanded_withdrawal_proof",
+      "query": "ხელშეკრულებაზე უარის თქმის უფლების განხორციელების მტკიცების ტვირთი",
+      "relevant_passage_ids": [
+        "P022"
+      ]
+    },
+    {
+      "id": "expanded_information_proof",
+      "query": "ინფორმაციის მიწოდების მოთხოვნებთან შესაბამისობის მტკიცების ტვირთი",
+      "relevant_passage_ids": [
+        "P023"
+      ]
+    },
+    {
+      "id": "expanded_agency_review",
+      "query": "სააგენტოს საქმის შესწავლის საწყისი ვადა გაგრძელება",
+      "relevant_passage_ids": [
+        "P028"
+      ]
+    },
+    {
+      "id": "expanded_agency_appeal",
+      "query": "სააგენტოს გადაწყვეტილების სასამართლოში გასაჩივრება",
+      "relevant_passage_ids": [
+        "P029"
+      ]
+    },
+    {
+      "id": "expanded_electronic_storage",
+      "query": "ელექტრონული ფორმით ინფორმაციის შენახვა",
+      "relevant_passage_ids": [
+        "P030"
+      ]
+    },
+    {
+      "id": "expanded_data_duty",
+      "query": "პერსონალური მონაცემების დაცვა",
+      "relevant_passage_ids": [
+        "P031"
+      ]
+    },
+    {
+      "id": "expanded_fraud_messages",
+      "query": "თაღლითური გზავნილი მიმსგავსებული ვებგვერდი",
+      "relevant_passage_ids": [
+        "P036"
+      ]
+    },
+    {
+      "id": "expanded_clothing_research",
+      "query": "კვლევა ტანსაცმლის ონლაინ შეძენის კომფორტი მოხერხებულობა",
+      "relevant_passage_ids": [
+        "P037",
+        "P041"
+      ]
+    },
+    {
+      "id": "expanded_retail_costs",
+      "query": "ტრანსპორტირების დანახარჯები ონლაინ გაყიდვების დაბრუნება",
+      "relevant_passage_ids": [
+        "P038"
+      ]
+    },
+    {
+      "id": "expanded_physical_retail",
+      "query": "კვლევა ფიზიკური მაღაზიები მომავალში",
+      "relevant_passage_ids": [
+        "P039"
+      ]
+    },
+    {
+      "id": "expanded_additional_guarantee",
+      "query": "კომერციული გარანტია დამატებითი დაცვის საშუალება",
+      "relevant_passage_ids": [
+        "P042"
+      ]
+    },
+    {
+      "id": "expanded_withdrawal_scope",
+      "query": "დისტანციური ხელშეკრულების თავი ფასი 30 ლარს არ აღემატება",
+      "relevant_passage_ids": [
+        "P021"
+      ]
     }
   ]
 }

@@ -9,11 +9,12 @@ from ufleba_lens.evaluation.qa import build_answerer, evaluate, load_checks
 def test_report_scores_values_and_sources_and_labels_development_scope():
     report = evaluate(PROJECT_ROOT, build_answerer(PROJECT_ROOT))
     metrics = report["metrics"]
-    assert metrics["question_cases"] == metrics["strict_question_matches"] == 20
-    assert metrics["multi_passage_questions"] == metrics["multi_passage_matches"] == 6
+    assert metrics["question_cases"] == metrics["strict_question_matches"] == 31
+    assert metrics["multi_passage_questions"] == metrics["multi_passage_matches"] == 11
     assert metrics["statement_cases"] == metrics["strict_statement_matches"] == 15
     assert metrics["exact_cited_quotes"] == metrics["cited_quotes"] > 0
-    assert metrics["derived_conclusions"] == 1
+    assert metrics["derived_conclusions"] == 3
+    assert metrics["evidence_compositions"] == 7
     assert "not held-out" in report["note"]
     assert "src/ufleba_lens/qa/engine.py" in report["inputs"]
 

@@ -80,7 +80,7 @@ def check_clause_cases(context, links):
                         Match(
                             index,
                             f"class1.{role}.{series}",
-                            f"The supplied class-1 {role} link requires {frame[role]} in {series}.",
+                            f"The supported class-1 {role} link requires {frame[role]} in {series}.",
                             forms,
                             (("case", frame[role]),),
                         )

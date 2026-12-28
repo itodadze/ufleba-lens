@@ -84,7 +84,15 @@ def test_related_sentences_remain_in_original_order_even_above_target(passages):
     assert result.passages[0].context == inputs[0].context
 
 
-@pytest.mark.parametrize("identifier", [f"P{i:03}" for i in range(1, 21)])
+@pytest.mark.parametrize(
+    "identifier",
+    [
+        p["id"]
+        for p in json.loads(
+            (PROJECT_ROOT / "data/retrieval/passages.json").read_text()
+        )["passages"]
+    ],
+)
 def test_every_curated_passage_preserves_quotes_context_and_provenance(
     passages, identifier
 ):

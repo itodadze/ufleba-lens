@@ -12,7 +12,7 @@ from ufleba_lens.ui.summarization import summary_view
 def search_view(load_index, version):
     st.subheader("Search consumer-rights passages")
     st.caption(
-        "Compare BM25 keywords, vector similarity and hybrid search. Results are source quotations, not generated answers."
+        "Compare BM25 keywords, vector similarity and hybrid search over consumer-rights evidence and scoped research findings. Results are source quotations, not generated answers."
     )
     with st.form("passage_search"):
         query = st.text_input(
@@ -125,6 +125,9 @@ def search_view(load_index, version):
         st.markdown(f"**{rank}. {passage['title']}** · {passage['id']}")
         st.write(passage["text"])
         st.markdown(f"[{passage['source']['title']}]({passage['source']['url']})")
+        st.caption("Source type: " + passage["source"]["kind"].replace("_", " "))
+        if passage["source"]["kind"] == "research":
+            st.caption("Research scope · კვლევის ფარგლები: " + passage["context"])
         st.caption(" · ".join(passage["source_locations"]))
         scores = []
         if hit["bm25_score"] is not None:

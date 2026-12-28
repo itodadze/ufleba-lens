@@ -22,6 +22,15 @@ _REQUIRED = {
     "დაცვა": ("protect", False),
 }
 _BOUNDARIES = {"თუ", "რომ", "რადგან", "მაგრამ", "ვიდრე", "როცა", "და", "ან"}
+_ACTORS = {
+    "მოვაჭრე",
+    "მომხმარებელი",
+    "გამყიდველი",
+    "მყიდველი",
+    "კურიერი",
+    "პირი",
+    "მხარე",
+}
 
 
 def _single_clause(words):
@@ -104,10 +113,26 @@ def simple_permission(text, words):
 def simple_obligation(text, words):
     _single_clause(words)
     root = lemma(words, "ვალდებული")
-    before, after = between(words, right=root.id), between(words, root.id)
-    actor = nominal(before, "nominative")
-    action = _action(after, _REQUIRED)
-    patient = nominal(after, "nominative")
+    # Intact noun phrases can move; semantic type and case license core roles.
+    actor_candidates = tuple(
+        w
+        for w in words
+        if (
+            w.pos == "noun"
+            and w.case == "nominative"
+            and w.lemma in _ACTORS
+            and not w.bound_postposition
+        )
+    )
+    # Preserve the original frame for an unknown holder type: one nominative
+    # phrase before the modal. Reordering is licensed only by recognized roles.
+    actor = (
+        one(actor_candidates, lambda w: True, "supported obligation holder")
+        if actor_candidates
+        else nominal(between(words, right=root.id), "nominative")
+    )
+    action = _action(words, _REQUIRED)
+    patient = nominal(tuple(w for w in words if w.id != actor.id), "nominative")
     copulas = [w for w in words if w.lemma == "ყოფნა"]
     if "ყოფნა" not in root.lemmas and not copulas:
         raise RuleMismatch("Obligation needs an explicit copula")
@@ -118,7 +143,7 @@ def simple_obligation(text, words):
     if any(normalize(w.form) in {"არ", "ვერ", "ნუ"} for w in words):
         raise RuleMismatch("Negated obligations require separate modal-scope handling")
     sense, needs_recipient = _REQUIRED[action.lemma]
-    recipient = nominal(after, "dative") if needs_recipient else None
+    recipient = nominal(words, "dative") if needs_recipient else None
     b = Builder(text, words, "simple_obligation", root)
     predicate = b.predicate(action, sense, scope="required")
     actor_entity = b.argument(predicate, actor, "agent")

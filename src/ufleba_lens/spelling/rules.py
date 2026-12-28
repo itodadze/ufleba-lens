@@ -2,10 +2,10 @@
 
 Automatic families use explicit I/II-person pronouns, adjacent postpositions and
 bounded cardinal–noun phrases.
-Clear purchase/delivery objects have a bounded automatic case check. Other
-clause cases and modifier agreement require supplied syntactic links; the checker
-never treats first/nearest noun as the subject. There are 28 registered checks
-across seven families, not 28 independent parsing algorithms.
+Clear purchase/delivery objects have a bounded automatic case check. Reviewed
+animate-actor/goods clauses and local adjective phrases also supply safe links.
+Other structures require supplied links; first/nearest noun is never a subject
+heuristic. The catalog contains check variants, not independent parsers.
 """
 
 from dataclasses import dataclass
@@ -27,7 +27,7 @@ class Rule:
     family: str
     description: str
     reference: str
-    requires_links: bool = False
+    uses_syntax_links: bool = False
 
 
 SUBJECTS = {
@@ -101,6 +101,12 @@ RULES = (
         )
         for word in SUBJECTS
     ),
+    Rule(
+        "subject.third_person_domain",
+        "subject_agreement",
+        "An unambiguous animate domain subject requires third-person number agreement in a reviewed transitive clause; inanimate heads never trigger this rule.",
+        AGREEMENT_REFERENCE,
+    ),
     *(
         Rule(
             "postposition." + word,
@@ -123,7 +129,7 @@ RULES = (
         Rule(
             f"class1.{role}.{series}",
             "clause_case",
-            f"Declared class-1 {role} case in {series}; requires a syntactic role link.",
+            f"Class-1 {role} case in {series}; uses a reviewed automatic frame or a supplied syntactic role link.",
             CASE_REFERENCE,
             True,
         )
@@ -134,7 +140,7 @@ RULES = (
         Rule(
             "modifier." + case,
             "modifier_case",
-            f"Supplied attributive link with a {case} head; modifier number is not copied from its noun.",
+            f"Local or supplied attributive link with a {case} head; modifier number is not copied from its noun.",
             AGREEMENT_REFERENCE,
             True,
         )

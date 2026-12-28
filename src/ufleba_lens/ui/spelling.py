@@ -5,19 +5,25 @@ import json
 
 import streamlit as st
 
+from ufleba_lens.spelling.catalog import rule_catalog
 from ufleba_lens.spelling.models import ClauseLink, ModifierLink, apply_edits
 from ufleba_lens.spelling.rules import RULE_BY_ID
 from ufleba_lens.text import tokenize
 
 
 def spelling_view(get_checker):
+    with st.expander("Supported grammar rules · გრამატიკული წესები"):
+        st.caption(
+            "Each row is an executable check variant. Automatic detection is conservative; examples do not imply unrestricted coverage."
+        )
+        st.dataframe(rule_catalog(), hide_index=True, width="stretch")
     with st.form("spelling"):
         text = st.text_area(
             "Text to check", value="ჩვენ მივიღე დაზიანებულლი ნივთი.", max_chars=3000
         )
         with st.expander("Known grammar links (optional)"):
             st.caption(
-                "For simple active class-1 transitive clauses only. Supply roles when you know them; the checker does not guess them from word order. Leave 0 for automatic checks only. Token numbers include punctuation."
+                "For simple active class-1 transitive clauses only. Local adjective phrases and reviewed animate-actor/goods clauses are detected automatically. Supply links for other supported cases. Roles are never guessed from word order. Leave 0 for automatic checks only. Token numbers include punctuation."
             )
             st.code(
                 " · ".join(f"{i}: {t.form}" for i, t in enumerate(tokenize(text), 1))

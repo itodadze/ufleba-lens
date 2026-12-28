@@ -30,14 +30,15 @@ def corpus():
     return load_corpus(CORPUS)
 
 
-def test_curated_collection_has_twenty_distinct_sourced_passages():
+def test_expanded_collection_has_distinct_sourced_legal_and_research_passages():
     passages = load_passages(DATA, corpus_path=CORPUS)
-    assert len(passages) == len({p.id for p in passages}) == 20
-    assert len({p.text for p in passages}) == 20
-    assert len({p.source.id for p in passages}) == 7
+    assert len(passages) == len({p.id for p in passages}) == 42
+    assert len({p.text for p in passages}) == 42
+    assert len({p.source.id for p in passages}) == 17
+    assert len({p.source.url for p in passages}) == 16
     assert {p.topic for p in passages} == TOPICS
     sentence_ids = [sid for p in passages for sid in p.corpus_sentence_ids]
-    assert len(sentence_ids) == len(set(sentence_ids)) == 24
+    assert len(sentence_ids) == len(set(sentence_ids)) == 52
     assert all(p.text.endswith(".") and "?" not in p.text for p in passages)
     assert all(p.source_locations and p.context for p in passages)
 
@@ -64,6 +65,22 @@ def test_withdrawal_clock_and_guarantee_evidence_stay_in_context():
     assert passages["P001"].corpus_sentence_ids == ("I01", "I02", "I03")
     assert "withdrawal notice" in passages["P007"].context
     assert "direct-marketing" in passages["P019"].context
+
+
+def test_research_preserves_sample_scope_and_original_license_uncertainty():
+    passages = {p.id: p for p in load_passages(DATA, corpus_path=CORPUS)}
+    assert passages["P037"].source.kind == passages["P041"].source.kind == "research"
+    assert "385" in passages["P037"].context and "Tbilisi" in passages["P041"].context
+    assert passages["P037"].source.url == passages["P041"].source.url
+    assert passages["P037"].source.license == "CC BY 4.0"
+    assert passages["P041"].source.license is None
+
+
+def test_research_cannot_be_silently_relabelled_as_legal_evidence(book, corpus):
+    source = next(s for s in book["sources"] if s["id"] == "CLOTHING_STUDY")
+    source["kind"] = "law"
+    with pytest.raises(PassageError, match="research source kind"):
+        validate_passages(book, corpus)
 
 
 def test_loading_and_validation_do_not_change_input_data(book, corpus):
@@ -144,7 +161,7 @@ def test_source_and_passage_ids_cannot_be_duplicated(book, corpus):
 
 def test_same_evidence_cannot_be_duplicated_under_a_different_passage_id(book, corpus):
     duplicate = deepcopy(book["passages"][0])
-    duplicate["id"] = "P021"
+    duplicate["id"] = "P999"
     book["passages"].append(duplicate)
     with pytest.raises(PassageError, match="duplicate passage text"):
         validate_passages(book, corpus)
@@ -163,7 +180,9 @@ def test_reordered_sentences_and_mixed_sources_are_not_silently_accepted(book, c
 
 def test_authored_dialogues_are_not_used_as_quoted_legal_evidence(book, corpus):
     book["passages"][0]["corpus_sentence_ids"] = ["C01"]
-    with pytest.raises(PassageError, match="quoted legal or informative evidence"):
+    with pytest.raises(
+        PassageError, match="quoted legal, informative or scientific evidence"
+    ):
         validate_passages(book, corpus)
 
 
@@ -224,7 +243,7 @@ def test_cli_reports_collection_statistics(monkeypatch, capsys):
     monkeypatch.setattr("sys.argv", ["passages", str(PROJECT_ROOT)])
     main()
     summary = json.loads(capsys.readouterr().out)
-    assert summary["passages"] == 20
-    assert summary["sources"] == 7
-    assert summary["corpus_sentences"] == 24
-    assert sum(summary["topics"].values()) == 20
+    assert summary["passages"] == 42
+    assert summary["sources"] == 17
+    assert summary["corpus_sentences"] == 52
+    assert sum(summary["topics"].values()) == 42

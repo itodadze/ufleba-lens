@@ -6,6 +6,7 @@ trace records deterministic lookups and logical operations, not model thoughts.
 """
 
 from ufleba_lens.qa.claims import parse_claim
+from ufleba_lens.qa.composition import compose
 from ufleba_lens.qa.facts import RELATIONS, extract_facts, render_fact
 from ufleba_lens.qa.language import plan_question, validate_text
 from ufleba_lens.qa.logic import combine, parse_expression
@@ -84,20 +85,7 @@ class Answerer:
             if hops
             else "unsupported"
         )
-        composition = None
-        if plan.composition and status == "answered":
-            values = {p["relation"]: p["value"] for p in parts}
-            if values == {
-                "consent_anytime": True,
-                "consent_same_form": True,
-                "marketing_fee": False,
-            }:
-                composition = {
-                    "rule": "consent_scope_specialization_and_conjunction",
-                    "premises": list(values),
-                    "scope": "direct_marketing",
-                    "conclusion": "პირდაპირი მარკეტინგის თანხმობის გამოხმობა შეიძლება იმავე ფორმით და საფასურის გარეშე.",
-                }
+        composition = compose(plan.composition, parts) if status == "answered" else None
         return {
             "text": validate_text(text),
             "status": status,

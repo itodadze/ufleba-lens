@@ -18,8 +18,12 @@ from ufleba_lens.spelling.grammar_rules.number_agreement import (
     check_counted_noun_number,
 )
 from ufleba_lens.spelling.grammar_rules.postpositions import check_postpositions
-from ufleba_lens.spelling.grammar_rules.subject_agreement import check_subject_agreement
+from ufleba_lens.spelling.grammar_rules.subject_agreement import (
+    check_domain_subject_agreement,
+    check_subject_agreement,
+)
 from ufleba_lens.spelling.object_cases import infer_object_links
+from ufleba_lens.spelling.syntax_links import infer_clause_links, infer_modifier_links
 
 __all__ = ["GrammarChecker", "Match"]
 
@@ -28,8 +32,17 @@ class GrammarChecker:
     def __init__(self, morphology):
         self.morphology = morphology
 
-    def automatic(self, tokens, readings, *, adjective_repairs=None, supplied_links=()):
+    def automatic(
+        self,
+        tokens,
+        readings,
+        *,
+        adjective_repairs=None,
+        supplied_links=(),
+        supplied_modifiers=(),
+    ):
         context = RuleContext(self.morphology, tokens, readings)
+        clauses = tuple(infer_clause_links(context, supplied_links))
         inferred = tuple(
             infer_object_links(
                 tokens, readings, context.verb_readings, supplied_links=supplied_links
@@ -37,13 +50,36 @@ class GrammarChecker:
         )
         # Object case informs the following counted-noun correction. Keep rule
         # order stable: the first match supplies a combined proposal's rule ID.
-        return (
+        case_matches = (
             *check_goods_object_cases(context, inferred),
+            *check_clause_cases(context, clauses),
+        )
+        case_overrides = {
+            m.token_index: dict(m.required_features)["case"] for m in case_matches
+        }
+        nominal_matches = (
+            *case_matches,
             *check_counted_noun_number(
-                context, adjective_repairs=adjective_repairs, object_links=inferred
+                context,
+                adjective_repairs=adjective_repairs,
+                object_links=inferred,
+                case_overrides=case_overrides,
             ),
             *check_postpositions(context),
+        )
+        constraints = defaultdict(list)
+        for match in nominal_matches:
+            if "case" in dict(match.required_features):
+                constraints[match.token_index].append(match)
+        return (
+            *nominal_matches,
+            *check_modifier_cases(
+                context,
+                infer_modifier_links(context, supplied_modifiers),
+                head_constraints=constraints,
+            ),
             *check_subject_agreement(context),
+            *check_domain_subject_agreement(context, clauses),
         )
 
     def linked(self, tokens, readings, clause_links=(), modifier_links=()):

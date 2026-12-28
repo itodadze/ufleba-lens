@@ -58,10 +58,12 @@ def test_personal_pronoun_postposition_hosts(checker, bad, details):
         ("მოვაჭრემ ნივთს დააბრუნა", "ნივთი", "object", "aorist_optative"),
     ],
 )
-def test_class1_case_requires_a_declared_syntactic_link(
+def test_reviewed_domain_clause_case_is_automatic_and_supports_declared_links(
     checker, bad, good, role, series
 ):
-    assert not [i for i in checker.check(bad).issues if i.kind == "grammar"]
+    assert any(
+        i.rule_id == f"class1.{role}.{series}" for i in checker.check(bad).issues
+    )
     result = checker.check(bad, clause_links=[ClauseLink(2, 0, 1)])
     (issue,) = [i for i in result.issues if i.rule_id == f"class1.{role}.{series}"]
     assert good in {s.replacement for s in issue.suggestions}
@@ -138,8 +140,8 @@ def test_ambiguity_coordination_quotes_and_inanimate_plurals_do_not_trigger(
     assert not [i for i in checker.check(text).issues if i.kind == "grammar"]
 
 
-def test_invalid_links_rejected_and_catalog_has_28_unique_checks(checker):
-    assert len(RULES) == len({rule.id for rule in RULES}) == 28
+def test_invalid_links_rejected_and_catalog_has_unique_checks(checker):
+    assert len(RULES) == len({rule.id for rule in RULES}) == 29
     with pytest.raises(ValueError):
         checker.check("ნივთი", clause_links=[ClauseLink(4, 0)])
     with pytest.raises(ValueError):

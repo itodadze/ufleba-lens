@@ -108,3 +108,16 @@ def test_qa_cache_version_tracks_rule_edits(tmp_path):
     version = demo.qa_version(tmp_path)
     rule.write_text("# changed extraction rule")
     assert demo.qa_version(tmp_path) != version
+
+
+def test_example_selector_updates_the_question_and_exposes_all_premises(app):
+    next(w for w in app.selectbox if w.label == "Example question").set_value(
+        "Four-premise consent inference"
+    ).run()
+    next(w for w in app.button if w.label == "Answer question").click().run()
+    assert not app.exception
+    result = app.session_state["qa_result"]
+    assert result["status"] == "answered"
+    assert len(result["composition"]["steps"]) == 4
+    assert result["composition"]["kind"] == "scoped_inference"
+    assert set(result["evidence_passage_ids"]) == {"P016", "P017", "P018", "P019"}

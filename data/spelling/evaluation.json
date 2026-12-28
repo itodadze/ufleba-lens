@@ -258,47 +258,60 @@
   "model": {
     "training_sentences": 140,
     "context_vocabulary": 1066,
-    "candidate_words": 126227,
+    "candidate_words": 126228,
     "reviewed_accepted_forms": 1,
     "reviewed_rejected_forms": 1,
     "inputs": {
-      "data/annotation_trial.json": "507b6d7e581b903f73de780be6e6060b3bcedfeb60903aabe496151f1eef34c3",
+      "data/corpus/annotated.json": "507b6d7e581b903f73de780be6e6060b3bcedfeb60903aabe496151f1eef34c3",
       "data/lexicon/forms.jsonl.gz": "472f7a0da5695b0653c5e1172776ecc65305c3e167ff1598fa6d7bf0421a2ba6",
       "data/fst/expanded/nouns.csv": "828cbc47a1628d44de752d573bf6c70447baaff754305fee5f404ea38711c72c",
       "data/fst/verbs/expanded/rules.csv": "57cc568e58f2b475b13adeffed143343311e5f57cc1604d89bc943c6652fc15a",
-      "src/ufleba_lens/spelling/checker.py": "137544379063da39e2e6b1889f911b15533b7ff87af8765a5ec01d2bb6692ab5",
+      "src/ufleba_lens/spelling/checker.py": "fcde519abc9389d9738912d0f091e0ff3353128aefe2cd56ac4f0c85b5295967",
       "src/ufleba_lens/spelling/distance.py": "228328a56d80c3f05343a54b080ca6877b8335b4d861aab47146c2fbf9ead5dc",
       "src/ufleba_lens/spelling/lexical_reviews.py": "12ecc03aa44ee5668df803203f11bc24c783517111d71e082367a11152b5fc3d",
       "data/spelling/lexical_reviews.json": "fe0b5cb4c6d8c9771c04998649d99cf5d7c985d3b56879f07060e538e59064c1",
       "src/ufleba_lens/morphology/models.py": "4590279a5d5edebc1a80129d1a13d5622a39498650ce2323fef135852acd0661",
-      "src/ufleba_lens/morphology/analyzer.py": "2baea9314a93864608ceb7c26e96d8e84406028f292ea1456cd900f0ed4acd43",
+      "src/ufleba_lens/morphology/analyzer.py": "4aff45b01102af42d0cabfe13208ee3e3ea7ed1dd6cb02902b607a6b0791f704",
       "src/ufleba_lens/morphology/__init__.py": "b1543f2a212083d91fd7dae7c55142ca4ba29b680c6f4b98dbc0abddf489833d",
       "src/ufleba_lens/morphology/decomposition.py": "377d20a5486e2ba23ba164dc74ae2fd879622ae44d0a6c634c26949411a31a08",
-      "src/ufleba_lens/morphology/lexical.py": "acf70e82762b75d9e14c93ee968190f5f6dbe0aeda33d4215d4a2a13625e8fbe",
+      "src/ufleba_lens/morphology/lexical/tags.py": "4d6ceb8c7862db414b70843b5837ca0ce83e54b8556bf9718eca7256d62ff5ca",
+      "src/ufleba_lens/morphology/lexical/__init__.py": "6a9d599ec877cd1483dac7344217da15e473660f77e3423169d9b82b27af5e95",
+      "src/ufleba_lens/morphology/lexical/builder.py": "34a0b1bbdbd818e441933dac4c28911e46eabec1e7899fc01de4c1d3309e32ab",
+      "src/ufleba_lens/morphology/lexical/fst.py": "77fa27840a5407db115d40861e9ab8b00d626aea50a2b848d8967e8f1b4edf2c",
+      "src/ufleba_lens/morphology/lexical/__main__.py": "ca5e39ffd6e9b0929b6ec326b0a2d4e27a63570d2c2e85ca82708771703e31c9",
       "src/ufleba_lens/morphology/nouns/suffixes.py": "26f62523032feec8afe70ff8f9f05815e374b0068278fe67a368d8a5d9044455",
       "src/ufleba_lens/morphology/nouns/__init__.py": "fa03c52356a2fea906193f0d5225e197ca3937d8e4c1cc2f93871696a4931fb9",
-      "src/ufleba_lens/morphology/nouns/lexicon.py": "d199cc7c9506f534645301be49a0ea808132b295829a08504558a75d9c10f1db",
-      "src/ufleba_lens/morphology/nouns/fst.py": "c5e3693281fe963b17fff6aa02f44af3b9ae8c25abcd17915e7a4c4e6aa6d52f",
+      "src/ufleba_lens/morphology/nouns/lexicon.py": "8bedbc53b61edb2da24bbff13dfd650ecd7a52a87db669b5b363823a365f4b33",
+      "src/ufleba_lens/morphology/nouns/fst.py": "a28d3c9b792f026edea1836409694f87a06899bfd4e55d265ab1334aea8993d6",
       "src/ufleba_lens/morphology/verbs/patterns.py": "17827e831031dda97a648fca1ff5b0852c037762e48ed669f937bb45e556ff90",
       "src/ufleba_lens/morphology/verbs/__init__.py": "5145e3fac1d84a6c65b26d369e9bdeedf0d8282b69ddf09a158718b9a57dfb5d",
-      "src/ufleba_lens/morphology/verbs/lexicon.py": "dbefbb336b39630a477ec07f581a6e5d9f182d0fe73ea5ad6991dcfc354b708d",
-      "src/ufleba_lens/morphology/verbs/fst.py": "9356a262d7350da31463b7a3b29b961c0de99085f95c052f202377cea68159e0",
-      "src/ufleba_lens/morphology/verbs/mappings.py": "55bee5368ca6555e4dd778f9af3fe0953c062a4815f2d071999cd80c827ceedc",
+      "src/ufleba_lens/morphology/verbs/lexicon.py": "68123eb8bd410d7ac580785057278872311ae242f54473131e135fa6b8ef12a5",
+      "src/ufleba_lens/morphology/verbs/fst.py": "b860e2277ddb4e209426e698159c3f41fb16866ea757ac66108f201cbf85dabb",
+      "src/ufleba_lens/morphology/verbs/mappings.py": "19c38d804034980c874dca9d8ee2e4cb821b16017d671057b5bb47977d920081",
       "src/ufleba_lens/text.py": "518e3350d323651913fc2cc56d982367f46ec60b4a5f8bd0db760bfc86685a42"
     },
     "note": "Small domain-corpus n-gram baseline; source text may contain preserved spelling noise. Dictionary forms and FST domain paradigms supply candidates. No evaluation correction pairs are loaded.",
     "ranking": "Spelling: edit distance first, n-gram context breaks ties. Grammar: constrained inflections ranked by context and edit cost.",
     "implementation_inputs": {
+      "src/ufleba_lens/spelling/catalog.py": "52e63ac42a03950a07271a2d2a71879cda3fb5fb5393750104b87695b84a93c2",
       "src/ufleba_lens/spelling/language_model.py": "99597db6558a0c983f51da36e9c722c157c50467bab8b3342e912006e8627726",
       "src/ufleba_lens/spelling/models.py": "21f1507087517637d4621c62424e9859513379476e495e7c8dbeb407d516f08f",
+      "src/ufleba_lens/spelling/syntax_links.py": "81c6a3a24a0132b4cf05f993613614faf41887e431f2939e23b9e39e4bf87ca4",
       "src/ufleba_lens/spelling/__init__.py": "48077337fba432a5443b0018165c211c2b0d6dc9ba7caf2323650895ac44a8f6",
-      "src/ufleba_lens/spelling/rules.py": "41074fbd19ab8cf3897546a760d2a4b6952522dcea2193ca57327a0094c057fd",
+      "src/ufleba_lens/spelling/rules.py": "742142f3f66dbe84fd046eee2e1109d76e2bb106a992e77e3c13abda56834bfe",
       "src/ufleba_lens/spelling/distance.py": "228328a56d80c3f05343a54b080ca6877b8335b4d861aab47146c2fbf9ead5dc",
-      "src/ufleba_lens/spelling/grammar.py": "a916f77704d120fa5960e547de08d6eb9fd68bdcd1a46e990d3233736db39db1",
+      "src/ufleba_lens/spelling/grammar.py": "196c76922e92d6a3cdc36058074bf2aa7428bae32f014aa1069218e30a9cc945",
       "src/ufleba_lens/spelling/lexical_reviews.py": "12ecc03aa44ee5668df803203f11bc24c783517111d71e082367a11152b5fc3d",
-      "src/ufleba_lens/spelling/numerals.py": "e5c3c37b1ddcb868f555e7e661c4be7d8f8a625af843fd6ab3276eb99231625c",
-      "src/ufleba_lens/spelling/object_cases.py": "678c7136e7fde30f6fbdc8a44332a13c49c0faa321c2bd74b8d19ba365e19827",
-      "src/ufleba_lens/spelling/checker.py": "137544379063da39e2e6b1889f911b15533b7ff87af8765a5ec01d2bb6692ab5"
+      "src/ufleba_lens/spelling/numerals.py": "bb132b3dc77d470a3a87818caf83af914e913b4f3890943f13159a00761a3396",
+      "src/ufleba_lens/spelling/object_cases.py": "ddf99382b42cc8305b18b5693b60e79eed18c05414912fdcd271b1cc1fd80a83",
+      "src/ufleba_lens/spelling/checker.py": "fcde519abc9389d9738912d0f091e0ff3353128aefe2cd56ac4f0c85b5295967",
+      "src/ufleba_lens/spelling/grammar_rules/postpositions.py": "a08f4b5daaa4cd08c047877a1f4fa8afde92c98e293ef67505c8d46d0215e516",
+      "src/ufleba_lens/spelling/grammar_rules/__init__.py": "a5092902d682f02cef976b632c5ec54c87356506d3d05d25600e294730a030ef",
+      "src/ufleba_lens/spelling/grammar_rules/context.py": "f5f998a61eaf3c40be5a775fc45aa153c935c0964542cdb269b939f83f0c020b",
+      "src/ufleba_lens/spelling/grammar_rules/number_agreement.py": "b39c631ad7ae3ba7954ecdfeeb9a0405bd1a2d289cafbc6cd5016ae006b5435e",
+      "src/ufleba_lens/spelling/grammar_rules/subject_agreement.py": "b637fff4db23bfb05fc85bc6e9f4bf7b0c4e41acdb2c6fa2c90e1ef457edba3d",
+      "src/ufleba_lens/spelling/grammar_rules/clause_cases.py": "6f446d5848355b138f0a9948f501d91075221768f5990a4ecd491a0baa3440e7",
+      "src/ufleba_lens/spelling/grammar_rules/modifiers.py": "c2735d4179a37c268a154be6eecd822a451286b83612dc5ff948008e7bb91ce0"
     }
   },
   "case_file_sha256": "238ce3dd2a8bfab920a641dee3f643ba386adc06c1d25fc25d67b819bb39d7b9",
@@ -308,196 +321,203 @@
       "family": "goods_object_case",
       "description": "A single goods noun is the nominative object of a reviewed purchase/delivery verb with first/second-person subject agreement in aorist/optative. Ambiguous clauses are skipped.",
       "reference": "https://georgian.se/kartuli/GeoGrammar/05Verb/Conjugation/ConjGen/01Screeves.html",
-      "requires_links": false
+      "uses_syntax_links": false
     },
     {
       "id": "numeral.noun_number",
       "family": "numeral_number",
       "description": "An ordinary cardinal counts a singular common noun; retain the noun's case. Up to two adjectives may intervene; spelling repairs are explicitly conditional.",
       "reference": "https://api.pageplace.de/preview/DT0400.9781134316588_A25032753/preview-9781134316588_A25032753.pdf#page=45",
-      "requires_links": false
+      "uses_syntax_links": false
     },
     {
       "id": "subject.first_singular",
       "family": "subject_agreement",
       "description": "Explicit მე: subject person/number must match, including grammatical polite plural.",
       "reference": "https://universaldependencies.org/ka/index.html",
-      "requires_links": false
+      "uses_syntax_links": false
     },
     {
       "id": "subject.second_singular",
       "family": "subject_agreement",
       "description": "Explicit შენ: subject person/number must match, including grammatical polite plural.",
       "reference": "https://universaldependencies.org/ka/index.html",
-      "requires_links": false
+      "uses_syntax_links": false
     },
     {
       "id": "subject.first_plural",
       "family": "subject_agreement",
       "description": "Explicit ჩვენ: subject person/number must match, including grammatical polite plural.",
       "reference": "https://universaldependencies.org/ka/index.html",
-      "requires_links": false
+      "uses_syntax_links": false
     },
     {
       "id": "subject.second_plural",
       "family": "subject_agreement",
       "description": "Explicit თქვენ: subject person/number must match, including grammatical polite plural.",
       "reference": "https://universaldependencies.org/ka/index.html",
-      "requires_links": false
+      "uses_syntax_links": false
+    },
+    {
+      "id": "subject.third_person_domain",
+      "family": "subject_agreement",
+      "description": "An unambiguous animate domain subject requires third-person number agreement in a reviewed transitive clause; inanimate heads never trigger this rule.",
+      "reference": "https://universaldependencies.org/ka/index.html",
+      "uses_syntax_links": false
     },
     {
       "id": "postposition.მიერ",
       "family": "postposition_case",
       "description": "A directly preceding nominal host of მიერ requires genitive.",
       "reference": "https://abituri.ge/learn/kartuli/3-9-tandebuli?mode=full",
-      "requires_links": false
+      "uses_syntax_links": false
     },
     {
       "id": "postposition.შესახებ",
       "family": "postposition_case",
       "description": "A directly preceding nominal host of შესახებ requires genitive.",
       "reference": "https://abituri.ge/learn/kartuli/3-9-tandebuli?mode=full",
-      "requires_links": false
+      "uses_syntax_links": false
     },
     {
       "id": "postposition.მიხედვით",
       "family": "postposition_case",
       "description": "A directly preceding nominal host of მიხედვით requires genitive.",
       "reference": "https://abituri.ge/learn/kartuli/3-9-tandebuli?mode=full",
-      "requires_links": false
+      "uses_syntax_links": false
     },
     {
       "id": "postposition.გარეშე",
       "family": "postposition_case",
       "description": "A directly preceding nominal host of გარეშე requires genitive.",
       "reference": "https://abituri.ge/learn/kartuli/3-9-tandebuli?mode=full",
-      "requires_links": false
+      "uses_syntax_links": false
     },
     {
       "id": "postposition.გამო",
       "family": "postposition_case",
       "description": "A directly preceding nominal host of გამო requires genitive.",
       "reference": "https://abituri.ge/learn/kartuli/3-9-tandebuli?mode=full",
-      "requires_links": false
+      "uses_syntax_links": false
     },
     {
       "id": "postposition.წინაშე",
       "family": "postposition_case",
       "description": "A directly preceding nominal host of წინაშე requires genitive.",
       "reference": "https://abituri.ge/learn/kartuli/3-9-tandebuli?mode=full",
-      "requires_links": false
+      "uses_syntax_links": false
     },
     {
       "id": "postposition.მიმართ",
       "family": "postposition_case",
       "description": "A directly preceding nominal host of მიმართ requires genitive.",
       "reference": "https://abituri.ge/learn/kartuli/3-9-tandebuli?mode=full",
-      "requires_links": false
+      "uses_syntax_links": false
     },
     {
       "id": "postposition.მიუხედავად",
       "family": "postposition_case",
       "description": "A directly preceding nominal host of მიუხედავად requires genitive.",
       "reference": "https://abituri.ge/learn/kartuli/3-9-tandebuli?mode=full",
-      "requires_links": false
+      "uses_syntax_links": false
     },
     {
       "id": "postposition.ნაცვლად",
       "family": "postposition_case",
       "description": "A directly preceding nominal host of ნაცვლად requires genitive.",
       "reference": "https://abituri.ge/learn/kartuli/3-9-tandebuli?mode=full",
-      "requires_links": false
+      "uses_syntax_links": false
     },
     {
       "id": "postposition.თანახმად",
       "family": "postposition_case",
       "description": "A directly preceding nominal host of თანახმად requires genitive.",
       "reference": "https://abituri.ge/learn/kartuli/3-9-tandebuli?mode=full",
-      "requires_links": false
+      "uses_syntax_links": false
     },
     {
       "id": "personal_postposition.first_singular",
       "family": "personal_postposition",
       "description": "I/II-person pronominal hosts omit extra -ს before these postpositions.",
       "reference": "https://abituri.ge/learn/kartuli/3-9-tandebuli?mode=full",
-      "requires_links": false
+      "uses_syntax_links": false
     },
     {
       "id": "personal_postposition.second_singular",
       "family": "personal_postposition",
       "description": "I/II-person pronominal hosts omit extra -ს before these postpositions.",
       "reference": "https://abituri.ge/learn/kartuli/3-9-tandebuli?mode=full",
-      "requires_links": false
+      "uses_syntax_links": false
     },
     {
       "id": "personal_postposition.first_plural",
       "family": "personal_postposition",
       "description": "I/II-person pronominal hosts omit extra -ს before these postpositions.",
       "reference": "https://abituri.ge/learn/kartuli/3-9-tandebuli?mode=full",
-      "requires_links": false
+      "uses_syntax_links": false
     },
     {
       "id": "personal_postposition.second_plural",
       "family": "personal_postposition",
       "description": "I/II-person pronominal hosts omit extra -ს before these postpositions.",
       "reference": "https://abituri.ge/learn/kartuli/3-9-tandebuli?mode=full",
-      "requires_links": false
+      "uses_syntax_links": false
     },
     {
       "id": "class1.subject.present_future",
       "family": "clause_case",
-      "description": "Declared class-1 subject case in present_future; requires a syntactic role link.",
+      "description": "Class-1 subject case in present_future; uses a reviewed automatic frame or a supplied syntactic role link.",
       "reference": "https://georgian.se/kartuli/GeoGrammar/05Verb/Conjugation/ConjGen/01Screeves.html",
-      "requires_links": true
+      "uses_syntax_links": true
     },
     {
       "id": "class1.subject.aorist_optative",
       "family": "clause_case",
-      "description": "Declared class-1 subject case in aorist_optative; requires a syntactic role link.",
+      "description": "Class-1 subject case in aorist_optative; uses a reviewed automatic frame or a supplied syntactic role link.",
       "reference": "https://georgian.se/kartuli/GeoGrammar/05Verb/Conjugation/ConjGen/01Screeves.html",
-      "requires_links": true
+      "uses_syntax_links": true
     },
     {
       "id": "class1.object.present_future",
       "family": "clause_case",
-      "description": "Declared class-1 object case in present_future; requires a syntactic role link.",
+      "description": "Class-1 object case in present_future; uses a reviewed automatic frame or a supplied syntactic role link.",
       "reference": "https://georgian.se/kartuli/GeoGrammar/05Verb/Conjugation/ConjGen/01Screeves.html",
-      "requires_links": true
+      "uses_syntax_links": true
     },
     {
       "id": "class1.object.aorist_optative",
       "family": "clause_case",
-      "description": "Declared class-1 object case in aorist_optative; requires a syntactic role link.",
+      "description": "Class-1 object case in aorist_optative; uses a reviewed automatic frame or a supplied syntactic role link.",
       "reference": "https://georgian.se/kartuli/GeoGrammar/05Verb/Conjugation/ConjGen/01Screeves.html",
-      "requires_links": true
+      "uses_syntax_links": true
     },
     {
       "id": "modifier.nominative",
       "family": "modifier_case",
-      "description": "Supplied attributive link with a nominative head; modifier number is not copied from its noun.",
+      "description": "Local or supplied attributive link with a nominative head; modifier number is not copied from its noun.",
       "reference": "https://universaldependencies.org/ka/index.html",
-      "requires_links": true
+      "uses_syntax_links": true
     },
     {
       "id": "modifier.ergative",
       "family": "modifier_case",
-      "description": "Supplied attributive link with a ergative head; modifier number is not copied from its noun.",
+      "description": "Local or supplied attributive link with a ergative head; modifier number is not copied from its noun.",
       "reference": "https://universaldependencies.org/ka/index.html",
-      "requires_links": true
+      "uses_syntax_links": true
     },
     {
       "id": "modifier.dative",
       "family": "modifier_case",
-      "description": "Supplied attributive link with a dative head; modifier number is not copied from its noun.",
+      "description": "Local or supplied attributive link with a dative head; modifier number is not copied from its noun.",
       "reference": "https://universaldependencies.org/ka/index.html",
-      "requires_links": true
+      "uses_syntax_links": true
     },
     {
       "id": "modifier.genitive",
       "family": "modifier_case",
-      "description": "Supplied attributive link with a genitive head; modifier number is not copied from its noun.",
+      "description": "Local or supplied attributive link with a genitive head; modifier number is not copied from its noun.",
       "reference": "https://universaldependencies.org/ka/index.html",
-      "requires_links": true
+      "uses_syntax_links": true
     }
   ]
 }

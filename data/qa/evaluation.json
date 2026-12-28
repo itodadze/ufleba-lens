@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "note": "Authored development cases for a bounded rule-based prototype. Expected values and evidence were written before the answerer. Iterative improvements use these cases, so these are not held-out or general Georgian accuracy estimates. Truth labels mean support or contradiction within the stored source snapshot, not current legal validity.",
+  "note": "Authored development cases for a bounded rule-based prototype. Expected values and evidence were written before the answerer. Iterative improvements use these cases, so these are not held-out or general Georgian accuracy estimates. Truth labels mean support or contradiction within the stored source snapshot, not current legal validity. Expanded development cases cover source-qualified comparisons and explicit evidence compositions; they remain authored development checks, not held-out accuracy.",
   "retrieval": {
     "method": "bm25",
     "normalization": "surface_forms",
@@ -9,17 +9,18 @@
     "limit_per_hop": 5
   },
   "metrics": {
-    "question_cases": 20,
-    "strict_question_matches": 20,
-    "multi_passage_questions": 6,
-    "multi_passage_matches": 6,
-    "derived_conclusions": 1,
-    "abstention_cases": 4,
-    "abstention_matches": 4,
+    "question_cases": 31,
+    "strict_question_matches": 31,
+    "multi_passage_questions": 11,
+    "multi_passage_matches": 11,
+    "derived_conclusions": 3,
+    "evidence_compositions": 7,
+    "abstention_cases": 5,
+    "abstention_matches": 5,
     "statement_cases": 15,
     "strict_statement_matches": 15,
-    "cited_quotes": 24,
-    "exact_cited_quotes": 24
+    "cited_quotes": 45,
+    "exact_cited_quotes": 45
   },
   "questions": [
     {
@@ -41,6 +42,7 @@
       ],
       "matched": true,
       "derived": false,
+      "composition_kind": null,
       "hops": [
         {
           "relation": "guarantee_replaces",
@@ -48,9 +50,10 @@
           "query": "კომერციული გარანტია არ ანაცვლებს კანონისმიერ გარანტიას",
           "retrieved_ids": [
             "P001",
-            "P010",
-            "P005",
-            "P008"
+            "P042",
+            "P034",
+            "P032",
+            "P021"
           ],
           "status": "resolved"
         }
@@ -75,13 +78,15 @@
       ],
       "matched": true,
       "derived": false,
+      "composition_kind": null,
       "hops": [
         {
           "relation": "guarantee_years",
           "label": "კანონისმიერი გარანტიის ხანგრძლივობა",
           "query": "კანონისმიერი გარანტია ხანგრძლივობა წელია",
           "retrieved_ids": [
-            "P001"
+            "P001",
+            "P042"
           ],
           "status": "resolved"
         }
@@ -106,6 +111,7 @@
       ],
       "matched": true,
       "derived": false,
+      "composition_kind": null,
       "hops": [
         {
           "relation": "late_defect_burden",
@@ -113,10 +119,10 @@
           "query": "ნაკლის 6 თვის შემდეგ მომხმარებელს თავად მტკიცება",
           "retrieved_ids": [
             "P004",
+            "P024",
             "P003",
-            "P002",
-            "P005",
-            "P012"
+            "P028",
+            "P023"
           ],
           "status": "resolved"
         }
@@ -143,6 +149,7 @@
       ],
       "matched": true,
       "derived": false,
+      "composition_kind": null,
       "hops": [
         {
           "relation": "withdrawal_days",
@@ -151,9 +158,9 @@
           "retrieved_ids": [
             "P007",
             "P006",
-            "P002",
-            "P012",
-            "P008"
+            "P024",
+            "P029",
+            "P012"
           ],
           "status": "resolved"
         },
@@ -163,10 +170,10 @@
           "query": "დისტანციური ვადის ათვლა ნივთის ჩაბარებიდან მომსახურების ხელშეკრულების დადების",
           "retrieved_ids": [
             "P006",
-            "P013",
-            "P015",
-            "P008",
-            "P007"
+            "P030",
+            "P021",
+            "P024",
+            "P013"
           ],
           "status": "resolved"
         }
@@ -191,6 +198,7 @@
       ],
       "matched": true,
       "derived": false,
+      "composition_kind": null,
       "hops": [
         {
           "relation": "delivery_days",
@@ -199,9 +207,9 @@
           "retrieved_ids": [
             "P008",
             "P002",
-            "P019",
-            "P004",
-            "P003"
+            "P026",
+            "P025",
+            "P029"
           ],
           "status": "resolved"
         }
@@ -226,6 +234,7 @@
       ],
       "matched": true,
       "derived": false,
+      "composition_kind": null,
       "hops": [
         {
           "relation": "order_confirmation",
@@ -234,7 +243,9 @@
           "retrieved_ids": [
             "P013",
             "P014",
-            "P015"
+            "P030",
+            "P015",
+            "P039"
           ],
           "status": "resolved"
         }
@@ -263,6 +274,7 @@
       ],
       "matched": true,
       "derived": false,
+      "composition_kind": null,
       "hops": [
         {
           "relation": "marketing_consent",
@@ -285,7 +297,7 @@
             "P020",
             "P011",
             "P018",
-            "P017"
+            "P042"
           ],
           "status": "resolved"
         }
@@ -314,6 +326,7 @@
       ],
       "matched": true,
       "derived": false,
+      "composition_kind": null,
       "hops": [
         {
           "relation": "consent_anytime",
@@ -333,6 +346,7 @@
           "retrieved_ids": [
             "P018",
             "P017",
+            "P030",
             "P016"
           ],
           "status": "resolved"
@@ -362,6 +376,7 @@
       ],
       "matched": true,
       "derived": false,
+      "composition_kind": null,
       "hops": [
         {
           "relation": "withdrawal_days",
@@ -370,9 +385,9 @@
           "retrieved_ids": [
             "P007",
             "P006",
-            "P002",
-            "P012",
-            "P008"
+            "P024",
+            "P029",
+            "P012"
           ],
           "status": "resolved"
         },
@@ -383,6 +398,7 @@
           "retrieved_ids": [
             "P007",
             "P006",
+            "P029",
             "P012",
             "P004"
           ],
@@ -413,6 +429,7 @@
       ],
       "matched": true,
       "derived": false,
+      "composition_kind": null,
       "hops": [
         {
           "relation": "order_correction",
@@ -432,7 +449,9 @@
           "retrieved_ids": [
             "P013",
             "P014",
-            "P015"
+            "P030",
+            "P015",
+            "P039"
           ],
           "status": "resolved"
         }
@@ -461,13 +480,15 @@
       ],
       "matched": true,
       "derived": false,
+      "composition_kind": null,
       "hops": [
         {
           "relation": "guarantee_years",
           "label": "კანონისმიერი გარანტიის ხანგრძლივობა",
           "query": "კანონისმიერი გარანტია ხანგრძლივობა წელია",
           "retrieved_ids": [
-            "P001"
+            "P001",
+            "P042"
           ],
           "status": "resolved"
         },
@@ -478,9 +499,9 @@
           "retrieved_ids": [
             "P012",
             "P011",
+            "P027",
             "P007",
-            "P006",
-            "P004"
+            "P006"
           ],
           "status": "resolved"
         }
@@ -513,6 +534,7 @@
       ],
       "matched": true,
       "derived": true,
+      "composition_kind": "scoped_inference",
       "hops": [
         {
           "relation": "consent_anytime",
@@ -532,6 +554,7 @@
           "retrieved_ids": [
             "P018",
             "P017",
+            "P030",
             "P016"
           ],
           "status": "resolved"
@@ -545,7 +568,7 @@
             "P020",
             "P011",
             "P018",
-            "P017"
+            "P042"
           ],
           "status": "resolved"
         }
@@ -570,6 +593,7 @@
       ],
       "matched": true,
       "derived": false,
+      "composition_kind": null,
       "hops": [
         {
           "relation": "minor_defect_cancellation",
@@ -578,9 +602,9 @@
           "retrieved_ids": [
             "P005",
             "P004",
-            "P003",
-            "P009",
-            "P002"
+            "P025",
+            "P024",
+            "P022"
           ],
           "status": "resolved"
         }
@@ -605,6 +629,7 @@
       ],
       "matched": true,
       "derived": false,
+      "composition_kind": null,
       "hops": [
         {
           "relation": "complaint_years",
@@ -613,9 +638,9 @@
           "retrieved_ids": [
             "P012",
             "P011",
+            "P027",
             "P007",
-            "P006",
-            "P004"
+            "P006"
           ],
           "status": "resolved"
         }
@@ -632,6 +657,7 @@
       "actual_passage_ids": [],
       "matched": true,
       "derived": false,
+      "composition_kind": null,
       "hops": [
         {
           "relation": "refund_start",
@@ -639,9 +665,10 @@
           "query": "თანხის დაბრუნების ვადა შეტყობინების მიღებიდან",
           "retrieved_ids": [
             "P007",
+            "P028",
+            "P029",
             "P012",
-            "P008",
-            "P006"
+            "P008"
           ],
           "status": "missing_evidence"
         }
@@ -658,6 +685,7 @@
       "actual_passage_ids": [],
       "matched": true,
       "derived": false,
+      "composition_kind": null,
       "hops": []
     },
     {
@@ -679,6 +707,7 @@
       ],
       "matched": true,
       "derived": false,
+      "composition_kind": null,
       "hops": [
         {
           "relation": "guarantee_replaces",
@@ -686,9 +715,10 @@
           "query": "კომერციული გარანტია არ ანაცვლებს კანონისმიერ გარანტიას",
           "retrieved_ids": [
             "P001",
-            "P010",
-            "P005",
-            "P008"
+            "P042",
+            "P034",
+            "P032",
+            "P021"
           ],
           "status": "resolved"
         }
@@ -705,6 +735,7 @@
       "actual_passage_ids": [],
       "matched": true,
       "derived": false,
+      "composition_kind": null,
       "hops": []
     },
     {
@@ -718,6 +749,7 @@
       "actual_passage_ids": [],
       "matched": true,
       "derived": false,
+      "composition_kind": null,
       "hops": []
     },
     {
@@ -739,6 +771,7 @@
       ],
       "matched": true,
       "derived": false,
+      "composition_kind": null,
       "hops": [
         {
           "relation": "refund_days",
@@ -747,12 +780,551 @@
           "retrieved_ids": [
             "P007",
             "P006",
+            "P029",
             "P012",
             "P004"
           ],
           "status": "resolved"
         }
       ]
+    },
+    {
+      "id": "Q21",
+      "text": "ვინ ამტკიცებს ხელშეკრულებაზე უარის თქმის უფლების განხორციელებას და ვინ ამტკიცებს ინფორმაციის მიწოდების მოთხოვნების შესრულებას?",
+      "status": "answered",
+      "facts": {
+        "withdrawal_proof": "consumer",
+        "information_proof": "trader"
+      },
+      "passage_ids": [
+        "P022",
+        "P023"
+      ],
+      "actual_status": "answered",
+      "actual_facts": {
+        "withdrawal_proof": "consumer",
+        "information_proof": "trader"
+      },
+      "actual_passage_ids": [
+        "P022",
+        "P023"
+      ],
+      "matched": true,
+      "derived": false,
+      "composition_kind": "scoped_comparison",
+      "hops": [
+        {
+          "relation": "withdrawal_proof",
+          "label": "ხელშეკრულებაზე უარის თქმის უფლების განხორციელებას მომხმარებელი ამტკიცებს",
+          "query": "ხელშეკრულებაზე უარის თქმის უფლება მტკიცების ტვირთი მომხმარებელს",
+          "retrieved_ids": [
+            "P022",
+            "P023",
+            "P005",
+            "P007",
+            "P024"
+          ],
+          "status": "resolved"
+        },
+        {
+          "relation": "information_proof",
+          "label": "ჩამოთვლილი ინფორმაციის მიწოდების მოთხოვნების შესრულების მტკიცების ტვირთი მოვაჭრეს ეკისრება",
+          "query": "ინფორმაციის მიწოდების მოთხოვნებთან შესაბამისობის მტკიცების ტვირთი მოვაჭრეს",
+          "retrieved_ids": [
+            "P023",
+            "P022",
+            "P030",
+            "P032",
+            "P020"
+          ],
+          "status": "resolved"
+        }
+      ]
+    },
+    {
+      "id": "Q22",
+      "text": "როდის გადადის რისკი მომხმარებლისთვის საქონლის გადაცემისას და როდის გადადის რისკი მომხმარებლის დავალებით გადამზიდავის მიერ გაგზავნისას?",
+      "status": "answered",
+      "facts": {
+        "handover_risk": "consumer_handover",
+        "carrier_risk": "carrier_handover"
+      },
+      "passage_ids": [
+        "P009",
+        "P026"
+      ],
+      "actual_status": "answered",
+      "actual_facts": {
+        "handover_risk": "consumer_handover",
+        "carrier_risk": "carrier_handover"
+      },
+      "actual_passage_ids": [
+        "P009",
+        "P026"
+      ],
+      "matched": true,
+      "derived": false,
+      "composition_kind": "scoped_comparison",
+      "hops": [
+        {
+          "relation": "handover_risk",
+          "label": "სხვა შეთანხმების არარსებობისას შემთხვევითი დაღუპვის ან გაფუჭების რისკი მომხმარებელს საქონლის გადაცემისას გადაეცემა",
+          "query": "საქონლის მომხმარებლისთვის გადაცემისას შემთხვევით დაღუპვის გაფუჭების რისკი",
+          "retrieved_ids": [
+            "P026",
+            "P009",
+            "P004",
+            "P003",
+            "P002"
+          ],
+          "status": "resolved"
+        },
+        {
+          "relation": "carrier_risk",
+          "label": "თუ გადამზიდავი მომხმარებლის დავალებით აგზავნის საქონელს, რისკი გადამზიდავისთვის მიწოდების მომენტიდან გადადის მომხმარებელზე",
+          "query": "მომხმარებლის დავალებით გადამზიდავი საქონლის გადამზიდავისთვის მიწოდების მომენტიდან რისკი",
+          "retrieved_ids": [
+            "P009",
+            "P026",
+            "P003",
+            "P008",
+            "P023"
+          ],
+          "status": "resolved"
+        }
+      ]
+    },
+    {
+      "id": "Q23",
+      "text": "რამდენია სააგენტოს საქმის შესწავლის საწყისი ვადა; რამდენია სააგენტოს საქმის შესწავლის გაგრძელების ზღვარი; რა ვადაში გასაჩივრდება სააგენტოს გადაწყვეტილება?",
+      "status": "answered",
+      "facts": {
+        "agency_initial_months": 1,
+        "agency_extension_months": 3,
+        "agency_appeal_days": 30
+      },
+      "passage_ids": [
+        "P028",
+        "P029"
+      ],
+      "actual_status": "answered",
+      "actual_facts": {
+        "agency_initial_months": 1,
+        "agency_extension_months": 3,
+        "agency_appeal_days": 30
+      },
+      "actual_passage_ids": [
+        "P028",
+        "P029"
+      ],
+      "matched": true,
+      "derived": false,
+      "composition_kind": "scoped_comparison",
+      "hops": [
+        {
+          "relation": "agency_initial_months",
+          "label": "სააგენტოს საქმის შესწავლის საწყისი ვადა შესწავლის დაწყების გადაწყვეტილებიდან",
+          "query": "სააგენტო საქმეს შეისწავლის დაწყების გადაწყვეტილების მიღებიდან თვის ვადაში",
+          "retrieved_ids": [
+            "P028",
+            "P029",
+            "P032",
+            "P004"
+          ],
+          "status": "resolved"
+        },
+        {
+          "relation": "agency_extension_months",
+          "label": "პორტალში მითითებული საქმის შესწავლის გაგრძელების ზღვარი; არ ემატება ავტომატურად საწყის ვადას",
+          "query": "საქმის შესწავლა შეიძლება გაგრძელდეს არაუმეტეს თვისა",
+          "retrieved_ids": [
+            "P028",
+            "P029",
+            "P016"
+          ],
+          "status": "resolved"
+        },
+        {
+          "relation": "agency_appeal_days",
+          "label": "სააგენტოს გადაწყვეტილების სასამართლოში გასაჩივრების ვადა მისი მიღებიდან",
+          "query": "სააგენტოს გადაწყვეტილება მიღებიდან კალენდარული დღის ვადაში გასაჩივრდეს სასამართლოში",
+          "retrieved_ids": [
+            "P029",
+            "P028",
+            "P032",
+            "P008",
+            "P007"
+          ],
+          "status": "resolved"
+        }
+      ]
+    },
+    {
+      "id": "Q24",
+      "text": "კომერციული გარანტია ანაცვლებს კანონისმიერს; რამდენია კანონისმიერი გარანტიის ხანგრძლივობა; ბათილია თუ არა უფლებების შემზღუდველი კომერციული გარანტიის პირობა?",
+      "status": "answered",
+      "facts": {
+        "guarantee_replaces": false,
+        "guarantee_years": 2,
+        "guarantee_restriction_invalid": true
+      },
+      "passage_ids": [
+        "P001"
+      ],
+      "actual_status": "answered",
+      "actual_facts": {
+        "guarantee_replaces": false,
+        "guarantee_years": 2,
+        "guarantee_restriction_invalid": true
+      },
+      "actual_passage_ids": [
+        "P001"
+      ],
+      "matched": true,
+      "derived": false,
+      "composition_kind": "evidence_synthesis",
+      "hops": [
+        {
+          "relation": "guarantee_replaces",
+          "label": "კომერციული გარანტია კანონისმიერს არ ანაცვლებს",
+          "query": "კომერციული გარანტია არ ანაცვლებს კანონისმიერ გარანტიას",
+          "retrieved_ids": [
+            "P001",
+            "P042",
+            "P034",
+            "P032",
+            "P021"
+          ],
+          "status": "resolved"
+        },
+        {
+          "relation": "guarantee_years",
+          "label": "კანონისმიერი გარანტიის ხანგრძლივობა",
+          "query": "კანონისმიერი გარანტია ხანგრძლივობა წელია",
+          "retrieved_ids": [
+            "P001",
+            "P042"
+          ],
+          "status": "resolved"
+        },
+        {
+          "relation": "guarantee_restriction_invalid",
+          "label": "კომერციული გარანტიის პირობა, რომელიც კანონით დადგენილ უფლებებს ზღუდავს, ბათილია",
+          "query": "კომერციული გარანტიის პირობა ზღუდავს უფლებებს ბათილია",
+          "retrieved_ids": [
+            "P001",
+            "P034",
+            "P042"
+          ],
+          "status": "resolved"
+        }
+      ]
+    },
+    {
+      "id": "Q25",
+      "text": "არის კომერციული გარანტია დამატებითი დაცვა; ანაცვლებს კომერციული გარანტია კანონისმიერს; რამდენია კანონისმიერი გარანტიის ხანგრძლივობა?",
+      "status": "answered",
+      "facts": {
+        "commercial_additional_protection": true,
+        "guarantee_replaces": false,
+        "guarantee_years": 2
+      },
+      "passage_ids": [
+        "P001",
+        "P042"
+      ],
+      "actual_status": "answered",
+      "actual_facts": {
+        "commercial_additional_protection": true,
+        "guarantee_replaces": false,
+        "guarantee_years": 2
+      },
+      "actual_passage_ids": [
+        "P001",
+        "P042"
+      ],
+      "matched": true,
+      "derived": true,
+      "composition_kind": "scoped_inference",
+      "hops": [
+        {
+          "relation": "commercial_additional_protection",
+          "label": "კომერციული გარანტია მომხმარებლის დამატებითი დაცვის საშუალებაა",
+          "query": "კომერციული გარანტია მომხმარებლის დამატებითი დაცვის საშუალებაა პირობებით დაუშვებელია შეზღუდვა",
+          "retrieved_ids": [
+            "P042",
+            "P001",
+            "P019",
+            "P034",
+            "P024"
+          ],
+          "status": "resolved"
+        },
+        {
+          "relation": "guarantee_replaces",
+          "label": "კომერციული გარანტია კანონისმიერს არ ანაცვლებს",
+          "query": "კომერციული გარანტია არ ანაცვლებს კანონისმიერ გარანტიას",
+          "retrieved_ids": [
+            "P001",
+            "P042",
+            "P034",
+            "P032",
+            "P021"
+          ],
+          "status": "resolved"
+        },
+        {
+          "relation": "guarantee_years",
+          "label": "კანონისმიერი გარანტიის ხანგრძლივობა",
+          "query": "კანონისმიერი გარანტია ხანგრძლივობა წელია",
+          "retrieved_ids": [
+            "P001",
+            "P042"
+          ],
+          "status": "resolved"
+        }
+      ]
+    },
+    {
+      "id": "Q26",
+      "text": "პირდაპირი მარკეტინგისთვის თანხმობა აუცილებელია და შემიძლია მისი იმავე ფორმით უფასოდ გამოხმობა?",
+      "status": "answered",
+      "facts": {
+        "marketing_consent": true,
+        "consent_anytime": true,
+        "consent_same_form": true,
+        "marketing_fee": false
+      },
+      "passage_ids": [
+        "P016",
+        "P017",
+        "P018",
+        "P019"
+      ],
+      "actual_status": "answered",
+      "actual_facts": {
+        "marketing_consent": true,
+        "consent_anytime": true,
+        "consent_same_form": true,
+        "marketing_fee": false
+      },
+      "actual_passage_ids": [
+        "P016",
+        "P017",
+        "P018",
+        "P019"
+      ],
+      "matched": true,
+      "derived": true,
+      "composition_kind": "scoped_inference",
+      "hops": [
+        {
+          "relation": "marketing_consent",
+          "label": "პირდაპირი მარკეტინგისთვის მონაცემთა სუბიექტის თანხმობა აუცილებელია",
+          "query": "პირდაპირი მარკეტინგის მონაცემთა დამუშავება მხოლოდ თანხმობით",
+          "retrieved_ids": [
+            "P016",
+            "P019",
+            "P018",
+            "P017"
+          ],
+          "status": "resolved"
+        },
+        {
+          "relation": "consent_anytime",
+          "label": "მონაცემთა სუბიექტს თანხმობის გამოხმობა ნებისმიერ დროს შეუძლია",
+          "query": "ნებისმიერ დროს გამოიხმოს გაცემული თანხმობა",
+          "retrieved_ids": [
+            "P017",
+            "P018",
+            "P016"
+          ],
+          "status": "resolved"
+        },
+        {
+          "relation": "consent_same_form",
+          "label": "თანხმობის გამოხმობა იმავე ფორმით შეიძლება, რომლითაც იგი გაიცა",
+          "query": "თანხმობა გამოიხმოს იმავე ფორმით რომლითაც თანხმობა განაცხადა",
+          "retrieved_ids": [
+            "P018",
+            "P017",
+            "P030",
+            "P016"
+          ],
+          "status": "resolved"
+        },
+        {
+          "relation": "marketing_fee",
+          "label": "პირდაპირი მარკეტინგის თანხმობის გამოხმობისთვის საფასურის დაწესება დაუშვებელია",
+          "query": "თანხმობის გამოხმობის უფლების საფასური დაუშვებელია",
+          "retrieved_ids": [
+            "P019",
+            "P020",
+            "P011",
+            "P018",
+            "P042"
+          ],
+          "status": "resolved"
+        }
+      ]
+    },
+    {
+      "id": "Q27",
+      "text": "შემიძლია ელექტრონული ხელშეკრულების შენახვა?",
+      "status": "answered",
+      "facts": {
+        "electronic_storage": true
+      },
+      "passage_ids": [
+        "P030"
+      ],
+      "actual_status": "answered",
+      "actual_facts": {
+        "electronic_storage": true
+      },
+      "actual_passage_ids": [
+        "P030"
+      ],
+      "matched": true,
+      "derived": false,
+      "composition_kind": null,
+      "hops": [
+        {
+          "relation": "electronic_storage",
+          "label": "მიმღებს უნდა შეეძლოს მიწოდებული ინფორმაციის, მათ შორის ხელშეკრულების, ელექტრონულად შენახვა ან გამოყენება",
+          "query": "მომსახურების მიმღებს ინფორმაციის ხელშეკრულების ელექტრონული ფორმით შენახვის გამოყენების შესაძლებლობა",
+          "retrieved_ids": [
+            "P030",
+            "P013",
+            "P018",
+            "P006",
+            "P023"
+          ],
+          "status": "resolved"
+        }
+      ]
+    },
+    {
+      "id": "Q28",
+      "text": "ვალდებულია ელექტრონული კომერციის მონაწილე პერსონალური მონაცემების დაცვა?",
+      "status": "answered",
+      "facts": {
+        "personal_data_duty": true
+      },
+      "passage_ids": [
+        "P031"
+      ],
+      "actual_status": "answered",
+      "actual_facts": {
+        "personal_data_duty": true
+      },
+      "actual_passage_ids": [
+        "P031"
+      ],
+      "matched": true,
+      "derived": false,
+      "composition_kind": null,
+      "hops": [
+        {
+          "relation": "personal_data_duty",
+          "label": "ელექტრონული კომერციის მონაწილე მხარე ვალდებულია დაიცვას პერსონალური მონაცემები",
+          "query": "ელექტრონული კომერციის მონაწილე მხარე ვალდებულია დაიცვას პერსონალური მონაცემები",
+          "retrieved_ids": [
+            "P031",
+            "P039",
+            "P013",
+            "P017",
+            "P002"
+          ],
+          "status": "resolved"
+        }
+      ]
+    },
+    {
+      "id": "Q29",
+      "text": "სააგენტოსთვის მიმართვა მიკრძალავს სასამართლოს ან არბიტრაჟის გამოყენებას?",
+      "status": "answered",
+      "facts": {
+        "alternative_disputes": true
+      },
+      "passage_ids": [
+        "P027"
+      ],
+      "actual_status": "answered",
+      "actual_facts": {
+        "alternative_disputes": true
+      },
+      "actual_passage_ids": [
+        "P027"
+      ],
+      "matched": true,
+      "derived": false,
+      "composition_kind": null,
+      "hops": [
+        {
+          "relation": "alternative_disputes",
+          "label": "სააგენტოსთვის მიმართვა არ ართმევს მომხმარებელს სასამართლოს, არბიტრაჟისა და მედიაციის გზების გამოყენების უფლებას",
+          "query": "სააგენტოსთვის მიმართვის უფლება არ ართმევს სასამართლოს არბიტრაჟისთვის მედიაციის",
+          "retrieved_ids": [
+            "P027",
+            "P012",
+            "P005",
+            "P024",
+            "P032"
+          ],
+          "status": "resolved"
+        }
+      ]
+    },
+    {
+      "id": "Q30",
+      "text": "სააგენტოს ჯარიმა ათავისუფლებს მოვაჭრეს გადაწყვეტილების შესრულებისგან?",
+      "status": "answered",
+      "facts": {
+        "penalty_compliance": true
+      },
+      "passage_ids": [
+        "P032"
+      ],
+      "actual_status": "answered",
+      "actual_facts": {
+        "penalty_compliance": true
+      },
+      "actual_passage_ids": [
+        "P032"
+      ],
+      "matched": true,
+      "derived": false,
+      "composition_kind": null,
+      "hops": [
+        {
+          "relation": "penalty_compliance",
+          "label": "ჯარიმა არ ათავისუფლებს მოვაჭრეს სააგენტოს გადაწყვეტილების შესრულებისგან",
+          "query": "ჯარიმის დაკისრება არ ათავისუფლებს სააგენტოს გადაწყვეტილების შესრულების ვალდებულებისგან",
+          "retrieved_ids": [
+            "P032",
+            "P029",
+            "P028",
+            "P027",
+            "P021"
+          ],
+          "status": "resolved"
+        }
+      ]
+    },
+    {
+      "id": "Q31",
+      "text": "როდის გადადის რისკი გადამზიდავისთვის საქონლის გადაცემისას?",
+      "status": "unsupported",
+      "facts": {},
+      "passage_ids": [],
+      "actual_status": "unsupported",
+      "actual_facts": {},
+      "actual_passage_ids": [],
+      "matched": true,
+      "derived": false,
+      "composition_kind": null,
+      "hops": []
     }
   ],
   "statements": [
@@ -949,19 +1521,20 @@
     }
   ],
   "inputs": {
-    "data/qa/checks.json": "81aecade78c7a37540f7faa382e0701dabf0b92ee3eade670fcad4a778c96fe3",
-    "data/retrieval/passages.json": "6bb4457c4b1c5e4e0ed970a24a87b12b1156da6d502e5ebf1b86dbb3b2e618a6",
-    "data/retrieval/quality_config.json": "fb2f0bf72f06d8981dcdf33c55b38a3bdefa92be98e03906bf05dd12583ced3a",
-    "data/annotation_trial.json": "507b6d7e581b903f73de780be6e6060b3bcedfeb60903aabe496151f1eef34c3",
+    "data/qa/checks.json": "443a8aa6a885fb21f40de0c273612cc90f460e13c1a8ac257bf241a0238b504b",
+    "data/retrieval/passages.json": "c7996794811fc9e251263525136e58c8c14a652b8ac6f1b8e3f391c403159517",
+    "data/retrieval/quality_config.json": "71bf7a6268d5a078146bc82a87381c741e3de02cf9b9da1587ebdbcc3aea8200",
+    "data/corpus/annotated.json": "507b6d7e581b903f73de780be6e6060b3bcedfeb60903aabe496151f1eef34c3",
     "src/ufleba_lens/text.py": "518e3350d323651913fc2cc56d982367f46ec60b4a5f8bd0db760bfc86685a42",
     "src/ufleba_lens/summarization/sentences.py": "807b5a31e2d6c5f0d8b88c10316a159162d1e185bdb38d7578d2a0a664b3fb75",
-    "src/ufleba_lens/evaluation/qa.py": "93ba9e8a76910c2ccfccfe2e672eb6d30275147ea5141d5e989d1f7d09f1801d",
-    "src/ufleba_lens/qa/facts.py": "78bff4afab496b98a9fbf3d023be203844e52c864352cc960e68ae0075fd15dc",
+    "src/ufleba_lens/evaluation/qa.py": "7ad885eee067cec99607ffb5eda8c1c212e4ede758af3ec373e89c3c582caa6a",
+    "src/ufleba_lens/qa/facts.py": "6730f7157571f5417b54ca9973b71e6e2de80a623ca16d0bb8a08048b89b9252",
     "src/ufleba_lens/qa/claims.py": "825de20e9a5c41a3c1b67af8a03d4c07017ed1e9e1c4f2ad7257a1f817b46f10",
     "src/ufleba_lens/qa/__init__.py": "5e77a7c2d367c2dbf39a58cee2ad66a0843f06229c274e4e85e27a556e02fabd",
     "src/ufleba_lens/qa/logic.py": "a106f0b914ce0c7794d5ea49e9009e32fc80419304664ae14a711db935658ff2",
-    "src/ufleba_lens/qa/engine.py": "0c1437f9e18087d6c09443a98468e91b9a1aca12d168cdb8a955af5d5256d30c",
-    "src/ufleba_lens/qa/language.py": "a7d246181c7249dc39b005c6380502cb7e26c1907605622b5ff62bd0caa62b6d",
+    "src/ufleba_lens/qa/engine.py": "faa2a2f728c56e090b4f284c861b6bc66d29b6dffd74ec4fe1b79d56e0ea5b2c",
+    "src/ufleba_lens/qa/language.py": "10bb3716a16436eca1a37cb4ecdcbeb185fa18e5a353658e7f4afd2bb7fe2931",
+    "src/ufleba_lens/qa/composition.py": "152c0f050e5ce5eeb0fd8d531417034d2a9e1de5401d49c674aec8653082a763",
     "src/ufleba_lens/retrieval/bm25.py": "703724ef6c25c0acace07a0a6537ecec4af24144a92992005098bf985295ee41",
     "src/ufleba_lens/retrieval/vector.py": "80970d83b2b89fc0a44979009cf015806a427a46471051211426cfa0b8bb9e75",
     "src/ufleba_lens/retrieval/models.py": "3f78cf3c6cfda4eeac971f5cd9cfe687688c2efa020f6ef15d2598b311a7ca87",
@@ -969,7 +1542,7 @@
     "src/ufleba_lens/retrieval/__init__.py": "a7135f02951f39fd61f9fa5d6eee3566dcd79546e9d5e7b707e3da718dd9267c",
     "src/ufleba_lens/retrieval/tokenizer.py": "1beb5658d76f35c6df36a79ba491921a72f3055e4fec9cd3f3f200b41e161fd8",
     "src/ufleba_lens/retrieval/embeddings.py": "c294a23baf2cbd7e3b3ca2b6d87f72286e517dfd5b6718af6bca08d2864e8252",
-    "src/ufleba_lens/retrieval/passages.py": "a26b496b492f57ff6fca4e0b82090e70c132ec89250fbe742e49c765e196ba96",
+    "src/ufleba_lens/retrieval/passages.py": "57945fefe822f7104d1de90f0e05b9d5e28e685508328e42e99a0224e250b13f",
     "src/ufleba_lens/retrieval/evidence.py": "fbfaeb583bb8911ddbe187402894f6a05bf9bb6fea556a3b4390ca5f1cf256b9"
   }
 }

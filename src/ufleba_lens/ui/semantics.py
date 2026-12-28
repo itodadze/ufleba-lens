@@ -5,6 +5,7 @@ import json
 import streamlit as st
 
 from ufleba_lens.semantics.analyzer import analyze
+from ufleba_lens.semantics.explanation import explain_graph
 from ufleba_lens.semantics.raw import analyze_text
 from ufleba_lens.semantics.references import load_references
 
@@ -134,6 +135,10 @@ def semantics_view(root, load_morphology):
     )
     if result["input_mode"] == "automatic_fst":
         morphology_trace(result)
+        context = result.get("context", {})
+        if context.get("verbs") or context.get("references"):
+            with st.expander("Participant agreement & possible references"):
+                st.json(context, expanded=2)
     st.download_button(
         "Download meaning graph (JSON)",
         json.dumps(result, ensure_ascii=False, indent=2),
@@ -148,6 +153,40 @@ def semantics_view(root, load_morphology):
         ["Plain meaning", "Dependencies", "Meaning graph", "References & senses"]
     )
     with plain:
+        explanation = explain_graph(result)
+        st.caption(
+            "Generated from this graph: who does what, for whom, and under which scope. Not extracted means unknown here; it does not prove a participant is absent."
+        )
+        if explanation["actions"]:
+            for action in explanation["actions"]:
+                st.write(
+                    "**"
+                    + action["Action / statement · მოქმედება / დებულება"]
+                    + "** — "
+                    + action["Status · სტატუსი"]
+                )
+                st.caption("Negated · უარყოფა: " + action["Negated · უარყოფა"])
+                roles = [
+                    {"Role · როლი": key, "Participant · მონაწილე": value}
+                    for key, value in action.items()
+                    if key
+                    not in {
+                        "Action / statement · მოქმედება / დებულება",
+                        "Status · სტატუსი",
+                        "Negated · უარყოფა",
+                    }
+                    and not value.startswith("Not extracted")
+                ]
+                if roles:
+                    st.dataframe(roles, hide_index=True, width="stretch")
+        if explanation["qualifications"]:
+            st.write("Conditions, obligations, permissions & references")
+            st.dataframe(
+                explanation["qualifications"], hide_index=True, width="stretch"
+            )
+        st.caption(
+            "These relationships describe the sentence. A required or permitted action is not asserted to have happened. IF/THEN rows belong to the same named condition; keep them together."
+        )
         if text == sentence["text"]:
             st.caption(
                 "Reviewed interpretation of this example, supplied as a readable reference alongside the generated graphs."
@@ -159,7 +198,7 @@ def semantics_view(root, load_morphology):
                 st.write(f"{i}. {line}")
         else:
             st.info(
-                "This edited sentence has no reviewed plain-language interpretation. Inspect the generated roles, scope and references in the other tabs."
+                "The explanation above is generated from the extracted graph. This edited sentence has no additional manually reviewed interpretation."
             )
         st.caption(
             "The dependency graph is a simplified surface-token analysis. The meaning graph separately records actions, roles, conditions and references."

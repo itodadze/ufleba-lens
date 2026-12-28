@@ -13,6 +13,9 @@ def summary_view(summary):
     for sentence in summary["sentences"]:
         st.write(sentence["text"])
         st.caption("Source passage: " + sentence["passage_id"])
+    for passage in summary["passages"]:
+        if passage["source"]["kind"] == "research":
+            st.caption("Research scope · კვლევის ფარგლები: " + passage["context"])
     with st.expander("Summary sources & context"):
         for passage in summary["passages"]:
             st.markdown(

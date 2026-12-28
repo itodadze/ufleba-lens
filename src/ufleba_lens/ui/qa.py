@@ -9,6 +9,18 @@ from ufleba_lens.retrieval.tokenizer import SearchTokenizer
 
 _QUESTION = "სჭირდება თუ არა მაღაზიას ჩემი თანხმობა პირდაპირი მარკეტინგისთვის და შეიძლება მისი გამოხმობისთვის საფასური მომთხოვოს?"
 _STATEMENT = "პირდაპირი მარკეტინგისთვის თანხმობა აუცილებელია და მარკეტინგის თანხმობის გამოხმობა ფასიანია."
+_EXAMPLES = {
+    "Marketing consent": _QUESTION,
+    "Four-premise consent inference": "პირდაპირი მარკეტინგისთვის თანხმობა აუცილებელია და შემიძლია მისი იმავე ფორმით უფასოდ გამოხმობა?",
+    "Commercial guarantee inference": "არის კომერციული გარანტია დამატებითი დაცვა; ანაცვლებს კომერციული გარანტია კანონისმიერს; რამდენია კანონისმიერი გარანტიის ხანგრძლივობა?",
+    "Two different proof burdens": "ვინ ამტკიცებს ხელშეკრულებაზე უარის თქმის უფლების განხორციელებას და ვინ ამტკიცებს ინფორმაციის მიწოდების მოთხოვნების შესრულებას?",
+    "Delivery risk conditions": "როდის გადადის რისკი მომხმარებლისთვის საქონლის გადაცემისას და როდის გადადის რისკი მომხმარებლის დავალებით გადამზიდავის მიერ გაგზავნისას?",
+    "Separate agency clocks": "რამდენია სააგენტოს საქმის შესწავლის საწყისი ვადა; რამდენია სააგენტოს საქმის შესწავლის გაგრძელების ზღვარი; რა ვადაში გასაჩივრდება სააგენტოს გადაწყვეტილება?",
+}
+
+
+def _select_example():
+    st.session_state["qa_question"] = _EXAMPLES[st.session_state["qa_example"]]
 
 
 def _evidence_view(result):
@@ -49,6 +61,13 @@ def qa_view(load_answerer, version):
         "QA mode", ("Ask a question", "Verify a statement"), horizontal=True
     )
     question_mode = mode == "Ask a question"
+    if question_mode:
+        st.selectbox(
+            "Example question",
+            tuple(_EXAMPLES),
+            key="qa_example",
+            on_change=_select_example,
+        )
     with st.form("qa_form"):
         text = st.text_area(
             "Question" if question_mode else "Statement",
@@ -110,6 +129,14 @@ def qa_view(load_answerer, version):
                 )
                 st.write("Unresolved: " + label)
         if result["composition"]:
+            composition = result["composition"]
+            st.write("Evidence combination · მტკიცებულებების გაერთიანება")
+            st.caption(
+                "Type: " + composition.get("kind", "scoped_inference").replace("_", " ")
+            )
+            for number, step in enumerate(composition.get("steps", ()), 1):
+                st.write(f"{number}. {step['answer']}")
+                st.caption("Premise evidence: " + ", ".join(step["passage_ids"]))
             st.write(result["composition"]["conclusion"])
             st.caption(
                 "Combined evidence: " + ", ".join(result["evidence_passage_ids"])

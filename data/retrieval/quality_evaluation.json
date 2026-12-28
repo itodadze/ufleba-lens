@@ -3,70 +3,71 @@
   "settings": {
     "schema_version": "1.0",
     "bm25_weight": 1.0,
+    "candidate_bm25_weight": 3.0,
     "evidence_policy": {
       "min_coverage": 0.4,
-      "min_cosine": 0.8,
+      "min_cosine": 0.82,
       "min_contrast": 0.01
     },
     "selection": {
-      "keyword_top1_floor": 16,
+      "keyword_top1_floor": 27,
       "weight_candidates": [
         {
           "bm25_weight": 1.0,
-          "keyword_top1": 14,
-          "keyword_mrr": 0.9118,
-          "paraphrase_mrr": 0.5875,
-          "paraphrase_recall": 0.75
+          "keyword_top1": 25,
+          "keyword_mrr": 0.931,
+          "paraphrase_mrr": 0.4,
+          "paraphrase_recall": 0.625
         },
         {
           "bm25_weight": 1.5,
-          "keyword_top1": 15,
-          "keyword_mrr": 0.9412,
-          "paraphrase_mrr": 0.5875,
-          "paraphrase_recall": 0.75
+          "keyword_top1": 25,
+          "keyword_mrr": 0.931,
+          "paraphrase_mrr": 0.4,
+          "paraphrase_recall": 0.625
         },
         {
           "bm25_weight": 2.0,
-          "keyword_top1": 15,
-          "keyword_mrr": 0.9412,
-          "paraphrase_mrr": 0.5875,
-          "paraphrase_recall": 0.75
+          "keyword_top1": 26,
+          "keyword_mrr": 0.9483,
+          "paraphrase_mrr": 0.4062,
+          "paraphrase_recall": 0.625
         },
         {
           "bm25_weight": 3.0,
-          "keyword_top1": 16,
-          "keyword_mrr": 0.9706,
-          "paraphrase_mrr": 0.65,
-          "paraphrase_recall": 0.75
+          "keyword_top1": 27,
+          "keyword_mrr": 0.9655,
+          "paraphrase_mrr": 0.4417,
+          "paraphrase_recall": 0.625
         },
         {
           "bm25_weight": 5.0,
-          "keyword_top1": 16,
-          "keyword_mrr": 0.9706,
-          "paraphrase_mrr": 0.5875,
-          "paraphrase_recall": 0.75
+          "keyword_top1": 27,
+          "keyword_mrr": 0.9655,
+          "paraphrase_mrr": 0.4417,
+          "paraphrase_recall": 0.625
         },
         {
           "bm25_weight": 10.0,
-          "keyword_top1": 16,
-          "keyword_mrr": 0.9706,
-          "paraphrase_mrr": 0.5875,
-          "paraphrase_recall": 0.75
+          "keyword_top1": 27,
+          "keyword_mrr": 0.9655,
+          "paraphrase_mrr": 0.4313,
+          "paraphrase_recall": 0.625
         }
       ],
-      "positive_cases": 25,
+      "positive_cases": 37,
       "negative_cases": 11,
-      "positive_retained": 22,
-      "negative_rejected": 6,
+      "positive_retained": 33,
+      "negative_rejected": 7,
       "retention_floor": 0.88,
       "policy_candidates": 80,
-      "note": "Selected on earlier keyword/paraphrase queries and calibration negatives. Relevance filtering is a heuristic, not proof that a passage fully answers a question. Fresh queries are excluded from selection; corpus and model are unchanged."
+      "note": "Selected on the versioned development keyword/paraphrase queries and calibration negatives. Relevance filtering is a heuristic, not proof that a passage fully answers a question. Fresh queries are excluded from selection. Passage and model fingerprints identify this calibration snapshot."
     },
     "inputs": {
-      "queries.json": "3d1a7685cce916d22f4d01f793b632f27dee991092de00146288f0f2d43aadcb",
+      "queries.json": "a159383cdb4abd45491a2f65be6b74ca446cfa7642c91fb94002cd8476c3f7da",
       "paraphrase_queries.json": "afa24092340ba6c6a7b6e9bb6694b5a275d473dc40c682e87f761536560aae48",
       "calibration_negatives.json": "5426e7a6238416c17f7c18821aced5adbd7b10c83ac398e9ec9b0e76292fa5b9",
-      "passages.json": "6bb4457c4b1c5e4e0ed970a24a87b12b1156da6d502e5ebf1b86dbb3b2e618a6",
+      "passages.json": "c7996794811fc9e251263525136e58c8c14a652b8ac6f1b8e3f391c403159517",
       "fresh_queries.json": "0cd8b3b19e6c4ede027769dea2062e8ab4d7f72acfa940ab7ca428e8cf25b2fb"
     },
     "encoder": {
@@ -83,11 +84,6 @@
         "torch": "2.16.0",
         "numpy": "2.5.5"
       }
-    },
-    "candidate_bm25_weight": 3.0,
-    "deployment": {
-      "choice": "original_fusion_with_calibrated_relevance_filter",
-      "note": "Candidate weight 3.0 improved development results but reduced fresh-query top-1 hits from 13/14 to 12/14. Keep baseline weight 1.0. Evidence thresholds and fresh labels were not retuned. This fresh set serves as change verification, not an untouched final test after deployment selection."
     }
   },
   "development": {
@@ -101,13 +97,13 @@
         "limit": 5
       },
       "metrics": {
-        "relevant_query_count": 25,
-        "top1_hits": 20,
-        "hit_at_1": 0.8,
-        "recall_at_5": 0.88,
-        "mrr_at_5": 0.84,
+        "relevant_query_count": 37,
+        "top1_hits": 30,
+        "hit_at_1": 0.8108,
+        "recall_at_5": 0.8919,
+        "mrr_at_5": 0.8432,
         "no_match_checks": 11,
-        "no_match_checks_passed": 7
+        "no_match_checks_passed": 5
       },
       "cases": [
         {
@@ -121,11 +117,15 @@
             "გარანტია"
           ],
           "retrieved_ids": [
-            "P001"
+            "P001",
+            "P042",
+            "P034"
           ],
           "first_relevant_rank": 1,
           "scores": [
-            8.360026
+            8.571226,
+            7.87725,
+            3.570939
           ]
         },
         {
@@ -146,16 +146,16 @@
             "P004",
             "P005",
             "P003",
-            "P009",
-            "P002"
+            "P024",
+            "P022"
           ],
           "first_relevant_rank": 1,
           "scores": [
-            14.819968,
-            3.689763,
-            3.574134,
-            1.501739,
-            1.410339
+            17.170347,
+            4.80311,
+            4.696224,
+            4.293558,
+            3.665795
           ]
         },
         {
@@ -174,15 +174,17 @@
           "retrieved_ids": [
             "P007",
             "P006",
+            "P029",
             "P008",
-            "P012"
+            "P038"
           ],
           "first_relevant_rank": 2,
           "scores": [
-            6.828553,
-            5.498665,
-            3.302843,
-            2.019221
+            8.271589,
+            6.733002,
+            4.355445,
+            3.889539,
+            3.326057
           ]
         },
         {
@@ -198,11 +200,13 @@
             "ხარჯი"
           ],
           "retrieved_ids": [
-            "P007"
+            "P007",
+            "P038"
           ],
           "first_relevant_rank": 1,
           "scores": [
-            11.37889
+            14.035314,
+            3.326057
           ]
         },
         {
@@ -217,19 +221,19 @@
             "ვადა"
           ],
           "retrieved_ids": [
+            "P024",
             "P008",
             "P004",
             "P009",
-            "P006",
-            "P012"
+            "P006"
           ],
-          "first_relevant_rank": 1,
+          "first_relevant_rank": 2,
           "scores": [
-            5.154079,
-            3.43693,
-            3.215596,
-            2.951318,
-            2.019221
+            5.748076,
+            5.694094,
+            3.979735,
+            3.764909,
+            3.402924
           ]
         },
         {
@@ -245,18 +249,18 @@
           ],
           "retrieved_ids": [
             "P009",
+            "P026",
             "P004",
             "P002",
-            "P003",
-            "P008"
+            "P003"
           ],
           "first_relevant_rank": 1,
           "scores": [
-            8.539225,
-            1.485089,
-            1.410339,
-            1.410339,
-            1.17498
+            10.430811,
+            5.890342,
+            2.045543,
+            1.940229,
+            1.940229
           ]
         },
         {
@@ -275,13 +279,17 @@
           "retrieved_ids": [
             "P013",
             "P014",
-            "P015"
+            "P015",
+            "P031",
+            "P033"
           ],
           "first_relevant_rank": 1,
           "scores": [
-            10.968606,
-            10.60124,
-            2.453668
+            12.114427,
+            12.068536,
+            3.472871,
+            2.923547,
+            2.88118
           ]
         },
         {
@@ -303,10 +311,10 @@
           ],
           "first_relevant_rank": 1,
           "scores": [
-            8.98208,
-            2.927762,
-            2.487326,
-            2.202219
+            12.057516,
+            4.127734,
+            3.519173,
+            2.988252
           ]
         },
         {
@@ -326,14 +334,16 @@
             "P016",
             "P019",
             "P017",
+            "P031",
             "P018"
           ],
           "first_relevant_rank": 1,
           "scores": [
-            13.778414,
-            6.123665,
-            4.370412,
-            1.775547
+            18.455192,
+            8.302319,
+            5.912304,
+            3.182037,
+            2.399596
           ]
         },
         {
@@ -356,11 +366,11 @@
           ],
           "first_relevant_rank": 1,
           "scores": [
-            7.794022,
-            5.311512,
-            4.690113,
-            3.037758,
-            2.081349
+            10.969489,
+            7.659266,
+            6.77611,
+            4.100562,
+            3.084352
           ]
         },
         {
@@ -376,16 +386,18 @@
           ],
           "retrieved_ids": [
             "P012",
-            "P011",
-            "P006",
-            "P008"
+            "P027",
+            "P028",
+            "P029",
+            "P011"
           ],
           "first_relevant_rank": 1,
           "scores": [
-            9.124518,
-            2.995508,
-            2.187287,
-            1.651421
+            9.018485,
+            6.15794,
+            5.255496,
+            4.908648,
+            3.566726
           ]
         },
         {
@@ -405,8 +417,8 @@
           ],
           "first_relevant_rank": 1,
           "scores": [
-            10.571541,
-            3.037758
+            13.774262,
+            4.100562
           ]
         },
         {
@@ -423,18 +435,18 @@
           ],
           "retrieved_ids": [
             "P005",
+            "P022",
+            "P025",
             "P004",
-            "P002",
-            "P003",
-            "P008"
+            "P024"
           ],
           "first_relevant_rank": 1,
           "scores": [
-            12.071705,
-            2.79997,
-            2.40205,
-            2.163795,
-            2.001194
+            13.797618,
+            4.456461,
+            4.242812,
+            3.560862,
+            3.345334
           ]
         },
         {
@@ -452,16 +464,16 @@
             "P003",
             "P009",
             "P004",
-            "P002",
-            "P008"
+            "P026",
+            "P002"
           ],
           "first_relevant_rank": 1,
           "scores": [
-            9.640619,
-            1.501739,
-            1.485089,
-            1.410339,
-            1.17498
+            12.480162,
+            2.066271,
+            2.045543,
+            1.951633,
+            1.940229
           ]
         },
         {
@@ -478,17 +490,17 @@
           "retrieved_ids": [
             "P011",
             "P012",
+            "P027",
             "P003",
-            "P018",
-            "P005"
+            "P018"
           ],
           "first_relevant_rank": 1,
           "scores": [
-            7.056431,
-            5.570382,
-            1.243407,
-            1.18676,
-            1.160328
+            8.828762,
+            7.018116,
+            5.177978,
+            1.414566,
+            1.351822
           ]
         },
         {
@@ -507,16 +519,16 @@
             "P018",
             "P019",
             "P017",
-            "P012",
-            "P016"
+            "P016",
+            "P030"
           ],
           "first_relevant_rank": 1,
           "scores": [
-            9.303628,
-            4.756264,
-            4.690113,
-            2.398408,
-            2.081349
+            11.997524,
+            6.868927,
+            6.77611,
+            3.084352,
+            2.988252
           ]
         },
         {
@@ -529,11 +541,13 @@
             "გარანტია"
           ],
           "retrieved_ids": [
-            "P001"
+            "P001",
+            "P042"
           ],
           "first_relevant_rank": 1,
           "scores": [
-            4.310404
+            4.684824,
+            4.449478
           ]
         },
         {
@@ -547,6 +561,345 @@
           "retrieved_ids": [],
           "first_relevant_rank": null,
           "scores": []
+        },
+        {
+          "id": "expanded_withdrawal_proof",
+          "query": "ხელშეკრულებაზე უარის თქმის უფლების განხორციელების მტკიცების ტვირთი",
+          "relevant_passage_ids": [
+            "P022"
+          ],
+          "query_terms": [
+            "ხელშეკრულება",
+            "უარი",
+            "თქმა",
+            "უფლების",
+            "განხორციელება",
+            "მტკიცება",
+            "ტვირთი"
+          ],
+          "retrieved_ids": [
+            "P022",
+            "P005",
+            "P023",
+            "P025",
+            "P024"
+          ],
+          "first_relevant_rank": 1,
+          "scores": [
+            19.433691,
+            7.70826,
+            7.041026,
+            6.24314,
+            5.274337
+          ]
+        },
+        {
+          "id": "expanded_information_proof",
+          "query": "ინფორმაციის მიწოდების მოთხოვნებთან შესაბამისობის მტკიცების ტვირთი",
+          "relevant_passage_ids": [
+            "P023"
+          ],
+          "query_terms": [
+            "ინფორმაცია",
+            "მიწოდება",
+            "მოთხოვნა",
+            "შესაბამისობა",
+            "მტკიცება",
+            "ტვირთი"
+          ],
+          "retrieved_ids": [
+            "P023",
+            "P022",
+            "P004",
+            "P024",
+            "P030"
+          ],
+          "first_relevant_rank": 1,
+          "scores": [
+            18.010453,
+            7.823305,
+            4.712528,
+            3.567073,
+            3.566726
+          ]
+        },
+        {
+          "id": "expanded_agency_review",
+          "query": "სააგენტოს საქმის შესწავლის საწყისი ვადა გაგრძელება",
+          "relevant_passage_ids": [
+            "P028"
+          ],
+          "query_terms": [
+            "სააგენტო",
+            "საქმე",
+            "შესწავლა",
+            "საწყისი",
+            "ვადა",
+            "გაგრძელება"
+          ],
+          "retrieved_ids": [
+            "P028",
+            "P012",
+            "P029",
+            "P032",
+            "P027"
+          ],
+          "first_relevant_rank": 1,
+          "scores": [
+            24.066051,
+            5.247961,
+            4.908648,
+            3.091128,
+            2.774111
+          ]
+        },
+        {
+          "id": "expanded_agency_appeal",
+          "query": "სააგენტოს გადაწყვეტილების სასამართლოში გასაჩივრება",
+          "relevant_passage_ids": [
+            "P029"
+          ],
+          "query_terms": [
+            "სააგენტო",
+            "გადაწყვეტილება",
+            "სასამართლო",
+            "გასაჩივრება"
+          ],
+          "retrieved_ids": [
+            "P029",
+            "P032",
+            "P027",
+            "P028",
+            "P012"
+          ],
+          "first_relevant_rank": 1,
+          "scores": [
+            15.307423,
+            6.861652,
+            5.541379,
+            5.134686,
+            3.091128
+          ]
+        },
+        {
+          "id": "expanded_electronic_storage",
+          "query": "ელექტრონული ფორმით ინფორმაციის შენახვა",
+          "relevant_passage_ids": [
+            "P030"
+          ],
+          "query_terms": [
+            "ელექტრონული",
+            "ფორმა",
+            "ინფორმაცია",
+            "შენახვა"
+          ],
+          "retrieved_ids": [
+            "P030",
+            "P018",
+            "P023",
+            "P013",
+            "P031"
+          ],
+          "first_relevant_rank": 1,
+          "scores": [
+            14.012989,
+            4.338258,
+            3.299239,
+            3.01479,
+            2.923547
+          ]
+        },
+        {
+          "id": "expanded_data_duty",
+          "query": "პერსონალური მონაცემების დაცვა",
+          "relevant_passage_ids": [
+            "P031"
+          ],
+          "query_terms": [
+            "პერსონალური",
+            "მონაცემი",
+            "დაცვა"
+          ],
+          "retrieved_ids": [
+            "P031",
+            "P017",
+            "P042",
+            "P016",
+            "P018"
+          ],
+          "first_relevant_rank": 1,
+          "scores": [
+            11.986138,
+            5.912304,
+            3.887561,
+            3.466874,
+            2.399596
+          ]
+        },
+        {
+          "id": "expanded_fraud_messages",
+          "query": "თაღლითური გზავნილი მიმსგავსებული ვებგვერდი",
+          "relevant_passage_ids": [
+            "P036"
+          ],
+          "query_terms": [
+            "თაღლითური",
+            "გზავნილი",
+            "მიმსგავსებული",
+            "ვებგვერდი"
+          ],
+          "retrieved_ids": [
+            "P036"
+          ],
+          "first_relevant_rank": 1,
+          "scores": [
+            18.383479
+          ]
+        },
+        {
+          "id": "expanded_clothing_research",
+          "query": "კვლევა ტანსაცმლის ონლაინ შეძენის კომფორტი მოხერხებულობა",
+          "relevant_passage_ids": [
+            "P037",
+            "P041"
+          ],
+          "query_terms": [
+            "კვლევა",
+            "ტანსაცმელი",
+            "ონლაინ",
+            "შეძენა",
+            "კომფორტი",
+            "მოხერხებულობა"
+          ],
+          "retrieved_ids": [
+            "P041",
+            "P037",
+            "P038",
+            "P039",
+            "P007"
+          ],
+          "first_relevant_rank": 1,
+          "scores": [
+            19.724785,
+            8.453723,
+            3.475533,
+            2.533111,
+            2.271965
+          ]
+        },
+        {
+          "id": "expanded_retail_costs",
+          "query": "ტრანსპორტირების დანახარჯები ონლაინ გაყიდვების დაბრუნება",
+          "relevant_passage_ids": [
+            "P038"
+          ],
+          "query_terms": [
+            "ტრანსპორტირების",
+            "დანახარჯი",
+            "ონლაინ",
+            "გაყიდვა",
+            "დაბრუნება"
+          ],
+          "retrieved_ids": [
+            "P038",
+            "P007",
+            "P037",
+            "P041"
+          ],
+          "first_relevant_rank": 1,
+          "scores": [
+            18.520052,
+            3.65053,
+            3.340999,
+            2.395688
+          ]
+        },
+        {
+          "id": "expanded_physical_retail",
+          "query": "კვლევა ფიზიკური მაღაზიები მომავალში",
+          "relevant_passage_ids": [
+            "P039"
+          ],
+          "query_terms": [
+            "კვლევა",
+            "ფიზიკური",
+            "მაღაზია",
+            "მომავალში"
+          ],
+          "retrieved_ids": [
+            "P039",
+            "P041",
+            "P037",
+            "P035"
+          ],
+          "first_relevant_rank": 1,
+          "scores": [
+            9.045179,
+            8.340505,
+            4.551357,
+            2.576608
+          ]
+        },
+        {
+          "id": "expanded_additional_guarantee",
+          "query": "კომერციული გარანტია დამატებითი დაცვის საშუალება",
+          "relevant_passage_ids": [
+            "P042"
+          ],
+          "query_terms": [
+            "კომერციული",
+            "გარანტია",
+            "დამატებითი",
+            "დაცვა",
+            "საშუალება"
+          ],
+          "retrieved_ids": [
+            "P042",
+            "P001",
+            "P031",
+            "P034",
+            "P024"
+          ],
+          "first_relevant_rank": 1,
+          "scores": [
+            17.42946,
+            10.630493,
+            4.402051,
+            3.570939,
+            3.299239
+          ]
+        },
+        {
+          "id": "expanded_withdrawal_scope",
+          "query": "დისტანციური ხელშეკრულების თავი ფასი 30 ლარს არ აღემატება",
+          "relevant_passage_ids": [
+            "P021"
+          ],
+          "query_terms": [
+            "დისტანციური",
+            "ხელშეკრულება",
+            "თავი",
+            "ფასი",
+            "30",
+            "ლარი",
+            "არ",
+            "აღმატება"
+          ],
+          "retrieved_ids": [
+            "P021",
+            "P010",
+            "P008",
+            "P006",
+            "P005"
+          ],
+          "first_relevant_rank": 1,
+          "scores": [
+            19.401602,
+            6.27418,
+            5.497796,
+            4.029499,
+            3.679945
+          ]
         },
         {
           "id": "changed_mind",
@@ -566,17 +919,19 @@
             "გაგზავნა"
           ],
           "retrieved_ids": [
+            "P038",
+            "P037",
             "P012",
-            "P011",
-            "P013",
-            "P001"
+            "P041",
+            "P040"
           ],
           "first_relevant_rank": null,
           "scores": [
-            2.398408,
-            2.202219,
-            2.158087,
-            1.712059
+            6.147011,
+            3.340999,
+            2.863494,
+            2.395688,
+            2.352976
           ]
         },
         {
@@ -597,16 +952,18 @@
           ],
           "retrieved_ids": [
             "P015",
+            "P025",
             "P011",
-            "P013",
-            "P007"
+            "P030",
+            "P013"
           ],
           "first_relevant_rank": 1,
           "scores": [
-            3.613973,
-            1.85405,
-            1.816894,
-            1.593375
+            4.645935,
+            3.264152,
+            2.160067,
+            2.160067,
+            2.117788
           ]
         },
         {
@@ -624,11 +981,19 @@
             "სჭირდება"
           ],
           "retrieved_ids": [
+            "P035",
+            "P030",
+            "P034",
+            "P023",
             "P020"
           ],
           "first_relevant_rank": null,
           "scores": [
-            3.766891
+            12.713179,
+            5.937575,
+            4.727973,
+            3.299239,
+            3.253345
           ]
         },
         {
@@ -647,15 +1012,19 @@
             "გადავიხადო"
           ],
           "retrieved_ids": [
+            "P035",
             "P007",
             "P011",
+            "P030",
             "P013"
           ],
           "first_relevant_rank": null,
           "scores": [
-            3.940234,
-            1.85405,
-            1.816894
+            5.044128,
+            4.901975,
+            2.160067,
+            2.160067,
+            2.117788
           ]
         },
         {
@@ -676,13 +1045,17 @@
           "retrieved_ids": [
             "P007",
             "P005",
-            "P006"
+            "P025",
+            "P022",
+            "P024"
           ],
           "first_relevant_rank": 1,
           "scores": [
-            9.020364,
-            5.570382,
-            1.797805
+            10.303152,
+            5.438661,
+            4.77444,
+            4.499804,
+            3.858006
           ]
         },
         {
@@ -704,17 +1077,17 @@
           "retrieved_ids": [
             "P013",
             "P014",
-            "P004",
-            "P015",
-            "P011"
+            "P037",
+            "P041",
+            "P038"
           ],
           "first_relevant_rank": 1,
           "scores": [
-            7.258638,
-            6.008979,
-            2.87484,
-            2.453668,
-            1.85405
+            8.287663,
+            6.888874,
+            5.736687,
+            4.791375,
+            3.475533
           ]
         },
         {
@@ -733,19 +1106,19 @@
             "აუქმებს"
           ],
           "retrieved_ids": [
-            "P013",
-            "P001",
-            "P015",
-            "P006",
-            "P007"
+            "P031",
+            "P042",
+            "P032",
+            "P036",
+            "P023"
           ],
-          "first_relevant_rank": 2,
+          "first_relevant_rank": null,
           "scores": [
-            2.13845,
-            2.122994,
-            2.109513,
-            1.880495,
-            1.369886
+            4.402051,
+            3.887561,
+            3.830723,
+            3.112529,
+            2.668595
           ]
         },
         {
@@ -765,17 +1138,19 @@
             "წუნდებული"
           ],
           "retrieved_ids": [
-            "P004",
-            "P009",
+            "P022",
+            "P023",
             "P012",
-            "P001"
+            "P026",
+            "P004"
           ],
-          "first_relevant_rank": 1,
+          "first_relevant_rank": 5,
           "scores": [
-            2.87484,
-            2.524316,
-            2.398408,
-            1.712059
+            3.665795,
+            3.299239,
+            3.247593,
+            2.873517,
+            2.778336
           ]
         },
         {
@@ -830,11 +1205,13 @@
             "ყოფნა"
           ],
           "retrieved_ids": [
-            "P019"
+            "P019",
+            "P034"
           ],
           "first_relevant_rank": null,
           "scores": [
-            2.787814
+            3.049125,
+            1.967164
           ]
         },
         {
@@ -863,9 +1240,17 @@
             "გადასახადი",
             "პროცენტი"
           ],
-          "retrieved_ids": [],
+          "retrieved_ids": [
+            "P038",
+            "P037",
+            "P041"
+          ],
           "first_relevant_rank": null,
-          "scores": []
+          "scores": [
+            8.599241,
+            3.340999,
+            2.395688
+          ]
         },
         {
           "id": "cal_customs",
@@ -880,11 +1265,13 @@
             "განაკვეთი"
           ],
           "retrieved_ids": [
+            "P040",
             "P006"
           ],
           "first_relevant_rank": null,
           "scores": [
-            2.229321
+            3.741787,
+            2.45018
           ]
         },
         {
@@ -900,9 +1287,15 @@
             "სახელმწიფო",
             "ბაჟი"
           ],
-          "retrieved_ids": [],
+          "retrieved_ids": [
+            "P029",
+            "P027"
+          ],
           "first_relevant_rank": null,
-          "scores": []
+          "scores": [
+            4.045153,
+            2.767268
+          ]
         },
         {
           "id": "cal_stock_price",
@@ -916,11 +1309,19 @@
             "ფასი"
           ],
           "retrieved_ids": [
-            "P010"
+            "P037",
+            "P010",
+            "P041",
+            "P038",
+            "P039"
           ],
           "first_relevant_rank": null,
           "scores": [
-            4.456161
+            5.736687,
+            4.832555,
+            4.791375,
+            3.475533,
+            3.179997
           ]
         },
         {
@@ -937,12 +1338,16 @@
           ],
           "retrieved_ids": [
             "P003",
+            "P040",
+            "P024",
             "P006"
           ],
           "first_relevant_rank": null,
           "scores": [
-            4.11514,
-            2.229321
+            5.269967,
+            3.741787,
+            3.147762,
+            2.45018
           ]
         }
       ]
@@ -976,11 +1381,11 @@
         "limit": 5
       },
       "metrics": {
-        "relevant_query_count": 25,
-        "top1_hits": 18,
-        "hit_at_1": 0.72,
-        "recall_at_5": 0.92,
-        "mrr_at_5": 0.808,
+        "relevant_query_count": 37,
+        "top1_hits": 27,
+        "hit_at_1": 0.7297,
+        "recall_at_5": 0.9189,
+        "mrr_at_5": 0.8162,
         "no_match_checks": 11,
         "no_match_checks_passed": 0
       },
@@ -997,18 +1402,18 @@
           ],
           "retrieved_ids": [
             "P001",
-            "P002",
-            "P011",
-            "P018",
-            "P004"
+            "P042",
+            "P034",
+            "P031",
+            "P002"
           ],
           "first_relevant_rank": 1,
           "scores": [
-            0.032787,
-            0.016129,
+            0.032522,
+            0.032522,
+            0.031258,
             0.015873,
-            0.015625,
-            0.015385
+            0.015625
           ]
         },
         {
@@ -1027,18 +1432,18 @@
           ],
           "retrieved_ids": [
             "P004",
+            "P024",
+            "P028",
             "P005",
-            "P007",
-            "P003",
-            "P008"
+            "P022"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.032787,
+            0.03125,
             0.031054,
-            0.031054,
-            0.030579,
-            0.030536
+            0.030018,
+            0.02967
           ]
         },
         {
@@ -1057,17 +1462,17 @@
           "retrieved_ids": [
             "P007",
             "P006",
-            "P008",
-            "P012",
-            "P004"
+            "P029",
+            "P028",
+            "P008"
           ],
           "first_relevant_rank": 2,
           "scores": [
             0.032787,
             0.032258,
-            0.031498,
-            0.03055,
-            0.015873
+            0.031258,
+            0.031025,
+            0.030777
           ]
         },
         {
@@ -1084,18 +1489,18 @@
           ],
           "retrieved_ids": [
             "P007",
+            "P038",
             "P002",
-            "P004",
-            "P009",
-            "P003"
+            "P022",
+            "P004"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.032787,
+            0.029116,
             0.016129,
             0.015873,
-            0.015625,
-            0.015385
+            0.015625
           ]
         },
         {
@@ -1113,16 +1518,16 @@
             "P004",
             "P008",
             "P009",
-            "P002",
+            "P024",
             "P006"
           ],
           "first_relevant_rank": 2,
           "scores": [
-            0.032522,
-            0.032018,
-            0.031746,
-            0.031281,
-            0.030777
+            0.032266,
+            0.031754,
+            0.031498,
+            0.030886,
+            0.03031
           ]
         },
         {
@@ -1138,18 +1543,18 @@
           ],
           "retrieved_ids": [
             "P009",
+            "P026",
             "P004",
             "P002",
-            "P003",
-            "P007"
+            "P003"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.032787,
             0.032258,
             0.031746,
-            0.03101,
-            0.029418
+            0.03125,
+            0.029877
           ]
         },
         {
@@ -1168,17 +1573,17 @@
           "retrieved_ids": [
             "P013",
             "P014",
-            "P015",
-            "P004",
-            "P018"
+            "P031",
+            "P033",
+            "P015"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.032787,
             0.032258,
             0.031498,
-            0.015873,
-            0.015385
+            0.03101,
+            0.030798
           ]
         },
         {
@@ -1197,14 +1602,14 @@
             "P014",
             "P011",
             "P013",
-            "P004"
+            "P022"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.032787,
-            0.031754,
-            0.03101,
-            0.030366,
+            0.031514,
+            0.030777,
+            0.029387,
             0.016129
           ]
         },
@@ -1224,17 +1629,17 @@
           "retrieved_ids": [
             "P016",
             "P019",
+            "P031",
             "P017",
-            "P018",
-            "P002"
+            "P018"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.032787,
             0.032258,
             0.031498,
-            0.030331,
-            0.015873
+            0.031258,
+            0.029083
           ]
         },
         {
@@ -1258,10 +1663,10 @@
           "first_relevant_rank": 2,
           "scores": [
             0.032522,
-            0.032522,
-            0.031025,
-            0.03055,
-            0.02967
+            0.032266,
+            0.030366,
+            0.029911,
+            0.028718
           ]
         },
         {
@@ -1277,18 +1682,18 @@
           ],
           "retrieved_ids": [
             "P012",
+            "P027",
+            "P028",
             "P011",
-            "P006",
-            "P008",
-            "P002"
+            "P029"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.032787,
-            0.032258,
-            0.029958,
-            0.029324,
-            0.015873
+            0.032002,
+            0.032002,
+            0.03101,
+            0.03055
           ]
         },
         {
@@ -1312,7 +1717,7 @@
           "first_relevant_rank": 1,
           "scores": [
             0.032787,
-            0.030835,
+            0.030415,
             0.016129,
             0.015873,
             0.015625
@@ -1332,18 +1737,18 @@
           ],
           "retrieved_ids": [
             "P005",
-            "P004",
-            "P008",
-            "P002",
-            "P003"
+            "P022",
+            "P025",
+            "P024",
+            "P004"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.032787,
-            0.031754,
-            0.031258,
-            0.030579,
-            0.030118
+            0.032258,
+            0.031746,
+            0.030769,
+            0.030331
           ]
         },
         {
@@ -1362,15 +1767,15 @@
             "P009",
             "P004",
             "P002",
-            "P007"
+            "P026"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.032787,
             0.032258,
             0.031746,
-            0.03125,
-            0.03031
+            0.03101,
+            0.03101
           ]
         },
         {
@@ -1387,16 +1792,16 @@
           "retrieved_ids": [
             "P011",
             "P003",
+            "P022",
             "P012",
-            "P018",
-            "P005"
+            "P018"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.032787,
-            0.032002,
+            0.031498,
             0.031054,
-            0.03101,
+            0.030018,
             0.02967
           ]
         },
@@ -1416,16 +1821,16 @@
             "P018",
             "P017",
             "P016",
-            "P001",
-            "P019"
+            "P040",
+            "P030"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.032787,
             0.032002,
-            0.03101,
-            0.030303,
-            0.029828
+            0.03055,
+            0.03055,
+            0.029877
           ]
         },
         {
@@ -1438,18 +1843,18 @@
             "გარანტია"
           ],
           "retrieved_ids": [
+            "P042",
             "P001",
+            "P022",
             "P002",
-            "P018",
-            "P014",
-            "P011"
+            "P018"
           ],
-          "first_relevant_rank": 1,
+          "first_relevant_rank": 2,
           "scores": [
             0.032522,
-            0.016393,
+            0.032018,
+            0.016129,
             0.015873,
-            0.015625,
             0.015385
           ]
         },
@@ -1463,10 +1868,10 @@
           ],
           "retrieved_ids": [
             "P004",
+            "P031",
             "P018",
-            "P001",
-            "P010",
-            "P014"
+            "P033",
+            "P028"
           ],
           "first_relevant_rank": null,
           "scores": [
@@ -1475,6 +1880,357 @@
             0.015873,
             0.015625,
             0.015385
+          ]
+        },
+        {
+          "id": "expanded_withdrawal_proof",
+          "query": "ხელშეკრულებაზე უარის თქმის უფლების განხორციელების მტკიცების ტვირთი",
+          "relevant_passage_ids": [
+            "P022"
+          ],
+          "query_terms": [
+            "ხელშეკრულება",
+            "უარი",
+            "თქმა",
+            "უფლების",
+            "განხორციელება",
+            "მტკიცება",
+            "ტვირთი"
+          ],
+          "retrieved_ids": [
+            "P022",
+            "P005",
+            "P025",
+            "P024",
+            "P004"
+          ],
+          "first_relevant_rank": 1,
+          "scores": [
+            0.032787,
+            0.032258,
+            0.03125,
+            0.030536,
+            0.029418
+          ]
+        },
+        {
+          "id": "expanded_information_proof",
+          "query": "ინფორმაციის მიწოდების მოთხოვნებთან შესაბამისობის მტკიცების ტვირთი",
+          "relevant_passage_ids": [
+            "P023"
+          ],
+          "query_terms": [
+            "ინფორმაცია",
+            "მიწოდება",
+            "მოთხოვნა",
+            "შესაბამისობა",
+            "მტკიცება",
+            "ტვირთი"
+          ],
+          "retrieved_ids": [
+            "P023",
+            "P022",
+            "P002",
+            "P030",
+            "P004"
+          ],
+          "first_relevant_rank": 1,
+          "scores": [
+            0.032787,
+            0.032002,
+            0.031281,
+            0.03009,
+            0.029572
+          ]
+        },
+        {
+          "id": "expanded_agency_review",
+          "query": "სააგენტოს საქმის შესწავლის საწყისი ვადა გაგრძელება",
+          "relevant_passage_ids": [
+            "P028"
+          ],
+          "query_terms": [
+            "სააგენტო",
+            "საქმე",
+            "შესწავლა",
+            "საწყისი",
+            "ვადა",
+            "გაგრძელება"
+          ],
+          "retrieved_ids": [
+            "P028",
+            "P029",
+            "P006",
+            "P032",
+            "P012"
+          ],
+          "first_relevant_rank": 1,
+          "scores": [
+            0.032787,
+            0.031025,
+            0.03055,
+            0.03055,
+            0.030415
+          ]
+        },
+        {
+          "id": "expanded_agency_appeal",
+          "query": "სააგენტოს გადაწყვეტილების სასამართლოში გასაჩივრება",
+          "relevant_passage_ids": [
+            "P029"
+          ],
+          "query_terms": [
+            "სააგენტო",
+            "გადაწყვეტილება",
+            "სასამართლო",
+            "გასაჩივრება"
+          ],
+          "retrieved_ids": [
+            "P029",
+            "P027",
+            "P032",
+            "P028",
+            "P012"
+          ],
+          "first_relevant_rank": 1,
+          "scores": [
+            0.032787,
+            0.032002,
+            0.031514,
+            0.031498,
+            0.028543
+          ]
+        },
+        {
+          "id": "expanded_electronic_storage",
+          "query": "ელექტრონული ფორმით ინფორმაციის შენახვა",
+          "relevant_passage_ids": [
+            "P030"
+          ],
+          "query_terms": [
+            "ელექტრონული",
+            "ფორმა",
+            "ინფორმაცია",
+            "შენახვა"
+          ],
+          "retrieved_ids": [
+            "P030",
+            "P018",
+            "P031",
+            "P013",
+            "P023"
+          ],
+          "first_relevant_rank": 1,
+          "scores": [
+            0.032787,
+            0.031514,
+            0.031514,
+            0.031498,
+            0.030579
+          ]
+        },
+        {
+          "id": "expanded_data_duty",
+          "query": "პერსონალური მონაცემების დაცვა",
+          "relevant_passage_ids": [
+            "P031"
+          ],
+          "query_terms": [
+            "პერსონალური",
+            "მონაცემი",
+            "დაცვა"
+          ],
+          "retrieved_ids": [
+            "P031",
+            "P017",
+            "P016",
+            "P042",
+            "P018"
+          ],
+          "first_relevant_rank": 1,
+          "scores": [
+            0.032787,
+            0.032258,
+            0.03101,
+            0.030579,
+            0.030536
+          ]
+        },
+        {
+          "id": "expanded_fraud_messages",
+          "query": "თაღლითური გზავნილი მიმსგავსებული ვებგვერდი",
+          "relevant_passage_ids": [
+            "P036"
+          ],
+          "query_terms": [
+            "თაღლითური",
+            "გზავნილი",
+            "მიმსგავსებული",
+            "ვებგვერდი"
+          ],
+          "retrieved_ids": [
+            "P036",
+            "P018",
+            "P022",
+            "P002",
+            "P033"
+          ],
+          "first_relevant_rank": 1,
+          "scores": [
+            0.032787,
+            0.016129,
+            0.015873,
+            0.015625,
+            0.015385
+          ]
+        },
+        {
+          "id": "expanded_clothing_research",
+          "query": "კვლევა ტანსაცმლის ონლაინ შეძენის კომფორტი მოხერხებულობა",
+          "relevant_passage_ids": [
+            "P037",
+            "P041"
+          ],
+          "query_terms": [
+            "კვლევა",
+            "ტანსაცმელი",
+            "ონლაინ",
+            "შეძენა",
+            "კომფორტი",
+            "მოხერხებულობა"
+          ],
+          "retrieved_ids": [
+            "P041",
+            "P037",
+            "P038",
+            "P039",
+            "P007"
+          ],
+          "first_relevant_rank": 1,
+          "scores": [
+            0.032787,
+            0.032258,
+            0.031498,
+            0.031498,
+            0.015385
+          ]
+        },
+        {
+          "id": "expanded_retail_costs",
+          "query": "ტრანსპორტირების დანახარჯები ონლაინ გაყიდვების დაბრუნება",
+          "relevant_passage_ids": [
+            "P038"
+          ],
+          "query_terms": [
+            "ტრანსპორტირების",
+            "დანახარჯი",
+            "ონლაინ",
+            "გაყიდვა",
+            "დაბრუნება"
+          ],
+          "retrieved_ids": [
+            "P038",
+            "P007",
+            "P041",
+            "P037",
+            "P009"
+          ],
+          "first_relevant_rank": 1,
+          "scores": [
+            0.032787,
+            0.032258,
+            0.028958,
+            0.028694,
+            0.015873
+          ]
+        },
+        {
+          "id": "expanded_physical_retail",
+          "query": "კვლევა ფიზიკური მაღაზიები მომავალში",
+          "relevant_passage_ids": [
+            "P039"
+          ],
+          "query_terms": [
+            "კვლევა",
+            "ფიზიკური",
+            "მაღაზია",
+            "მომავალში"
+          ],
+          "retrieved_ids": [
+            "P039",
+            "P041",
+            "P037",
+            "P004",
+            "P028"
+          ],
+          "first_relevant_rank": 1,
+          "scores": [
+            0.032787,
+            0.032258,
+            0.029572,
+            0.015873,
+            0.015625
+          ]
+        },
+        {
+          "id": "expanded_additional_guarantee",
+          "query": "კომერციული გარანტია დამატებითი დაცვის საშუალება",
+          "relevant_passage_ids": [
+            "P042"
+          ],
+          "query_terms": [
+            "კომერციული",
+            "გარანტია",
+            "დამატებითი",
+            "დაცვა",
+            "საშუალება"
+          ],
+          "retrieved_ids": [
+            "P042",
+            "P001",
+            "P031",
+            "P024",
+            "P034"
+          ],
+          "first_relevant_rank": 1,
+          "scores": [
+            0.032787,
+            0.032258,
+            0.031746,
+            0.03101,
+            0.030777
+          ]
+        },
+        {
+          "id": "expanded_withdrawal_scope",
+          "query": "დისტანციური ხელშეკრულების თავი ფასი 30 ლარს არ აღემატება",
+          "relevant_passage_ids": [
+            "P021"
+          ],
+          "query_terms": [
+            "დისტანციური",
+            "ხელშეკრულება",
+            "თავი",
+            "ფასი",
+            "30",
+            "ლარი",
+            "არ",
+            "აღმატება"
+          ],
+          "retrieved_ids": [
+            "P021",
+            "P008",
+            "P010",
+            "P005",
+            "P006"
+          ],
+          "first_relevant_rank": 1,
+          "scores": [
+            0.032787,
+            0.032002,
+            0.032002,
+            0.03101,
+            0.030118
           ]
         },
         {
@@ -1495,19 +2251,19 @@
             "გაგზავნა"
           ],
           "retrieved_ids": [
-            "P011",
+            "P038",
             "P012",
-            "P013",
-            "P001",
-            "P004"
+            "P011",
+            "P037",
+            "P013"
           ],
           "first_relevant_rank": null,
           "scores": [
-            0.031514,
-            0.031319,
-            0.029762,
-            0.029324,
-            0.016393
+            0.030886,
+            0.030579,
+            0.030077,
+            0.029643,
+            0.027313
           ]
         },
         {
@@ -1530,16 +2286,16 @@
             "P011",
             "P015",
             "P007",
-            "P013",
-            "P009"
+            "P025",
+            "P013"
           ],
           "first_relevant_rank": 2,
           "scores": [
-            0.032002,
-            0.031545,
-            0.03125,
-            0.029958,
-            0.016393
+            0.031498,
+            0.030886,
+            0.030303,
+            0.029643,
+            0.028718
           ]
         },
         {
@@ -1557,19 +2313,19 @@
             "სჭირდება"
           ],
           "retrieved_ids": [
+            "P030",
+            "P035",
+            "P023",
             "P020",
-            "P011",
-            "P004",
-            "P002",
-            "P013"
+            "P031"
           ],
           "first_relevant_rank": null,
           "scores": [
-            0.030282,
-            0.016393,
-            0.016129,
-            0.015873,
-            0.015625
+            0.032002,
+            0.031778,
+            0.03125,
+            0.028043,
+            0.016393
           ]
         },
         {
@@ -1590,17 +2346,17 @@
           "retrieved_ids": [
             "P007",
             "P011",
+            "P035",
             "P013",
-            "P002",
-            "P019"
+            "P034"
           ],
-          "first_relevant_rank": 5,
+          "first_relevant_rank": null,
           "scores": [
-            0.032266,
-            0.031054,
+            0.031754,
             0.030159,
-            0.016393,
-            0.016129
+            0.02938,
+            0.029083,
+            0.02781
           ]
         },
         {
@@ -1621,17 +2377,17 @@
           "retrieved_ids": [
             "P007",
             "P005",
-            "P006",
-            "P009",
-            "P004"
+            "P024",
+            "P022",
+            "P025"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.032787,
-            0.032002,
-            0.030366,
-            0.016129,
-            0.015625
+            0.031754,
+            0.031258,
+            0.030331,
+            0.029958
           ]
         },
         {
@@ -1654,16 +2410,16 @@
             "P013",
             "P014",
             "P004",
-            "P011",
-            "P007"
+            "P024",
+            "P038"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.032787,
-            0.031754,
-            0.031746,
-            0.030536,
-            0.029857
+            0.031514,
+            0.030331,
+            0.030159,
+            0.029877
           ]
         },
         {
@@ -1682,19 +2438,19 @@
             "აუქმებს"
           ],
           "retrieved_ids": [
-            "P001",
-            "P013",
-            "P007",
-            "P006",
-            "P015"
+            "P031",
+            "P042",
+            "P032",
+            "P034",
+            "P001"
           ],
-          "first_relevant_rank": 1,
+          "first_relevant_rank": 5,
           "scores": [
-            0.031281,
-            0.030679,
-            0.029469,
-            0.029139,
-            0.029031
+            0.031778,
+            0.030214,
+            0.029572,
+            0.028814,
+            0.028382
           ]
         },
         {
@@ -1714,19 +2470,19 @@
             "წუნდებული"
           ],
           "retrieved_ids": [
+            "P022",
             "P004",
             "P012",
             "P009",
-            "P001",
-            "P011"
+            "P023"
           ],
-          "first_relevant_rank": 1,
+          "first_relevant_rank": 2,
           "scores": [
-            0.032787,
-            0.031746,
-            0.031281,
-            0.029139,
-            0.016129
+            0.032018,
+            0.031778,
+            0.031258,
+            0.029437,
+            0.028629
           ]
         },
         {
@@ -1741,10 +2497,10 @@
           ],
           "retrieved_ids": [
             "P003",
+            "P028",
+            "P035",
             "P004",
-            "P006",
-            "P009",
-            "P014"
+            "P031"
           ],
           "first_relevant_rank": null,
           "scores": [
@@ -1765,11 +2521,11 @@
             "ცომი"
           ],
           "retrieved_ids": [
+            "P028",
             "P004",
             "P006",
-            "P003",
-            "P009",
-            "P001"
+            "P041",
+            "P003"
           ],
           "first_relevant_rank": null,
           "scores": [
@@ -1792,10 +2548,10 @@
           ],
           "retrieved_ids": [
             "P004",
-            "P018",
-            "P002",
-            "P006",
-            "P001"
+            "P022",
+            "P031",
+            "P028",
+            "P040"
           ],
           "first_relevant_rank": null,
           "scores": [
@@ -1818,18 +2574,18 @@
           ],
           "retrieved_ids": [
             "P019",
-            "P009",
-            "P006",
-            "P004",
-            "P011"
+            "P039",
+            "P028",
+            "P034",
+            "P041"
           ],
           "first_relevant_rank": null,
           "scores": [
-            0.028893,
+            0.016393,
             0.016393,
             0.016129,
-            0.015873,
-            0.015625
+            0.016129,
+            0.015873
           ]
         },
         {
@@ -1845,10 +2601,10 @@
           ],
           "retrieved_ids": [
             "P004",
+            "P033",
+            "P028",
             "P001",
-            "P012",
-            "P007",
-            "P010"
+            "P012"
           ],
           "first_relevant_rank": null,
           "scores": [
@@ -1871,19 +2627,19 @@
             "პროცენტი"
           ],
           "retrieved_ids": [
-            "P004",
-            "P007",
-            "P020",
-            "P009",
-            "P002"
+            "P038",
+            "P037",
+            "P041",
+            "P039",
+            "P004"
           ],
           "first_relevant_rank": null,
           "scores": [
+            0.032522,
+            0.031054,
+            0.030366,
             0.016393,
-            0.016129,
-            0.015873,
-            0.015625,
-            0.015385
+            0.015873
           ]
         },
         {
@@ -1900,18 +2656,18 @@
           ],
           "retrieved_ids": [
             "P006",
+            "P040",
             "P004",
             "P007",
-            "P020",
-            "P010"
+            "P020"
           ],
           "first_relevant_rank": null,
           "scores": [
-            0.031778,
+            0.031281,
+            0.031099,
             0.016393,
             0.016129,
-            0.015873,
-            0.015625
+            0.015873
           ]
         },
         {
@@ -1928,16 +2684,16 @@
             "ბაჟი"
           ],
           "retrieved_ids": [
+            "P029",
+            "P027",
             "P012",
-            "P004",
-            "P001",
-            "P007",
-            "P002"
+            "P022",
+            "P031"
           ],
           "first_relevant_rank": null,
           "scores": [
-            0.016393,
-            0.016129,
+            0.032787,
+            0.032258,
             0.015873,
             0.015625,
             0.015385
@@ -1955,19 +2711,19 @@
             "ფასი"
           ],
           "retrieved_ids": [
+            "P038",
             "P010",
-            "P004",
-            "P020",
-            "P007",
-            "P006"
+            "P039",
+            "P037",
+            "P021"
           ],
           "first_relevant_rank": null,
           "scores": [
-            0.032787,
-            0.016129,
-            0.015873,
-            0.015625,
-            0.015385
+            0.032018,
+            0.032002,
+            0.031514,
+            0.030478,
+            0.030077
           ]
         },
         {
@@ -1985,17 +2741,17 @@
           "retrieved_ids": [
             "P006",
             "P003",
-            "P004",
-            "P007",
-            "P012"
+            "P040",
+            "P024",
+            "P028"
           ],
           "first_relevant_rank": null,
           "scores": [
-            0.032002,
-            0.031545,
-            0.016393,
-            0.016129,
-            0.015625
+            0.03125,
+            0.030886,
+            0.030415,
+            0.02886,
+            0.016393
           ]
         }
       ]
@@ -2029,11 +2785,11 @@
         "limit": 5
       },
       "metrics": {
-        "relevant_query_count": 25,
-        "top1_hits": 21,
-        "hit_at_1": 0.84,
-        "recall_at_5": 0.92,
-        "mrr_at_5": 0.868,
+        "relevant_query_count": 37,
+        "top1_hits": 30,
+        "hit_at_1": 0.8108,
+        "recall_at_5": 0.9189,
+        "mrr_at_5": 0.8523,
         "no_match_checks": 11,
         "no_match_checks_passed": 0
       },
@@ -2050,18 +2806,18 @@
           ],
           "retrieved_ids": [
             "P001",
-            "P002",
-            "P011",
-            "P018",
-            "P004"
+            "P042",
+            "P034",
+            "P031",
+            "P002"
           ],
           "first_relevant_rank": 1,
           "scores": [
-            0.065574,
-            0.016129,
+            0.065309,
+            0.064781,
+            0.063004,
             0.015873,
-            0.015625,
-            0.015385
+            0.015625
           ]
         },
         {
@@ -2080,17 +2836,17 @@
           ],
           "retrieved_ids": [
             "P004",
+            "P024",
             "P005",
             "P003",
-            "P009",
-            "P007"
+            "P028"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.065574,
-            0.063312,
-            0.062325,
-            0.061368,
+            0.0625,
+            0.062276,
+            0.061318,
             0.060905
           ]
         },
@@ -2110,17 +2866,17 @@
           "retrieved_ids": [
             "P007",
             "P006",
+            "P029",
             "P008",
-            "P012",
-            "P004"
+            "P028"
           ],
           "first_relevant_rank": 2,
           "scores": [
             0.065574,
             0.064516,
-            0.063244,
-            0.0618,
-            0.015873
+            0.063004,
+            0.062027,
+            0.061328
           ]
         },
         {
@@ -2137,18 +2893,18 @@
           ],
           "retrieved_ids": [
             "P007",
+            "P038",
             "P002",
-            "P004",
-            "P009",
-            "P003"
+            "P022",
+            "P004"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.065574,
+            0.061374,
             0.016129,
             0.015873,
-            0.015625,
-            0.015385
+            0.015625
           ]
         },
         {
@@ -2163,19 +2919,19 @@
             "ვადა"
           ],
           "retrieved_ids": [
-            "P008",
             "P004",
+            "P008",
+            "P024",
             "P009",
-            "P006",
-            "P002"
+            "P006"
           ],
-          "first_relevant_rank": 1,
+          "first_relevant_rank": 2,
           "scores": [
-            0.064805,
-            0.064781,
-            0.063492,
-            0.062027,
-            0.061584
+            0.064012,
+            0.064012,
+            0.063673,
+            0.062748,
+            0.061079
           ]
         },
         {
@@ -2191,18 +2947,18 @@
           ],
           "retrieved_ids": [
             "P009",
+            "P026",
             "P004",
             "P002",
-            "P003",
-            "P008"
+            "P003"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.065574,
             0.064516,
             0.063492,
-            0.06226,
-            0.060043
+            0.0625,
+            0.060647
           ]
         },
         {
@@ -2221,17 +2977,17 @@
           "retrieved_ids": [
             "P013",
             "P014",
+            "P031",
             "P015",
-            "P004",
-            "P018"
+            "P033"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.065574,
             0.064516,
-            0.063244,
-            0.015873,
-            0.015385
+            0.062748,
+            0.062544,
+            0.061779
           ]
         },
         {
@@ -2250,14 +3006,14 @@
             "P014",
             "P011",
             "P013",
-            "P004"
+            "P022"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.065574,
-            0.064012,
-            0.06226,
-            0.062112,
+            0.063772,
+            0.062027,
+            0.061133,
             0.016129
           ]
         },
@@ -2278,16 +3034,16 @@
             "P016",
             "P019",
             "P017",
-            "P018",
-            "P002"
+            "P031",
+            "P018"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.065574,
             0.064516,
-            0.063244,
-            0.061581,
-            0.015873
+            0.063004,
+            0.062748,
+            0.059852
           ]
         },
         {
@@ -2310,11 +3066,11 @@
           ],
           "first_relevant_rank": 1,
           "scores": [
-            0.065309,
+            0.065053,
             0.064781,
-            0.062771,
-            0.0618,
-            0.06044
+            0.062112,
+            0.061161,
+            0.059487
           ]
         },
         {
@@ -2330,18 +3086,18 @@
           ],
           "retrieved_ids": [
             "P012",
-            "P011",
-            "P006",
-            "P008",
-            "P002"
+            "P027",
+            "P028",
+            "P029",
+            "P011"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.065574,
-            0.064516,
-            0.061704,
-            0.060574,
-            0.015873
+            0.06426,
+            0.063748,
+            0.0618,
+            0.061779
           ]
         },
         {
@@ -2365,7 +3121,7 @@
           "first_relevant_rank": 1,
           "scores": [
             0.065574,
-            0.063093,
+            0.062673,
             0.016129,
             0.015873,
             0.015625
@@ -2385,18 +3141,18 @@
           ],
           "retrieved_ids": [
             "P005",
+            "P022",
+            "P025",
             "P004",
-            "P002",
-            "P008",
-            "P003"
+            "P024"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.065574,
-            0.064012,
-            0.062325,
-            0.062027,
-            0.061368
+            0.064516,
+            0.063492,
+            0.061581,
+            0.061538
           ]
         },
         {
@@ -2414,16 +3170,16 @@
             "P003",
             "P009",
             "P004",
-            "P002",
-            "P008"
+            "P026",
+            "P002"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.065574,
             0.064516,
             0.063492,
-            0.0625,
-            0.06044
+            0.06226,
+            0.061779
           ]
         },
         {
@@ -2441,16 +3197,16 @@
             "P011",
             "P003",
             "P012",
-            "P018",
-            "P005"
+            "P027",
+            "P022"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.065574,
-            0.063748,
-            0.063312,
-            0.06226,
-            0.06044
+            0.062748,
+            0.062276,
+            0.061318,
+            0.060905
           ]
         },
         {
@@ -2468,17 +3224,17 @@
           "retrieved_ids": [
             "P018",
             "P017",
-            "P019",
             "P016",
-            "P012"
+            "P030",
+            "P040"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.065574,
             0.063748,
-            0.062086,
-            0.061779,
-            0.060764
+            0.0618,
+            0.060647,
+            0.060401
           ]
         },
         {
@@ -2492,17 +3248,17 @@
           ],
           "retrieved_ids": [
             "P001",
+            "P042",
+            "P022",
             "P002",
-            "P018",
-            "P014",
-            "P011"
+            "P018"
           ],
           "first_relevant_rank": 1,
           "scores": [
-            0.065309,
-            0.016393,
+            0.064805,
+            0.064781,
+            0.016129,
             0.015873,
-            0.015625,
             0.015385
           ]
         },
@@ -2516,10 +3272,10 @@
           ],
           "retrieved_ids": [
             "P004",
+            "P031",
             "P018",
-            "P001",
-            "P010",
-            "P014"
+            "P033",
+            "P028"
           ],
           "first_relevant_rank": null,
           "scores": [
@@ -2528,6 +3284,357 @@
             0.015873,
             0.015625,
             0.015385
+          ]
+        },
+        {
+          "id": "expanded_withdrawal_proof",
+          "query": "ხელშეკრულებაზე უარის თქმის უფლების განხორციელების მტკიცების ტვირთი",
+          "relevant_passage_ids": [
+            "P022"
+          ],
+          "query_terms": [
+            "ხელშეკრულება",
+            "უარი",
+            "თქმა",
+            "უფლების",
+            "განხორციელება",
+            "მტკიცება",
+            "ტვირთი"
+          ],
+          "retrieved_ids": [
+            "P022",
+            "P005",
+            "P025",
+            "P024",
+            "P023"
+          ],
+          "first_relevant_rank": 1,
+          "scores": [
+            0.065574,
+            0.064516,
+            0.0625,
+            0.061305,
+            0.060777
+          ]
+        },
+        {
+          "id": "expanded_information_proof",
+          "query": "ინფორმაციის მიწოდების მოთხოვნებთან შესაბამისობის მტკიცების ტვირთი",
+          "relevant_passage_ids": [
+            "P023"
+          ],
+          "query_terms": [
+            "ინფორმაცია",
+            "მიწოდება",
+            "მოთხოვნა",
+            "შესაბამისობა",
+            "მტკიცება",
+            "ტვირთი"
+          ],
+          "retrieved_ids": [
+            "P023",
+            "P022",
+            "P002",
+            "P004",
+            "P030"
+          ],
+          "first_relevant_rank": 1,
+          "scores": [
+            0.065574,
+            0.06426,
+            0.061584,
+            0.061318,
+            0.06086
+          ]
+        },
+        {
+          "id": "expanded_agency_review",
+          "query": "სააგენტოს საქმის შესწავლის საწყისი ვადა გაგრძელება",
+          "relevant_passage_ids": [
+            "P028"
+          ],
+          "query_terms": [
+            "სააგენტო",
+            "საქმე",
+            "შესწავლა",
+            "საწყისი",
+            "ვადა",
+            "გაგრძელება"
+          ],
+          "retrieved_ids": [
+            "P028",
+            "P029",
+            "P012",
+            "P032",
+            "P006"
+          ],
+          "first_relevant_rank": 1,
+          "scores": [
+            0.065574,
+            0.062771,
+            0.062673,
+            0.0618,
+            0.060401
+          ]
+        },
+        {
+          "id": "expanded_agency_appeal",
+          "query": "სააგენტოს გადაწყვეტილების სასამართლოში გასაჩივრება",
+          "relevant_passage_ids": [
+            "P029"
+          ],
+          "query_terms": [
+            "სააგენტო",
+            "გადაწყვეტილება",
+            "სასამართლო",
+            "გასაჩივრება"
+          ],
+          "retrieved_ids": [
+            "P029",
+            "P032",
+            "P027",
+            "P028",
+            "P012"
+          ],
+          "first_relevant_rank": 1,
+          "scores": [
+            0.065574,
+            0.063772,
+            0.063748,
+            0.062748,
+            0.059312
+          ]
+        },
+        {
+          "id": "expanded_electronic_storage",
+          "query": "ელექტრონული ფორმით ინფორმაციის შენახვა",
+          "relevant_passage_ids": [
+            "P030"
+          ],
+          "query_terms": [
+            "ელექტრონული",
+            "ფორმა",
+            "ინფორმაცია",
+            "შენახვა"
+          ],
+          "retrieved_ids": [
+            "P030",
+            "P018",
+            "P013",
+            "P023",
+            "P031"
+          ],
+          "first_relevant_rank": 1,
+          "scores": [
+            0.065574,
+            0.063772,
+            0.062748,
+            0.062325,
+            0.062283
+          ]
+        },
+        {
+          "id": "expanded_data_duty",
+          "query": "პერსონალური მონაცემების დაცვა",
+          "relevant_passage_ids": [
+            "P031"
+          ],
+          "query_terms": [
+            "პერსონალური",
+            "მონაცემი",
+            "დაცვა"
+          ],
+          "retrieved_ids": [
+            "P031",
+            "P017",
+            "P042",
+            "P016",
+            "P018"
+          ],
+          "first_relevant_rank": 1,
+          "scores": [
+            0.065574,
+            0.064516,
+            0.062325,
+            0.06226,
+            0.061305
+          ]
+        },
+        {
+          "id": "expanded_fraud_messages",
+          "query": "თაღლითური გზავნილი მიმსგავსებული ვებგვერდი",
+          "relevant_passage_ids": [
+            "P036"
+          ],
+          "query_terms": [
+            "თაღლითური",
+            "გზავნილი",
+            "მიმსგავსებული",
+            "ვებგვერდი"
+          ],
+          "retrieved_ids": [
+            "P036",
+            "P018",
+            "P022",
+            "P002",
+            "P033"
+          ],
+          "first_relevant_rank": 1,
+          "scores": [
+            0.065574,
+            0.016129,
+            0.015873,
+            0.015625,
+            0.015385
+          ]
+        },
+        {
+          "id": "expanded_clothing_research",
+          "query": "კვლევა ტანსაცმლის ონლაინ შეძენის კომფორტი მოხერხებულობა",
+          "relevant_passage_ids": [
+            "P037",
+            "P041"
+          ],
+          "query_terms": [
+            "კვლევა",
+            "ტანსაცმელი",
+            "ონლაინ",
+            "შეძენა",
+            "კომფორტი",
+            "მოხერხებულობა"
+          ],
+          "retrieved_ids": [
+            "P041",
+            "P037",
+            "P038",
+            "P039",
+            "P007"
+          ],
+          "first_relevant_rank": 1,
+          "scores": [
+            0.065574,
+            0.064516,
+            0.063244,
+            0.062748,
+            0.046154
+          ]
+        },
+        {
+          "id": "expanded_retail_costs",
+          "query": "ტრანსპორტირების დანახარჯები ონლაინ გაყიდვების დაბრუნება",
+          "relevant_passage_ids": [
+            "P038"
+          ],
+          "query_terms": [
+            "ტრანსპორტირების",
+            "დანახარჯი",
+            "ონლაინ",
+            "გაყიდვა",
+            "დაბრუნება"
+          ],
+          "retrieved_ids": [
+            "P038",
+            "P007",
+            "P037",
+            "P041",
+            "P009"
+          ],
+          "first_relevant_rank": 1,
+          "scores": [
+            0.065574,
+            0.064516,
+            0.06044,
+            0.060208,
+            0.015873
+          ]
+        },
+        {
+          "id": "expanded_physical_retail",
+          "query": "კვლევა ფიზიკური მაღაზიები მომავალში",
+          "relevant_passage_ids": [
+            "P039"
+          ],
+          "query_terms": [
+            "კვლევა",
+            "ფიზიკური",
+            "მაღაზია",
+            "მომავალში"
+          ],
+          "retrieved_ids": [
+            "P039",
+            "P041",
+            "P037",
+            "P035",
+            "P004"
+          ],
+          "first_relevant_rank": 1,
+          "scores": [
+            0.065574,
+            0.064516,
+            0.061318,
+            0.046875,
+            0.015873
+          ]
+        },
+        {
+          "id": "expanded_additional_guarantee",
+          "query": "კომერციული გარანტია დამატებითი დაცვის საშუალება",
+          "relevant_passage_ids": [
+            "P042"
+          ],
+          "query_terms": [
+            "კომერციული",
+            "გარანტია",
+            "დამატებითი",
+            "დაცვა",
+            "საშუალება"
+          ],
+          "retrieved_ids": [
+            "P042",
+            "P001",
+            "P031",
+            "P034",
+            "P024"
+          ],
+          "first_relevant_rank": 1,
+          "scores": [
+            0.065574,
+            0.064516,
+            0.063492,
+            0.062027,
+            0.061779
+          ]
+        },
+        {
+          "id": "expanded_withdrawal_scope",
+          "query": "დისტანციური ხელშეკრულების თავი ფასი 30 ლარს არ აღემატება",
+          "relevant_passage_ids": [
+            "P021"
+          ],
+          "query_terms": [
+            "დისტანციური",
+            "ხელშეკრულება",
+            "თავი",
+            "ფასი",
+            "30",
+            "ლარი",
+            "არ",
+            "აღმატება"
+          ],
+          "retrieved_ids": [
+            "P021",
+            "P010",
+            "P008",
+            "P005",
+            "P006"
+          ],
+          "first_relevant_rank": 1,
+          "scores": [
+            0.065574,
+            0.06426,
+            0.063748,
+            0.061779,
+            0.061368
           ]
         },
         {
@@ -2548,19 +3655,19 @@
             "გაგზავნა"
           ],
           "retrieved_ids": [
+            "P038",
             "P012",
+            "P037",
             "P011",
-            "P013",
-            "P001",
-            "P004"
+            "P013"
           ],
           "first_relevant_rank": null,
           "scores": [
-            0.064106,
-            0.063772,
-            0.061508,
-            0.060574,
-            0.016393
+            0.063673,
+            0.062325,
+            0.061901,
+            0.059928,
+            0.056299
           ]
         },
         {
@@ -2582,17 +3689,17 @@
           "retrieved_ids": [
             "P015",
             "P011",
+            "P025",
             "P007",
-            "P013",
-            "P009"
+            "P013"
           ],
           "first_relevant_rank": 1,
           "scores": [
-            0.064332,
-            0.06426,
-            0.0625,
-            0.061704,
-            0.016393
+            0.063673,
+            0.063244,
+            0.061901,
+            0.060606,
+            0.059487
           ]
         },
         {
@@ -2610,19 +3717,19 @@
             "სჭირდება"
           ],
           "retrieved_ids": [
+            "P035",
+            "P030",
+            "P023",
             "P020",
-            "P011",
-            "P004",
-            "P002",
-            "P013"
+            "P034"
           ],
           "first_relevant_rank": null,
           "scores": [
-            0.063069,
-            0.016393,
-            0.016129,
-            0.015873,
-            0.015625
+            0.064565,
+            0.06426,
+            0.0625,
+            0.058812,
+            0.047619
           ]
         },
         {
@@ -2642,18 +3749,18 @@
           ],
           "retrieved_ids": [
             "P007",
+            "P035",
             "P011",
             "P013",
-            "P002",
-            "P019"
+            "P034"
           ],
-          "first_relevant_rank": 5,
+          "first_relevant_rank": null,
           "scores": [
-            0.065053,
-            0.063312,
+            0.064012,
+            0.062167,
             0.061905,
-            0.016393,
-            0.016129
+            0.059852,
+            0.058113
           ]
         },
         {
@@ -2674,17 +3781,17 @@
           "retrieved_ids": [
             "P007",
             "P005",
-            "P006",
-            "P009",
-            "P004"
+            "P024",
+            "P025",
+            "P022"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.065574,
-            0.06426,
-            0.062112,
-            0.016129,
-            0.015625
+            0.064012,
+            0.062027,
+            0.061704,
+            0.061581
           ]
         },
         {
@@ -2706,17 +3813,17 @@
           "retrieved_ids": [
             "P013",
             "P014",
+            "P038",
             "P004",
-            "P011",
-            "P015"
+            "P024"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.065574,
-            0.064012,
-            0.063492,
-            0.061305,
-            0.060574
+            0.063772,
+            0.060647,
+            0.059743,
+            0.05873
           ]
         },
         {
@@ -2735,19 +3842,19 @@
             "აუქმებს"
           ],
           "retrieved_ids": [
-            "P001",
+            "P031",
+            "P042",
+            "P032",
             "P013",
-            "P015",
-            "P006",
-            "P007"
+            "P001"
           ],
-          "first_relevant_rank": 1,
+          "first_relevant_rank": 5,
           "scores": [
-            0.063539,
-            0.063466,
-            0.060777,
-            0.060389,
-            0.060238
+            0.064565,
+            0.062472,
+            0.061318,
+            0.057955,
+            0.057367
           ]
         },
         {
@@ -2767,19 +3874,19 @@
             "წუნდებული"
           ],
           "retrieved_ids": [
-            "P004",
-            "P009",
+            "P022",
             "P012",
-            "P001",
-            "P011"
+            "P004",
+            "P023",
+            "P026"
           ],
-          "first_relevant_rank": 1,
+          "first_relevant_rank": 3,
           "scores": [
-            0.065574,
-            0.063539,
-            0.063492,
-            0.060389,
-            0.016129
+            0.064805,
+            0.063004,
+            0.062547,
+            0.060887,
+            0.059862
           ]
         },
         {
@@ -2794,10 +3901,10 @@
           ],
           "retrieved_ids": [
             "P003",
+            "P028",
+            "P035",
             "P004",
-            "P006",
-            "P009",
-            "P014"
+            "P031"
           ],
           "first_relevant_rank": null,
           "scores": [
@@ -2818,11 +3925,11 @@
             "ცომი"
           ],
           "retrieved_ids": [
+            "P028",
             "P004",
             "P006",
-            "P003",
-            "P009",
-            "P001"
+            "P041",
+            "P003"
           ],
           "first_relevant_rank": null,
           "scores": [
@@ -2845,10 +3952,10 @@
           ],
           "retrieved_ids": [
             "P004",
-            "P018",
-            "P002",
-            "P006",
-            "P001"
+            "P022",
+            "P031",
+            "P028",
+            "P040"
           ],
           "first_relevant_rank": null,
           "scores": [
@@ -2871,18 +3978,18 @@
           ],
           "retrieved_ids": [
             "P019",
-            "P009",
-            "P006",
-            "P004",
-            "P011"
+            "P034",
+            "P039",
+            "P028",
+            "P041"
           ],
           "first_relevant_rank": null,
           "scores": [
-            0.06168,
+            0.04918,
+            0.048387,
             0.016393,
             0.016129,
-            0.015873,
-            0.015625
+            0.015873
           ]
         },
         {
@@ -2898,10 +4005,10 @@
           ],
           "retrieved_ids": [
             "P004",
+            "P033",
+            "P028",
             "P001",
-            "P012",
-            "P007",
-            "P010"
+            "P012"
           ],
           "first_relevant_rank": null,
           "scores": [
@@ -2924,19 +4031,19 @@
             "პროცენტი"
           ],
           "retrieved_ids": [
-            "P004",
-            "P007",
-            "P020",
-            "P009",
-            "P002"
+            "P038",
+            "P037",
+            "P041",
+            "P039",
+            "P004"
           ],
           "first_relevant_rank": null,
           "scores": [
+            0.065309,
+            0.063312,
+            0.062112,
             0.016393,
-            0.016129,
-            0.015873,
-            0.015625,
-            0.015385
+            0.015873
           ]
         },
         {
@@ -2952,19 +4059,19 @@
             "განაკვეთი"
           ],
           "retrieved_ids": [
+            "P040",
             "P006",
             "P004",
             "P007",
-            "P020",
-            "P010"
+            "P020"
           ],
           "first_relevant_rank": null,
           "scores": [
-            0.064565,
+            0.063886,
+            0.063539,
             0.016393,
             0.016129,
-            0.015873,
-            0.015625
+            0.015873
           ]
         },
         {
@@ -2981,16 +4088,16 @@
             "ბაჟი"
           ],
           "retrieved_ids": [
+            "P029",
+            "P027",
             "P012",
-            "P004",
-            "P001",
-            "P007",
-            "P002"
+            "P022",
+            "P031"
           ],
           "first_relevant_rank": null,
           "scores": [
-            0.016393,
-            0.016129,
+            0.065574,
+            0.064516,
             0.015873,
             0.015625,
             0.015385
@@ -3009,18 +4116,18 @@
           ],
           "retrieved_ids": [
             "P010",
-            "P004",
-            "P020",
-            "P007",
-            "P006"
+            "P038",
+            "P037",
+            "P039",
+            "P041"
           ],
           "first_relevant_rank": null,
           "scores": [
-            0.065574,
-            0.016129,
-            0.015873,
-            0.015625,
-            0.015385
+            0.06426,
+            0.063268,
+            0.063265,
+            0.062283,
+            0.061318
           ]
         },
         {
@@ -3037,18 +4144,18 @@
           ],
           "retrieved_ids": [
             "P003",
+            "P040",
             "P006",
-            "P004",
-            "P007",
-            "P012"
+            "P024",
+            "P028"
           ],
           "first_relevant_rank": null,
           "scores": [
-            0.064332,
-            0.06426,
-            0.016393,
-            0.016129,
-            0.015625
+            0.063673,
+            0.062673,
+            0.0625,
+            0.060606,
+            0.016393
           ]
         }
       ]
@@ -3081,19 +4188,19 @@
         },
         "evidence_policy": {
           "min_coverage": 0.4,
-          "min_cosine": 0.8,
+          "min_cosine": 0.82,
           "min_contrast": 0.01
         },
         "limit": 5
       },
       "metrics": {
-        "relevant_query_count": 25,
-        "top1_hits": 20,
-        "hit_at_1": 0.8,
-        "recall_at_5": 0.88,
-        "mrr_at_5": 0.84,
+        "relevant_query_count": 37,
+        "top1_hits": 31,
+        "hit_at_1": 0.8378,
+        "recall_at_5": 0.8919,
+        "mrr_at_5": 0.8649,
         "no_match_checks": 11,
-        "no_match_checks_passed": 6
+        "no_match_checks_passed": 7
       },
       "cases": [
         {
@@ -3108,14 +4215,18 @@
           ],
           "retrieved_ids": [
             "P001",
-            "P002",
-            "P011"
+            "P042",
+            "P034",
+            "P031",
+            "P002"
           ],
           "first_relevant_rank": 1,
           "scores": [
-            0.065574,
-            0.016129,
-            0.015873
+            0.065309,
+            0.064781,
+            0.063004,
+            0.015873,
+            0.015625
           ]
         },
         {
@@ -3134,18 +4245,14 @@
           ],
           "retrieved_ids": [
             "P004",
-            "P005",
-            "P003",
-            "P007",
-            "P008"
+            "P028",
+            "P007"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.065574,
-            0.063312,
-            0.062325,
             0.060905,
-            0.060839
+            0.055873
           ]
         },
         {
@@ -3164,15 +4271,15 @@
           "retrieved_ids": [
             "P007",
             "P006",
-            "P008",
-            "P004"
+            "P029",
+            "P008"
           ],
           "first_relevant_rank": 2,
           "scores": [
             0.065574,
             0.064516,
-            0.063244,
-            0.015873
+            0.063004,
+            0.062027
           ]
         },
         {
@@ -3190,17 +4297,13 @@
           "retrieved_ids": [
             "P007",
             "P002",
-            "P004",
-            "P009",
-            "P003"
+            "P022"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.065574,
             0.016129,
-            0.015873,
-            0.015625,
-            0.015385
+            0.015873
           ]
         },
         {
@@ -3215,19 +4318,19 @@
             "ვადა"
           ],
           "retrieved_ids": [
-            "P008",
             "P004",
+            "P008",
+            "P024",
             "P009",
-            "P006",
-            "P002"
+            "P006"
           ],
-          "first_relevant_rank": 1,
+          "first_relevant_rank": 2,
           "scores": [
-            0.064805,
-            0.064781,
-            0.063492,
-            0.062027,
-            0.061584
+            0.064012,
+            0.064012,
+            0.063673,
+            0.062748,
+            0.061079
           ]
         },
         {
@@ -3243,16 +4346,18 @@
           ],
           "retrieved_ids": [
             "P009",
+            "P026",
             "P004",
             "P002",
-            "P020"
+            "P040"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.065574,
             0.064516,
             0.063492,
-            0.015625
+            0.0625,
+            0.015385
           ]
         },
         {
@@ -3271,17 +4376,17 @@
           "retrieved_ids": [
             "P013",
             "P014",
-            "P015",
-            "P004",
-            "P018"
+            "P031",
+            "P033",
+            "P030"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.065574,
             0.064516,
-            0.063244,
-            0.015873,
-            0.015385
+            0.062748,
+            0.061779,
+            0.060839
           ]
         },
         {
@@ -3320,14 +4425,16 @@
             "P016",
             "P019",
             "P017",
+            "P031",
             "P002"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.065574,
             0.064516,
-            0.063244,
-            0.015873
+            0.063004,
+            0.062748,
+            0.015625
           ]
         },
         {
@@ -3345,14 +4452,16 @@
             "P019",
             "P018",
             "P017",
+            "P022",
             "P002"
           ],
           "first_relevant_rank": 1,
           "scores": [
-            0.065309,
+            0.065053,
             0.064781,
-            0.062771,
-            0.015873
+            0.062112,
+            0.016129,
+            0.015625
           ]
         },
         {
@@ -3368,16 +4477,18 @@
           ],
           "retrieved_ids": [
             "P012",
-            "P011",
-            "P002",
-            "P004"
+            "P027",
+            "P028",
+            "P029",
+            "P011"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.065574,
-            0.064516,
-            0.015873,
-            0.015625
+            0.06426,
+            0.063748,
+            0.0618,
+            0.061779
           ]
         },
         {
@@ -3421,18 +4532,18 @@
           ],
           "retrieved_ids": [
             "P005",
-            "P004",
-            "P008",
-            "P006",
-            "P010"
+            "P022",
+            "P025",
+            "P024",
+            "P040"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.065574,
-            0.064012,
-            0.062027,
-            0.059928,
-            0.016129
+            0.064516,
+            0.063492,
+            0.061538,
+            0.059103
           ]
         },
         {
@@ -3450,16 +4561,16 @@
             "P003",
             "P009",
             "P004",
-            "P002",
-            "P007"
+            "P026",
+            "P002"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.065574,
             0.064516,
             0.063492,
-            0.0625,
-            0.060161
+            0.06226,
+            0.061779
           ]
         },
         {
@@ -3475,14 +4586,14 @@
           ],
           "retrieved_ids": [
             "P011",
-            "P003",
-            "P012"
+            "P012",
+            "P027"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.065574,
-            0.063748,
-            0.063312
+            0.062276,
+            0.061318
           ]
         },
         {
@@ -3500,17 +4611,13 @@
           "retrieved_ids": [
             "P018",
             "P017",
-            "P019",
-            "P016",
-            "P002"
+            "P019"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.065574,
             0.063748,
-            0.062086,
-            0.061779,
-            0.015873
+            0.048387
           ]
         },
         {
@@ -3524,16 +4631,12 @@
           ],
           "retrieved_ids": [
             "P001",
-            "P002",
-            "P018",
-            "P014"
+            "P042"
           ],
           "first_relevant_rank": 1,
           "scores": [
-            0.065309,
-            0.016393,
-            0.015873,
-            0.015625
+            0.064805,
+            0.064781
           ]
         },
         {
@@ -3547,6 +4650,323 @@
           "retrieved_ids": [],
           "first_relevant_rank": null,
           "scores": []
+        },
+        {
+          "id": "expanded_withdrawal_proof",
+          "query": "ხელშეკრულებაზე უარის თქმის უფლების განხორციელების მტკიცების ტვირთი",
+          "relevant_passage_ids": [
+            "P022"
+          ],
+          "query_terms": [
+            "ხელშეკრულება",
+            "უარი",
+            "თქმა",
+            "უფლების",
+            "განხორციელება",
+            "მტკიცება",
+            "ტვირთი"
+          ],
+          "retrieved_ids": [
+            "P022",
+            "P005",
+            "P025",
+            "P024",
+            "P040"
+          ],
+          "first_relevant_rank": 1,
+          "scores": [
+            0.065574,
+            0.064516,
+            0.0625,
+            0.061305,
+            0.015873
+          ]
+        },
+        {
+          "id": "expanded_information_proof",
+          "query": "ინფორმაციის მიწოდების მოთხოვნებთან შესაბამისობის მტკიცების ტვირთი",
+          "relevant_passage_ids": [
+            "P023"
+          ],
+          "query_terms": [
+            "ინფორმაცია",
+            "მიწოდება",
+            "მოთხოვნა",
+            "შესაბამისობა",
+            "მტკიცება",
+            "ტვირთი"
+          ],
+          "retrieved_ids": [
+            "P023",
+            "P022",
+            "P002",
+            "P004",
+            "P030"
+          ],
+          "first_relevant_rank": 1,
+          "scores": [
+            0.065574,
+            0.06426,
+            0.061584,
+            0.061318,
+            0.06086
+          ]
+        },
+        {
+          "id": "expanded_agency_review",
+          "query": "სააგენტოს საქმის შესწავლის საწყისი ვადა გაგრძელება",
+          "relevant_passage_ids": [
+            "P028"
+          ],
+          "query_terms": [
+            "სააგენტო",
+            "საქმე",
+            "შესწავლა",
+            "საწყისი",
+            "ვადა",
+            "გაგრძელება"
+          ],
+          "retrieved_ids": [
+            "P028"
+          ],
+          "first_relevant_rank": 1,
+          "scores": [
+            0.065574
+          ]
+        },
+        {
+          "id": "expanded_agency_appeal",
+          "query": "სააგენტოს გადაწყვეტილების სასამართლოში გასაჩივრება",
+          "relevant_passage_ids": [
+            "P029"
+          ],
+          "query_terms": [
+            "სააგენტო",
+            "გადაწყვეტილება",
+            "სასამართლო",
+            "გასაჩივრება"
+          ],
+          "retrieved_ids": [
+            "P029",
+            "P032",
+            "P027",
+            "P028",
+            "P022"
+          ],
+          "first_relevant_rank": 1,
+          "scores": [
+            0.065574,
+            0.063772,
+            0.063748,
+            0.062748,
+            0.015625
+          ]
+        },
+        {
+          "id": "expanded_electronic_storage",
+          "query": "ელექტრონული ფორმით ინფორმაციის შენახვა",
+          "relevant_passage_ids": [
+            "P030"
+          ],
+          "query_terms": [
+            "ელექტრონული",
+            "ფორმა",
+            "ინფორმაცია",
+            "შენახვა"
+          ],
+          "retrieved_ids": [
+            "P030",
+            "P018",
+            "P013",
+            "P031",
+            "P033"
+          ],
+          "first_relevant_rank": 1,
+          "scores": [
+            0.065574,
+            0.063772,
+            0.062748,
+            0.062283,
+            0.060606
+          ]
+        },
+        {
+          "id": "expanded_data_duty",
+          "query": "პერსონალური მონაცემების დაცვა",
+          "relevant_passage_ids": [
+            "P031"
+          ],
+          "query_terms": [
+            "პერსონალური",
+            "მონაცემი",
+            "დაცვა"
+          ],
+          "retrieved_ids": [
+            "P031",
+            "P017"
+          ],
+          "first_relevant_rank": 1,
+          "scores": [
+            0.065574,
+            0.064516
+          ]
+        },
+        {
+          "id": "expanded_fraud_messages",
+          "query": "თაღლითური გზავნილი მიმსგავსებული ვებგვერდი",
+          "relevant_passage_ids": [
+            "P036"
+          ],
+          "query_terms": [
+            "თაღლითური",
+            "გზავნილი",
+            "მიმსგავსებული",
+            "ვებგვერდი"
+          ],
+          "retrieved_ids": [
+            "P036"
+          ],
+          "first_relevant_rank": 1,
+          "scores": [
+            0.065574
+          ]
+        },
+        {
+          "id": "expanded_clothing_research",
+          "query": "კვლევა ტანსაცმლის ონლაინ შეძენის კომფორტი მოხერხებულობა",
+          "relevant_passage_ids": [
+            "P037",
+            "P041"
+          ],
+          "query_terms": [
+            "კვლევა",
+            "ტანსაცმელი",
+            "ონლაინ",
+            "შეძენა",
+            "კომფორტი",
+            "მოხერხებულობა"
+          ],
+          "retrieved_ids": [
+            "P041",
+            "P037",
+            "P039"
+          ],
+          "first_relevant_rank": 1,
+          "scores": [
+            0.065574,
+            0.064516,
+            0.062748
+          ]
+        },
+        {
+          "id": "expanded_retail_costs",
+          "query": "ტრანსპორტირების დანახარჯები ონლაინ გაყიდვების დაბრუნება",
+          "relevant_passage_ids": [
+            "P038"
+          ],
+          "query_terms": [
+            "ტრანსპორტირების",
+            "დანახარჯი",
+            "ონლაინ",
+            "გაყიდვა",
+            "დაბრუნება"
+          ],
+          "retrieved_ids": [
+            "P038",
+            "P007",
+            "P009",
+            "P020",
+            "P002"
+          ],
+          "first_relevant_rank": 1,
+          "scores": [
+            0.065574,
+            0.064516,
+            0.015873,
+            0.015625,
+            0.015385
+          ]
+        },
+        {
+          "id": "expanded_physical_retail",
+          "query": "კვლევა ფიზიკური მაღაზიები მომავალში",
+          "relevant_passage_ids": [
+            "P039"
+          ],
+          "query_terms": [
+            "კვლევა",
+            "ფიზიკური",
+            "მაღაზია",
+            "მომავალში"
+          ],
+          "retrieved_ids": [
+            "P039",
+            "P041",
+            "P037"
+          ],
+          "first_relevant_rank": 1,
+          "scores": [
+            0.065574,
+            0.064516,
+            0.061318
+          ]
+        },
+        {
+          "id": "expanded_additional_guarantee",
+          "query": "კომერციული გარანტია დამატებითი დაცვის საშუალება",
+          "relevant_passage_ids": [
+            "P042"
+          ],
+          "query_terms": [
+            "კომერციული",
+            "გარანტია",
+            "დამატებითი",
+            "დაცვა",
+            "საშუალება"
+          ],
+          "retrieved_ids": [
+            "P042",
+            "P001",
+            "P031",
+            "P034",
+            "P024"
+          ],
+          "first_relevant_rank": 1,
+          "scores": [
+            0.065574,
+            0.064516,
+            0.063492,
+            0.062027,
+            0.061779
+          ]
+        },
+        {
+          "id": "expanded_withdrawal_scope",
+          "query": "დისტანციური ხელშეკრულების თავი ფასი 30 ლარს არ აღემატება",
+          "relevant_passage_ids": [
+            "P021"
+          ],
+          "query_terms": [
+            "დისტანციური",
+            "ხელშეკრულება",
+            "თავი",
+            "ფასი",
+            "30",
+            "ლარი",
+            "არ",
+            "აღმატება"
+          ],
+          "retrieved_ids": [
+            "P021",
+            "P010",
+            "P008"
+          ],
+          "first_relevant_rank": 1,
+          "scores": [
+            0.065574,
+            0.06426,
+            0.063748
+          ]
         },
         {
           "id": "changed_mind",
@@ -3566,17 +4986,11 @@
             "გაგზავნა"
           ],
           "retrieved_ids": [
-            "P004",
-            "P007",
-            "P009",
-            "P014"
+            "P004"
           ],
           "first_relevant_rank": null,
           "scores": [
-            0.016393,
-            0.016129,
-            0.015873,
-            0.015625
+            0.016393
           ]
         },
         {
@@ -3598,17 +5012,17 @@
           "retrieved_ids": [
             "P015",
             "P011",
+            "P025",
             "P007",
-            "P009",
-            "P002"
+            "P009"
           ],
           "first_relevant_rank": 1,
           "scores": [
-            0.064332,
-            0.06426,
-            0.0625,
-            0.016393,
-            0.016129
+            0.063673,
+            0.063244,
+            0.061901,
+            0.060606,
+            0.016393
           ]
         },
         {
@@ -3626,11 +5040,11 @@
             "სჭირდება"
           ],
           "retrieved_ids": [
-            "P011"
+            "P035"
           ],
           "first_relevant_rank": null,
           "scores": [
-            0.016393
+            0.064565
           ]
         },
         {
@@ -3649,13 +5063,11 @@
             "გადავიხადო"
           ],
           "retrieved_ids": [
-            "P002",
-            "P019"
+            "P002"
           ],
-          "first_relevant_rank": 2,
+          "first_relevant_rank": null,
           "scores": [
-            0.016393,
-            0.016129
+            0.016393
           ]
         },
         {
@@ -3674,19 +5086,11 @@
             "დამიბრუნდება"
           ],
           "retrieved_ids": [
-            "P007",
-            "P005",
-            "P009",
-            "P004",
-            "P010"
+            "P007"
           ],
           "first_relevant_rank": 1,
           "scores": [
-            0.065574,
-            0.06426,
-            0.016129,
-            0.015625,
-            0.015385
+            0.065574
           ]
         },
         {
@@ -3708,15 +5112,17 @@
           "retrieved_ids": [
             "P013",
             "P014",
+            "P038",
             "P004",
-            "P009"
+            "P024"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.065574,
-            0.064012,
-            0.063492,
-            0.016129
+            0.063772,
+            0.060647,
+            0.059743,
+            0.05873
           ]
         },
         {
@@ -3735,19 +5141,19 @@
             "აუქმებს"
           ],
           "retrieved_ids": [
+            "P031",
             "P002",
             "P019",
             "P020",
-            "P011",
-            "P009"
+            "P011"
           ],
           "first_relevant_rank": null,
           "scores": [
+            0.064565,
             0.016393,
             0.016129,
             0.015873,
-            0.015625,
-            0.015385
+            0.015625
           ]
         },
         {
@@ -3767,13 +5173,11 @@
             "წუნდებული"
           ],
           "retrieved_ids": [
-            "P004",
-            "P011"
+            "P004"
           ],
           "first_relevant_rank": 1,
           "scores": [
-            0.065574,
-            0.016129
+            0.062547
           ]
         },
         {
@@ -3858,17 +5262,13 @@
             "პროცენტი"
           ],
           "retrieved_ids": [
-            "P004",
-            "P007",
-            "P020",
-            "P009"
+            "P038",
+            "P039"
           ],
           "first_relevant_rank": null,
           "scores": [
-            0.016393,
-            0.016129,
-            0.015873,
-            0.015625
+            0.065309,
+            0.016393
           ]
         },
         {
@@ -3883,17 +5283,9 @@
             "გადასახადი",
             "განაკვეთი"
           ],
-          "retrieved_ids": [
-            "P004",
-            "P007",
-            "P020"
-          ],
+          "retrieved_ids": [],
           "first_relevant_rank": null,
-          "scores": [
-            0.016393,
-            0.016129,
-            0.015873
-          ]
+          "scores": []
         },
         {
           "id": "cal_court_fee",
@@ -3909,15 +5301,11 @@
             "ბაჟი"
           ],
           "retrieved_ids": [
-            "P012",
-            "P004",
-            "P001"
+            "P029"
           ],
           "first_relevant_rank": null,
           "scores": [
-            0.016393,
-            0.016129,
-            0.015873
+            0.065574
           ]
         },
         {
@@ -3932,17 +5320,15 @@
             "ფასი"
           ],
           "retrieved_ids": [
-            "P010",
-            "P004",
-            "P020",
-            "P007"
+            "P038",
+            "P037",
+            "P041"
           ],
           "first_relevant_rank": null,
           "scores": [
-            0.065574,
-            0.016129,
-            0.015873,
-            0.015625
+            0.063268,
+            0.063265,
+            0.061318
           ]
         },
         {
@@ -3958,19 +5344,11 @@
             "ანაზღაურება"
           ],
           "retrieved_ids": [
-            "P006",
-            "P004",
-            "P007",
-            "P012",
-            "P008"
+            "P028"
           ],
           "first_relevant_rank": null,
           "scores": [
-            0.06426,
-            0.016393,
-            0.016129,
-            0.015625,
-            0.015385
+            0.016393
           ]
         }
       ]
@@ -4003,19 +5381,19 @@
         },
         "evidence_policy": {
           "min_coverage": 0.4,
-          "min_cosine": 0.8,
+          "min_cosine": 0.82,
           "min_contrast": 0.01
         },
         "limit": 5
       },
       "metrics": {
-        "relevant_query_count": 25,
-        "top1_hits": 17,
-        "hit_at_1": 0.68,
-        "recall_at_5": 0.88,
-        "mrr_at_5": 0.78,
+        "relevant_query_count": 37,
+        "top1_hits": 28,
+        "hit_at_1": 0.7568,
+        "recall_at_5": 0.8919,
+        "mrr_at_5": 0.8243,
         "no_match_checks": 11,
-        "no_match_checks_passed": 6
+        "no_match_checks_passed": 7
       },
       "cases": [
         {
@@ -4030,14 +5408,18 @@
           ],
           "retrieved_ids": [
             "P001",
-            "P002",
-            "P011"
+            "P042",
+            "P034",
+            "P031",
+            "P002"
           ],
           "first_relevant_rank": 1,
           "scores": [
-            0.032787,
-            0.016129,
-            0.015873
+            0.032522,
+            0.032522,
+            0.031258,
+            0.015873,
+            0.015625
           ]
         },
         {
@@ -4056,18 +5438,14 @@
           ],
           "retrieved_ids": [
             "P004",
-            "P005",
-            "P007",
-            "P003",
-            "P008"
+            "P028",
+            "P007"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.032787,
             0.031054,
-            0.031054,
-            0.030579,
-            0.030536
+            0.029206
           ]
         },
         {
@@ -4086,15 +5464,15 @@
           "retrieved_ids": [
             "P007",
             "P006",
-            "P008",
-            "P004"
+            "P029",
+            "P008"
           ],
           "first_relevant_rank": 2,
           "scores": [
             0.032787,
             0.032258,
-            0.031498,
-            0.015873
+            0.031258,
+            0.030777
           ]
         },
         {
@@ -4112,17 +5490,13 @@
           "retrieved_ids": [
             "P007",
             "P002",
-            "P004",
-            "P009",
-            "P003"
+            "P022"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.032787,
             0.016129,
-            0.015873,
-            0.015625,
-            0.015385
+            0.015873
           ]
         },
         {
@@ -4140,16 +5514,16 @@
             "P004",
             "P008",
             "P009",
-            "P002",
+            "P024",
             "P006"
           ],
           "first_relevant_rank": 2,
           "scores": [
-            0.032522,
-            0.032018,
-            0.031746,
-            0.031281,
-            0.030777
+            0.032266,
+            0.031754,
+            0.031498,
+            0.030886,
+            0.03031
           ]
         },
         {
@@ -4165,16 +5539,18 @@
           ],
           "retrieved_ids": [
             "P009",
+            "P026",
             "P004",
             "P002",
-            "P020"
+            "P040"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.032787,
             0.032258,
             0.031746,
-            0.015625
+            0.03125,
+            0.015385
           ]
         },
         {
@@ -4193,17 +5569,17 @@
           "retrieved_ids": [
             "P013",
             "P014",
-            "P015",
-            "P004",
-            "P018"
+            "P031",
+            "P033",
+            "P030"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.032787,
             0.032258,
             0.031498,
-            0.015873,
-            0.015385
+            0.03101,
+            0.030536
           ]
         },
         {
@@ -4241,6 +5617,7 @@
           "retrieved_ids": [
             "P016",
             "P019",
+            "P031",
             "P017",
             "P002"
           ],
@@ -4249,7 +5626,8 @@
             0.032787,
             0.032258,
             0.031498,
-            0.015873
+            0.031258,
+            0.015625
           ]
         },
         {
@@ -4267,14 +5645,16 @@
             "P018",
             "P019",
             "P017",
+            "P022",
             "P002"
           ],
           "first_relevant_rank": 2,
           "scores": [
             0.032522,
-            0.032522,
-            0.031025,
-            0.015873
+            0.032266,
+            0.030366,
+            0.016129,
+            0.015625
           ]
         },
         {
@@ -4290,16 +5670,18 @@
           ],
           "retrieved_ids": [
             "P012",
+            "P027",
+            "P028",
             "P011",
-            "P002",
-            "P004"
+            "P029"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.032787,
-            0.032258,
-            0.015873,
-            0.015625
+            0.032002,
+            0.032002,
+            0.03101,
+            0.03055
           ]
         },
         {
@@ -4343,18 +5725,18 @@
           ],
           "retrieved_ids": [
             "P005",
-            "P004",
-            "P008",
-            "P006",
-            "P010"
+            "P022",
+            "P025",
+            "P024",
+            "P040"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.032787,
-            0.031754,
-            0.031258,
-            0.030077,
-            0.016129
+            0.032258,
+            0.031746,
+            0.030769,
+            0.030118
           ]
         },
         {
@@ -4373,15 +5755,15 @@
             "P009",
             "P004",
             "P002",
-            "P007"
+            "P026"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.032787,
             0.032258,
             0.031746,
-            0.03125,
-            0.03031
+            0.03101,
+            0.03101
           ]
         },
         {
@@ -4397,14 +5779,14 @@
           ],
           "retrieved_ids": [
             "P011",
-            "P003",
-            "P012"
+            "P012",
+            "P027"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.032787,
-            0.032002,
-            0.031054
+            0.030018,
+            0.029572
           ]
         },
         {
@@ -4422,17 +5804,13 @@
           "retrieved_ids": [
             "P018",
             "P017",
-            "P016",
-            "P019",
-            "P002"
+            "P019"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.032787,
             0.032002,
-            0.03101,
-            0.029828,
-            0.015873
+            0.016129
           ]
         },
         {
@@ -4445,17 +5823,13 @@
             "გარანტია"
           ],
           "retrieved_ids": [
-            "P001",
-            "P002",
-            "P018",
-            "P014"
+            "P042",
+            "P001"
           ],
-          "first_relevant_rank": 1,
+          "first_relevant_rank": 2,
           "scores": [
             0.032522,
-            0.016393,
-            0.015873,
-            0.015625
+            0.032018
           ]
         },
         {
@@ -4469,6 +5843,323 @@
           "retrieved_ids": [],
           "first_relevant_rank": null,
           "scores": []
+        },
+        {
+          "id": "expanded_withdrawal_proof",
+          "query": "ხელშეკრულებაზე უარის თქმის უფლების განხორციელების მტკიცების ტვირთი",
+          "relevant_passage_ids": [
+            "P022"
+          ],
+          "query_terms": [
+            "ხელშეკრულება",
+            "უარი",
+            "თქმა",
+            "უფლების",
+            "განხორციელება",
+            "მტკიცება",
+            "ტვირთი"
+          ],
+          "retrieved_ids": [
+            "P022",
+            "P005",
+            "P025",
+            "P024",
+            "P040"
+          ],
+          "first_relevant_rank": 1,
+          "scores": [
+            0.032787,
+            0.032258,
+            0.03125,
+            0.030536,
+            0.015873
+          ]
+        },
+        {
+          "id": "expanded_information_proof",
+          "query": "ინფორმაციის მიწოდების მოთხოვნებთან შესაბამისობის მტკიცების ტვირთი",
+          "relevant_passage_ids": [
+            "P023"
+          ],
+          "query_terms": [
+            "ინფორმაცია",
+            "მიწოდება",
+            "მოთხოვნა",
+            "შესაბამისობა",
+            "მტკიცება",
+            "ტვირთი"
+          ],
+          "retrieved_ids": [
+            "P023",
+            "P022",
+            "P002",
+            "P030",
+            "P004"
+          ],
+          "first_relevant_rank": 1,
+          "scores": [
+            0.032787,
+            0.032002,
+            0.031281,
+            0.03009,
+            0.029572
+          ]
+        },
+        {
+          "id": "expanded_agency_review",
+          "query": "სააგენტოს საქმის შესწავლის საწყისი ვადა გაგრძელება",
+          "relevant_passage_ids": [
+            "P028"
+          ],
+          "query_terms": [
+            "სააგენტო",
+            "საქმე",
+            "შესწავლა",
+            "საწყისი",
+            "ვადა",
+            "გაგრძელება"
+          ],
+          "retrieved_ids": [
+            "P028"
+          ],
+          "first_relevant_rank": 1,
+          "scores": [
+            0.032787
+          ]
+        },
+        {
+          "id": "expanded_agency_appeal",
+          "query": "სააგენტოს გადაწყვეტილების სასამართლოში გასაჩივრება",
+          "relevant_passage_ids": [
+            "P029"
+          ],
+          "query_terms": [
+            "სააგენტო",
+            "გადაწყვეტილება",
+            "სასამართლო",
+            "გასაჩივრება"
+          ],
+          "retrieved_ids": [
+            "P029",
+            "P027",
+            "P032",
+            "P028",
+            "P022"
+          ],
+          "first_relevant_rank": 1,
+          "scores": [
+            0.032787,
+            0.032002,
+            0.031514,
+            0.031498,
+            0.015625
+          ]
+        },
+        {
+          "id": "expanded_electronic_storage",
+          "query": "ელექტრონული ფორმით ინფორმაციის შენახვა",
+          "relevant_passage_ids": [
+            "P030"
+          ],
+          "query_terms": [
+            "ელექტრონული",
+            "ფორმა",
+            "ინფორმაცია",
+            "შენახვა"
+          ],
+          "retrieved_ids": [
+            "P030",
+            "P018",
+            "P031",
+            "P013",
+            "P014"
+          ],
+          "first_relevant_rank": 1,
+          "scores": [
+            0.032787,
+            0.031514,
+            0.031514,
+            0.031498,
+            0.030331
+          ]
+        },
+        {
+          "id": "expanded_data_duty",
+          "query": "პერსონალური მონაცემების დაცვა",
+          "relevant_passage_ids": [
+            "P031"
+          ],
+          "query_terms": [
+            "პერსონალური",
+            "მონაცემი",
+            "დაცვა"
+          ],
+          "retrieved_ids": [
+            "P031",
+            "P017"
+          ],
+          "first_relevant_rank": 1,
+          "scores": [
+            0.032787,
+            0.032258
+          ]
+        },
+        {
+          "id": "expanded_fraud_messages",
+          "query": "თაღლითური გზავნილი მიმსგავსებული ვებგვერდი",
+          "relevant_passage_ids": [
+            "P036"
+          ],
+          "query_terms": [
+            "თაღლითური",
+            "გზავნილი",
+            "მიმსგავსებული",
+            "ვებგვერდი"
+          ],
+          "retrieved_ids": [
+            "P036"
+          ],
+          "first_relevant_rank": 1,
+          "scores": [
+            0.032787
+          ]
+        },
+        {
+          "id": "expanded_clothing_research",
+          "query": "კვლევა ტანსაცმლის ონლაინ შეძენის კომფორტი მოხერხებულობა",
+          "relevant_passage_ids": [
+            "P037",
+            "P041"
+          ],
+          "query_terms": [
+            "კვლევა",
+            "ტანსაცმელი",
+            "ონლაინ",
+            "შეძენა",
+            "კომფორტი",
+            "მოხერხებულობა"
+          ],
+          "retrieved_ids": [
+            "P041",
+            "P037",
+            "P039"
+          ],
+          "first_relevant_rank": 1,
+          "scores": [
+            0.032787,
+            0.032258,
+            0.031498
+          ]
+        },
+        {
+          "id": "expanded_retail_costs",
+          "query": "ტრანსპორტირების დანახარჯები ონლაინ გაყიდვების დაბრუნება",
+          "relevant_passage_ids": [
+            "P038"
+          ],
+          "query_terms": [
+            "ტრანსპორტირების",
+            "დანახარჯი",
+            "ონლაინ",
+            "გაყიდვა",
+            "დაბრუნება"
+          ],
+          "retrieved_ids": [
+            "P038",
+            "P007",
+            "P009",
+            "P020",
+            "P002"
+          ],
+          "first_relevant_rank": 1,
+          "scores": [
+            0.032787,
+            0.032258,
+            0.015873,
+            0.015625,
+            0.015385
+          ]
+        },
+        {
+          "id": "expanded_physical_retail",
+          "query": "კვლევა ფიზიკური მაღაზიები მომავალში",
+          "relevant_passage_ids": [
+            "P039"
+          ],
+          "query_terms": [
+            "კვლევა",
+            "ფიზიკური",
+            "მაღაზია",
+            "მომავალში"
+          ],
+          "retrieved_ids": [
+            "P039",
+            "P041",
+            "P037"
+          ],
+          "first_relevant_rank": 1,
+          "scores": [
+            0.032787,
+            0.032258,
+            0.029572
+          ]
+        },
+        {
+          "id": "expanded_additional_guarantee",
+          "query": "კომერციული გარანტია დამატებითი დაცვის საშუალება",
+          "relevant_passage_ids": [
+            "P042"
+          ],
+          "query_terms": [
+            "კომერციული",
+            "გარანტია",
+            "დამატებითი",
+            "დაცვა",
+            "საშუალება"
+          ],
+          "retrieved_ids": [
+            "P042",
+            "P001",
+            "P031",
+            "P024",
+            "P034"
+          ],
+          "first_relevant_rank": 1,
+          "scores": [
+            0.032787,
+            0.032258,
+            0.031746,
+            0.03101,
+            0.030777
+          ]
+        },
+        {
+          "id": "expanded_withdrawal_scope",
+          "query": "დისტანციური ხელშეკრულების თავი ფასი 30 ლარს არ აღემატება",
+          "relevant_passage_ids": [
+            "P021"
+          ],
+          "query_terms": [
+            "დისტანციური",
+            "ხელშეკრულება",
+            "თავი",
+            "ფასი",
+            "30",
+            "ლარი",
+            "არ",
+            "აღმატება"
+          ],
+          "retrieved_ids": [
+            "P021",
+            "P008",
+            "P010"
+          ],
+          "first_relevant_rank": 1,
+          "scores": [
+            0.032787,
+            0.032002,
+            0.032002
+          ]
         },
         {
           "id": "changed_mind",
@@ -4488,17 +6179,11 @@
             "გაგზავნა"
           ],
           "retrieved_ids": [
-            "P004",
-            "P007",
-            "P009",
-            "P014"
+            "P004"
           ],
           "first_relevant_rank": null,
           "scores": [
-            0.016393,
-            0.016129,
-            0.015873,
-            0.015625
+            0.016393
           ]
         },
         {
@@ -4521,16 +6206,16 @@
             "P011",
             "P015",
             "P007",
-            "P009",
-            "P002"
+            "P025",
+            "P009"
           ],
           "first_relevant_rank": 2,
           "scores": [
-            0.032002,
-            0.031545,
-            0.03125,
-            0.016393,
-            0.016129
+            0.031498,
+            0.030886,
+            0.030303,
+            0.029643,
+            0.016393
           ]
         },
         {
@@ -4548,11 +6233,11 @@
             "სჭირდება"
           ],
           "retrieved_ids": [
-            "P011"
+            "P035"
           ],
           "first_relevant_rank": null,
           "scores": [
-            0.016393
+            0.031778
           ]
         },
         {
@@ -4571,13 +6256,11 @@
             "გადავიხადო"
           ],
           "retrieved_ids": [
-            "P002",
-            "P019"
+            "P002"
           ],
-          "first_relevant_rank": 2,
+          "first_relevant_rank": null,
           "scores": [
-            0.016393,
-            0.016129
+            0.016393
           ]
         },
         {
@@ -4596,19 +6279,11 @@
             "დამიბრუნდება"
           ],
           "retrieved_ids": [
-            "P007",
-            "P005",
-            "P009",
-            "P004",
-            "P010"
+            "P007"
           ],
           "first_relevant_rank": 1,
           "scores": [
-            0.032787,
-            0.032002,
-            0.016129,
-            0.015625,
-            0.015385
+            0.032787
           ]
         },
         {
@@ -4631,14 +6306,16 @@
             "P013",
             "P014",
             "P004",
-            "P009"
+            "P024",
+            "P038"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.032787,
-            0.031754,
-            0.031746,
-            0.016129
+            0.031514,
+            0.030331,
+            0.030159,
+            0.029877
           ]
         },
         {
@@ -4657,19 +6334,19 @@
             "აუქმებს"
           ],
           "retrieved_ids": [
+            "P031",
             "P002",
             "P019",
             "P020",
-            "P011",
-            "P009"
+            "P011"
           ],
           "first_relevant_rank": null,
           "scores": [
+            0.031778,
             0.016393,
             0.016129,
             0.015873,
-            0.015625,
-            0.015385
+            0.015625
           ]
         },
         {
@@ -4689,13 +6366,11 @@
             "წუნდებული"
           ],
           "retrieved_ids": [
-            "P004",
-            "P011"
+            "P004"
           ],
           "first_relevant_rank": 1,
           "scores": [
-            0.032787,
-            0.016129
+            0.031778
           ]
         },
         {
@@ -4780,17 +6455,13 @@
             "პროცენტი"
           ],
           "retrieved_ids": [
-            "P004",
-            "P007",
-            "P020",
-            "P009"
+            "P038",
+            "P039"
           ],
           "first_relevant_rank": null,
           "scores": [
-            0.016393,
-            0.016129,
-            0.015873,
-            0.015625
+            0.032522,
+            0.016393
           ]
         },
         {
@@ -4805,17 +6476,9 @@
             "გადასახადი",
             "განაკვეთი"
           ],
-          "retrieved_ids": [
-            "P004",
-            "P007",
-            "P020"
-          ],
+          "retrieved_ids": [],
           "first_relevant_rank": null,
-          "scores": [
-            0.016393,
-            0.016129,
-            0.015873
-          ]
+          "scores": []
         },
         {
           "id": "cal_court_fee",
@@ -4831,15 +6494,11 @@
             "ბაჟი"
           ],
           "retrieved_ids": [
-            "P012",
-            "P004",
-            "P001"
+            "P029"
           ],
           "first_relevant_rank": null,
           "scores": [
-            0.016393,
-            0.016129,
-            0.015873
+            0.032787
           ]
         },
         {
@@ -4854,17 +6513,15 @@
             "ფასი"
           ],
           "retrieved_ids": [
-            "P010",
-            "P004",
-            "P020",
-            "P007"
+            "P038",
+            "P037",
+            "P041"
           ],
           "first_relevant_rank": null,
           "scores": [
-            0.032787,
-            0.016129,
-            0.015873,
-            0.015625
+            0.032018,
+            0.030478,
+            0.029572
           ]
         },
         {
@@ -4880,19 +6537,11 @@
             "ანაზღაურება"
           ],
           "retrieved_ids": [
-            "P006",
-            "P004",
-            "P007",
-            "P012",
-            "P008"
+            "P028"
           ],
           "first_relevant_rank": null,
           "scores": [
-            0.032002,
-            0.016393,
-            0.016129,
-            0.015625,
-            0.015385
+            0.016393
           ]
         }
       ]
@@ -4915,7 +6564,7 @@
         "recall_at_5": 0.9286,
         "mrr_at_5": 0.8929,
         "no_match_checks": 8,
-        "no_match_checks_passed": 4
+        "no_match_checks_passed": 3
       },
       "cases": [
         {
@@ -4936,19 +6585,19 @@
             "შეზღუდვა"
           ],
           "retrieved_ids": [
+            "P042",
             "P001",
-            "P008",
-            "P005",
-            "P002",
-            "P019"
+            "P024",
+            "P034",
+            "P025"
           ],
-          "first_relevant_rank": 1,
+          "first_relevant_rank": 2,
           "scores": [
-            16.114889,
-            3.38133,
-            2.896331,
-            2.570132,
-            1.892756
+            16.926896,
+            16.784242,
+            5.544854,
+            4.870926,
+            3.322416
           ]
         },
         {
@@ -4971,18 +6620,18 @@
           ],
           "retrieved_ids": [
             "P004",
+            "P040",
             "P006",
             "P005",
-            "P011",
-            "P013"
+            "P011"
           ],
           "first_relevant_rank": 1,
           "scores": [
-            9.780537,
-            4.027126,
-            3.689763,
-            2.789949,
-            2.734038
+            12.724182,
+            7.382763,
+            4.90036,
+            4.715256,
+            3.37695
           ]
         },
         {
@@ -5003,18 +6652,18 @@
           ],
           "retrieved_ids": [
             "P005",
+            "P025",
+            "P024",
             "P007",
-            "P009",
-            "P004",
-            "P002"
+            "P022"
           ],
           "first_relevant_rank": null,
           "scores": [
-            6.589658,
-            4.5895,
-            1.501739,
-            1.485089,
-            1.410339
+            6.849008,
+            6.441065,
+            5.482968,
+            4.844179,
+            4.499804
           ]
         },
         {
@@ -5036,15 +6685,17 @@
           "retrieved_ids": [
             "P007",
             "P006",
-            "P012",
-            "P008"
+            "P041",
+            "P038",
+            "P039"
           ],
           "first_relevant_rank": 1,
           "scores": [
-            14.267209,
-            3.985092,
-            2.019221,
-            1.651421
+            16.80648,
+            4.499267,
+            3.340999,
+            3.326057,
+            2.98795
           ]
         },
         {
@@ -5068,18 +6719,18 @@
           ],
           "retrieved_ids": [
             "P008",
+            "P024",
+            "P029",
             "P006",
-            "P002",
-            "P005",
             "P007"
           ],
           "first_relevant_rank": 1,
           "scores": [
-            15.701248,
-            6.345386,
-            5.228609,
-            5.0512,
-            5.03394
+            17.158314,
+            9.739641,
+            7.343697,
+            7.215979,
+            6.393501
           ]
         },
         {
@@ -5101,18 +6752,18 @@
           ],
           "retrieved_ids": [
             "P009",
+            "P026",
+            "P025",
             "P014",
-            "P013",
-            "P004",
-            "P002"
+            "P013"
           ],
           "first_relevant_rank": 1,
           "scores": [
-            14.582284,
-            3.081217,
-            2.954418,
-            1.485089,
-            1.410339
+            17.724895,
+            8.763859,
+            4.215384,
+            2.761139,
+            2.650702
           ]
         },
         {
@@ -5135,15 +6786,15 @@
             "P013",
             "P014",
             "P011",
-            "P007"
+            "P030"
           ],
           "first_relevant_rank": 1,
           "scores": [
-            8.691144,
-            4.30422,
-            2.927762,
-            1.85405,
-            1.593375
+            11.508286,
+            5.636961,
+            4.127734,
+            2.160067,
+            2.160067
           ]
         },
         {
@@ -5165,17 +6816,17 @@
           "retrieved_ids": [
             "P013",
             "P014",
+            "P025",
             "P015",
-            "P011",
-            "P007"
+            "P034"
           ],
           "first_relevant_rank": 1,
           "scores": [
-            12.610794,
-            6.008979,
-            2.453668,
-            1.85405,
-            1.593375
+            15.199309,
+            6.888874,
+            5.812911,
+            3.472871,
+            2.728429
           ]
         },
         {
@@ -5198,15 +6849,15 @@
             "P017",
             "P016",
             "P019",
-            "P012"
+            "P031"
           ],
           "first_relevant_rank": 1,
           "scores": [
-            15.071292,
-            9.060524,
-            7.535753,
-            6.38354,
-            2.398408
+            19.514346,
+            12.688414,
+            10.438787,
+            9.072997,
+            3.182037
           ]
         },
         {
@@ -5228,16 +6879,16 @@
             "P016",
             "P019",
             "P017",
-            "P018",
-            "P020"
+            "P031",
+            "P018"
           ],
           "first_relevant_rank": 1,
           "scores": [
-            10.411281,
-            8.322439,
-            7.067189,
-            4.376655,
-            3.766891
+            14.326348,
+            11.555664,
+            9.121688,
+            7.584087,
+            6.233697
           ]
         },
         {
@@ -5255,19 +6906,19 @@
             "შეიძლება"
           ],
           "retrieved_ids": [
-            "P016",
             "P019",
+            "P016",
             "P020",
             "P018",
-            "P007"
+            "P017"
           ],
-          "first_relevant_rank": 2,
+          "first_relevant_rank": 1,
           "scores": [
-            7.529831,
-            7.484726,
-            3.037758,
-            2.601107,
-            2.346859
+            10.403032,
+            9.45785,
+            4.100562,
+            3.834101,
+            3.209384
           ]
         },
         {
@@ -5291,16 +6942,16 @@
             "P020",
             "P019",
             "P007",
-            "P016",
-            "P011"
+            "P037",
+            "P029"
           ],
           "first_relevant_rank": 1,
           "scores": [
-            9.85221,
-            5.825572,
-            3.389735,
-            2.572954,
-            1.650616
+            12.364599,
+            7.149687,
+            4.406955,
+            2.717036,
+            2.634826
           ]
         },
         {
@@ -5320,17 +6971,17 @@
           "retrieved_ids": [
             "P012",
             "P011",
-            "P007",
-            "P006",
-            "P008"
+            "P027",
+            "P028",
+            "P029"
           ],
           "first_relevant_rank": 1,
           "scores": [
-            14.497008,
-            5.991017,
-            2.346859,
-            2.187287,
-            1.651421
+            16.096801,
+            7.611879,
+            6.15794,
+            5.255496,
+            4.908648
           ]
         },
         {
@@ -5351,18 +7002,18 @@
           ],
           "retrieved_ids": [
             "P005",
-            "P007",
-            "P004",
-            "P016",
-            "P002"
+            "P040",
+            "P022",
+            "P025",
+            "P024"
           ],
           "first_relevant_rank": 1,
           "scores": [
-            14.470113,
-            3.785185,
-            2.79997,
-            2.572954,
-            2.40205
+            16.145151,
+            7.138808,
+            6.706363,
+            6.24314,
+            5.274337
           ]
         },
         {
@@ -5382,7 +7033,7 @@
           ],
           "first_relevant_rank": null,
           "scores": [
-            2.787814
+            3.596619
           ]
         },
         {
@@ -5413,18 +7064,18 @@
           ],
           "retrieved_ids": [
             "P006",
+            "P024",
             "P008",
-            "P002",
-            "P005",
-            "P012"
+            "P028",
+            "P002"
           ],
           "first_relevant_rank": null,
           "scores": [
-            4.067782,
-            3.652616,
-            2.40205,
-            2.295921,
-            2.019221
+            4.20798,
+            3.901375,
+            3.758219,
+            2.516498,
+            2.371214
           ]
         },
         {
@@ -5441,13 +7092,15 @@
           "retrieved_ids": [
             "P007",
             "P012",
+            "P040",
             "P001"
           ],
           "first_relevant_rank": null,
           "scores": [
-            3.342586,
-            2.398408,
-            1.712059
+            4.306011,
+            2.863494,
+            2.352976,
+            2.059267
           ]
         },
         {
@@ -5492,9 +7145,19 @@
             "ტელეფონი",
             "ნომერი"
           ],
-          "retrieved_ids": [],
+          "retrieved_ids": [
+            "P037",
+            "P041",
+            "P038",
+            "P039"
+          ],
           "first_relevant_rank": null,
-          "scores": []
+          "scores": [
+            5.736687,
+            4.791375,
+            3.475533,
+            3.179997
+          ]
         },
         {
           "id": "fresh_no_evidence_penalty",
@@ -5511,18 +7174,18 @@
           ],
           "retrieved_ids": [
             "P007",
+            "P032",
             "P008",
-            "P004",
-            "P009",
-            "P006"
+            "P029",
+            "P023"
           ],
           "first_relevant_rank": null,
           "scores": [
-            4.935961,
-            3.979099,
-            1.951841,
-            1.713857,
-            1.513573
+            6.350352,
+            5.044128,
+            4.414066,
+            2.370849,
+            2.296829
           ]
         }
       ]
@@ -5557,10 +7220,10 @@
       },
       "metrics": {
         "relevant_query_count": 14,
-        "top1_hits": 13,
-        "hit_at_1": 0.9286,
-        "recall_at_5": 1.0,
-        "mrr_at_5": 0.9464,
+        "top1_hits": 12,
+        "hit_at_1": 0.8571,
+        "recall_at_5": 0.9286,
+        "mrr_at_5": 0.8929,
         "no_match_checks": 8,
         "no_match_checks_passed": 0
       },
@@ -5583,19 +7246,19 @@
             "შეზღუდვა"
           ],
           "retrieved_ids": [
+            "P042",
             "P001",
-            "P019",
-            "P002",
-            "P005",
-            "P020"
+            "P024",
+            "P034",
+            "P025"
           ],
-          "first_relevant_rank": 1,
+          "first_relevant_rank": 2,
           "scores": [
             0.032787,
-            0.031514,
+            0.032258,
             0.031498,
-            0.031498,
-            0.030536
+            0.03101,
+            0.03031
           ]
         },
         {
@@ -5618,18 +7281,18 @@
           ],
           "retrieved_ids": [
             "P004",
+            "P040",
             "P005",
             "P006",
-            "P011",
-            "P008"
+            "P011"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.032787,
-            0.031258,
-            0.030835,
+            0.030622,
             0.03055,
-            0.029958
+            0.029958,
+            0.02967
           ]
         },
         {
@@ -5651,17 +7314,17 @@
           "retrieved_ids": [
             "P007",
             "P005",
+            "P024",
             "P004",
-            "P006",
-            "P008"
+            "P009"
           ],
-          "first_relevant_rank": 4,
+          "first_relevant_rank": null,
           "scores": [
-            0.032002,
-            0.031319,
-            0.03125,
+            0.031498,
             0.031099,
-            0.031054
+            0.030159,
+            0.029911,
+            0.029644
           ]
         },
         {
@@ -5683,17 +7346,17 @@
           "retrieved_ids": [
             "P007",
             "P006",
-            "P008",
-            "P012",
-            "P003"
+            "P028",
+            "P024",
+            "P008"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.032787,
             0.031754,
-            0.03055,
-            0.029387,
-            0.016129
+            0.029851,
+            0.028992,
+            0.028382
           ]
         },
         {
@@ -5717,18 +7380,18 @@
           ],
           "retrieved_ids": [
             "P008",
-            "P006",
             "P007",
-            "P005",
-            "P002"
+            "P006",
+            "P024",
+            "P005"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.032787,
-            0.031281,
             0.031258,
-            0.03125,
-            0.030579
+            0.030777,
+            0.030415,
+            0.030331
           ]
         },
         {
@@ -5750,18 +7413,18 @@
           ],
           "retrieved_ids": [
             "P009",
-            "P002",
+            "P026",
             "P004",
-            "P013",
-            "P003"
+            "P002",
+            "P025"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.032787,
-            0.031514,
-            0.031498,
-            0.030366,
-            0.030077
+            0.032258,
+            0.030777,
+            0.030579,
+            0.029206
           ]
         },
         {
@@ -5790,9 +7453,9 @@
           "scores": [
             0.032787,
             0.031754,
-            0.031258,
-            0.03101,
-            0.030835
+            0.030579,
+            0.030077,
+            0.029828
           ]
         },
         {
@@ -5816,15 +7479,15 @@
             "P014",
             "P011",
             "P015",
-            "P007"
+            "P030"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.032787,
-            0.032258,
-            0.030777,
-            0.030366,
-            0.03031
+            0.032002,
+            0.029644,
+            0.029324,
+            0.028814
           ]
         },
         {
@@ -5846,16 +7509,16 @@
             "P018",
             "P016",
             "P017",
-            "P019",
-            "P012"
+            "P031",
+            "P019"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.032787,
             0.032002,
             0.032002,
-            0.030777,
-            0.029083
+            0.030769,
+            0.02971
           ]
         },
         {
@@ -5876,17 +7539,17 @@
           "retrieved_ids": [
             "P016",
             "P019",
+            "P031",
             "P017",
-            "P018",
-            "P020"
+            "P030"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.032787,
-            0.032258,
-            0.031258,
-            0.029911,
-            0.028205
+            0.032002,
+            0.031754,
+            0.031025,
+            0.029412
           ]
         },
         {
@@ -5908,15 +7571,15 @@
             "P016",
             "P020",
             "P007",
-            "P018"
+            "P002"
           ],
           "first_relevant_rank": 1,
           "scores": [
-            0.032522,
-            0.032266,
-            0.030798,
-            0.028898,
-            0.028783
+            0.032787,
+            0.032002,
+            0.030579,
+            0.027652,
+            0.016129
           ]
         },
         {
@@ -5939,17 +7602,17 @@
           "retrieved_ids": [
             "P020",
             "P002",
-            "P001",
-            "P011",
+            "P024",
+            "P007",
             "P019"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.032787,
-            0.031281,
-            0.030579,
-            0.03031,
-            0.030214
+            0.030159,
+            0.029139,
+            0.029031,
+            0.02895
           ]
         },
         {
@@ -5968,18 +7631,18 @@
           ],
           "retrieved_ids": [
             "P012",
-            "P007",
-            "P006",
-            "P011",
-            "P008"
+            "P028",
+            "P029",
+            "P027",
+            "P007"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.032787,
-            0.031498,
+            0.031754,
             0.03101,
-            0.030835,
-            0.03031
+            0.030366,
+            0.030077
           ]
         },
         {
@@ -6000,18 +7663,18 @@
           ],
           "retrieved_ids": [
             "P005",
-            "P007",
-            "P008",
-            "P016",
-            "P003"
+            "P025",
+            "P040",
+            "P022",
+            "P024"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.032787,
-            0.030835,
-            0.030835,
-            0.030777,
-            0.03031
+            0.031754,
+            0.031754,
+            0.031258,
+            0.031258
           ]
         },
         {
@@ -6028,14 +7691,14 @@
           ],
           "retrieved_ids": [
             "P020",
-            "P001",
-            "P006",
-            "P004",
-            "P003"
+            "P039",
+            "P033",
+            "P036",
+            "P041"
           ],
           "first_relevant_rank": null,
           "scores": [
-            0.031319,
+            0.016393,
             0.016393,
             0.016129,
             0.015873,
@@ -6055,10 +7718,10 @@
           ],
           "retrieved_ids": [
             "P004",
+            "P028",
             "P010",
             "P007",
-            "P006",
-            "P003"
+            "P023"
           ],
           "first_relevant_rank": null,
           "scores": [
@@ -6083,17 +7746,17 @@
           "retrieved_ids": [
             "P006",
             "P008",
-            "P002",
-            "P005",
-            "P012"
+            "P024",
+            "P028",
+            "P002"
           ],
           "first_relevant_rank": null,
           "scores": [
             0.032787,
-            0.032002,
-            0.031258,
-            0.030118,
-            0.03009
+            0.031746,
+            0.031054,
+            0.03101,
+            0.030536
           ]
         },
         {
@@ -6110,17 +7773,17 @@
           "retrieved_ids": [
             "P007",
             "P012",
+            "P040",
             "P001",
-            "P004",
-            "P006"
+            "P004"
           ],
           "first_relevant_rank": null,
           "scores": [
             0.032522,
             0.032002,
-            0.029572,
-            0.016393,
-            0.015625
+            0.029387,
+            0.028125,
+            0.016393
           ]
         },
         {
@@ -6135,11 +7798,11 @@
             "ტარიფი"
           ],
           "retrieved_ids": [
+            "P031",
             "P001",
             "P004",
             "P007",
-            "P012",
-            "P010"
+            "P033"
           ],
           "first_relevant_rank": null,
           "scores": [
@@ -6164,9 +7827,9 @@
           "retrieved_ids": [
             "P012",
             "P004",
-            "P007",
-            "P005",
-            "P006"
+            "P031",
+            "P022",
+            "P040"
           ],
           "first_relevant_rank": null,
           "scores": [
@@ -6190,19 +7853,19 @@
             "ნომერი"
           ],
           "retrieved_ids": [
-            "P013",
-            "P009",
-            "P002",
-            "P003",
-            "P014"
+            "P039",
+            "P038",
+            "P037",
+            "P031",
+            "P033"
           ],
           "first_relevant_rank": null,
           "scores": [
+            0.029911,
+            0.029572,
+            0.029551,
             0.016393,
-            0.016129,
-            0.015873,
-            0.015625,
-            0.015385
+            0.016129
           ]
         },
         {
@@ -6222,16 +7885,16 @@
             "P007",
             "P008",
             "P006",
-            "P004",
-            "P009"
+            "P023",
+            "P004"
           ],
           "first_relevant_rank": null,
           "scores": [
             0.032787,
-            0.032002,
-            0.031514,
-            0.031498,
-            0.03101
+            0.031746,
+            0.031281,
+            0.030769,
+            0.03055
           ]
         }
       ]
@@ -6292,19 +7955,19 @@
             "შეზღუდვა"
           ],
           "retrieved_ids": [
+            "P042",
             "P001",
-            "P005",
-            "P002",
-            "P019",
-            "P008"
+            "P024",
+            "P034",
+            "P025"
           ],
-          "first_relevant_rank": 1,
+          "first_relevant_rank": 2,
           "scores": [
             0.065574,
+            0.064516,
             0.063244,
-            0.062748,
-            0.062283,
-            0.062276
+            0.06226,
+            0.061079
           ]
         },
         {
@@ -6327,18 +7990,18 @@
           ],
           "retrieved_ids": [
             "P004",
-            "P006",
+            "P040",
             "P005",
-            "P011",
-            "P013"
+            "P006",
+            "P011"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.065574,
-            0.063093,
-            0.063004,
+            0.06288,
             0.0618,
-            0.059852
+            0.061704,
+            0.06044
           ]
         },
         {
@@ -6358,19 +8021,19 @@
             "წყება"
           ],
           "retrieved_ids": [
-            "P007",
             "P005",
-            "P009",
-            "P004",
-            "P008"
+            "P007",
+            "P024",
+            "P025",
+            "P022"
           ],
           "first_relevant_rank": null,
           "scores": [
-            0.06426,
-            0.064106,
-            0.062771,
-            0.0625,
-            0.060905
+            0.063886,
+            0.062748,
+            0.061905,
+            0.06172,
+            0.059852
           ]
         },
         {
@@ -6392,17 +8055,17 @@
           "retrieved_ids": [
             "P007",
             "P006",
-            "P008",
-            "P012",
-            "P003"
+            "P028",
+            "P024",
+            "P008"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.065574,
             0.064012,
-            0.0618,
-            0.061133,
-            0.016129
+            0.059701,
+            0.058403,
+            0.056159
           ]
         },
         {
@@ -6426,18 +8089,18 @@
           ],
           "retrieved_ids": [
             "P008",
+            "P024",
+            "P007",
             "P006",
-            "P005",
-            "P002",
-            "P007"
+            "P029"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.065574,
-            0.063539,
-            0.0625,
-            0.062325,
-            0.062027
+            0.062673,
+            0.062027,
+            0.062027,
+            0.061133
           ]
         },
         {
@@ -6459,18 +8122,18 @@
           ],
           "retrieved_ids": [
             "P009",
+            "P026",
             "P004",
-            "P002",
-            "P014",
-            "P013"
+            "P025",
+            "P002"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.065574,
-            0.062748,
-            0.062283,
-            0.062276,
-            0.062112
+            0.064516,
+            0.06108,
+            0.060952,
+            0.059991
           ]
         },
         {
@@ -6490,18 +8153,18 @@
           ],
           "retrieved_ids": [
             "P015",
-            "P013",
             "P011",
             "P014",
+            "P013",
             "P007"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.065574,
-            0.063093,
             0.063004,
-            0.063004,
-            0.061779
+            0.062325,
+            0.062086,
+            0.06038
           ]
         },
         {
@@ -6524,16 +8187,16 @@
             "P013",
             "P014",
             "P015",
-            "P011",
-            "P007"
+            "P025",
+            "P011"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.065574,
-            0.064516,
-            0.062112,
-            0.062027,
-            0.061079
+            0.06426,
+            0.060574,
+            0.060119,
+            0.059947
           ]
         },
         {
@@ -6555,16 +8218,16 @@
             "P018",
             "P017",
             "P016",
-            "P019",
-            "P012"
+            "P031",
+            "P019"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.065574,
             0.06426,
             0.063748,
-            0.062027,
-            0.059852
+            0.061538,
+            0.06096
           ]
         },
         {
@@ -6585,17 +8248,17 @@
           "retrieved_ids": [
             "P016",
             "P019",
+            "P031",
             "P017",
-            "P018",
-            "P020"
+            "P035"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.065574,
-            0.064516,
+            0.06426,
             0.063004,
-            0.061161,
-            0.058974
+            0.062771,
+            0.059539
           ]
         },
         {
@@ -6613,19 +8276,19 @@
             "შეიძლება"
           ],
           "retrieved_ids": [
-            "P016",
             "P019",
+            "P016",
             "P020",
-            "P018",
-            "P007"
+            "P007",
+            "P018"
           ],
-          "first_relevant_rank": 2,
+          "first_relevant_rank": 1,
           "scores": [
-            0.065053,
-            0.064781,
-            0.062544,
-            0.060033,
-            0.059667
+            0.065574,
+            0.06426,
+            0.062325,
+            0.057955,
+            0.046875
           ]
         },
         {
@@ -6655,10 +8318,10 @@
           "first_relevant_rank": 1,
           "scores": [
             0.065574,
-            0.062472,
-            0.061905,
-            0.061584,
-            0.061079
+            0.061208,
+            0.060777,
+            0.05873,
+            0.058202
           ]
         },
         {
@@ -6677,18 +8340,18 @@
           ],
           "retrieved_ids": [
             "P012",
-            "P007",
-            "P011",
-            "P006",
-            "P008"
+            "P028",
+            "P027",
+            "P029",
+            "P011"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.065574,
-            0.063244,
-            0.063093,
-            0.06226,
-            0.061079
+            0.063004,
+            0.062112,
+            0.061779,
+            0.06172
           ]
         },
         {
@@ -6709,18 +8372,18 @@
           ],
           "retrieved_ids": [
             "P005",
-            "P007",
-            "P016",
-            "P004",
-            "P012"
+            "P040",
+            "P025",
+            "P022",
+            "P024"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.065574,
-            0.063093,
-            0.062027,
-            0.061905,
-            0.06038
+            0.064012,
+            0.063004,
+            0.063004,
+            0.062027
           ]
         },
         {
@@ -6737,14 +8400,14 @@
           ],
           "retrieved_ids": [
             "P020",
-            "P001",
-            "P006",
-            "P004",
-            "P003"
+            "P039",
+            "P033",
+            "P036",
+            "P041"
           ],
           "first_relevant_rank": null,
           "scores": [
-            0.064106,
+            0.04918,
             0.016393,
             0.016129,
             0.015873,
@@ -6764,10 +8427,10 @@
           ],
           "retrieved_ids": [
             "P004",
+            "P028",
             "P010",
             "P007",
-            "P006",
-            "P003"
+            "P023"
           ],
           "first_relevant_rank": null,
           "scores": [
@@ -6792,17 +8455,17 @@
           "retrieved_ids": [
             "P006",
             "P008",
-            "P002",
-            "P005",
-            "P012"
+            "P024",
+            "P028",
+            "P002"
           ],
           "first_relevant_rank": null,
           "scores": [
             0.065574,
-            0.06426,
-            0.063004,
-            0.061368,
-            0.06086
+            0.063492,
+            0.063312,
+            0.06226,
+            0.061305
           ]
         },
         {
@@ -6819,17 +8482,17 @@
           "retrieved_ids": [
             "P007",
             "P012",
+            "P040",
             "P001",
-            "P004",
-            "P006"
+            "P004"
           ],
           "first_relevant_rank": null,
           "scores": [
             0.065309,
             0.06426,
-            0.061318,
-            0.016393,
-            0.015625
+            0.061133,
+            0.059375,
+            0.016393
           ]
         },
         {
@@ -6844,11 +8507,11 @@
             "ტარიფი"
           ],
           "retrieved_ids": [
+            "P031",
             "P001",
             "P004",
             "P007",
-            "P012",
-            "P010"
+            "P033"
           ],
           "first_relevant_rank": null,
           "scores": [
@@ -6873,9 +8536,9 @@
           "retrieved_ids": [
             "P012",
             "P004",
-            "P007",
-            "P005",
-            "P006"
+            "P031",
+            "P022",
+            "P040"
           ],
           "first_relevant_rank": null,
           "scores": [
@@ -6899,19 +8562,19 @@
             "ნომერი"
           ],
           "retrieved_ids": [
-            "P013",
-            "P009",
-            "P002",
-            "P003",
-            "P014"
+            "P037",
+            "P038",
+            "P039",
+            "P041",
+            "P031"
           ],
           "first_relevant_rank": null,
           "scores": [
-            0.016393,
-            0.016129,
-            0.015873,
-            0.015625,
-            0.015385
+            0.062338,
+            0.061318,
+            0.061161,
+            0.048387,
+            0.016393
           ]
         },
         {
@@ -6930,17 +8593,17 @@
           "retrieved_ids": [
             "P007",
             "P008",
-            "P004",
+            "P029",
             "P006",
-            "P009"
+            "P023"
           ],
           "first_relevant_rank": null,
           "scores": [
             0.065574,
-            0.06426,
-            0.063244,
-            0.062283,
-            0.06226
+            0.063492,
+            0.0618,
+            0.061584,
+            0.061538
           ]
         }
       ]
@@ -6973,7 +8636,7 @@
         },
         "evidence_policy": {
           "min_coverage": 0.4,
-          "min_cosine": 0.8,
+          "min_cosine": 0.82,
           "min_contrast": 0.01
         },
         "limit": 5
@@ -6982,10 +8645,10 @@
         "relevant_query_count": 14,
         "top1_hits": 12,
         "hit_at_1": 0.8571,
-        "recall_at_5": 0.9286,
-        "mrr_at_5": 0.8929,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 0.9071,
         "no_match_checks": 8,
-        "no_match_checks_passed": 5
+        "no_match_checks_passed": 7
       },
       "cases": [
         {
@@ -7006,19 +8669,19 @@
             "შეზღუდვა"
           ],
           "retrieved_ids": [
+            "P042",
             "P001",
-            "P005",
-            "P002",
-            "P019",
-            "P020"
+            "P024",
+            "P034",
+            "P025"
           ],
-          "first_relevant_rank": 1,
+          "first_relevant_rank": 2,
           "scores": [
             0.065574,
+            0.064516,
             0.063244,
-            0.062748,
-            0.062283,
-            0.060839
+            0.06226,
+            0.061079
           ]
         },
         {
@@ -7040,13 +8703,11 @@
             "არსებობა"
           ],
           "retrieved_ids": [
-            "P004",
-            "P012"
+            "P004"
           ],
           "first_relevant_rank": 1,
           "scores": [
-            0.065574,
-            0.016129
+            0.065574
           ]
         },
         {
@@ -7067,18 +8728,18 @@
           ],
           "retrieved_ids": [
             "P007",
-            "P005",
             "P009",
             "P004",
-            "P008"
+            "P008",
+            "P006"
           ],
-          "first_relevant_rank": null,
+          "first_relevant_rank": 5,
           "scores": [
-            0.06426,
-            0.064106,
-            0.062771,
-            0.0625,
-            0.060905
+            0.062748,
+            0.05863,
+            0.058482,
+            0.05667,
+            0.055867
           ]
         },
         {
@@ -7100,17 +8761,17 @@
           "retrieved_ids": [
             "P007",
             "P006",
-            "P003",
-            "P009",
-            "P004"
+            "P028",
+            "P024",
+            "P008"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.065574,
             0.064012,
-            0.016129,
-            0.015873,
-            0.015385
+            0.059701,
+            0.058403,
+            0.056159
           ]
         },
         {
@@ -7134,18 +8795,18 @@
           ],
           "retrieved_ids": [
             "P008",
+            "P024",
+            "P007",
             "P006",
-            "P005",
-            "P002",
-            "P007"
+            "P002"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.065574,
-            0.063539,
-            0.0625,
-            0.062325,
-            0.062027
+            0.062673,
+            0.062027,
+            0.062027,
+            0.059947
           ]
         },
         {
@@ -7167,18 +8828,14 @@
           ],
           "retrieved_ids": [
             "P009",
-            "P004",
-            "P002",
-            "P003",
-            "P020"
+            "P026",
+            "P002"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.065574,
-            0.062748,
-            0.062283,
-            0.06038,
-            0.015625
+            0.064516,
+            0.059991
           ]
         },
         {
@@ -7197,13 +8854,11 @@
             "შემეძლოს"
           ],
           "retrieved_ids": [
-            "P015",
-            "P011"
+            "P015"
           ],
           "first_relevant_rank": 1,
           "scores": [
-            0.065574,
-            0.063004
+            0.065574
           ]
         },
         {
@@ -7225,13 +8880,17 @@
           "retrieved_ids": [
             "P013",
             "P014",
-            "P002"
+            "P011",
+            "P007",
+            "P031"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.065574,
-            0.064516,
-            0.015873
+            0.06426,
+            0.059947,
+            0.057764,
+            0.016129
           ]
         },
         {
@@ -7253,16 +8912,14 @@
             "P018",
             "P017",
             "P016",
-            "P019",
-            "P013"
+            "P019"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.065574,
             0.06426,
             0.063748,
-            0.062027,
-            0.015625
+            0.06096
           ]
         },
         {
@@ -7283,16 +8940,16 @@
           "retrieved_ids": [
             "P016",
             "P019",
+            "P031",
             "P017",
-            "P002",
-            "P011"
+            "P002"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.065574,
-            0.064516,
+            0.06426,
             0.063004,
-            0.015873,
+            0.062771,
             0.015625
           ]
         },
@@ -7311,15 +8968,19 @@
             "შეიძლება"
           ],
           "retrieved_ids": [
-            "P016",
             "P019",
-            "P002"
+            "P016",
+            "P002",
+            "P001",
+            "P022"
           ],
-          "first_relevant_rank": 2,
+          "first_relevant_rank": 1,
           "scores": [
-            0.065053,
-            0.064781,
-            0.016129
+            0.065574,
+            0.06426,
+            0.016129,
+            0.015625,
+            0.015385
           ]
         },
         {
@@ -7342,15 +9003,13 @@
           "retrieved_ids": [
             "P020",
             "P002",
-            "P001",
-            "P009"
+            "P025"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.065574,
-            0.061584,
-            0.059991,
-            0.015625
+            0.05873,
+            0.016129
           ]
         },
         {
@@ -7369,18 +9028,18 @@
           ],
           "retrieved_ids": [
             "P012",
-            "P007",
-            "P006",
-            "P008",
-            "P001"
+            "P028",
+            "P029",
+            "P001",
+            "P004"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.065574,
-            0.063244,
-            0.06226,
-            0.061079,
-            0.016129
+            0.063004,
+            0.061779,
+            0.015873,
+            0.015385
           ]
         },
         {
@@ -7452,17 +9111,15 @@
           "retrieved_ids": [
             "P006",
             "P008",
-            "P002",
-            "P004",
-            "P007"
+            "P024",
+            "P004"
           ],
           "first_relevant_rank": null,
           "scores": [
             0.065574,
-            0.06426,
-            0.063004,
-            0.016129,
-            0.015625
+            0.063492,
+            0.063312,
+            0.016129
           ]
         },
         {
@@ -7476,19 +9133,9 @@
             "გამოტანა",
             "შეძლება"
           ],
-          "retrieved_ids": [
-            "P007",
-            "P012",
-            "P004",
-            "P006"
-          ],
+          "retrieved_ids": [],
           "first_relevant_rank": null,
-          "scores": [
-            0.065309,
-            0.06426,
-            0.016393,
-            0.015625
-          ]
+          "scores": []
         },
         {
           "id": "fresh_no_evidence_tariff",
@@ -7549,19 +9196,9 @@
             "ზუსტი",
             "თანხა"
           ],
-          "retrieved_ids": [
-            "P007",
-            "P008",
-            "P004",
-            "P006"
-          ],
+          "retrieved_ids": [],
           "first_relevant_rank": null,
-          "scores": [
-            0.065574,
-            0.06426,
-            0.063244,
-            0.062283
-          ]
+          "scores": []
         }
       ]
     },
@@ -7593,19 +9230,19 @@
         },
         "evidence_policy": {
           "min_coverage": 0.4,
-          "min_cosine": 0.8,
+          "min_cosine": 0.82,
           "min_contrast": 0.01
         },
         "limit": 5
       },
       "metrics": {
         "relevant_query_count": 14,
-        "top1_hits": 13,
-        "hit_at_1": 0.9286,
+        "top1_hits": 12,
+        "hit_at_1": 0.8571,
         "recall_at_5": 1.0,
-        "mrr_at_5": 0.9464,
+        "mrr_at_5": 0.9071,
         "no_match_checks": 8,
-        "no_match_checks_passed": 5
+        "no_match_checks_passed": 7
       },
       "cases": [
         {
@@ -7626,19 +9263,19 @@
             "შეზღუდვა"
           ],
           "retrieved_ids": [
+            "P042",
             "P001",
-            "P019",
-            "P002",
-            "P005",
-            "P020"
+            "P024",
+            "P034",
+            "P025"
           ],
-          "first_relevant_rank": 1,
+          "first_relevant_rank": 2,
           "scores": [
             0.032787,
-            0.031514,
+            0.032258,
             0.031498,
-            0.031498,
-            0.030536
+            0.03101,
+            0.03031
           ]
         },
         {
@@ -7660,13 +9297,11 @@
             "არსებობა"
           ],
           "retrieved_ids": [
-            "P004",
-            "P012"
+            "P004"
           ],
           "first_relevant_rank": 1,
           "scores": [
-            0.032787,
-            0.016129
+            0.032787
           ]
         },
         {
@@ -7687,18 +9322,18 @@
           ],
           "retrieved_ids": [
             "P007",
-            "P005",
             "P004",
-            "P006",
-            "P008"
+            "P009",
+            "P008",
+            "P006"
           ],
-          "first_relevant_rank": 4,
+          "first_relevant_rank": 5,
           "scores": [
-            0.032002,
-            0.031319,
-            0.03125,
-            0.031099,
-            0.031054
+            0.031498,
+            0.029911,
+            0.029644,
+            0.029643,
+            0.029551
           ]
         },
         {
@@ -7720,17 +9355,17 @@
           "retrieved_ids": [
             "P007",
             "P006",
-            "P003",
-            "P009",
-            "P004"
+            "P028",
+            "P024",
+            "P008"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.032787,
             0.031754,
-            0.016129,
-            0.015873,
-            0.015385
+            0.029851,
+            0.028992,
+            0.028382
           ]
         },
         {
@@ -7754,18 +9389,18 @@
           ],
           "retrieved_ids": [
             "P008",
-            "P006",
             "P007",
-            "P005",
-            "P002"
+            "P006",
+            "P024",
+            "P005"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.032787,
-            0.031281,
             0.031258,
-            0.03125,
-            0.030579
+            0.030777,
+            0.030415,
+            0.030331
           ]
         },
         {
@@ -7787,18 +9422,14 @@
           ],
           "retrieved_ids": [
             "P009",
-            "P002",
-            "P004",
-            "P003",
-            "P020"
+            "P026",
+            "P002"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.032787,
-            0.031514,
-            0.031498,
-            0.030077,
-            0.015625
+            0.032258,
+            0.030579
           ]
         },
         {
@@ -7817,13 +9448,11 @@
             "შემეძლოს"
           ],
           "retrieved_ids": [
-            "P015",
-            "P011"
+            "P015"
           ],
           "first_relevant_rank": 1,
           "scores": [
-            0.032787,
-            0.031754
+            0.032787
           ]
         },
         {
@@ -7845,13 +9474,17 @@
           "retrieved_ids": [
             "P013",
             "P014",
-            "P002"
+            "P011",
+            "P007",
+            "P031"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.032787,
-            0.032258,
-            0.015873
+            0.032002,
+            0.029644,
+            0.028778,
+            0.016129
           ]
         },
         {
@@ -7873,16 +9506,14 @@
             "P018",
             "P016",
             "P017",
-            "P019",
-            "P013"
+            "P019"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.032787,
             0.032002,
             0.032002,
-            0.030777,
-            0.015625
+            0.02971
           ]
         },
         {
@@ -7903,16 +9534,16 @@
           "retrieved_ids": [
             "P016",
             "P019",
+            "P031",
             "P017",
-            "P002",
-            "P011"
+            "P002"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.032787,
-            0.032258,
-            0.031258,
-            0.015873,
+            0.032002,
+            0.031754,
+            0.031025,
             0.015625
           ]
         },
@@ -7933,13 +9564,17 @@
           "retrieved_ids": [
             "P019",
             "P016",
-            "P002"
+            "P002",
+            "P001",
+            "P022"
           ],
           "first_relevant_rank": 1,
           "scores": [
-            0.032522,
-            0.032266,
-            0.016129
+            0.032787,
+            0.032002,
+            0.016129,
+            0.015625,
+            0.015385
           ]
         },
         {
@@ -7962,15 +9597,13 @@
           "retrieved_ids": [
             "P020",
             "P002",
-            "P001",
-            "P009"
+            "P025"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.032787,
-            0.031281,
-            0.030579,
-            0.015625
+            0.030159,
+            0.016129
           ]
         },
         {
@@ -7989,18 +9622,18 @@
           ],
           "retrieved_ids": [
             "P012",
-            "P007",
-            "P006",
-            "P008",
-            "P001"
+            "P028",
+            "P029",
+            "P001",
+            "P004"
           ],
           "first_relevant_rank": 1,
           "scores": [
             0.032787,
-            0.031498,
+            0.031754,
             0.03101,
-            0.03031,
-            0.016129
+            0.015873,
+            0.015385
           ]
         },
         {
@@ -8072,17 +9705,15 @@
           "retrieved_ids": [
             "P006",
             "P008",
-            "P002",
-            "P004",
-            "P007"
+            "P024",
+            "P004"
           ],
           "first_relevant_rank": null,
           "scores": [
             0.032787,
-            0.032002,
-            0.031258,
-            0.016129,
-            0.015625
+            0.031746,
+            0.031054,
+            0.016129
           ]
         },
         {
@@ -8096,19 +9727,9 @@
             "გამოტანა",
             "შეძლება"
           ],
-          "retrieved_ids": [
-            "P007",
-            "P012",
-            "P004",
-            "P006"
-          ],
+          "retrieved_ids": [],
           "first_relevant_rank": null,
-          "scores": [
-            0.032522,
-            0.032002,
-            0.016393,
-            0.015625
-          ]
+          "scores": []
         },
         {
           "id": "fresh_no_evidence_tariff",
@@ -8169,28 +9790,18 @@
             "ზუსტი",
             "თანხა"
           ],
-          "retrieved_ids": [
-            "P007",
-            "P008",
-            "P006",
-            "P004"
-          ],
+          "retrieved_ids": [],
           "first_relevant_rank": null,
-          "scores": [
-            0.032787,
-            0.032002,
-            0.031514,
-            0.031498
-          ]
+          "scores": []
         }
       ]
     }
   },
   "inputs": {
-    "data/retrieval/quality_config.json": "fb2f0bf72f06d8981dcdf33c55b38a3bdefa92be98e03906bf05dd12583ced3a",
+    "data/retrieval/quality_config.json": "71bf7a6268d5a078146bc82a87381c741e3de02cf9b9da1587ebdbcc3aea8200",
     "data/retrieval/fresh_queries.json": "0cd8b3b19e6c4ede027769dea2062e8ab4d7f72acfa940ab7ca428e8cf25b2fb",
-    "data/retrieval/passages.json": "6bb4457c4b1c5e4e0ed970a24a87b12b1156da6d502e5ebf1b86dbb3b2e618a6",
-    "data/retrieval/queries.json": "3d1a7685cce916d22f4d01f793b632f27dee991092de00146288f0f2d43aadcb",
+    "data/retrieval/passages.json": "c7996794811fc9e251263525136e58c8c14a652b8ac6f1b8e3f391c403159517",
+    "data/retrieval/queries.json": "a159383cdb4abd45491a2f65be6b74ca446cfa7642c91fb94002cd8476c3f7da",
     "data/retrieval/paraphrase_queries.json": "afa24092340ba6c6a7b6e9bb6694b5a275d473dc40c682e87f761536560aae48",
     "data/retrieval/calibration_negatives.json": "5426e7a6238416c17f7c18821aced5adbd7b10c83ac398e9ec9b0e76292fa5b9",
     "src/ufleba_lens/retrieval/bm25.py": "703724ef6c25c0acace07a0a6537ecec4af24144a92992005098bf985295ee41",
@@ -8200,24 +9811,28 @@
     "src/ufleba_lens/retrieval/__init__.py": "a7135f02951f39fd61f9fa5d6eee3566dcd79546e9d5e7b707e3da718dd9267c",
     "src/ufleba_lens/retrieval/tokenizer.py": "1beb5658d76f35c6df36a79ba491921a72f3055e4fec9cd3f3f200b41e161fd8",
     "src/ufleba_lens/retrieval/embeddings.py": "c294a23baf2cbd7e3b3ca2b6d87f72286e517dfd5b6718af6bca08d2864e8252",
-    "src/ufleba_lens/retrieval/passages.py": "a26b496b492f57ff6fca4e0b82090e70c132ec89250fbe742e49c765e196ba96",
+    "src/ufleba_lens/retrieval/passages.py": "57945fefe822f7104d1de90f0e05b9d5e28e685508328e42e99a0224e250b13f",
     "src/ufleba_lens/retrieval/evidence.py": "fbfaeb583bb8911ddbe187402894f6a05bf9bb6fea556a3b4390ca5f1cf256b9",
-    "src/ufleba_lens/evaluation/retrieval_quality.py": "0c0d84a2e7d597ea19c331c43a18489534310cba29074d93d4d808ab7df09050",
-    "src/ufleba_lens/evaluation/retrieval.py": "aa0fbcf6f86d15356a26811139a0ee10d4aa683afa4022d7f52c85272c9ed7d6",
+    "src/ufleba_lens/evaluation/retrieval_quality.py": "06f0ea69d3db2651f9d8fa9074f149bb5d7565c80a9c53671324c699e3650bc2",
+    "src/ufleba_lens/evaluation/retrieval.py": "0050fa740f37a2f5a720fafbfa33900944a62d0f4d7e89601ca6b0cff66bd8f3",
     "src/ufleba_lens/morphology/models.py": "4590279a5d5edebc1a80129d1a13d5622a39498650ce2323fef135852acd0661",
     "src/ufleba_lens/morphology/analyzer.py": "4aff45b01102af42d0cabfe13208ee3e3ea7ed1dd6cb02902b607a6b0791f704",
     "src/ufleba_lens/morphology/__init__.py": "b1543f2a212083d91fd7dae7c55142ca4ba29b680c6f4b98dbc0abddf489833d",
     "src/ufleba_lens/morphology/decomposition.py": "377d20a5486e2ba23ba164dc74ae2fd879622ae44d0a6c634c26949411a31a08",
-    "src/ufleba_lens/morphology/lexical.py": "6fa48265c8384581519de7b45d462c010a6c70fd3e8851df4e6ffa16ab235ecf",
+    "src/ufleba_lens/morphology/lexical/tags.py": "4d6ceb8c7862db414b70843b5837ca0ce83e54b8556bf9718eca7256d62ff5ca",
+    "src/ufleba_lens/morphology/lexical/__init__.py": "6a9d599ec877cd1483dac7344217da15e473660f77e3423169d9b82b27af5e95",
+    "src/ufleba_lens/morphology/lexical/builder.py": "34a0b1bbdbd818e441933dac4c28911e46eabec1e7899fc01de4c1d3309e32ab",
+    "src/ufleba_lens/morphology/lexical/fst.py": "77fa27840a5407db115d40861e9ab8b00d626aea50a2b848d8967e8f1b4edf2c",
+    "src/ufleba_lens/morphology/lexical/__main__.py": "ca5e39ffd6e9b0929b6ec326b0a2d4e27a63570d2c2e85ca82708771703e31c9",
     "src/ufleba_lens/morphology/nouns/suffixes.py": "26f62523032feec8afe70ff8f9f05815e374b0068278fe67a368d8a5d9044455",
     "src/ufleba_lens/morphology/nouns/__init__.py": "fa03c52356a2fea906193f0d5225e197ca3937d8e4c1cc2f93871696a4931fb9",
-    "src/ufleba_lens/morphology/nouns/lexicon.py": "d199cc7c9506f534645301be49a0ea808132b295829a08504558a75d9c10f1db",
-    "src/ufleba_lens/morphology/nouns/fst.py": "c5e3693281fe963b17fff6aa02f44af3b9ae8c25abcd17915e7a4c4e6aa6d52f",
+    "src/ufleba_lens/morphology/nouns/lexicon.py": "8bedbc53b61edb2da24bbff13dfd650ecd7a52a87db669b5b363823a365f4b33",
+    "src/ufleba_lens/morphology/nouns/fst.py": "a28d3c9b792f026edea1836409694f87a06899bfd4e55d265ab1334aea8993d6",
     "src/ufleba_lens/morphology/verbs/patterns.py": "17827e831031dda97a648fca1ff5b0852c037762e48ed669f937bb45e556ff90",
     "src/ufleba_lens/morphology/verbs/__init__.py": "5145e3fac1d84a6c65b26d369e9bdeedf0d8282b69ddf09a158718b9a57dfb5d",
-    "src/ufleba_lens/morphology/verbs/lexicon.py": "dbefbb336b39630a477ec07f581a6e5d9f182d0fe73ea5ad6991dcfc354b708d",
-    "src/ufleba_lens/morphology/verbs/fst.py": "9356a262d7350da31463b7a3b29b961c0de99085f95c052f202377cea68159e0",
-    "src/ufleba_lens/morphology/verbs/mappings.py": "55bee5368ca6555e4dd778f9af3fe0953c062a4815f2d071999cd80c827ceedc",
+    "src/ufleba_lens/morphology/verbs/lexicon.py": "68123eb8bd410d7ac580785057278872311ae242f54473131e135fa6b8ef12a5",
+    "src/ufleba_lens/morphology/verbs/fst.py": "b860e2277ddb4e209426e698159c3f41fb16866ea757ac66108f201cbf85dabb",
+    "src/ufleba_lens/morphology/verbs/mappings.py": "19c38d804034980c874dca9d8ee2e4cb821b16017d671057b5bb47977d920081",
     "data/fst/lexical/source.json": "925da0380899675f84a911c330e7473c3df396a38ef1028d39d67e29cef4f939",
     "data/fst/lexical/forms.jsonl.gz": "40cba9fc84739d73afa1194bbbc359cea020d4b3dafba0a98fe0d51f587897f8",
     "data/fst/lexical/adjectives.json": "4ea549716c978c30c702b9fa454c947da17cc3dd68a9463e32009063d3a18dd3",
@@ -8229,5 +9844,5 @@
     "data/fst/expanded/nouns.csv": "828cbc47a1628d44de752d573bf6c70447baaff754305fee5f404ea38711c72c",
     "data/fst/lexical_reviews.json": "bdb8dab1ca640acce80771ceef844c267f5b50c283003f949e44e2d3c3c531a3"
   },
-  "note": "Fresh authored query holdout over the same 20 passages. Labels were frozen before any model output or parameter selection on these queries. Used once after tuning; do not tune on its errors or call this independent expert/general-domain accuracy. Empty relevance lists mean the requested information is absent from the supplied passages. Candidate settings were selected only on development inputs. Fresh verification rejected the candidate BM25 boost; the baseline fusion weight is retained for deployment, and evidence thresholds were not retuned. The first fresh-query run exposed an unsupported FST derivation path; shared suffix states were corrected without changing query labels or candidate settings, then evaluation was rerun. Both false rejection and false acceptance are reported; this relevance heuristic does not verify complete answers or legal truth."
+  "note": "Fresh authored query holdout over the same 20 passages. Labels were frozen before any model output or parameter selection on these queries. Used once after tuning; do not tune on its errors or call this independent expert/general-domain accuracy. Empty relevance lists mean the requested information is absent from the supplied passages. Candidate settings were selected only on development inputs. Deployment retains the baseline fusion weight; verification does not retune thresholds or change labels. These previously inspected queries are regression checks, not a new independent holdout. Both false rejection and false acceptance are reported; relevance does not verify complete answers or legal truth."
 }

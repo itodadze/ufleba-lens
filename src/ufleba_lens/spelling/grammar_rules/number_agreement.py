@@ -4,14 +4,19 @@ from ufleba_lens.spelling.grammar_rules.context import Match
 from ufleba_lens.spelling.numerals import counted_nouns
 
 
-def check_counted_noun_number(context, *, adjective_repairs=None, object_links=()):
+def check_counted_noun_number(
+    context, *, adjective_repairs=None, object_links=(), case_overrides=None
+):
     tokens, readings = context.tokens, context.readings
     matches = []
     for index, heads, notes in counted_nouns(
         tokens,
         readings,
         adjective_repairs or {},
-        case_overrides={link.direct_object: "nominative" for link in object_links},
+        case_overrides={
+            **{link.direct_object: "nominative" for link in object_links},
+            **(case_overrides or {}),
+        },
     ):
         forms = set()
         for head in heads:

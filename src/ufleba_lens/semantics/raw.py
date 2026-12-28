@@ -11,6 +11,7 @@ from math import prod
 
 from ufleba_lens.morphology.models import MorphAnalysis
 from ufleba_lens.semantics.analyzer import analyze_words
+from ufleba_lens.semantics.context import inspect_context
 from ufleba_lens.semantics.input import Word
 from ufleba_lens.semantics.models import Analysis
 from ufleba_lens.text import normalize, tokenize
@@ -58,6 +59,7 @@ class RawAnalysis:
         return {
             **self.analysis.to_dict(),
             "morphology": [t.to_dict() for t in self.morphology],
+            "context": inspect_context([t.to_dict() for t in self.morphology]),
             "selection": {
                 "method": "construction_constraint_consensus",
                 "combinations": self.combinations,

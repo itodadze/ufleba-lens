@@ -8,6 +8,7 @@ not disappear. Consent and purchase-withdrawal scopes are kept distinct.
 import re
 from dataclasses import dataclass
 
+from ufleba_lens.qa.composition import composition_for
 from ufleba_lens.text import normalize, tokenize
 
 
@@ -57,6 +58,46 @@ def relations_for_clause(text, *, context=""):
         return ()
     if has(local, "გუშინ", "ხვალ", "პარასკევ"):
         return ()  # Rules do not establish whether a particular event occurred.
+    if has(local, "მტკიც", "ამტკიც"):
+        relations = []
+        if has(local, "უარ", "გასვლ", "გამოვიყენ"):
+            relations.append("withdrawal_proof")
+        if has(local, "ინფორმაცი"):
+            relations.append("information_proof")
+        if relations:
+            return tuple(relations)
+    if has(local, "რისკ"):
+        if has(local, "ყოველთვის", "ყველა"):
+            return ()
+        if has(local, "გადამზიდავ"):
+            return ("carrier_risk",) if has(local, "დავალებ") else ()
+        return ("handover_risk",) if has(local, "გადაცემ", "ჩაბარებ") else ()
+    if has(whole, "სააგენტო"):
+        if has(local, "ჯარიმ") and has(local, "შესრულ", "ათავისუფლ"):
+            return ("penalty_compliance",)
+        if has(local, "გასაჩივრ", "გასაჩივრდ"):
+            return ("agency_appeal_days",)
+        if has(local, "სასამართლო", "არბიტრაჟ", "მედიაცი"):
+            return ("alternative_disputes",)
+        if has(local, "შესწავლ", "გაგრძელ"):
+            relations = []
+            if has(local, "საწყის", "იწყებ", "შეისწავლის"):
+                relations.append("agency_initial_months")
+            if has(local, "გაგრძელ", "ზღვარ"):
+                relations.append("agency_extension_months")
+            return tuple(relations)
+    if (
+        has(local, "ინფორმაცი", "ხელშეკრულებ")
+        and has(local, "ელექტრონულ")
+        and has(local, "შენახ", "შევინახ")
+    ):
+        return ("electronic_storage",)
+    if (
+        has(local, "პერსონალურ")
+        and has(local, "მონაცემ")
+        and has(local, "დაცვ", "დაიცვ")
+    ):
+        return ("personal_data_duty",)
     if consent or (marketing and revoke):
         if has(local, "ყოველთვის", "ყველა", "ნებისმიერი") and fee:
             return ()
@@ -72,6 +113,10 @@ def relations_for_clause(text, *, context=""):
             return ("marketing_consent",)
         return ()
     if has(local, "გარანტ"):
+        if has(local, "კომერციულ") and has(local, "დამატებით") and has(local, "დაცვ"):
+            return ("commercial_additional_protection",)
+        if has(local, "კომერციულ") and has(local, "ბათილ", "ზღუდ", "შემზღუდ"):
+            return ("guarantee_restriction_invalid",)
         if has(local, "კომერციულ") and has(local, "ანაცვლ", "ჩაანაცვლ"):
             return ("guarantee_replaces",)
         if has(local, "კანონისმიერ") and not has(local, "კომერციულ"):
@@ -127,11 +172,5 @@ def plan_question(text):
         requests.extend(
             Request(clause, relation) for relation in (relations or (None,))
         )
-    composition = None
-    if len(clauses) == 1 and {r.relation for r in requests} == {
-        "consent_anytime",
-        "consent_same_form",
-        "marketing_fee",
-    }:
-        composition = "free_original_form"
+    composition = composition_for(r.relation for r in requests)
     return Plan(tuple(requests or [Request(text, None)]), composition)

@@ -1,6 +1,7 @@
 """Explicit-pronoun subject agreement, with conservative clause/role guards."""
 
 from ufleba_lens.spelling.grammar_rules.context import NOMINAL_PARTS_OF_SPEECH, Match
+from ufleba_lens.spelling.numerals import cardinal_cases
 from ufleba_lens.spelling.rules import (
     CLAUSE_BOUNDARIES,
     POSTPOSITIONS,
@@ -93,4 +94,35 @@ def check_subject_agreement(context):
         match = _agreement_match(context, *pair)
         if match is not None:
             matches.append(match)
+    return tuple(matches)
+
+
+def check_domain_subject_agreement(context, links):
+    """Only animate domain subjects with an inferred class-1 role qualify."""
+    matches = []
+    if any(cardinal_cases(word) for word in context.words):
+        return ()  # Counted animate subjects need their own agreement treatment.
+    for link in links:
+        heads = [
+            a for a in context.readings[link.subject] if a.part_of_speech == "noun"
+        ]
+        numbers = {a.feature("number") for a in heads}
+        if len(numbers) != 1 or None in numbers:
+            continue
+        number = next(iter(numbers))
+        finite = context.verb_readings(context.words[link.predicate])
+        if any(a.features.number is None for a in finite) or any(
+            a.features.number == number for a in finite
+        ):
+            continue
+        forms = context.verb_forms(finite, 3, number)
+        if forms:
+            matches.append(
+                Match(
+                    link.predicate,
+                    "subject.third_person_domain",
+                    f"The unambiguous animate subject {context.tokens[link.subject].form} requires third-person {number} agreement.",
+                    forms,
+                )
+            )
     return tuple(matches)

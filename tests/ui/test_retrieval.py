@@ -203,7 +203,7 @@ def test_rejected_vector_neighbors_are_explained_and_not_shown_as_evidence(
 
 def test_summary_target_is_applied_and_new_search_replaces_the_summary(app):
     next(s for s in app.slider if s.label == "Summary target (sentences)").set_value(1)
-    submit(app, "კომერციული გარანტია")
+    submit(app, "კომერციული გარანტია არ ანაცვლებს კანონისმიერ გარანტიას")
     result = app.session_state["passage_search_result"]
     assert result["summary"]["target_sentences"] == 1
     assert len(result["summary"]["sentences"]) == 3

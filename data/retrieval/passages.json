@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "description": "Initial curated search passages from the existing annotated-corpus snapshot. Text contains unchanged quoted sentences in the listed order, with whitespace normalized. Titles are editorial labels; context retains the corpus interpretation and qualifications and must accompany excerpts used as answer evidence. Collection dates describe the stored corpus, not a fresh legal-validity check. Multi-sentence selections keep related source explanations together.",
+  "description": "Curated Georgian consumer-rights, e-commerce and scientific research quotations. Exact corpus text, source snapshots and qualifications are preserved; research findings are not legal rules.",
   "sources": [
     {
       "id": "GCCA_FAQ",
@@ -62,6 +62,96 @@
       "publisher": "საქართველოს საკანონმდებლო მაცნე",
       "url": "https://www.matsne.gov.ge/ka/document/view/5827307",
       "kind": "law",
+      "collected_on": "2026-12-24",
+      "license": null
+    },
+    {
+      "id": "CIVIL_CODE",
+      "title": "საქართველოს სამოქალაქო კოდექსი",
+      "publisher": "საქართველოს საკანონმდებლო მაცნე",
+      "url": "https://www.matsne.gov.ge/ka/document/view/31702",
+      "kind": "law",
+      "collected_on": "2026-12-24",
+      "license": null
+    },
+    {
+      "id": "FINEDU_COMPLAINTS",
+      "title": "უფლებების დარღვევისას მიმართვის გზები",
+      "publisher": "FinEdu",
+      "url": "https://finedu.gov.ge/ge/vis-mivmartot-uflebebis-darghvevisas-1",
+      "kind": "educational",
+      "collected_on": "2026-12-24",
+      "license": null
+    },
+    {
+      "id": "E_SIGNATURE",
+      "title": "ელექტრონული დოკუმენტისა და ელექტრონული სანდო მომსახურების კანონი",
+      "publisher": "საქართველოს საკანონმდებლო მაცნე",
+      "url": "https://www.matsne.gov.ge/ka/document/view/3654557",
+      "kind": "law",
+      "collected_on": "2026-12-24",
+      "license": null
+    },
+    {
+      "id": "FINEDU_UNFAIR",
+      "title": "უსამართლო კომერციული საქმიანობა",
+      "publisher": "FinEdu",
+      "url": "https://finedu.gov.ge/ge/usamartlo-komertsiuli-sakmianoba-1",
+      "kind": "educational",
+      "collected_on": "2026-12-24",
+      "license": null
+    },
+    {
+      "id": "ADVERTISING",
+      "title": "საქართველოს კანონი რეკლამის შესახებ",
+      "publisher": "საქართველოს საკანონმდებლო მაცნე",
+      "url": "https://www.matsne.gov.ge/ka/document/view/31840",
+      "kind": "law",
+      "collected_on": "2026-12-24",
+      "license": null
+    },
+    {
+      "id": "FINEDU_FRAUD",
+      "title": "ინტერნეტთაღლითობა",
+      "publisher": "FinEdu",
+      "url": "https://finedu.gov.ge/ge/internettaghlitoba-1",
+      "kind": "educational",
+      "collected_on": "2026-12-24",
+      "license": null
+    },
+    {
+      "id": "CLOTHING_STUDY",
+      "title": "ონლაინ და ფიზიკურ მაღაზიებში ტანსაცმლის შეძენის კვლევა",
+      "publisher": "Giorgi Mamniashvili and Ketevan Bogveli",
+      "url": "https://heconomic.cu.edu.ge/index.php/healthecosoc/article/view/10501",
+      "kind": "research",
+      "collected_on": "2026-12-24",
+      "license": "CC BY 4.0"
+    },
+    {
+      "id": "RETAIL_CASE_STUDY",
+      "title": "ქართული ონლაინ საცალო ვაჭრობის შემთხვევის კვლევა",
+      "publisher": "Shalva Kvezereli and Ketevan Chiabrishvili",
+      "url": "https://papers.eta.edu.ge/index.php/papers/article/download/8351/8495",
+      "kind": "research",
+      "collected_on": "2026-12-24",
+      "license": "PDF: CC BY 2.0; article landing page: CC BY-NC 4.0"
+    },
+    {
+      "id": "CLOTHING_STUDY_CONCLUSION",
+      "title": "ონლაინ და ფიზიკურ მაღაზიებში ტანსაცმლის შეძენის კვლევა",
+      "publisher": "Giorgi Mamniashvili and Ketevan Bogveli",
+      "url": "https://heconomic.cu.edu.ge/index.php/healthecosoc/article/view/10501",
+      "kind": "research",
+      "collected_on": "2026-12-24",
+      "license": null
+    },
+    {
+      "id": "GCCA_GUIDANCE_REPORT",
+      "title": "კანონისმიერი და კომერციული გარანტიის სახელმძღვანელოს შესახებ ინფორმაცია",
+      "publisher": "Interpressnews",
+      "url": "https://www.interpressnews.ge/ka/article/887630-gcca-m-kanonismieri-da-komerciuli-garantiis-shesaxeb-saxelmzgvanelo-mititebebi-daamtkica/",
+      "kind": "news_report",
       "collected_on": "2026-12-24",
       "license": null
     }
@@ -354,6 +444,326 @@
         "L21"
       ],
       "context": "Consumer Rights Law; caps the consumer surcharge for using a payment instrument at the trader's own cost. This is not a ban on all transaction-related charges or a statement of a particular bank's tariff."
+    },
+    {
+      "id": "P021",
+      "title": "დისტანციური ხელშეკრულების თავის ფასობრივი ფარგლები",
+      "topic": "withdrawal",
+      "text": "ამ თავით დადგენილი მოთხოვნები არ ვრცელდება იმ საქონელზე ან მომსახურებაზე, რომლის ფასი 30 ლარს არ აღემატება.",
+      "source_id": "CONSUMER_RIGHTS",
+      "source_locations": [
+        "Article 10(3), Chapter III"
+      ],
+      "corpus_sentence_ids": [
+        "L09"
+      ],
+      "context": "Consumer Rights Law; the referenced chapter covers distance and off-premises contracts, including withdrawal. This is a chapter-specific scope limit, not removal of all consumer rights for purchases at or below GEL 30. Consolidated version displayed at collection."
+    },
+    {
+      "id": "P022",
+      "title": "ხელშეკრულებიდან გასვლის განხორციელების მტკიცების ტვირთი",
+      "topic": "withdrawal",
+      "text": "იმის მტკიცების ტვირთი, რომ ხელშეკრულებაზე უარის თქმის უფლება ამ მუხლის შესაბამისად განხორციელდა, მომხმარებელს ეკისრება.",
+      "source_id": "CONSUMER_RIGHTS",
+      "source_locations": [
+        "Article 13(7), first sentence"
+      ],
+      "corpus_sentence_ids": [
+        "L17"
+      ],
+      "context": "Consumer Rights Law; evidence that the distance/off-premises withdrawal right was exercised under Article 13. This is not a general allocation of every consumer-dispute burden of proof."
+    },
+    {
+      "id": "P023",
+      "title": "ინფორმაციის მიწოდების მოთხოვნების მტკიცების ტვირთი",
+      "topic": "consumer_information",
+      "text": "ამ მუხლითა და ამ კანონის მე-6, მე-7 და მე-9−მე-12 მუხლებით დადგენილი ინფორმაციის მიწოდების მოთხოვნებთან შესაბამისობის მტკიცების ტვირთი მოვაჭრეს ეკისრება.",
+      "source_id": "CONSUMER_RIGHTS",
+      "source_locations": [
+        "Article 5(5)"
+      ],
+      "corpus_sentence_ids": [
+        "L31"
+      ],
+      "context": "Consumer Rights Law; this article is Article 5. Trader bears the burden of showing compliance with the listed information duties. Distinct from the consumer's burden to show timely withdrawal or a particular defect-evidence rule."
+    },
+    {
+      "id": "P024",
+      "title": "დამატებითი ვადის შემდეგაც მიუწოდებელი საქონელი",
+      "topic": "delivery",
+      "text": "დამატებითი ვადის გასვლის შემდეგ, თუ მოვაჭრემ კვლავ არ მიაწოდა მომხმარებელს საქონელი, მას უფლება აქვს უარი თქვას ხელშეკრულებაზე და მოითხოვოს ზიანის ანაზღაურება.",
+      "source_id": "FINEDU_BASIC_RIGHTS",
+      "source_locations": [
+        "Delivery deadline section; sentence on failure after the additional period"
+      ],
+      "corpus_sentence_ids": [
+        "I10"
+      ],
+      "context": "FinEdu delivery guidance; the right-holder referred to by მას is the consumer, not the trader. This follows a paragraph on granting an additional reasonable delivery period. Source whitespace normalized."
+    },
+    {
+      "id": "P025",
+      "title": "შეთანხმებულზე ნაკლები რაოდენობის მიღებაზე უარი",
+      "topic": "delivery",
+      "text": "მყიდველს უფლება აქვს უარი თქვას საქონლის მიღებაზე, თუ გამყიდველმა მას მიაწოდა საქონელი იმაზე ნაკლები რაოდენობით, ვიდრე ეს ხელშეკრულებით იყო გათვალისწინებული.",
+      "source_id": "CIVIL_CODE",
+      "source_locations": [
+        "Article 493(1), first sentence"
+      ],
+      "corpus_sentence_ids": [
+        "L32"
+      ],
+      "context": "Civil Code; refusal to accept an undersupply relative to the contracted quantity. The next sentence addresses accepting the reduced quantity and proportional payment. This is not a refusal right for every delivery regardless of conformity."
+    },
+    {
+      "id": "P026",
+      "title": "საქონლის მომხმარებლისთვის გადაცემა და რისკი",
+      "topic": "delivery",
+      "text": "შეძენილი საქონლის მომხმარებლისთვის გადაცემისას მასზე გადადის საქონლის შემთხვევით დაღუპვის ან გაფუჭების რისკი, თუ მხარეები სხვა რამეზე არ შეთანხმდებიან.",
+      "source_id": "FINEDU_BASIC_RIGHTS",
+      "source_locations": [
+        "Section on accidental loss risk; first answer sentence"
+      ],
+      "corpus_sentence_ids": [
+        "I19"
+      ],
+      "context": "FinEdu explanation of risk transfer on handover to the consumer. The following paragraphs distinguish delivery and consumer-arranged carrier cases; do not substitute order placement or seller dispatch for the handover described here."
+    },
+    {
+      "id": "P027",
+      "title": "სააგენტოს გარდა დავის გადაწყვეტის სხვა გზები",
+      "topic": "complaints",
+      "text": "კონკურენციის ეროვნული სააგენტოსთვის მიმართვის უფლება მომხმარებელს არ ართმევს სასამართლოსთვის ან არბიტრაჟისთვის მიმართვის უფლებას ან/და დავის მედიაციის საშუალებით გადაწყვეტის უფლებას.",
+      "source_id": "FINEDU_COMPLAINTS",
+      "source_locations": [
+        "Complaint addressee section; paragraph explaining parallel remedies"
+      ],
+      "corpus_sentence_ids": [
+        "I13"
+      ],
+      "context": "FinEdu complaint guidance; the source uses the agency's older name, while the current authority is GCCA. The sentence concerns availability of other dispute-resolution routes; it does not say an agency complaint is mandatory before court action."
+    },
+    {
+      "id": "P028",
+      "title": "სააგენტოს საქმის შესწავლის საწყისი ვადა და გაგრძელება",
+      "topic": "complaints",
+      "text": "სააგენტო საქმეს შეისწავლის საქმის შესწავლის დაწყების შესახებ გადაწყვეტილების მიღებიდან 1 თვის ვადაში. საქმის შესწავლა შეიძლება გაგრძელდეს არაუმეტეს 3 თვისა.",
+      "source_id": "FINEDU_COMPLAINTS",
+      "source_locations": [
+        "Complaint procedure section; sentence on the initial examination period",
+        "Complaint procedure section; extension sentence immediately after I17"
+      ],
+      "corpus_sentence_ids": [
+        "I17",
+        "I18"
+      ],
+      "context": "FinEdu consumer-agency procedure explainer, using the authority's older name in the surrounding text. The clock starts with the decision to begin examination, not with the consumer sending a complaint. The next sentence allows extension; this is the initial period as described by the portal. Same paragraph as I17: examination by the consumer protection agency. Record the portal's extension ceiling without inferring a guaranteed decision date or calculating a one-plus-three-month period."
+    },
+    {
+      "id": "P029",
+      "title": "სააგენტოს გადაწყვეტილების სასამართლოში გასაჩივრება",
+      "topic": "complaints",
+      "text": "სააგენტოს გადაწყვეტილება მისი მიღებიდან 30 კალენდარული დღის ვადაში, საქართველოს კანონმდებლობით დადგენილი წესით შეიძლება გასაჩივრდეს სასამართლოში.",
+      "source_id": "FINEDU_COMPLAINTS",
+      "source_locations": [
+        "Agency-decision appeal section; answer sentence"
+      ],
+      "corpus_sentence_ids": [
+        "I31"
+      ],
+      "context": "FinEdu consumer-agency procedure explainer. Its მიღებიდან refers to adoption of the agency decision, not necessarily the consumer's receipt of a copy. This appeal period is separate from complaint submission and investigation periods elsewhere in the corpus."
+    },
+    {
+      "id": "P030",
+      "title": "ელექტრონული ინფორმაციისა და ხელშეკრულების შენახვა",
+      "topic": "consumer_information",
+      "text": "მომსახურების მიმღებს უნდა მიეცეს მისთვის მიწოდებული ინფორმაციის (მათ შორის, ხელშეკრულების) ელექტრონული ფორმით შენახვის ან/და გამოყენების შესაძლებლობა.",
+      "source_id": "ECOMMERCE",
+      "source_locations": [
+        "Article 8(4)"
+      ],
+      "corpus_sentence_ids": [
+        "L19"
+      ],
+      "context": "Electronic Commerce Law; ability to store or use electronically provided information, including the contract. This is paragraph 4, separate from the paragraph 1 information list and the paragraph 3 exception applying to paragraphs 1 and 2."
+    },
+    {
+      "id": "P031",
+      "title": "ელექტრონულ კომერციაში პერსონალური მონაცემების დაცვა",
+      "topic": "personal_data",
+      "text": "ელექტრონული კომერციის მონაწილე მხარე ვალდებულია დაიცვას პერსონალური მონაცემები.",
+      "source_id": "ECOMMERCE",
+      "source_locations": [
+        "Article 6(1)"
+      ],
+      "corpus_sentence_ids": [
+        "L14"
+      ],
+      "context": "Electronic Commerce Law; general personal-data protection duty. Article 6(2) refers to the Personal Data Protection Law for processing rules; this sentence does not enumerate those rules."
+    },
+    {
+      "id": "P032",
+      "title": "ჯარიმა არ აუქმებს სააგენტოს გადაწყვეტილების შესრულებას",
+      "topic": "complaints",
+      "text": "ჯარიმის დაკისრება მოვაჭრეს არ ათავისუფლებს სააგენტოს გადაწყვეტილების შესრულების ვალდებულებისგან.",
+      "source_id": "FINEDU_COMPLAINTS",
+      "source_locations": [
+        "Agency fines section; paragraph after the repeated-violation rule"
+      ],
+      "corpus_sentence_ids": [
+        "I25"
+      ],
+      "context": "FinEdu consumer-agency procedure guidance, with the agency's older name used elsewhere on the page. A fine does not replace the obligation to comply with the agency decision; the sentence does not set the amount or trigger of a fine."
+    },
+    {
+      "id": "P033",
+      "title": "კვალიფიციური ელექტრონული ხელმოწერის იურიდიული ძალა",
+      "topic": "online_orders",
+      "text": "კვალიფიციურ ელექტრონულ ხელმოწერას აქვს პირადი ხელმოწერის თანაბარი იურიდიული ძალა.",
+      "source_id": "E_SIGNATURE",
+      "source_locations": [
+        "Article 3(1)"
+      ],
+      "corpus_sentence_ids": [
+        "L33"
+      ],
+      "context": "Law on Electronic Documents and Electronic Trust Services; equivalence specifically concerns a qualified electronic signature. Do not equate every typed name or scanned signature with the qualified category on the basis of this sentence."
+    },
+    {
+      "id": "P034",
+      "title": "უსამართლო კომერციული საქმიანობა და გაზვიადებული რეკლამა",
+      "topic": "unfair_practices",
+      "text": "უსამართლოა კომერციული საქმიანობა, რომელიც ეწინააღმდეგება კეთილსინდისიერების მოთხოვნებს და არსებითად უარყოფითად მოქმედებს მომხმარებლის ეკონომიკურ ქცევაზე. კომერციული საქმიანობის უსამართლოდ მიჩნევისას, მხედველობაში მიიღება მომხმარებელთა ჯგუფის საშუალო წევრის ეკონომიკური ქცევა. კომერციული საქმიანობა უსამართლოდ არ მიიჩნევა, თუ რეკლამაში მოცემული ინფორმაცია გაზვიადებულია ან პირდაპირ არ უნდა იქნეს გაგებული.",
+      "source_id": "FINEDU_UNFAIR",
+      "source_locations": [
+        "Definition of unfair commercial activity; first answer sentence",
+        "Definition of unfair commercial activity; second sentence of first answer paragraph",
+        "Unfair commercial activity definition; sentence on exaggerated advertising"
+      ],
+      "corpus_sentence_ids": [
+        "I12",
+        "I24",
+        "I28"
+      ],
+      "context": "FinEdu consumer explainer; provides a substantive general definition, rather than merely saying unfair conduct is prohibited. The source goes on to distinguish misleading and aggressive practices. Source whitespace normalized. FinEdu explanation of the average-member assessment standard. Complements I12's unfairness definition; it identifies the reference consumer rather than asserting that every group's members behave alike. FinEdu explainer; qualification for exaggerated or nonliteral promotional language. Read with the unfairness criteria and misleading-practice rules; this is not a blanket exemption for false factual claims about products or rights."
+    },
+    {
+      "id": "P035",
+      "title": "რეკლამაში სახელისა და გამოსახულების გამოყენების ნებართვა",
+      "topic": "personal_data",
+      "text": "აკრძალულია რეკლამაში ფიზიკური პირის გამოსახულების ან სახელის გამოყენება მისი ნებართვის გარეშე.",
+      "source_id": "ADVERTISING",
+      "source_locations": [
+        "Article 4(9)"
+      ],
+      "corpus_sentence_ids": [
+        "L08"
+      ],
+      "context": "Advertising Law; use of a natural person's image or name in advertising, including online advertising. Consolidated version displayed at collection."
+    },
+    {
+      "id": "P036",
+      "title": "თაღლითური გზავნილები და მიმსგავსებული ვებგვერდები",
+      "topic": "payment_safety",
+      "text": "თაღლითურ გზავნილში ხშირად არის მოცემული ვებგვერდის ბმული, რომლის ვიზუალური მხარეც თითქმის არ განსხვავდება ნამდვილი გვერდისგან.",
+      "source_id": "FINEDU_FRAUD",
+      "source_locations": [
+        "Phishing section; sentence describing a fraudulent link's appearance"
+      ],
+      "corpus_sentence_ids": [
+        "I15"
+      ],
+      "context": "FinEdu internet-fraud explainer; concerns deceptive messages and look-alike sites relevant to online purchasing and payment. Visual similarity is not proof that a website is authentic."
+    },
+    {
+      "id": "P037",
+      "title": "ტანსაცმლის ონლაინ და ფიზიკურ მაღაზიაში შეძენის მოტივები",
+      "topic": "research_findings",
+      "text": "ონლაინ მომხმარებლებისთვის გადამწყვეტი მნიშვნელობა აქვს გადახდის უსაფრთხოებას, გამოყენების სიმარტივესა და პროდუქციის ფართო ხელმისაწვდომობას, განსაკუთრებით ზომის, ფერისა და სტილის მრავალფეროვნების კუთხით.",
+      "source_id": "CLOTHING_STUDY",
+      "source_locations": [
+        "Georgian abstract, Results, sentence identifying online purchasing factors"
+      ],
+      "corpus_sentence_ids": [
+        "S01"
+      ],
+      "context": "Giorgi Mamniashvili and Ketevan Bogveli; online/offline clothing purchasing study of 385 respondents, mostly in Tbilisi. Author-reported findings, not a claim about every Georgian consumer. Quoted from the Georgian abstract on the article page."
+    },
+    {
+      "id": "P038",
+      "title": "ონლაინ გაყიდვების დაბრუნებისა და ტრანსპორტირების სირთულეები",
+      "topic": "research_findings",
+      "text": "გაყიდული პროდუქციის უკან დაბრუნება ზოგადად ონლაინ გაყიდვების სუსტი მხარეა. სწორედ ამის გამო, ონლაინ გაყიდვების მქონე კომპანიებს, როგორც წესი, გააჩნიათ ტრანსპორტირების უფრო მაღალი დანახარჯები მიწოდების მთელ ჯაჭვში, ვიდრე ტრადიციული გაყიდვებით მომუშავე კომპანიებს.",
+      "source_id": "RETAIL_CASE_STUDY",
+      "source_locations": [
+        "PDF page 12 (printed page 18), case-study discussion, paragraph discussing product returns",
+        "PDF page 8 (printed page 14), transportation paragraph; comparison after the consolidation discussion"
+      ],
+      "corpus_sentence_ids": [
+        "S02",
+        "S32"
+      ],
+      "context": "Shalva Kvezereli and Ketevan Chiabrishvili, 2024; author assessment in a Georgian online-retailer case study. Describes a business difficulty, not a restriction on legal return rights. Only PDF line wrapping was removed. Shalva Kvezereli and Ketevan Chiabrishvili, 2024; qualitative argument about physical-goods transport. The preceding explanation contrasts inbound consolidation with last-mile distribution; digital-goods cost savings in S28 are separately scoped. No numerical cost estimate is supplied. PDF word wrapping removed."
+    },
+    {
+      "id": "P039",
+      "title": "კვლევის მიგნება ფიზიკური მაღაზიების მდგრადობაზე",
+      "topic": "research_findings",
+      "text": "მიუხედავად ელექტრონული კომერციის ზრდისა, რესპონდენტთა 42% მომავალშიც ძირითადად ფიზიკურ მაღაზიებში შოპინგს ელოდება. მიუხედავად ელექტრონული ვაჭრობის განვითარებისა, ფიზიკური საცალო ვაჭრობა კვლავ მდგრად პოზიციებს ინარჩუნებს.",
+      "source_id": "CLOTHING_STUDY",
+      "source_locations": [
+        "Georgian abstract, Results; sentence on expected future shopping channels",
+        "Georgian abstract, Conclusions; first sentence"
+      ],
+      "corpus_sentence_ids": [
+        "S04",
+        "S05"
+      ],
+      "context": "Giorgi Mamniashvili and Ketevan Bogveli; study of 385 respondents, mostly in Tbilisi. Author-reported result from the Georgian abstract; not a nationally representative forecast. Giorgi Mamniashvili and Ketevan Bogveli; study of 385 respondents, mostly in Tbilisi. Author-reported result from the Georgian abstract; not a nationally representative forecast. Qualitative conclusion interpreted alongside S04."
+    },
+    {
+      "id": "P040",
+      "title": "ნივთობრივი და უფლებრივი ნაკლის განსხვავება",
+      "topic": "defective_goods",
+      "text": "ნივთი ნივთობრივად უნაკლოა, თუ იგი შეთანხმებული ხარისხისაა. ნივთი უფლებრივად უნაკლოა, თუ მესამე პირს არ შეუძლია განუცხადოს მყიდველს პრეტენზია თავისი უფლებების გამო.",
+      "source_id": "CIVIL_CODE",
+      "source_locations": [
+        "Article 488(1), first sentence",
+        "Article 489(1)"
+      ],
+      "corpus_sentence_ids": [
+        "L11",
+        "L18"
+      ],
+      "context": "Civil Code; agreed quality is the stated conformity standard. The following sentence provides a different test where quality was not agreed in advance; this quote is not that fallback rule. Civil Code; definition of legal freedom from defects, distinct from material quality under Article 488. The third-party claim is specifically based on that party's rights, not any unrelated complaint."
+    },
+    {
+      "id": "P041",
+      "title": "კვლევის დასკვნა ტანსაცმლის შეძენის მოტივებზე",
+      "topic": "research_findings",
+      "text": "კვლევა ცხადყოფს, რომ ონლაინ ტანსაცმლის შეძენას საქართველოში პირველ რიგში კომფორტი და მოხერხებულობა განაპირობებს, ხოლო ფიზიკურ მაღაზიებში შოპინგს — შეხებითი გამოცდილება და მყისიერი ხელმისაწვდომობა.",
+      "source_id": "CLOTHING_STUDY_CONCLUSION",
+      "source_locations": [
+        "Georgian abstract, Conclusions; comparative sentence after the conclusion label"
+      ],
+      "corpus_sentence_ids": [
+        "S31"
+      ],
+      "context": "Giorgi Mamniashvili and Ketevan Bogveli; study of 385 respondents, mostly in Tbilisi. Author-attributed conclusion about clothing purchases, with sample limitations retained; not a universally representative finding about every product or consumer. Section label is not part of the quoted sentence."
+    },
+    {
+      "id": "P042",
+      "title": "კომერციული გარანტია როგორც დამატებითი დაცვა",
+      "topic": "guarantees",
+      "text": "სახელმძღვანელოში ხაზგასმულია, რომ კომერციული გარანტია მომხმარებლის დამატებითი დაცვის საშუალებაა და მისი პირობებით დაუშვებელია კანონისმიერი გარანტიით გათვალისწინებული უფლებების შეზღუდვა ან ჩანაცვლება.",
+      "source_id": "GCCA_GUIDANCE_REPORT",
+      "source_locations": [
+        "News report on GCCA guarantee guidance; paragraph explaining commercial guarantees"
+      ],
+      "corpus_sentence_ids": [
+        "I05"
+      ],
+      "context": "Interpressnews report dated 15 December 2026 about GCCA guidance; source attributes the rule to that guidance. Complements the agency FAQ already collected, rather than establishing a separate legal authority."
     }
   ]
 }

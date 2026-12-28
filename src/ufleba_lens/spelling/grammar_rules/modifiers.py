@@ -1,4 +1,4 @@
-"""Attributive modifier case agreement over explicitly supplied head links."""
+"""Attributive modifier case agreement over inferred or supplied head links."""
 
 from ufleba_lens.spelling.grammar_rules.context import (
     NOMINAL_PARTS_OF_SPEECH,
@@ -9,7 +9,7 @@ from ufleba_lens.spelling.grammar_rules.context import (
 from ufleba_lens.spelling.rules import CASES
 
 
-def check_modifier_cases(context, modifier_links):
+def check_modifier_cases(context, modifier_links, *, head_constraints=None):
     tokens, readings = context.tokens, context.readings
     matches = []
     for link in modifier_links:
@@ -31,6 +31,10 @@ def check_modifier_cases(context, modifier_links):
         if attributive:
             modifiers = attributive
         expected, actual = nominal_cases(heads), nominal_cases(modifiers)
+        constraints = (head_constraints or {}).get(link.head, ())
+        constrained = {dict(match.required_features)["case"] for match in constraints}
+        if constrained:
+            expected = constrained
         if (
             not expected
             or not actual
@@ -46,13 +50,19 @@ def check_modifier_cases(context, modifier_links):
                     Match(
                         link.modifier,
                         "modifier." + case,
-                        f"The supplied modifier–head link requires {case}; modifier number is not copied from the head.",
+                        f"The supported modifier–head link requires {case}; modifier number is not copied from the head."
+                        + (
+                            " Apply together with the proposed head correction."
+                            if constraints
+                            else ""
+                        ),
                         forms,
                         (
                             ("case", case),
                             ("number", "singular"),
                             ("usage", "attributive"),
                         ),
+                        tuple(match.rule_id for match in constraints),
                     )
                 )
     return tuple(matches)

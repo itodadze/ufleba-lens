@@ -81,7 +81,11 @@ def evaluate(root, answerer):
                 "actual_facts": actual,
                 "actual_passage_ids": result["evidence_passage_ids"],
                 "matched": matched,
-                "derived": result["composition"] is not None,
+                "derived": result["composition"] is not None
+                and result["composition"].get("kind") == "scoped_inference",
+                "composition_kind": result["composition"]["kind"]
+                if result["composition"]
+                else None,
                 "hops": [
                     {k: v for k, v in h.items() if k != "facts"} for h in result["hops"]
                 ],
@@ -136,6 +140,9 @@ def evaluate(root, answerer):
             "multi_passage_questions": len(multi),
             "multi_passage_matches": sum(r["matched"] for r in multi),
             "derived_conclusions": sum(r["derived"] for r in questions),
+            "evidence_compositions": sum(
+                r["composition_kind"] is not None for r in questions
+            ),
             "abstention_cases": len(abstentions),
             "abstention_matches": sum(r["matched"] for r in abstentions),
             "statement_cases": len(statements),

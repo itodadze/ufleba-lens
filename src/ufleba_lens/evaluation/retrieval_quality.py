@@ -115,7 +115,7 @@ def select_settings(root, bm25, vector):
             "negative_rejected": selected_policy["negative_rejected"],
             "retention_floor": 0.88,
             "policy_candidates": len(candidates),
-            "note": "Selected on earlier keyword/paraphrase queries and calibration negatives. Relevance filtering is a heuristic, not proof that a passage fully answers a question. Fresh queries are excluded from selection; corpus and model are unchanged.",
+            "note": "Selected on the versioned development keyword/paraphrase queries and calibration negatives. Relevance filtering is a heuristic, not proof that a passage fully answers a question. Fresh queries are excluded from selection. Passage and model fingerprints identify this calibration snapshot.",
         },
         "inputs": {
             name: hashlib.sha256(
@@ -201,7 +201,7 @@ def verify_settings(root, bm25, vector):
             if p.is_file()
         },
         "note": fresh["note"]
-        + " Candidate settings were selected only on development inputs. Fresh verification rejected the candidate BM25 boost; the baseline fusion weight is retained for deployment, and evidence thresholds were not retuned. The first fresh-query run exposed an unsupported FST derivation path; shared suffix states were corrected without changing query labels or candidate settings, then evaluation was rerun. Both false rejection and false acceptance are reported; this relevance heuristic does not verify complete answers or legal truth.",
+        + " Candidate settings were selected only on development inputs. Deployment retains the baseline fusion weight; verification does not retune thresholds or change labels. These previously inspected queries are regression checks, not a new independent holdout. Both false rejection and false acceptance are reported; relevance does not verify complete answers or legal truth.",
     }
 
 

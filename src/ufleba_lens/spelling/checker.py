@@ -225,6 +225,7 @@ class SpellChecker:
             raise ValueError("Check at most 10,000 characters at a time")
         tokens = tokenize(text)
         clause_links = tuple(clause_links)
+        modifier_links = tuple(modifier_links)
         readings = [self.readings(t.form) for t in tokens]
         issues = []
         adjective_repairs = {}
@@ -286,6 +287,7 @@ class SpellChecker:
                 readings,
                 adjective_repairs=adjective_repairs,
                 supplied_links=clause_links,
+                supplied_modifiers=modifier_links,
             ),
             *self.grammar.linked(tokens, readings, clause_links, modifier_links),
         )

@@ -44,15 +44,15 @@ def test_missing_relevant_passage_is_counted_as_a_miss():
 
 def test_project_report_separates_surface_and_lemma_search():
     report = evaluate(PROJECT_ROOT, morphology=meaning_morphology())
-    assert report["passages"] == 20
+    assert report["passages"] == 42
     assert set(report["modes"]) == {"surface", "fst_lemmas"}
-    assert report["modes"]["surface"]["metrics"]["relevant_query_count"] == 17
+    assert report["modes"]["surface"]["metrics"]["relevant_query_count"] == 29
     assert "not independent" in report["note"]
     assert "data/retrieval/queries.json" in report["inputs"]
 
 
 def test_vector_comparison_is_separate_and_does_not_hide_out_of_domain_neighbors():
-    encoder = MatrixEncoder([[1, i + 1] for i in range(20)], [1, 1])
+    encoder = MatrixEncoder([[1, i + 1] for i in range(42)], [1, 1])
     report = evaluate(PROJECT_ROOT, morphology=meaning_morphology(), encoder=encoder)
     assert set(report["modes"]) == {"surface", "fst_lemmas", "vector", "hybrid"}
     assert (

@@ -53,7 +53,7 @@ def test_analysis_results_and_download_persist_on_rerun(app):
     assert app.dataframe[0].value.iloc[0]["Breakdown status"] == "complete"
     assert len(app.get("download_button")) == 1
     app.run()
-    assert len(app.dataframe) == 1
+    assert len([d for d in app.dataframe if "Lemma" in d.value.columns]) == 1
 
 
 def test_unknown_and_empty_text_are_explained(app):

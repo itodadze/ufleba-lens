@@ -29,6 +29,10 @@ TOPICS = frozenset(
         "complaints",
         "online_orders",
         "personal_data",
+        "consumer_information",
+        "unfair_practices",
+        "payment_safety",
+        "research_findings",
     }
 )
 
@@ -114,7 +118,13 @@ def _sources(rows):
             or any(c.isspace() for c in row["url"])
         ):
             raise PassageError(f"{path}.url: expected an HTTPS source URL")
-        if row["kind"] not in {"law", "agency_guidance", "educational"}:
+        if row["kind"] not in {
+            "law",
+            "agency_guidance",
+            "educational",
+            "research",
+            "news_report",
+        }:
             raise PassageError(f"{path}.kind: unsupported source kind")
         try:
             if (
@@ -167,11 +177,18 @@ def _parse(data, corpus):
         selected = [sentences[identifier] for identifier in ids]
         if any(
             s["source"]["provenance"] != "quoted"
-            or s["genre"] not in {"legal", "informative"}
+            or s["genre"] not in {"legal", "informative", "scientific"}
             for s in selected
         ):
             raise PassageError(
-                f"{path}: passages require quoted legal or informative evidence"
+                f"{path}: passages require quoted legal, informative or scientific evidence"
+            )
+        if any(
+            (s["genre"] == "scientific") != (source.kind == "research")
+            for s in selected
+        ):
+            raise PassageError(
+                f"{path}: scientific evidence must retain its research source kind"
             )
         if any(
             (s["source"]["url"], s["source"]["collected_on"], s["source"]["license"])
