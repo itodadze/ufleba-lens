@@ -12,14 +12,14 @@ from ufleba_lens.retrieval.hybrid import HybridIndex
 from ufleba_lens.retrieval.passages import load_passages
 from ufleba_lens.retrieval.tokenizer import SearchTokenizer
 from ufleba_lens.retrieval.vector import VectorIndex
-from ufleba_lens.ui import streamlit_app as demo
+from ufleba_lens.ui import resources as demo
 
 
 @pytest.fixture
 def app(monkeypatch):
     passages = load_passages(
         PROJECT_ROOT / "data/retrieval/passages.json",
-        corpus_path=PROJECT_ROOT / "data/annotation_trial.json",
+        corpus_path=PROJECT_ROOT / "data/corpus/annotated.json",
     )
     indexes = {
         False: BM25Index(passages),
@@ -37,7 +37,7 @@ def app(monkeypatch):
             return HybridIndex(indexes[use_morphology], vector)
         return indexes[use_morphology]
 
-    monkeypatch.setattr(demo, "_searcher", load)
+    monkeypatch.setattr(demo, "get_search", load)
     app = AppTest.from_file(str(PROJECT_ROOT / "app.py")).run()
     next(w for w in app.radio if w.label == "Search method").set_value("BM25")
     return app
@@ -104,7 +104,7 @@ def test_unmatched_and_blank_queries_do_not_leave_old_results(app):
 def test_blank_query_does_not_compile_the_fst(app, monkeypatch):
     monkeypatch.setattr(
         demo,
-        "_searcher",
+        "get_search",
         lambda enabled, method: pytest.fail("Blank query should not load an index"),
     )
     submit(app, "?! და ან")
@@ -115,7 +115,7 @@ def test_bad_search_data_is_explained_without_breaking_other_tabs(app, monkeypat
     def broken(enabled, method):
         raise ValueError("Passage quote changed")
 
-    monkeypatch.setattr(demo, "_searcher", broken)
+    monkeypatch.setattr(demo, "get_search", broken)
     submit(app, "გარანტია")
     assert not app.exception
     assert any("Passage quote changed" in e.value for e in app.error)
@@ -181,12 +181,12 @@ def test_rejected_vector_neighbors_are_explained_and_not_shown_as_evidence(
 ):
     passages = load_passages(
         PROJECT_ROOT / "data/retrieval/passages.json",
-        corpus_path=PROJECT_ROOT / "data/annotation_trial.json",
+        corpus_path=PROJECT_ROOT / "data/corpus/annotated.json",
     )
     bm25 = BM25Index(passages)
     vector = VectorIndex(passages, MatrixEncoder([[1, 0] for _ in passages], [1, 0]))
     checked = EvidenceIndex(vector, bm25, vector, EvidencePolicy(1, 1, 2))
-    monkeypatch.setattr(demo, "_searcher", lambda enabled, method: checked)
+    monkeypatch.setattr(demo, "get_search", lambda enabled, method: checked)
     next(w for w in app.radio if w.label == "Search method").set_value(
         "Vector similarity"
     )

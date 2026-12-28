@@ -100,10 +100,8 @@ def counted_nouns(tokens, readings, adjective_repairs, *, case_overrides=None):
         if (
             i in quoted
             or not cases
-            or i
-            and words[i - 1] in {"№", "#", "-", "–"}
-            or i
-            and any(a.lemma in _IDENTIFIERS for a in readings[i - 1])
+            or (i and words[i - 1] in {"№", "#", "-", "–"})
+            or (i and any(a.lemma in _IDENTIFIERS for a in readings[i - 1]))
         ):
             continue
         notes = []

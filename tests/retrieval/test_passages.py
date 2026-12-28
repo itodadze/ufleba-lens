@@ -17,7 +17,7 @@ from ufleba_lens.retrieval.passages import (
 )
 
 DATA = PROJECT_ROOT / "data/retrieval/passages.json"
-CORPUS = PROJECT_ROOT / "data/annotation_trial.json"
+CORPUS = PROJECT_ROOT / "data/corpus/annotated.json"
 
 
 @pytest.fixture
@@ -214,9 +214,9 @@ def test_bad_files_produce_an_actionable_passage_error(tmp_path, raw, message):
 
 def test_missing_passage_or_corpus_files_are_wrapped(tmp_path):
     missing = tmp_path / "missing.json"
-    with pytest.raises(PassageError, match="missing.json"):
+    with pytest.raises(PassageError, match=r"missing\.json"):
         load_passages(missing, corpus_path=CORPUS)
-    with pytest.raises(PassageError, match="missing.json"):
+    with pytest.raises(PassageError, match=r"missing\.json"):
         load_passages(DATA, corpus_path=missing)
 
 

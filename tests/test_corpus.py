@@ -111,18 +111,18 @@ def test_load_preserves_data_and_does_not_mutate_it(tmp_path, corpus):
 
 
 @pytest.fixture
-def annotated_pilot():
-    path = PROJECT_ROOT / "data" / "annotation_trial.json"
+def annotated_corpus():
+    path = PROJECT_ROOT / "data/corpus/annotated.json"
     return load_corpus(path)
 
 
-def test_annotations_cover_and_match_all_collected_sentences(annotated_pilot):
-    path = PROJECT_ROOT / "data" / "pilot.csv"
+def test_annotations_cover_and_match_all_collected_sentences(annotated_corpus):
+    path = PROJECT_ROOT / "data/corpus/sentences.csv"
     with path.open(encoding="utf-8", newline="") as stream:
         collected = list(csv.DictReader(stream))
     collected_by_id = {sentence["id"]: sentence for sentence in collected}
     assert len(collected_by_id) == len(collected)
-    data = annotated_pilot
+    data = annotated_corpus
     assert len(data["sentences"]) == len(collected) == 140
     assert [s["id"] for s in data["sentences"]] == [s["id"] for s in collected]
     for sentence in data["sentences"]:
@@ -146,8 +146,8 @@ def test_annotations_cover_and_match_all_collected_sentences(annotated_pilot):
     assert verb["features"]["indirect_object_number"] == "plural"
 
 
-def test_emphatic_noun_endings_are_not_split_as_copulas(annotated_pilot):
-    tokens = {t["form"]: t for s in annotated_pilot["sentences"] for t in s["tokens"]}
+def test_emphatic_noun_endings_are_not_split_as_copulas(annotated_corpus):
+    tokens = {t["form"]: t for s in annotated_corpus["sentences"] for t in s["tokens"]}
     for form, case in [
         ("სიმარტივესა", "dative"),
         ("ფერისა", "genitive"),
@@ -163,8 +163,8 @@ def test_emphatic_noun_endings_are_not_split_as_copulas(annotated_pilot):
     assert [p["form"] for p in tokens["წელია"]["components"]] == ["წელი", "ა"]
 
 
-def test_bound_postpositions_preserve_surface_words(annotated_pilot):
-    tokens = {t["form"]: t for s in annotated_pilot["sentences"] for t in s["tokens"]}
+def test_bound_postpositions_preserve_surface_words(annotated_corpus):
+    tokens = {t["form"]: t for s in annotated_corpus["sentences"] for t in s["tokens"]}
     expected = {
         "რეკლამაში": ["რეკლამა", "ში"],
         "მომხმარებლებისთვის": ["მომხმარებლების", "თვის"],
@@ -177,8 +177,8 @@ def test_bound_postpositions_preserve_surface_words(annotated_pilot):
         assert tokens[form]["components"][-1]["part_of_speech"] == "adposition"
 
 
-def test_polite_request_distinguishes_subject_and_recipient(annotated_pilot):
-    sentence = next(s for s in annotated_pilot["sentences"] if s["id"] == "C02")
+def test_polite_request_distinguishes_subject_and_recipient(annotated_corpus):
+    sentence = next(s for s in annotated_corpus["sentences"] if s["id"] == "C02")
     words = {t["form"]: t["components"][0] for t in sentence["tokens"]}
     for form in ["შეგიძლიათ", "გამოგვიგზავნოთ"]:
         assert words[form]["features"]["person"] == 2
@@ -199,20 +199,22 @@ def test_polite_request_distinguishes_subject_and_recipient(annotated_pilot):
         ("C08", "გამყიდველმა"),
     ],
 )
-def test_ergative_actors_are_not_labeled_nominative(annotated_pilot, sentence_id, form):
-    sentence = next(s for s in annotated_pilot["sentences"] if s["id"] == sentence_id)
+def test_ergative_actors_are_not_labeled_nominative(
+    annotated_corpus, sentence_id, form
+):
+    sentence = next(s for s in annotated_corpus["sentences"] if s["id"] == sentence_id)
     word = next(t for t in sentence["tokens"] if t["form"] == form)["components"][0]
     assert word["features"]["case"] == "ergative"
 
 
-def test_customer_recipient_is_distinct_from_seller_subject(annotated_pilot):
+def test_customer_recipient_is_distinct_from_seller_subject(annotated_corpus):
     for sentence_id, form in [
         ("C04", "მომიტანა"),
         ("C06", "გამომიგზავნა"),
         ("C08", "მომაწოდა"),
     ]:
         sentence = next(
-            s for s in annotated_pilot["sentences"] if s["id"] == sentence_id
+            s for s in annotated_corpus["sentences"] if s["id"] == sentence_id
         )
         word = next(t for t in sentence["tokens"] if t["form"] == form)["components"][0]
         assert word["features"]["person"] == 3
@@ -221,8 +223,8 @@ def test_customer_recipient_is_distinct_from_seller_subject(annotated_pilot):
         assert word["features"]["indirect_object_number"] == "singular"
 
 
-def test_authored_business_voice_resolves_request_subject_number(annotated_pilot):
-    sentence = next(s for s in annotated_pilot["sentences"] if s["id"] == "C07")
+def test_authored_business_voice_resolves_request_subject_number(annotated_corpus):
+    sentence = next(s for s in annotated_corpus["sentences"] if s["id"] == "C07")
     request = sentence["tokens"][0]["components"][0]
     assert request["form"] == "გთხოვთ"
     assert request["features"]["person"] == 1
@@ -232,7 +234,7 @@ def test_authored_business_voice_resolves_request_subject_number(annotated_pilot
     assert "Authoring clarification" in sentence["context"]
     assert "institutional we" in sentence["context"]
     assert "does not uniquely identify subject number" in request["review"]["note"]
-    customer = next(s for s in annotated_pilot["sentences"] if s["id"] == "C28")
+    customer = next(s for s in annotated_corpus["sentences"] if s["id"] == "C28")
     singular_request = next(t for t in customer["tokens"] if t["form"] == "გთხოვთ")[
         "components"
     ][0]
@@ -242,13 +244,13 @@ def test_authored_business_voice_resolves_request_subject_number(annotated_pilot
     assert singular_request["features"]["indirect_object_number"] == "plural"
 
 
-def test_genitive_predicates_preserve_noun_case_before_copula(annotated_pilot):
+def test_genitive_predicates_preserve_noun_case_before_copula(annotated_corpus):
     for sentence_id, form, nominal in [
         ("L11", "ხარისხისაა", "ხარისხისა"),
         ("S14", "ხასიათისაა", "ხასიათისა"),
     ]:
         sentence = next(
-            s for s in annotated_pilot["sentences"] if s["id"] == sentence_id
+            s for s in annotated_corpus["sentences"] if s["id"] == sentence_id
         )
         parts = next(t for t in sentence["tokens"] if t["form"] == form)["components"]
         assert [p["form"] for p in parts] == [nominal, "ა"]
@@ -256,7 +258,7 @@ def test_genitive_predicates_preserve_noun_case_before_copula(annotated_pilot):
         assert parts[1]["part_of_speech"] == "auxiliary_verb"
 
 
-def test_sending_verbs_use_context_for_subject_number(annotated_pilot):
+def test_sending_verbs_use_context_for_subject_number(annotated_corpus):
     for sentence_id, form, number in [
         ("C03", "გამოგიგზავნით", "singular"),
         ("C11", "გამოგიგზავნეთ", "singular"),
@@ -266,7 +268,7 @@ def test_sending_verbs_use_context_for_subject_number(annotated_pilot):
         ("C33", "გამოგიგზავნით", "singular"),
     ]:
         sentence = next(
-            s for s in annotated_pilot["sentences"] if s["id"] == sentence_id
+            s for s in annotated_corpus["sentences"] if s["id"] == sentence_id
         )
         word = next(t for t in sentence["tokens"] if t["form"] == form)["components"][0]
         assert word["features"]["person"] == 1
@@ -276,9 +278,9 @@ def test_sending_verbs_use_context_for_subject_number(annotated_pilot):
 
 
 def test_inflected_names_percentages_and_year_ranges_keep_their_boundaries(
-    annotated_pilot,
+    annotated_corpus,
 ):
-    sentence = next(s for s in annotated_pilot["sentences"] if s["id"] == "S13")
+    sentence = next(s for s in annotated_corpus["sentences"] if s["id"] == "S13")
     words = {t["form"]: t["components"][0] for t in sentence["tokens"]}
     assert words["Taggart-ის"]["lemma"] == "Taggart"
     assert words["Taggart-ის"]["features"]["case"] == "genitive"
@@ -287,14 +289,14 @@ def test_inflected_names_percentages_and_year_ranges_keep_their_boundaries(
     assert words["40.3%-ით"]["features"]["case"] == "instrumental"
 
 
-def test_perfect_verb_is_not_split_as_a_nominal_copula(annotated_pilot):
+def test_perfect_verb_is_not_split_as_a_nominal_copula(annotated_corpus):
     for sentence_id, form, lemma in [
         ("C16", "მიმიღია", "მიღება"),
         ("C25", "მომითხოვია", "მოთხოვნა"),
         ("C33", "მიმიცია", "მიცემა"),
     ]:
         sentence = next(
-            s for s in annotated_pilot["sentences"] if s["id"] == sentence_id
+            s for s in annotated_corpus["sentences"] if s["id"] == sentence_id
         )
         token = next(t for t in sentence["tokens"] if t["form"] == form)
         assert len(token["components"]) == 1
@@ -306,8 +308,8 @@ def test_perfect_verb_is_not_split_as_a_nominal_copula(annotated_pilot):
         assert word["features"]["verb_form"] == "finite"
 
 
-def test_noun_postposition_and_copula_can_share_one_surface_token(annotated_pilot):
-    sentence = next(s for s in annotated_pilot["sentences"] if s["id"] == "S19")
+def test_noun_postposition_and_copula_can_share_one_surface_token(annotated_corpus):
+    sentence = next(s for s in annotated_corpus["sentences"] if s["id"] == "S19")
     token = next(t for t in sentence["tokens"] if t["form"] == "კავშირშია")
     parts = token["components"]
     assert [p["form"] for p in parts] == ["კავშირ", "ში", "ა"]
@@ -321,9 +323,9 @@ def test_noun_postposition_and_copula_can_share_one_surface_token(annotated_pilo
 
 
 def test_month_noun_and_identically_spelled_postposition_remain_distinct(
-    annotated_pilot,
+    annotated_corpus,
 ):
-    sentences = {s["id"]: s for s in annotated_pilot["sentences"]}
+    sentences = {s["id"]: s for s in annotated_corpus["sentences"]}
     month = next(t for t in sentences["I16"]["tokens"] if t["form"] == "თვის")
     recipient = next(t for t in sentences["L19"]["tokens"] if t["form"] == "მისთვის")
     assert month["components"][0]["lemma"] == "თვე"
@@ -333,8 +335,8 @@ def test_month_noun_and_identically_spelled_postposition_remain_distinct(
     assert recipient["components"][-1]["part_of_speech"] == "adposition"
 
 
-def test_polite_refund_command_has_customer_as_recipient(annotated_pilot):
-    sentence = next(s for s in annotated_pilot["sentences"] if s["id"] == "C20")
+def test_polite_refund_command_has_customer_as_recipient(annotated_corpus):
+    sentence = next(s for s in annotated_corpus["sentences"] if s["id"] == "C20")
     word = next(t for t in sentence["tokens"] if t["form"] == "დამიბრუნეთ")[
         "components"
     ][0]
@@ -344,8 +346,8 @@ def test_polite_refund_command_has_customer_as_recipient(annotated_pilot):
     assert word["features"]["indirect_object_number"] == "singular"
 
 
-def test_causative_payment_lemma_keeps_the_causee_role(annotated_pilot):
-    sentence = next(s for s in annotated_pilot["sentences"] if s["id"] == "L21")
+def test_causative_payment_lemma_keeps_the_causee_role(annotated_corpus):
+    sentence = next(s for s in annotated_corpus["sentences"] if s["id"] == "L21")
     word = next(t for t in sentence["tokens"] if t["form"] == "გადაახდევინოს")[
         "components"
     ][0]
@@ -356,8 +358,8 @@ def test_causative_payment_lemma_keeps_the_causee_role(annotated_pilot):
     assert word["features"]["indirect_object_number"] == "singular"
 
 
-def test_perfect_reader_subject_and_modal_adverb_are_distinct(annotated_pilot):
-    sentence = next(s for s in annotated_pilot["sentences"] if s["id"] == "I21")
+def test_perfect_reader_subject_and_modal_adverb_are_distinct(annotated_corpus):
+    sentence = next(s for s in annotated_corpus["sentences"] if s["id"] == "I21")
     words = {t["form"]: t for t in sentence["tokens"]}
     perfect = words["განგიხორციელებიათ"]["components"]
     assert len(perfect) == 1
@@ -370,20 +372,20 @@ def test_perfect_reader_subject_and_modal_adverb_are_distinct(annotated_pilot):
     assert modal[0]["features"] == {}
 
 
-def test_tu_distinguishes_conditional_and_alternative_uses(annotated_pilot):
+def test_tu_distinguishes_conditional_and_alternative_uses(annotated_corpus):
     for sentence_id, expected in [
         ("L23", "subordinating_conjunction"),
         ("C22", "coordinating_conjunction"),
     ]:
         sentence = next(
-            s for s in annotated_pilot["sentences"] if s["id"] == sentence_id
+            s for s in annotated_corpus["sentences"] if s["id"] == sentence_id
         )
         word = next(t for t in sentence["tokens"] if t["form"] == "თუ")["components"][0]
         assert word["part_of_speech"] == expected
 
 
-def test_dative_percentage_is_not_an_uninflected_percent_symbol(annotated_pilot):
-    sentence = next(s for s in annotated_pilot["sentences"] if s["id"] == "S24")
+def test_dative_percentage_is_not_an_uninflected_percent_symbol(annotated_corpus):
+    sentence = next(s for s in annotated_corpus["sentences"] if s["id"] == "S24")
     token = next(t for t in sentence["tokens"] if t["form"] == "23%-ს")
     assert len(token["components"]) == 1
     word = token["components"][0]
@@ -392,8 +394,8 @@ def test_dative_percentage_is_not_an_uninflected_percent_symbol(annotated_pilot)
     assert word["features"]["case"] == "dative"
 
 
-def test_temporal_tanave_uses_genitive_not_comitative_dative(annotated_pilot):
-    sentence = next(s for s in annotated_pilot["sentences"] if s["id"] == "I30")
+def test_temporal_tanave_uses_genitive_not_comitative_dative(annotated_corpus):
+    sentence = next(s for s in annotated_corpus["sentences"] if s["id"] == "I30")
     token = next(t for t in sentence["tokens"] if t["form"] == "გადახდისთანავე")
     nominal, postposition = token["components"]
     assert nominal["form"] == "გადახდის"
@@ -402,8 +404,8 @@ def test_temporal_tanave_uses_genitive_not_comitative_dative(annotated_pilot):
     assert postposition["part_of_speech"] == "adposition"
 
 
-def test_standard_lemmas_do_not_rewrite_source_typo_or_abbreviations(annotated_pilot):
-    sentences = {s["id"]: s for s in annotated_pilot["sentences"]}
+def test_standard_lemmas_do_not_rewrite_source_typo_or_abbreviations(annotated_corpus):
+    sentences = {s["id"]: s for s in annotated_corpus["sentences"]}
     words = {t["form"]: t for t in sentences["S29"]["tokens"]}
     assert "მომხარებელზე" in sentences["S29"]["text"]
     assert words["მომხარებელზე"]["components"][0]["form"] == "მომხარებელ"
@@ -414,8 +416,8 @@ def test_standard_lemmas_do_not_rewrite_source_typo_or_abbreviations(annotated_p
     assert example["components"][0]["part_of_speech"] == "adverb"
 
 
-def test_recipient_word_does_not_automatically_mean_indirect_object(annotated_pilot):
-    sentence = next(s for s in annotated_pilot["sentences"] if s["id"] == "L29")
+def test_recipient_word_does_not_automatically_mean_indirect_object(annotated_corpus):
+    sentence = next(s for s in annotated_corpus["sentences"] if s["id"] == "L29")
     words = {t["form"]: t["components"][0] for t in sentence["tokens"]}
     assert words["მიმღები"]["features"]["case"] == "nominative"
     assert "indirect_object_person" not in words["უზრუნველყოს"]["features"]
@@ -423,9 +425,9 @@ def test_recipient_word_does_not_automatically_mean_indirect_object(annotated_pi
 
 
 def test_explicit_plural_verb_agreement_is_preserved_for_inanimate_subject(
-    annotated_pilot,
+    annotated_corpus,
 ):
-    sentence = next(s for s in annotated_pilot["sentences"] if s["id"] == "S28")
+    sentence = next(s for s in annotated_corpus["sentences"] if s["id"] == "S28")
     verb = next(t for t in sentence["tokens"] if t["form"] == "შეამცირეს")[
         "components"
     ][0]
@@ -433,8 +435,8 @@ def test_explicit_plural_verb_agreement_is_preserved_for_inanimate_subject(
     assert verb["features"]["number"] == "plural"
 
 
-def test_informing_organization_is_subject_and_reader_is_recipient(annotated_pilot):
-    sentence = next(s for s in annotated_pilot["sentences"] if s["id"] == "I34")
+def test_informing_organization_is_subject_and_reader_is_recipient(annotated_corpus):
+    sentence = next(s for s in annotated_corpus["sentences"] if s["id"] == "I34")
     word = next(t for t in sentence["tokens"] if t["form"] == "გაცნობოთ")["components"][
         0
     ]
@@ -445,8 +447,8 @@ def test_informing_organization_is_subject_and_reader_is_recipient(annotated_pil
     assert word["features"]["indirect_object_number"] == "plural"
 
 
-def test_charge_event_keeps_amount_subject_and_customer_recipient(annotated_pilot):
-    sentence = next(s for s in annotated_pilot["sentences"] if s["id"] == "C31")
+def test_charge_event_keeps_amount_subject_and_customer_recipient(annotated_corpus):
+    sentence = next(s for s in annotated_corpus["sentences"] if s["id"] == "C31")
     word = next(t for t in sentence["tokens"] if t["form"] == "ჩამომეჭრა")[
         "components"
     ][0]
@@ -456,10 +458,10 @@ def test_charge_event_keeps_amount_subject_and_customer_recipient(annotated_pilo
     assert word["features"]["indirect_object_number"] == "singular"
 
 
-def test_damatebit_distinguishes_attributive_and_adverbial_uses(annotated_pilot):
+def test_damatebit_distinguishes_attributive_and_adverbial_uses(annotated_corpus):
     for sentence_id, expected in [("C33", "adjective"), ("C35", "adverb")]:
         sentence = next(
-            s for s in annotated_pilot["sentences"] if s["id"] == sentence_id
+            s for s in annotated_corpus["sentences"] if s["id"] == sentence_id
         )
         word = next(t for t in sentence["tokens"] if t["form"] == "დამატებით")[
             "components"
@@ -471,8 +473,8 @@ def test_damatebit_distinguishes_attributive_and_adverbial_uses(annotated_pilot)
             assert word["features"] == {}
 
 
-def test_ordinal_article_range_preserves_original_reference(annotated_pilot):
-    sentence = next(s for s in annotated_pilot["sentences"] if s["id"] == "L31")
+def test_ordinal_article_range_preserves_original_reference(annotated_corpus):
+    sentence = next(s for s in annotated_corpus["sentences"] if s["id"] == "L31")
     token = next(t for t in sentence["tokens"] if t["form"] == "მე-9−მე-12")
     assert len(token["components"]) == 1
     word = token["components"][0]
@@ -481,8 +483,8 @@ def test_ordinal_article_range_preserves_original_reference(annotated_pilot):
     assert word["features"]["case"] == "instrumental"
 
 
-def test_decimal_and_slash_tokenization_preserves_content(annotated_pilot):
-    sentences = {s["id"]: s for s in annotated_pilot["sentences"]}
+def test_decimal_and_slash_tokenization_preserves_content(annotated_corpus):
+    sentences = {s["id"]: s for s in annotated_corpus["sentences"]}
     numeric_forms = [t["form"] for t in sentences["I06"]["tokens"]]
     assert "37.4" in numeric_forms
     assert "37" not in numeric_forms
@@ -639,7 +641,7 @@ def test_tokens_must_cover_the_sentence_in_order(corpus, edit):
         tokens[0], tokens[1] = tokens[1], tokens[0]
         for index, token in enumerate(tokens, 1):
             token["id"] = index
-    with pytest.raises(CorpusError, match="sentence text|unannotated text"):
+    with pytest.raises(CorpusError, match=r"sentence text|unannotated text"):
         validate_corpus(corpus)
 
 
@@ -651,7 +653,7 @@ def test_whitespace_between_tokens_is_preserved(corpus):
 @pytest.mark.parametrize("text", ["English only.", "ნივთი ბათილია. e\u0301"])
 def test_georgian_script_and_unicode_normalization(corpus, text):
     corpus["sentences"][0]["text"] = text
-    with pytest.raises(CorpusError, match="Georgian|NFC"):
+    with pytest.raises(CorpusError, match=r"Georgian|NFC"):
         validate_corpus(corpus)
 
 
@@ -693,7 +695,7 @@ def test_load_failures_include_the_file_path(tmp_path, raw, message):
 
 def test_missing_file(tmp_path):
     path = tmp_path / "missing.json"
-    with pytest.raises(CorpusError, match="missing.json"):
+    with pytest.raises(CorpusError, match=r"missing\.json"):
         load_corpus(path)
 
 

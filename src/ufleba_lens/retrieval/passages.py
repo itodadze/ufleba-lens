@@ -16,6 +16,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from ufleba_lens.corpus import load_corpus
+from ufleba_lens.paths import CORPUS_PATH
 
 TOPICS = frozenset(
     {
@@ -252,7 +253,7 @@ def main():
     try:
         passages = load_passages(
             args.root / "data/retrieval/passages.json",
-            corpus_path=args.root / "data/annotation_trial.json",
+            corpus_path=args.root / CORPUS_PATH,
         )
     except PassageError as error:
         parser.exit(2, f"error: {error}\n")

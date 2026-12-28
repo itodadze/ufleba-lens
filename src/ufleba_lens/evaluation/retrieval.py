@@ -5,6 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 
+from ufleba_lens.paths import CORPUS_PATH
 from ufleba_lens.retrieval.bm25 import BM25Index
 from ufleba_lens.retrieval.hybrid import HybridIndex
 from ufleba_lens.retrieval.passages import load_passages
@@ -91,7 +92,7 @@ def evaluate(root, *, morphology=None, encoder=None, limit=5):
     root = Path(root).resolve()
     passages = load_passages(
         root / "data/retrieval/passages.json",
-        corpus_path=root / "data/annotation_trial.json",
+        corpus_path=root / CORPUS_PATH,
     )
     book = _queries(root / "data/retrieval/queries.json", {p.id for p in passages})
     indexes = {"surface": BM25Index(passages)}
@@ -117,7 +118,7 @@ def evaluate(root, *, morphology=None, encoder=None, limit=5):
             "data/retrieval/passages.json",
             "data/retrieval/queries.json",
             "data/retrieval/paraphrase_queries.json",
-            "data/annotation_trial.json",
+            "data/corpus/annotated.json",
             "src/ufleba_lens/text.py",
             "src/ufleba_lens/corpus.py",
         )

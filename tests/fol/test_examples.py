@@ -39,7 +39,7 @@ def test_reference_source_changes_and_false_quote_attribution_are_rejected(
     path = tmp_path / "data/fol/examples.json"
     path.parent.mkdir(parents=True)
     path.write_text(json.dumps(book))
-    corpus = load_corpus(PROJECT_ROOT / "data/annotation_trial.json")
+    corpus = load_corpus(PROJECT_ROOT / "data/corpus/annotated.json")
     monkeypatch.setattr("ufleba_lens.fol.examples.load_corpus", lambda path: corpus)
     with pytest.raises(ValueError):
         load_examples(tmp_path)

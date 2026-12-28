@@ -5,6 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 
+from ufleba_lens.paths import CORPUS_PATH
 from ufleba_lens.qa.engine import Answerer
 from ufleba_lens.qa.facts import RELATIONS
 from ufleba_lens.retrieval.bm25 import BM25Index
@@ -106,7 +107,7 @@ def evaluate(root, answerer):
         root / "data/qa/checks.json",
         root / "data/retrieval/passages.json",
         root / "data/retrieval/quality_config.json",
-        root / "data/annotation_trial.json",
+        root / CORPUS_PATH,
         root / "src/ufleba_lens/text.py",
         root / "src/ufleba_lens/summarization/sentences.py",
         root / "src/ufleba_lens/evaluation/qa.py",
@@ -155,7 +156,7 @@ def build_answerer(root, *, with_vectors=False):
     root = Path(root)
     passages = load_passages(
         root / "data/retrieval/passages.json",
-        corpus_path=root / "data/annotation_trial.json",
+        corpus_path=root / CORPUS_PATH,
     )
     if not with_vectors:
         return Answerer(BM25Index(passages))

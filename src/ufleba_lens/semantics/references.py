@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from ufleba_lens.corpus import load_corpus
+from ufleba_lens.paths import CORPUS_PATH
 from ufleba_lens.semantics.models import Analysis, Decision, Dependency, Edge, Node
 
 
@@ -24,7 +25,7 @@ def load_references(root):
     )
     if book.get("schema_version") != "1.0" or not book.get("examples"):
         raise ValueError("Expected nonempty version 1.0 semantic references")
-    corpus = load_corpus(root / "data/annotation_trial.json")
+    corpus = load_corpus(root / CORPUS_PATH)
     sentences = {s["id"]: s for s in corpus["sentences"]}
     records, seen = [], set()
     for example in book["examples"]:

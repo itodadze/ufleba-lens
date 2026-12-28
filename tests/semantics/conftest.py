@@ -10,7 +10,7 @@ from ufleba_lens.corpus import load_corpus
 def corpus_sentences():
     return {
         s["id"]: s
-        for s in load_corpus(PROJECT_ROOT / "data/annotation_trial.json")["sentences"]
+        for s in load_corpus(PROJECT_ROOT / "data/corpus/annotated.json")["sentences"]
     }
 
 

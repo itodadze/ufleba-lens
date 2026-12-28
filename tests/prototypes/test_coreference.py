@@ -71,7 +71,7 @@ def test_duplicate_mention_ids_are_rejected():
 def test_corpus_reference_with_supplied_eligible_mention_pool(
     sentence_id, pronoun, head_form, text
 ):
-    corpus = load_corpus(PROJECT_ROOT / "data/annotation_trial.json")
+    corpus = load_corpus(PROJECT_ROOT / "data/corpus/annotated.json")
     sentence = next(s for s in corpus["sentences"] if s["id"] == sentence_id)
     assert pronoun in [t["form"] for t in sentence["tokens"]]
     head = next(t for t in sentence["tokens"] if t["form"] == head_form)["components"][

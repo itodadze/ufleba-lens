@@ -17,6 +17,7 @@ from ufleba_lens.corpus import load_corpus
 from ufleba_lens.morphology.analyzer import MorphologyAnalyzer
 from ufleba_lens.morphology.nouns.fst import CASES, NUMBERS, realizations
 from ufleba_lens.morphology.verbs.fst import rule_forms
+from ufleba_lens.paths import CORPUS_PATH
 from ufleba_lens.spelling.distance import CandidateIndex, levenshtein
 from ufleba_lens.spelling.grammar import GrammarChecker
 from ufleba_lens.spelling.language_model import NgramModel
@@ -71,14 +72,14 @@ class SpellChecker:
     def from_project(cls, root, *, morphology=None, cache_index=True):
         root = Path(root)
         morphology = morphology or MorphologyAnalyzer.from_project(root)
-        corpus = load_corpus(root / "data/annotation_trial.json")
+        corpus = load_corpus(root / CORPUS_PATH)
         review_file = root / "data/spelling/lexical_reviews.json"
         accepted, rejected = load_reviews(review_file)
         sentences = [[t.form for t in tokenize(s["text"])] for s in corpus["sentences"]]
         model = NgramModel(sentences)
         # Cache safe JSON data, never a Python pickle or executable object.
         inputs = [
-            root / "data/annotation_trial.json",
+            root / CORPUS_PATH,
             root / "data/lexicon/forms.jsonl.gz",
             root / "data/fst/expanded/nouns.csv",
             root / "data/fst/verbs/expanded/rules.csv",
@@ -124,9 +125,8 @@ class SpellChecker:
                 if c["part_of_speech"] == "noun"
             }
             for entry in morphology.nouns.entries:
-                if (
-                    entry.evidence == "source_spelling_variant"
-                    or entry.lemma not in lemmas
+                if entry.evidence == "source_spelling_variant" or (
+                    entry.lemma not in lemmas
                     and entry.evidence not in {"manual_review", "seed_review"}
                 ):
                     continue
@@ -165,7 +165,7 @@ class SpellChecker:
                 str(
                     p.relative_to(root.resolve()) if p.is_absolute() else p
                 ): hashlib.sha256(p.read_bytes()).hexdigest()
-                for p in (root / "src/ufleba_lens/spelling").glob("*.py")
+                for p in (root / "src/ufleba_lens/spelling").rglob("*.py")
             },
         }
         return checker
@@ -233,9 +233,8 @@ class SpellChecker:
             if not _WORD.fullmatch(word):
                 continue
             trusted = any(a.evidence not in _WEAK for a in readings[index])
-            flagged_variant = (
-                word in self.rejected_forms
-                or bool(readings[index])
+            flagged_variant = word in self.rejected_forms or (
+                bool(readings[index])
                 and all(
                     a.evidence == "source_spelling_variant" for a in readings[index]
                 )
@@ -244,8 +243,7 @@ class SpellChecker:
                 trusted
                 or word in self.accepted_forms
                 or cardinal_cases(word)
-                or word in self.index.words
-                and not flagged_variant
+                or (word in self.index.words and not flagged_variant)
             ):
                 continue
             radius = min(self.max_distance, 1 if len(word) < 4 else 2)

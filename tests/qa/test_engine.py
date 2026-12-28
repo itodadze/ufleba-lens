@@ -17,7 +17,7 @@ BOOK = json.loads((PROJECT_ROOT / "data/qa/checks.json").read_text())
 def passages():
     return load_passages(
         PROJECT_ROOT / "data/retrieval/passages.json",
-        corpus_path=PROJECT_ROOT / "data/annotation_trial.json",
+        corpus_path=PROJECT_ROOT / "data/corpus/annotated.json",
     )
 
 

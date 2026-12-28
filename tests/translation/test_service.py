@@ -2,8 +2,8 @@ from types import SimpleNamespace
 
 import pytest
 
-from ufleba_lens.translation.neural import ModelUnavailable, TranslationInputError
 from ufleba_lens.translation.service import Translator
+from ufleba_lens.translation.validation import ModelUnavailable, TranslationInputError
 
 
 def forbidden():

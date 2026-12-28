@@ -54,8 +54,7 @@ def _modifiers(builder, heads):
         for word in reversed(builder.words[: head.id - 1]):
             if word.id in head_ids or not (
                 word.pos == "adjective"
-                or word.pos == "noun"
-                and word.case == "genitive"
+                or (word.pos == "noun" and word.case == "genitive")
             ):
                 break
             modifiers.append(word)

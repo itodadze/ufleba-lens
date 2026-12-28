@@ -138,7 +138,7 @@ def test_familiar_singular_and_non_second_person_agreement():
 
 
 def test_corpus_request_uses_recipient_agreement_not_institutional_subject():
-    corpus = load_corpus(PROJECT_ROOT / "data/annotation_trial.json")
+    corpus = load_corpus(PROJECT_ROOT / "data/corpus/annotated.json")
     sentence = next(s for s in corpus["sentences"] if s["id"] == "C07")
     component = next(t for t in sentence["tokens"] if t["form"] == "გთხოვთ")[
         "components"

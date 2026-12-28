@@ -7,7 +7,16 @@ from streamlit.testing.v1 import AppTest
 
 from tests import PROJECT_ROOT
 from ufleba_lens.spelling.models import CheckResult, Issue, Suggestion
-from ufleba_lens.ui import streamlit_app as demo
+from ufleba_lens.ui import resources as demo
+
+
+def test_nested_grammar_rule_edits_invalidate_the_checker_cache(tmp_path):
+    rule = tmp_path / "src/ufleba_lens/spelling/grammar_rules/subject_agreement.py"
+    rule.parent.mkdir(parents=True)
+    rule.write_text("# first rule version\n")
+    before = demo.checker_version(tmp_path)
+    rule.write_text("# revised rule version\n")
+    assert demo.checker_version(tmp_path) != before
 
 
 def widget(app, kind, label):

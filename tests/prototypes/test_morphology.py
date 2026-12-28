@@ -146,7 +146,7 @@ def test_analyzer_requires_typed_inputs(arguments):
 
 
 def test_supported_corpus_readings_are_derived_without_using_annotation_labels():
-    corpus = load_corpus(PROJECT_ROOT / "data/annotation_trial.json")
+    corpus = load_corpus(PROJECT_ROOT / "data/corpus/annotated.json")
     checked = []
     for sentence in corpus["sentences"]:
         for token in sentence["tokens"]:
@@ -248,7 +248,7 @@ def test_postposition_rule_does_not_treat_an_adjective_as_a_nominal_head():
 
 
 def test_default_bound_examples_match_corpus_components():
-    corpus = load_corpus(PROJECT_ROOT / "data/annotation_trial.json")
+    corpus = load_corpus(PROJECT_ROOT / "data/corpus/annotated.json")
     targets = {"ბათილია", "ვალდებულია", "კავშირშია", "მომხმარებლებისთვის", "რეკლამაში"}
     checked = set()
     for sentence in corpus["sentences"]:

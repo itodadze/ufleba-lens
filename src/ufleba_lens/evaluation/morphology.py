@@ -22,6 +22,7 @@ from ufleba_lens.morphology.verbs.fst import (
 )
 from ufleba_lens.morphology.verbs.mappings import MasdarMapper
 from ufleba_lens.morphology.verbs.patterns import VerbPatternModel
+from ufleba_lens.paths import CORPUS_PATH
 
 
 def _candidates(analyses):
@@ -68,7 +69,11 @@ def evaluate_corpus(analyzer, sentences):
             totals["tokens_with_candidates"] += bool(analyses)
             for component in token["components"]:
                 lemma, pos = component["lemma"], component["part_of_speech"]
-                matches = [f for l, p, f in candidates if (l, p) == (lemma, pos)]
+                matches = [
+                    features
+                    for candidate_lemma, candidate_pos, features in candidates
+                    if (candidate_lemma, candidate_pos) == (lemma, pos)
+                ]
                 exact = any(
                     all(features.get(k) == v for k, v in component["features"].items())
                     for features in matches
@@ -305,9 +310,7 @@ def evaluate_sources(analyzer, lexical_file):
 def evaluate_project(root, analyzer=None, *, check_sources=False):
     root = Path(root)
     analyzer = analyzer or MorphologyAnalyzer.from_project(root)
-    corpus = json.loads(
-        (root / "data/annotation_trial.json").read_text(encoding="utf-8")
-    )
+    corpus = json.loads((root / CORPUS_PATH).read_text(encoding="utf-8"))
     verbs = root / "data/fst/verbs/expanded"
     with (verbs / "mappings.csv").open(encoding="utf-8", newline="") as stream:
         mappings = list(csv.DictReader(stream))

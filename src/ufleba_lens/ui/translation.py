@@ -4,10 +4,9 @@ import json
 
 import streamlit as st
 
-from ufleba_lens.translation.neural import ModelUnavailable
-from ufleba_lens.translation.pretrained import MODEL_REVISIONS, PretrainedTranslator
-from ufleba_lens.translation.references import load_checks
+from ufleba_lens.translation.datasets import load_checks
 from ufleba_lens.translation.service import Translator
+from ufleba_lens.translation.validation import ModelUnavailable
 
 _EXAMPLES = ("D15", "D08", "D09", "D10", "D11", "D17", "D07", "D04", "D05")
 _BROAD_EXAMPLES = {
@@ -31,12 +30,7 @@ _METHODS = {
 }
 
 
-@st.cache_resource(show_spinner="Preparing local translation…")
-def load_translator(root, revision):
-    return PretrainedTranslator.from_project(root)
-
-
-def translation_view(root, version):
+def translation_view(root, version, get_translator):
     st.subheader("Georgian ↔ English text translation")
     st.caption(
         "Checked rules handle supported constructions; local pretrained models translate broader wording. Meaning checks are limited and their availability is shown for every result."
@@ -77,7 +71,7 @@ def translation_view(root, version):
     if submitted:
         st.session_state.pop("text_translation_result", None)
         try:
-            translator = Translator(lambda: load_translator(root, MODEL_REVISIONS))
+            translator = Translator(get_translator)
             with st.spinner("Translating and checking…"):
                 result = translator.translate(text, source, target, method=method)
         except (ModelUnavailable, OSError, RuntimeError) as error:

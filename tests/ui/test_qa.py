@@ -5,16 +5,16 @@ from tests import PROJECT_ROOT
 from ufleba_lens.qa.engine import Answerer
 from ufleba_lens.retrieval.bm25 import BM25Index
 from ufleba_lens.retrieval.passages import load_passages
-from ufleba_lens.ui import streamlit_app as demo
+from ufleba_lens.ui import resources as demo
 
 
 @pytest.fixture
 def app(monkeypatch):
     passages = load_passages(
         PROJECT_ROOT / "data/retrieval/passages.json",
-        corpus_path=PROJECT_ROOT / "data/annotation_trial.json",
+        corpus_path=PROJECT_ROOT / "data/corpus/annotated.json",
     )
-    monkeypatch.setattr(demo, "_answerer", lambda: Answerer(BM25Index(passages)))
+    monkeypatch.setattr(demo, "get_answerer", lambda: Answerer(BM25Index(passages)))
     return AppTest.from_file(str(PROJECT_ROOT / "app.py")).run()
 
 
@@ -93,7 +93,7 @@ def test_blank_input_and_loading_error_clear_stale_results(app, monkeypatch):
     def broken():
         raise ValueError("Changed passage data")
 
-    monkeypatch.setattr(demo, "_answerer", broken)
+    monkeypatch.setattr(demo, "get_answerer", broken)
     submit(app, " ")
     assert not app.exception and not app.error
     submit(app, "გარანტია?")

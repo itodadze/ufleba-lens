@@ -52,6 +52,7 @@ KATAG_SCREEVES = dict(
             "pluperfect",
             "perfect_subjunctive",
         ),
+        strict=False,
     )
 )
 _PERSON = {"first-person": 1, "second-person": 2, "third-person": 3}
@@ -155,8 +156,7 @@ def collect_verbs(raw_directory: str | Path, review_directory: str | Path):
             entry = json.loads(line)
             if _word(entry.get("word")) and any(
                 "noun-from-verb" in s.get("tags", [])
-                or not s.get("form_of")
-                and not s.get("alt_of")
+                or (not s.get("form_of") and not s.get("alt_of"))
                 for s in entry.get("senses", [])
             ):
                 noun_inventory.add(entry["word"])

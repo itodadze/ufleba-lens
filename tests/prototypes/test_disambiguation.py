@@ -200,7 +200,7 @@ def test_api_rejects_unstructured_inputs(arguments):
 def test_supplied_corpus_context_selects_reference_reading(
     request, sentence_id, target, head_form, head_component, inventory
 ):
-    corpus = load_corpus(PROJECT_ROOT / "data/annotation_trial.json")
+    corpus = load_corpus(PROJECT_ROOT / "data/corpus/annotated.json")
     sentence = next(s for s in corpus["sentences"] if s["id"] == sentence_id)
     expected = next(t for t in sentence["tokens"] if t["form"] == target)["components"][
         0

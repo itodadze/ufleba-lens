@@ -61,7 +61,7 @@ def test_marker_outside_supported_preverbal_scope_is_not_attached():
 def test_corpus_cues_are_attached_with_supplied_clause_scope(
     sentence_id, start, predicate, polarity, modality
 ):
-    corpus = load_corpus(PROJECT_ROOT / "data/annotation_trial.json")
+    corpus = load_corpus(PROJECT_ROOT / "data/corpus/annotated.json")
     sentence = next(s for s in corpus["sentences"] if s["id"] == sentence_id)
     tokens = [t["form"] for t in sentence["tokens"]]
     scope = tokens[tokens.index(start) : tokens.index(predicate) + 1]

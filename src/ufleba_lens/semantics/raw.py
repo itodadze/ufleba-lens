@@ -152,7 +152,7 @@ def analyze_text(text, morphology, *, max_combinations=20_000, max_tokens=80):
             if candidate.evidence not in _WEAK_EVIDENCE:
                 grouped.setdefault(_word(i, token.form, candidate), []).append(index)
         choices.append(grouped)
-    unknown = [t.form for t, c in zip(readings, choices) if not c]
+    unknown = [t.form for t, c in zip(readings, choices, strict=False) if not c]
     if unknown:
         return unresolved(
             "unsupported", "No usable FST reading: " + ", ".join(unknown), readings
@@ -181,7 +181,7 @@ def analyze_text(text, morphology, *, max_combinations=20_000, max_tokens=80):
                 checked,
             )
         graph, signature = candidate, current
-        for accepted, options, word in zip(compatible, choices, words):
+        for accepted, options, word in zip(compatible, choices, words, strict=False):
             accepted.update(options[word])
     if graph is None:
         return unresolved(
@@ -204,7 +204,7 @@ def analyze_text(text, morphology, *, max_combinations=20_000, max_tokens=80):
         graph,
         tuple(
             replace(t, compatible=tuple(sorted(c)))
-            for t, c in zip(readings, compatible)
+            for t, c in zip(readings, compatible, strict=False)
         ),
         combinations,
         combinations,

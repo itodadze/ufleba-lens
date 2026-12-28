@@ -5,7 +5,7 @@ from tests import PROJECT_ROOT
 from tests.factories import meaning_morphology, modal_morphology
 from ufleba_lens.semantics.analyzer import analyze
 from ufleba_lens.semantics.references import load_references
-from ufleba_lens.ui import streamlit_app as demo
+from ufleba_lens.ui import resources as demo
 from ufleba_lens.ui.semantics import dependency_dot, meaning_dot
 
 
@@ -52,7 +52,7 @@ def test_bad_references_do_not_break_other_tabs(monkeypatch):
 
 def test_automatic_mode_selects_fst_readings_and_invalidates_stale_results(monkeypatch):
     engine = meaning_morphology()
-    monkeypatch.setattr(demo, "_analyzer", lambda: engine)
+    monkeypatch.setattr(demo, "get_analyzer", lambda: engine)
     app = AppTest.from_file(str(PROJECT_ROOT / "app.py")).run()
     next(w for w in app.button if w.label == "Analyze sentence meaning").click().run()
     assert not app.exception
@@ -77,7 +77,7 @@ def test_automatic_mode_selects_fst_readings_and_invalidates_stale_results(monke
 
 
 def test_unsupported_raw_input_keeps_diagnostics_and_download(monkeypatch):
-    monkeypatch.setattr(demo, "_analyzer", meaning_morphology)
+    monkeypatch.setattr(demo, "get_analyzer", meaning_morphology)
     app = AppTest.from_file(str(PROJECT_ROOT / "app.py")).run()
     next(w for w in app.text_area if w.label == "Sentence to understand").set_value(
         "უცნობპირობა."
@@ -98,7 +98,7 @@ def test_unsupported_raw_input_keeps_diagnostics_and_download(monkeypatch):
 )
 def test_new_modal_patterns_can_be_entered_in_the_demo(monkeypatch, text, rule):
     engine = modal_morphology()
-    monkeypatch.setattr(demo, "_analyzer", lambda: engine)
+    monkeypatch.setattr(demo, "get_analyzer", lambda: engine)
     app = AppTest.from_file(str(PROJECT_ROOT / "app.py")).run()
     next(w for w in app.text_area if w.label == "Sentence to understand").set_value(
         text

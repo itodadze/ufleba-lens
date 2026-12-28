@@ -6,7 +6,7 @@ import pytest
 from streamlit.testing.v1 import AppTest
 
 from tests import PROJECT_ROOT
-from ufleba_lens.ui import streamlit_app as demo
+from ufleba_lens.ui import resources as demo
 
 
 @pytest.fixture
@@ -82,6 +82,6 @@ def test_engine_edits_invalidate_the_resource_cache(tmp_path):
     engine = tmp_path / "src/ufleba_lens/morphology/models.py"
     engine.parent.mkdir(parents=True)
     engine.write_text("# first version\n")
-    before = demo.resource_version(tmp_path)
+    before = demo.morphology_version(tmp_path)
     engine.write_text("# updated engine and result schema\n")
-    assert demo.resource_version(tmp_path) != before
+    assert demo.morphology_version(tmp_path) != before

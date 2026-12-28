@@ -12,6 +12,7 @@ from collections import Counter, defaultdict
 from dataclasses import asdict
 from pathlib import Path
 
+from ufleba_lens.paths import CORPUS_PATH
 from ufleba_lens.spelling.checker import SpellChecker
 from ufleba_lens.spelling.models import ClauseLink, ModifierLink, apply_edits
 from ufleba_lens.spelling.rules import RULES
@@ -129,9 +130,7 @@ def evaluate_project(root, *, checker=None):
     checker = checker or SpellChecker.from_project(root)
     case_file = root / "data/spelling/cases.json"
     book = json.loads(case_file.read_text(encoding="utf-8"))
-    corpus = json.loads(
-        (root / "data/annotation_trial.json").read_text(encoding="utf-8")
-    )
+    corpus = json.loads((root / CORPUS_PATH).read_text(encoding="utf-8"))
     report = evaluate_cases(
         checker, book["cases"], training_texts=[s["text"] for s in corpus["sentences"]]
     )

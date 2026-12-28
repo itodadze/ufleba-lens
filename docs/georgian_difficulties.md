@@ -1,6 +1,6 @@
 # Georgian language difficulties
 
-These Phase 1 prototypes demonstrate selected rules, not complete Georgian language understanding. They use explicitly supplied grammatical analyses and context where required. Sentence IDs refer to the [annotated corpus](../data/annotation_trial.json); reordered examples are controlled variations, not additional corpus records.
+These Phase 1 prototypes demonstrate selected rules, not complete Georgian language understanding. They use explicitly supplied grammatical analyses and context where required. Sentence IDs refer to the [annotated corpus](../data/corpus/annotated.json); reordered examples are controlled variations, not additional corpus records.
 
 ## 1. ზმნის პოლიპერსონალური უღლება და მწკრივები
 

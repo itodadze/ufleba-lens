@@ -39,8 +39,7 @@ class MasdarMapper:
             if (
                 support < self.minimum_support
                 or not citation.startswith(ip)
-                or ending
-                and not citation.endswith(ending)
+                or (ending and not citation.endswith(ending))
             ):
                 continue
             middle = citation[len(ip) : len(citation) - len(ending) if ending else None]

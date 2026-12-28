@@ -177,7 +177,7 @@ def test_homonymous_lemma_can_have_different_stem_patterns():
 
 def test_seed_examples_retain_their_original_corpus_locations_and_analyses(nouns):
     corpus = json.loads(
-        (ROOT / "data/annotation_trial.json").read_text(encoding="utf-8")
+        (ROOT / "data/corpus/annotated.json").read_text(encoding="utf-8")
     )
     sentences = {s["id"]: s for s in corpus["sentences"]}
     with SEED.open(encoding="utf-8", newline="") as stream:

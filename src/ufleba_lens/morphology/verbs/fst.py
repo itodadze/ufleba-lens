@@ -118,10 +118,8 @@ class VerbFeatures:
             "indirect_object",
         }:
             raise ValueError("Invalid object role")
-        if (
-            self.mood not in {None, "imperative"}
-            or self.inverted is not None
-            and type(self.inverted) is not bool
+        if self.mood not in {None, "imperative"} or (
+            self.inverted is not None and type(self.inverted) is not bool
         ):
             raise ValueError("Invalid mood or inversion flag")
 
@@ -529,11 +527,8 @@ class VerbFST:
         for key in self._fst.analyze(form):
             analysis = self._readings[key]
             f = analysis.features
-            if (
-                person is not None
-                and f.person not in {None, person}
-                or number is not None
-                and f.number not in {None, number}
+            if (person is not None and f.person not in {None, person}) or (
+                number is not None and f.number not in {None, number}
             ):
                 continue
             previous = selected.get(analysis)

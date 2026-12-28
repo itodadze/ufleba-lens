@@ -2,7 +2,7 @@ import pytest
 from streamlit.testing.v1 import AppTest
 
 from tests import PROJECT_ROOT
-from ufleba_lens.ui import streamlit_app as demo
+from ufleba_lens.ui import resources as demo
 
 
 def app():
@@ -64,7 +64,7 @@ def test_logic_translation_does_not_compile_morphology_or_load_embeddings(monkey
     def forbidden(*args, **kwargs):
         pytest.fail("The controlled FOL grammar needs no statistical or FST model load")
 
-    monkeypatch.setattr(demo, "_analyzer", forbidden)
+    monkeypatch.setattr(demo, "get_analyzer", forbidden)
     monkeypatch.setattr(demo, "load_embedder", forbidden)
     view = app()
     submit(view)

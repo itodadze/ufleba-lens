@@ -45,7 +45,7 @@ def infer_object_links(tokens, readings, verb_lookup, *, supplied_links=()):
             continue
         scope = range(begin, end)
         begin = end + 1
-        if any(i in quoted or not readings[i] and words[i].isalpha() for i in scope):
+        if any(i in quoted or (not readings[i] and words[i].isalpha()) for i in scope):
             continue
         predicates = [
             i
@@ -62,8 +62,10 @@ def infer_object_links(tokens, readings, verb_lookup, *, supplied_links=()):
             or a.features.screeve not in {"aorist", "optative"}
             or a.features.person not in {1, 2}
             or a.features.number is None
-            or a.features.object_role != "indirect_object"
-            and a.features.object_person not in {None, 3}
+            or (
+                a.features.object_role != "indirect_object"
+                and a.features.object_person not in {None, 3}
+            )
             for a in verbs
         ):
             continue
@@ -78,22 +80,16 @@ def infer_object_links(tokens, readings, verb_lookup, *, supplied_links=()):
         nouns = [
             a for a in readings[head] if a.part_of_speech in {"noun", "proper_noun"}
         ]
-        if (
-            any(
-                a.part_of_speech != "noun"
-                or a.lemma not in _GOODS
-                or a.feature("case") not in {"nominative", "ergative", "dative"}
-                or a.feature("postposition")
-                or a.feature("clitic")
-                or a.feature("copula_person")
-                or any(
-                    m.kind == "clitic" for d in a.decompositions for m in d.morphemes
-                )
-                for a in nouns
-            )
-            or head + 1 < end
-            and words[head + 1] in POSTPOSITIONS
-        ):
+        if any(
+            a.part_of_speech != "noun"
+            or a.lemma not in _GOODS
+            or a.feature("case") not in {"nominative", "ergative", "dative"}
+            or a.feature("postposition")
+            or a.feature("clitic")
+            or a.feature("copula_person")
+            or any(m.kind == "clitic" for d in a.decompositions for m in d.morphemes)
+            for a in nouns
+        ) or (head + 1 < end and words[head + 1] in POSTPOSITIONS):
             continue
         pronouns = [
             i for i in scope if any(a.part_of_speech == "pronoun" for a in readings[i])

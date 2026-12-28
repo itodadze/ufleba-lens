@@ -10,6 +10,7 @@ import json
 from collections import Counter
 from pathlib import Path
 
+from ufleba_lens.paths import CORPUS_PATH
 from ufleba_lens.semantics.analyzer import analyze
 from ufleba_lens.semantics.raw import analyze_text
 from ufleba_lens.semantics.references import load_references
@@ -193,7 +194,7 @@ def evaluate(root, *, morphology=None):
             "f1": round(2 * precision * recall / max(1e-12, precision + recall), 4),
         }
     paths = [
-        root / "data/annotation_trial.json",
+        root / CORPUS_PATH,
         root / "data/semantics/references.json",
         Path(__file__),
     ]

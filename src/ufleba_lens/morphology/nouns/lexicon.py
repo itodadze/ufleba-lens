@@ -45,6 +45,7 @@ _KATAG_CASES = dict(
             "adverbial",
             "vocative",
         ),
+        strict=False,
     )
 )
 _FIELDS = ("lemma", "stem", "alternate_stem", "inflection_class")

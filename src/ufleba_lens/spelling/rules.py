@@ -1,4 +1,4 @@
-"""Auditable rule instances, grouped by grammatical constraint rather than regex.
+"""Rule catalog, references and constants; executable checks live in grammar_rules/.
 
 Automatic families use explicit I/II-person pronouns, adjacent postpositions and
 bounded cardinal–noun phrases.

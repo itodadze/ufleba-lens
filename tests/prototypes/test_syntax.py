@@ -199,7 +199,7 @@ def test_clause_api_rejects_raw_text_as_an_analysis():
 def test_supplied_corpus_clause_context_identifies_roles(
     sentence_id, screeve, subject_form, subject_text, object_form, object_text
 ):
-    corpus = load_corpus(PROJECT_ROOT / "data/annotation_trial.json")
+    corpus = load_corpus(PROJECT_ROOT / "data/corpus/annotated.json")
     sentence = next(s for s in corpus["sentences"] if s["id"] == sentence_id)
     phrases = []
     for phrase_id, head_form, text in [
@@ -232,7 +232,7 @@ def test_supplied_corpus_clause_context_identifies_roles(
 
 @pytest.mark.parametrize("order", list(permutations(range(3))))
 def test_c06_subject_object_verb_orders_have_identical_dependency_graphs(order):
-    corpus = load_corpus(PROJECT_ROOT / "data/annotation_trial.json")
+    corpus = load_corpus(PROJECT_ROOT / "data/corpus/annotated.json")
     sentence = next(s for s in corpus["sentences"] if s["id"] == "C06")
     heads = {
         token["form"]: token["components"][0]

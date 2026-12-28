@@ -13,7 +13,7 @@ from ufleba_lens.summarization.extractive import summarize
 def passages():
     return load_passages(
         PROJECT_ROOT / "data/retrieval/passages.json",
-        corpus_path=PROJECT_ROOT / "data/annotation_trial.json",
+        corpus_path=PROJECT_ROOT / "data/corpus/annotated.json",
     )
 
 

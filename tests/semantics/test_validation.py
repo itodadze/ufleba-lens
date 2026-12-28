@@ -47,9 +47,10 @@ def test_annotation_alignment_is_checked_before_rules(corpus_sentences):
 
 def test_changed_source_or_duplicate_reference_ids_require_review(tmp_path):
     (tmp_path / "data/semantics").mkdir(parents=True)
+    (tmp_path / "data/corpus").mkdir(parents=True)
     shutil.copy(
-        PROJECT_ROOT / "data/annotation_trial.json",
-        tmp_path / "data/annotation_trial.json",
+        PROJECT_ROOT / "data/corpus/annotated.json",
+        tmp_path / "data/corpus/annotated.json",
     )
     path = tmp_path / "data/semantics/references.json"
     original = json.loads((PROJECT_ROOT / "data/semantics/references.json").read_text())

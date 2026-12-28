@@ -61,8 +61,10 @@ _CLASSES = {
     "plural_only",
     "foreign_abbreviation",
 }
-_CONSONANT_ENDINGS = dict(zip(CASES, ("ი", "მა", "ს", "ის", "ით", "ად", "ო")))
-_VOWEL_ENDINGS = dict(zip(CASES, ("", "მ", "ს", "ის", "ით", "დ", "ვ")))
+_CONSONANT_ENDINGS = dict(
+    zip(CASES, ("ი", "მა", "ს", "ის", "ით", "ად", "ო"), strict=False)
+)
+_VOWEL_ENDINGS = dict(zip(CASES, ("", "მ", "ს", "ის", "ით", "დ", "ვ"), strict=False))
 _SYNCOPE_CASES = {"genitive", "instrumental", "adverbial"}
 _TRUNCATION_CASES = {"genitive", "instrumental"}
 

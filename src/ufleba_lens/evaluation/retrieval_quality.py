@@ -12,6 +12,7 @@ from itertools import product
 from pathlib import Path
 
 from ufleba_lens.evaluation.retrieval import _queries, evaluate_index
+from ufleba_lens.paths import CORPUS_PATH
 from ufleba_lens.retrieval.evidence import (
     EvidenceIndex,
     EvidencePolicy,
@@ -223,7 +224,7 @@ def main():
 
     passages = load_passages(
         args.root / "data/retrieval/passages.json",
-        corpus_path=args.root / "data/annotation_trial.json",
+        corpus_path=args.root / CORPUS_PATH,
     )
     bm25 = BM25Index(
         passages, tokenizer=SearchTokenizer(MorphologyAnalyzer.from_project(args.root))

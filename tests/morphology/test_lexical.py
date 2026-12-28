@@ -8,7 +8,8 @@ from tests import PROJECT_ROOT
 from tests.factories import lexical_entry as entry
 from tests.factories import prepare_verb_sources as prepare
 from tests.factories import tagged_form as form
-from ufleba_lens.morphology.lexical import LexicalFST, _katag, build_lexical
+from ufleba_lens.morphology.lexical import LexicalFST, build_lexical
+from ufleba_lens.morphology.lexical.tags import parse_katag_tag
 from ufleba_lens.morphology.models import MorphAnalysis
 
 
@@ -71,7 +72,7 @@ def test_attributive_adjectives_keep_syncretic_cases_separate():
     ],
 )
 def test_source_slot_decoding(tag, lemma, expected):
-    assert _katag(tag, lemma, {"თბილისი"}) == expected
+    assert parse_katag_tag(tag, lemma, {"თბილისი"}) == expected
 
 
 def test_import_retains_irregular_forms_and_participle_adjective_citation(tmp_path):

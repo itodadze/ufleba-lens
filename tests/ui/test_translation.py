@@ -2,7 +2,7 @@ import pytest
 from streamlit.testing.v1 import AppTest
 
 from tests import PROJECT_ROOT
-from ufleba_lens.ui import streamlit_app as demo
+from ufleba_lens.ui import resources as demo
 
 
 def app():
@@ -79,7 +79,7 @@ def test_text_translation_does_not_load_embedding_or_full_morphology_models(
     def forbidden(*args, **kwargs):
         pytest.fail("Text transfer uses only its small noun FST")
 
-    monkeypatch.setattr(demo, "_analyzer", forbidden)
+    monkeypatch.setattr(demo, "get_analyzer", forbidden)
     monkeypatch.setattr(demo, "load_embedder", forbidden)
     view = app()
     submit(view)
@@ -100,8 +100,11 @@ def test_bad_translation_examples_leave_other_tabs_available(monkeypatch):
     assert view.text_area[0].label == "Georgian text"
 
 
-def test_translation_version_tracks_transfer_rules_and_reference_changes(tmp_path):
-    rule = tmp_path / "src/ufleba_lens/translation/georgian.py"
+@pytest.mark.parametrize(
+    "module", ["transfer/georgian.py", "backends/tbilisi.py", "validation.py"]
+)
+def test_translation_version_tracks_nested_rules_and_model_changes(tmp_path, module):
+    rule = tmp_path / "src/ufleba_lens/translation" / module
     rule.parent.mkdir(parents=True)
     rule.write_text("# first")
     version = demo.translation_version(tmp_path)
@@ -118,7 +121,7 @@ def test_broad_example_uses_local_model_and_marks_unavailable_meaning_checks(
         translate=lambda *a: "The item ordered online arrived damaged.",
         metadata={"revision": "test"},
     )
-    monkeypatch.setattr("ufleba_lens.ui.translation.load_translator", lambda *a: model)
+    monkeypatch.setattr("ufleba_lens.ui.resources.get_translator", lambda *a: model)
     view = app()
     next(w for w in view.selectbox if w.label == "Text translation example").set_value(
         "Damaged delivery"
@@ -130,12 +133,12 @@ def test_broad_example_uses_local_model_and_marks_unavailable_meaning_checks(
 
 
 def test_missing_local_model_clears_old_result_and_shows_actionable_error(monkeypatch):
-    from ufleba_lens.translation.neural import ModelUnavailable
+    from ufleba_lens.translation.backends.nllb import ModelUnavailable
 
     def missing(*args):
         raise ModelUnavailable("Prepare the local model")
 
-    monkeypatch.setattr("ufleba_lens.ui.translation.load_translator", missing)
+    monkeypatch.setattr("ufleba_lens.ui.resources.get_translator", missing)
     view = app()
     submit(view)
     submit(view, "ამანათი დაიკარგა.")

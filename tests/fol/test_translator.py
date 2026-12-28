@@ -97,7 +97,11 @@ def test_quantifier_formulas_match_independent_conditions_in_all_two_object_mode
     # Exhaust all assignments to Item, Damaged, Defective and DefectFree.
     for bits in product((False, True), repeat=8):
         relations = {
-            name: {(v,) for v, flag in zip(domain, bits[2 * i : 2 * i + 2]) if flag}
+            name: {
+                (v,)
+                for v, flag in zip(domain, bits[2 * i : 2 * i + 2], strict=False)
+                if flag
+            }
             for i, name in enumerate(("Item", "Damaged", "Defective", "DefectFree"))
         }
         items = {v[0] for v in relations["Item"]}

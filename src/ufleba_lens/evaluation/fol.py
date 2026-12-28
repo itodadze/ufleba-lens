@@ -7,6 +7,7 @@ from pathlib import Path
 
 from ufleba_lens.fol.examples import load_examples
 from ufleba_lens.fol.translator import translate
+from ufleba_lens.paths import CORPUS_PATH
 
 
 def evaluate(root):
@@ -35,7 +36,7 @@ def evaluate(root):
         )
     paths = [
         root / "data/fol/examples.json",
-        root / "data/annotation_trial.json",
+        root / CORPUS_PATH,
         root / "src/ufleba_lens/corpus.py",
         root / "src/ufleba_lens/text.py",
         Path(__file__),

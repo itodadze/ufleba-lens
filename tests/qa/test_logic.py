@@ -13,7 +13,9 @@ def test_kleene_conjunction_and_disjunction_truth_tables(a, b):
     assert combine("or", [a, b]) == VALUES[max(VALUES.index(a), VALUES.index(b))]
 
 
-@pytest.mark.parametrize("value,expected", list(zip(VALUES, reversed(VALUES))))
+@pytest.mark.parametrize(
+    "value,expected", list(zip(VALUES, reversed(VALUES), strict=False))
+)
 def test_negation_preserves_unknown(value, expected):
     assert combine("not", [value]) == expected
 

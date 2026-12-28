@@ -122,7 +122,7 @@ def summarize(passages, *, query="", target_sentences=3, tokenizer=None):
     # coverage before centrality so a generic goods clause cannot displace a
     # delivery-deadline clause merely because it shares more graph edges.
     coverage = []
-    for passage, group in zip(passages, groups):
+    for passage, group in zip(passages, groups, strict=False):
         words = set(tokenizer(passage.title))
         words.update(term for _, j in group for term in terms[j])
         coverage.append(

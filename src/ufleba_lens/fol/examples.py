@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from ufleba_lens.corpus import load_corpus
+from ufleba_lens.paths import CORPUS_PATH
 
 
 @dataclass(frozen=True)
@@ -30,10 +31,7 @@ def load_examples(root):
         or not data["examples"]
     ):
         raise ValueError("Expected nonempty version 1.0 FOL examples")
-    corpus = {
-        s["id"]: s
-        for s in load_corpus(root / "data/annotation_trial.json")["sentences"]
-    }
+    corpus = {s["id"]: s for s in load_corpus(root / CORPUS_PATH)["sentences"]}
     seen, examples = set(), []
     for row in data["examples"]:
         fields = {

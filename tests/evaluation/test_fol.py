@@ -12,4 +12,4 @@ def test_fol_report_separates_exercises_from_quotes_and_reports_reference_matche
     }
     assert "not held-out" in report["note"]
     assert "src/ufleba_lens/fol/grammar.py" in report["inputs"]
-    assert "data/annotation_trial.json" in report["inputs"]
+    assert "data/corpus/annotated.json" in report["inputs"]
