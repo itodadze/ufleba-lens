@@ -4,8 +4,39 @@
   "candidate_bm25_weight": 3.0,
   "evidence_policy": {
     "min_coverage": 0.4,
-    "min_cosine": 0.82,
-    "min_contrast": 0.01
+    "min_cosine": 0.8,
+    "min_contrast": 0.02,
+    "min_weighted_coverage": 0.6,
+    "min_lexical_cosine": 0.65,
+    "min_semantic_weighted_coverage": 0.0,
+    "prioritize_weighted_support": true,
+    "background_queries": [
+      "რამდენდღიანია თანამშრომლის ყოველწლიური ფასიანი შვებულება?",
+      "ანაზღაურებადი შვებულების დღეების რაოდენობა საქართველოში",
+      "ხელფასის გადახდის ვადა თანამშრომელსა და დამსაქმებელს შორის",
+      "საშემოსავლო გადასახადის დეკლარაციის წარდგენის ბოლო ვადა",
+      "განქორწინების შემდეგ ქონების განაწილების უფლება",
+      "იპოთეკური სესხის საპროცენტო განაკვეთი",
+      "ავტოსაგზაო ჯარიმის გასაჩივრებისთვის რამდენი დღე მაქვს?",
+      "მატჩის ბილეთების ფასი და თამაშის დაწყების დრო",
+      "სამედიცინო დაზღვევის ლიმიტის გაზრდა",
+      "თბილისის ხვალინდელი ამინდი",
+      "რამდენი დღეა საქართველოში დასაქმებულის ანაზღაურებადი შვებულება?",
+      "თბილისიდან ქუთაისამდე მატარებელი რომელ საათზე გადის?",
+      "მომავალი თვის ამინდის პროგნოზი მაინტერესებს.",
+      "ასტრომეტრია გალაქტიკა",
+      "როგორ წარმოიქმნება შავი ხვრელი და ვარსკვლავები?",
+      "როგორ მოვამზადო ხაჭაპურის ცომი?",
+      "რომელმა გუნდმა მოიგო საფეხბურთო ჩემპიონატი?",
+      "ხვალ თბილისში წვიმა იქნება?",
+      "იპოთეკური სესხის წლიური საპროცენტო განაკვეთი რამდენია?",
+      "ონლაინ გაყიდვებზე საშემოსავლო გადასახადი რამდენი პროცენტია?",
+      "უცხოეთიდან გამოწერილ ნივთზე საბაჟო გადასახადის განაკვეთი რამდენია?",
+      "სამომხმარებლო დავაზე სასამართლოში სარჩელის შეტანის სახელმწიფო ბაჟი რამდენია?",
+      "ონლაინ მაღაზიის აქციების საფონდო ფასი რამდენია?",
+      "დაზიანებული ნივთის შეკეთებისას ხელოსნის საათობრივი ანაზღაურება რამდენია?"
+    ],
+    "min_background_margin": -0.04
   },
   "selection": {
     "keyword_top1_floor": 27,
@@ -81,6 +112,23 @@
       "transformers": "5.27.1",
       "torch": "2.16.0",
       "numpy": "2.5.5"
+    }
+  },
+  "reliability_selection": {
+    "positive_cases": 58,
+    "positive_top1": 51,
+    "positive_retained": 54,
+    "negative_cases": 24,
+    "negative_rejected": 24,
+    "canonical_evidence_guards": 28,
+    "note": "Nearest-negative examples and thresholds fit reliability development plus previously inspected development/regression queries only. Counts are training/development scores, not generalization accuracy. New reliability validation is excluded. Runtime uses the stored examples, not evaluation labels. Earlier configuration and report hashes are preserved in reliability_protocol.json.",
+    "eligible_candidates": 80,
+    "development_input_sha256": {
+      "data/evaluation/reliability_checks.json": "494fa0e770063707ba6f9c257782b5cec618ea028e59b9f66831428382d82849",
+      "data/evaluation/checks.json": "350e0793930d003381008da0a47277d5da91279bc61c2dfe732329dead3404eb",
+      "data/retrieval/queries.json": "a159383cdb4abd45491a2f65be6b74ca446cfa7642c91fb94002cd8476c3f7da",
+      "data/retrieval/paraphrase_queries.json": "afa24092340ba6c6a7b6e9bb6694b5a275d473dc40c682e87f761536560aae48",
+      "data/retrieval/calibration_negatives.json": "5426e7a6238416c17f7c18821aced5adbd7b10c83ac398e9ec9b0e76292fa5b9"
     }
   }
 }

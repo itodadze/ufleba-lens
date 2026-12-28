@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "references": {
+    "data/summarization/coverage_checks.json": "ba757b91abe5bdf0378c6440493128efa6abdd226453c573e8df8d28e7b301da"
+  },
+  "baseline_implementation": {
+    "src/ufleba_lens/summarization/__init__.py": "7ea2e65c385a94430a965a58bed688bd0a2cd8054b1e23451bc45ecfefde23be",
+    "src/ufleba_lens/summarization/extractive.py": "ea746e2294037400793e8f99fc707160de83d4a22d1ca8ccccd200e9cafe3963",
+    "src/ufleba_lens/summarization/sentences.py": "807b5a31e2d6c5f0d8b88c10316a159162d1e185bdb38d7578d2a0a664b3fb75"
+  },
+  "protected_reports": {
+    "data/evaluation/results.json": "4a576d151213a3dbd4c2b8ed7d349657dab0508c080a0c079523424947089e4b",
+    "data/evaluation/qa_paraphrase_evaluation.json": "4b7a455e3939bfdf641ce0315b015a70ee6d490832aedc85b1cc838626dacf12"
+  },
+  "protocol": "Capture baseline before implementation. Use development only for changes; freeze candidate source before new validation. After inspection, validation is regression material. Compare exact quotation, information-unit coverage, ROUGE and length at matched target budgets. This is not independent/source-held-out gold."
+}

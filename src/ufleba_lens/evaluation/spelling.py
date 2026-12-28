@@ -14,7 +14,12 @@ from pathlib import Path
 
 from ufleba_lens.paths import CORPUS_PATH
 from ufleba_lens.spelling.checker import SpellChecker
-from ufleba_lens.spelling.models import ClauseLink, ModifierLink, apply_edits
+from ufleba_lens.spelling.models import (
+    ClauseLink,
+    ModifierLink,
+    apply_edits,
+    preview_corrections,
+)
 from ufleba_lens.spelling.rules import RULES
 from ufleba_lens.text import normalize, tokenize
 
@@ -26,6 +31,7 @@ def _text_key(text):
 def evaluate_cases(checker, cases, *, training_texts=()):
     training = {_text_key(text) for text in training_texts}
     counts, by_category, errors, overlap = Counter(), defaultdict(Counter), [], []
+    rows, abstentions = [], Counter()
     exercised_rules = set()
     for case in cases:
         text = case["text"]
@@ -62,6 +68,30 @@ def evaluate_cases(checker, cases, *, training_texts=()):
             else:
                 counts["unresolved_unknown_words"] += 1
         predicted = set(issues)
+        proposals = [
+            (start, end, group[0].original, group[0].suggestions[0].replacement)
+            for (start, end), group in sorted(issues.items())
+            if group[0].suggestions
+        ]
+        preview_error = None
+        try:
+            preview = preview_corrections(result, proposals)
+        except ValueError as error:
+            preview, preview_error = None, str(error)
+        abstentions.update(d.code for d in result.diagnostics)
+        rows.append(
+            {
+                "id": case["id"],
+                "category": case["category"],
+                "text": text,
+                "expected": case["corrected"],
+                "top1_preview": preview,
+                "exact_correction": preview == case["corrected"],
+                "preview_error": preview_error,
+                "issues": [i.to_dict() for i in result.issues],
+                "abstentions": [asdict(d) for d in result.diagnostics],
+            }
+        )
         tallies = {
             "cases": 1,
             "gold_edits": len(gold),
@@ -119,8 +149,15 @@ def evaluate_cases(checker, cases, *, training_texts=()):
         ),
         "training_sentence_overlap_ids": overlap,
         "grammar_rules_exercised": sorted(exercised_rules),
+        "exact_sentence_corrections": sum(r["exact_correction"] for r in rows),
+        "incompatible_top1_selections": sum(
+            r["preview_error"] is not None for r in rows
+        ),
+        "cases_with_abstentions": sum(bool(r["abstentions"]) for r in rows),
+        "abstention_reasons": dict(abstentions),
         "by_category": dict(by_category),
         "errors": errors,
+        "case_details": rows,
         "note": "Authored development diagnostics, not independent expert gold or general-domain accuracy. Unknown words without proposals are counted separately. Supplied syntax links are honored; automatic roles require unique grammatical evidence. Original gold edits are retained even where removing noun-role shortcuts reduces automatic coverage.",
     }
 

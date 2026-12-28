@@ -1,0 +1,121 @@
+{
+  "schema_version": "1.0",
+  "references": {
+    "data/evaluation/reliability_checks.json": "494fa0e770063707ba6f9c257782b5cec618ea028e59b9f66831428382d82849"
+  },
+  "protected_reports": {
+    "data/evaluation/results.json": "4a576d151213a3dbd4c2b8ed7d349657dab0508c080a0c079523424947089e4b",
+    "data/evaluation/qa_paraphrase_evaluation.json": "4b7a455e3939bfdf641ce0315b015a70ee6d490832aedc85b1cc838626dacf12",
+    "data/evaluation/summary_coverage_evaluation.json": "36ba03cf8c6912db642b28801b70b65d2f10f104c72c71d1ae996b60cc882bda"
+  },
+  "baseline_sources": {
+    "src/ufleba_lens/qa/__init__.py": "5e77a7c2d367c2dbf39a58cee2ad66a0843f06229c274e4e85e27a556e02fabd",
+    "src/ufleba_lens/qa/claims.py": "825de20e9a5c41a3c1b67af8a03d4c07017ed1e9e1c4f2ad7257a1f817b46f10",
+    "src/ufleba_lens/qa/composition.py": "152c0f050e5ce5eeb0fd8d531417034d2a9e1de5401d49c674aec8653082a763",
+    "src/ufleba_lens/qa/engine.py": "faa2a2f728c56e090b4f284c861b6bc66d29b6dffd74ec4fe1b79d56e0ea5b2c",
+    "src/ufleba_lens/qa/facts.py": "6730f7157571f5417b54ca9973b71e6e2de80a623ca16d0bb8a08048b89b9252",
+    "src/ufleba_lens/qa/language.py": "46ec382ef0f2689677a49ca1d2d23183eae7aa09d7773ebb5601cadfe1238a77",
+    "src/ufleba_lens/qa/logic.py": "a106f0b914ce0c7794d5ea49e9009e32fc80419304664ae14a711db935658ff2",
+    "src/ufleba_lens/qa/phrasing.py": "1cd9c90a9a06efa0da82651f09aa00fe97a57363a473a2550fc7a133a97d6a05",
+    "src/ufleba_lens/retrieval/__init__.py": "a7135f02951f39fd61f9fa5d6eee3566dcd79546e9d5e7b707e3da718dd9267c",
+    "src/ufleba_lens/retrieval/bm25.py": "703724ef6c25c0acace07a0a6537ecec4af24144a92992005098bf985295ee41",
+    "src/ufleba_lens/retrieval/embeddings.py": "c294a23baf2cbd7e3b3ca2b6d87f72286e517dfd5b6718af6bca08d2864e8252",
+    "src/ufleba_lens/retrieval/evidence.py": "fbfaeb583bb8911ddbe187402894f6a05bf9bb6fea556a3b4390ca5f1cf256b9",
+    "src/ufleba_lens/retrieval/hybrid.py": "dd9eee1251fe9e48be9ddf4104435e5f0824d63bb17b8d85f2891a2f548e5508",
+    "src/ufleba_lens/retrieval/models.py": "3f78cf3c6cfda4eeac971f5cd9cfe687688c2efa020f6ef15d2598b311a7ca87",
+    "src/ufleba_lens/retrieval/passages.py": "57945fefe822f7104d1de90f0e05b9d5e28e685508328e42e99a0224e250b13f",
+    "src/ufleba_lens/retrieval/tokenizer.py": "1beb5658d76f35c6df36a79ba491921a72f3055e4fec9cd3f3f200b41e161fd8",
+    "src/ufleba_lens/retrieval/vector.py": "80970d83b2b89fc0a44979009cf015806a427a46471051211426cfa0b8bb9e75",
+    "src/ufleba_lens/summarization/__init__.py": "7ea2e65c385a94430a965a58bed688bd0a2cd8054b1e23451bc45ecfefde23be",
+    "src/ufleba_lens/summarization/extractive.py": "b1f6b9cb7793b8d5af5979f9b77644f492418158931b9e407b93e91541d04f49",
+    "src/ufleba_lens/summarization/selection.py": "d7da3d26316886372f9a5419986bfb355d9c09a03c2c90e583ba793cf1c3c340",
+    "src/ufleba_lens/summarization/sentences.py": "807b5a31e2d6c5f0d8b88c10316a159162d1e185bdb38d7578d2a0a664b3fb75"
+  },
+  "baseline_quality_config": {
+    "schema_version": "1.0",
+    "bm25_weight": 1.0,
+    "candidate_bm25_weight": 3.0,
+    "evidence_policy": {
+      "min_coverage": 0.4,
+      "min_cosine": 0.82,
+      "min_contrast": 0.01
+    },
+    "selection": {
+      "keyword_top1_floor": 27,
+      "weight_candidates": [
+        {
+          "bm25_weight": 1.0,
+          "keyword_top1": 25,
+          "keyword_mrr": 0.931,
+          "paraphrase_mrr": 0.4,
+          "paraphrase_recall": 0.625
+        },
+        {
+          "bm25_weight": 1.5,
+          "keyword_top1": 25,
+          "keyword_mrr": 0.931,
+          "paraphrase_mrr": 0.4,
+          "paraphrase_recall": 0.625
+        },
+        {
+          "bm25_weight": 2.0,
+          "keyword_top1": 26,
+          "keyword_mrr": 0.9483,
+          "paraphrase_mrr": 0.4062,
+          "paraphrase_recall": 0.625
+        },
+        {
+          "bm25_weight": 3.0,
+          "keyword_top1": 27,
+          "keyword_mrr": 0.9655,
+          "paraphrase_mrr": 0.4417,
+          "paraphrase_recall": 0.625
+        },
+        {
+          "bm25_weight": 5.0,
+          "keyword_top1": 27,
+          "keyword_mrr": 0.9655,
+          "paraphrase_mrr": 0.4417,
+          "paraphrase_recall": 0.625
+        },
+        {
+          "bm25_weight": 10.0,
+          "keyword_top1": 27,
+          "keyword_mrr": 0.9655,
+          "paraphrase_mrr": 0.4313,
+          "paraphrase_recall": 0.625
+        }
+      ],
+      "positive_cases": 37,
+      "negative_cases": 11,
+      "positive_retained": 33,
+      "negative_rejected": 7,
+      "retention_floor": 0.88,
+      "policy_candidates": 80,
+      "note": "Selected on the versioned development keyword/paraphrase queries and calibration negatives. Relevance filtering is a heuristic, not proof that a passage fully answers a question. Fresh queries are excluded from selection. Passage and model fingerprints identify this calibration snapshot."
+    },
+    "inputs": {
+      "queries.json": "a159383cdb4abd45491a2f65be6b74ca446cfa7642c91fb94002cd8476c3f7da",
+      "paraphrase_queries.json": "afa24092340ba6c6a7b6e9bb6694b5a275d473dc40c682e87f761536560aae48",
+      "calibration_negatives.json": "5426e7a6238416c17f7c18821aced5adbd7b10c83ac398e9ec9b0e76292fa5b9",
+      "passages.json": "c7996794811fc9e251263525136e58c8c14a652b8ac6f1b8e3f391c403159517",
+      "fresh_queries.json": "0cd8b3b19e6c4ede027769dea2062e8ab4d7f72acfa940ab7ca428e8cf25b2fb"
+    },
+    "encoder": {
+      "model_id": "intfloat/multilingual-e5-small",
+      "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "dimension": 384,
+      "max_tokens": 512,
+      "device": "cpu",
+      "query_prefix": "query: ",
+      "passage_prefix": "passage: ",
+      "packages": {
+        "sentence-transformers": "5.7.0",
+        "transformers": "5.27.1",
+        "torch": "2.16.0",
+        "numpy": "2.5.5"
+      }
+    }
+  },
+  "limits": "Candidate source and settings fixed before validation. Baseline validation predictions are retained but not inspected during development. New labels need independent Georgian review; small sets do not establish general accuracy."
+}

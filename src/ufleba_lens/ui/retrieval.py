@@ -105,6 +105,13 @@ def search_view(load_index, version):
                 "Nearest vectors can still be unrelated to the question. Similarity and fusion scores are not confidence estimates or a check that the corpus contains an answer."
             )
             st.write("Embedding model: " + result["encoder"]["model_id"])
+            if (
+                result.get("evidence_ranking")
+                == "weighted_query_support_then_base_rank"
+            ):
+                st.caption(
+                    "Accepted passages prioritize informative query support, then base rank. Displayed scores retain the original retrieval values."
+                )
     if not result["hits"]:
         st.info(
             "No sufficiently relevant evidence found in this passage collection. Try a more specific query."

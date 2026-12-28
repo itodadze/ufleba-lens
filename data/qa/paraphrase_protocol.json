@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "purpose": "QA paraphrase improvement round: separate development and prospective validation. Validation references frozen before implementation; baseline validation outputs are saved without being used for development. First Phase 5 report remains unchanged.",
+  "references": {
+    "data/qa/paraphrases.json": "7054df3830228a74816fcdd7805bf16470c921896eb8b54687e645f25316e391",
+    "data/qa/paraphrase_validation.json": "8a239e51af26bcd116afa6671ef8ed8333ee289fe3fbbcfc177e804639dca2d9"
+  },
+  "phase5_baseline_sha256": "4a576d151213a3dbd4c2b8ed7d349657dab0508c080a0c079523424947089e4b",
+  "baseline_implementation": {
+    "src/ufleba_lens/qa/__init__.py": "5e77a7c2d367c2dbf39a58cee2ad66a0843f06229c274e4e85e27a556e02fabd",
+    "src/ufleba_lens/qa/claims.py": "825de20e9a5c41a3c1b67af8a03d4c07017ed1e9e1c4f2ad7257a1f817b46f10",
+    "src/ufleba_lens/qa/composition.py": "152c0f050e5ce5eeb0fd8d531417034d2a9e1de5401d49c674aec8653082a763",
+    "src/ufleba_lens/qa/engine.py": "faa2a2f728c56e090b4f284c861b6bc66d29b6dffd74ec4fe1b79d56e0ea5b2c",
+    "src/ufleba_lens/qa/facts.py": "6730f7157571f5417b54ca9973b71e6e2de80a623ca16d0bb8a08048b89b9252",
+    "src/ufleba_lens/qa/language.py": "10bb3716a16436eca1a37cb4ecdcbeb185fa18e5a353658e7f4afd2bb7fe2931",
+    "src/ufleba_lens/qa/logic.py": "a106f0b914ce0c7794d5ea49e9009e32fc80419304664ae14a711db935658ff2"
+  },
+  "limits": "Assistant-authored recombinations of known domains; no independent annotation, no source holdout. Candidate validation results must not drive tuning in this round. After inspection, both sets are regression data."
+}

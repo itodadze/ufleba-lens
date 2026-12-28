@@ -9,18 +9,29 @@ from ufleba_lens.qa.claims import parse_claim
 from ufleba_lens.qa.composition import compose
 from ufleba_lens.qa.facts import RELATIONS, extract_facts, render_fact
 from ufleba_lens.qa.language import plan_question, validate_text
+from ufleba_lens.qa.lexical import QuestionLexicon
 from ufleba_lens.qa.logic import combine, parse_expression
 
 
+def canonical_query(rule):
+    """Expand the relation template with its description, never an answer lookup."""
+    return rule.query + " " + rule.label
+
+
 class Answerer:
-    def __init__(self, retriever, *, limit=5):
+    def __init__(self, retriever, *, limit=5, morphology=None):
         if type(limit) is not int or limit < 1:
             raise ValueError("limit must be a positive integer")
         self.retriever, self.limit = retriever, limit
+        tokenizer = getattr(getattr(retriever, "bm25", retriever), "tokenizer", None)
+        self.lexical = QuestionLexicon(
+            morphology or getattr(tokenizer, "morphology", None)
+        )
 
     def _resolve(self, relation):
         rule = RELATIONS[relation]
-        hits = self.retriever.search(rule.query, limit=self.limit)
+        query = canonical_query(rule)
+        hits = self.retriever.search(query, limit=self.limit)
         facts = extract_facts((h.passage for h in hits), relation)
         values = {(type(f.value).__name__, f.value, f.unit) for f in facts}
         status = (
@@ -33,7 +44,7 @@ class Answerer:
         return {
             "relation": relation,
             "label": rule.label,
-            "query": rule.query,
+            "query": query,
             "retrieved_ids": [h.passage.id for h in hits],
             "status": status,
             "facts": facts,
@@ -44,7 +55,7 @@ class Answerer:
         return {**hop, "facts": [f.to_dict() for f in hop["facts"]]}
 
     def answer(self, text):
-        plan = plan_question(text)
+        plan = plan_question(text, lexical=self.lexical)
         hops, parts = {}, []
         for request in plan.requests:
             if request.relation is None:
@@ -56,6 +67,7 @@ class Answerer:
                         "answer": None,
                         "value": None,
                         "evidence": [],
+                        "reason": request.reason,
                     }
                 )
                 continue

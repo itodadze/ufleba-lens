@@ -49,6 +49,10 @@ class BM25Index:
     def query_terms(self, query):
         return tuple(dict.fromkeys(self.tokenizer(query)))
 
+    def inverse_document_frequency(self, term):
+        """Unseen query terms receive the maximum IDF, not zero importance."""
+        return self._idf.get(term, math.log1p((len(self.passages) + 0.5) / 0.5))
+
     @property
     def metadata(self):
         return {"normalization": self.tokenizer.mode, "k1": self.k1, "b": self.b}

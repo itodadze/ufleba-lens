@@ -15,6 +15,10 @@ from ufleba_lens.retrieval.vector import VectorIndex
 
 def _queries(path, passage_ids):
     book = json.loads(path.read_text(encoding="utf-8"))
+    return validate_queries(book, passage_ids)
+
+
+def validate_queries(book, passage_ids):
     if (
         book.get("schema_version") != "1.0"
         or not isinstance(book.get("queries"), list)

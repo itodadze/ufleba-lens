@@ -91,24 +91,31 @@ def evaluate_coverage(root, morphology):
     )
     if book.get("schema_version") != "1.0" or not book.get("cases"):
         raise ValueError("Expected nonempty version 1.0 semantic coverage cases")
-    cases = []
-    for case in book["cases"]:
+    return evaluate_coverage_cases(book["cases"], morphology, note=book["note"])
+
+
+def evaluate_coverage_cases(cases, morphology, *, note="Authored project checks"):
+    rows = []
+    for case in cases:
         predicted = analyze_text(case["text"], morphology).analysis.validate()
         differences = _coverage_differences(predicted, case["expected"])
-        cases.append(
+        rows.append(
             {
                 "id": case["id"],
                 "status": predicted.status,
                 "expected_status": case["expected"]["status"],
+                "text": case["text"],
+                "expected": case["expected"],
+                "analysis": predicted.to_dict(),
                 "matched": not differences,
                 "differences": differences,
             }
         )
     return {
-        "total": len(cases),
-        "matched": sum(c["matched"] for c in cases),
-        "cases": cases,
-        "note": book["note"],
+        "total": len(rows),
+        "matched": sum(c["matched"] for c in rows),
+        "cases": rows,
+        "note": note,
     }
 
 

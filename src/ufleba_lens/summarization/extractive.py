@@ -1,8 +1,8 @@
-"""Query-focused TextRank over unchanged source sentences.
+"""Coverage-aware TextRank over unchanged source sentences.
 
 TF-IDF cosine builds the sentence graph for weighted PageRank. Query coverage
-in sentences and editorial titles keeps selection on topic; TextRank orders
-groups with the best coverage. Without query overlap it uses centrality alone.
+in sentences and editorial titles keeps selection on topic; marginal coverage
+and relevance choose complementary groups. Without overlap use centrality alone.
 Related sentences from the same passage are selected together, so a target is
 soft rather than a truncation rule.
 Only exact normalized repetitions are removed: similar rules may differ in a
@@ -16,6 +16,7 @@ import numpy as np
 
 from ufleba_lens.retrieval.passages import Passage
 from ufleba_lens.retrieval.tokenizer import SearchTokenizer
+from ufleba_lens.summarization.selection import Group, select_groups
 from ufleba_lens.summarization.sentences import sentence_spans
 from ufleba_lens.text import normalize
 
@@ -37,7 +38,10 @@ class ExtractiveSummary:
     target_sentences: int
     candidate_sentences: int
     normalization: str
-    method: str = "query_focused_textrank"
+    method: str = "coverage_aware_textrank"
+    omitted_passage_ids: tuple[str, ...] = ()
+    uncovered_query_terms: tuple[str, ...] = ()
+    review_passage_ids: tuple[str, ...] = ()
 
     @property
     def text(self):
@@ -47,8 +51,26 @@ class ExtractiveSummary:
     def status(self):
         return "summarized" if self.sentences else "insufficient_evidence"
 
+    @property
+    def budget_exceeded(self):
+        return len(self.sentences) > self.target_sentences
+
+    @property
+    def coverage_status(self):
+        if self.omitted_passage_ids:
+            return "limited_budget"
+        if self.review_passage_ids or self.uncovered_query_terms:
+            return "uncertain_relevance"
+        return "lexical_matches_only"
+
     def to_dict(self):
-        return {**asdict(self), "text": self.text, "status": self.status}
+        return {
+            **asdict(self),
+            "text": self.text,
+            "status": self.status,
+            "budget_exceeded": self.budget_exceeded,
+            "coverage_status": self.coverage_status,
+        }
 
 
 def _textrank(terms):
@@ -84,10 +106,10 @@ def _textrank(terms):
 def summarize(passages, *, query="", target_sentences=3, tokenizer=None):
     """Summarize already retrieved evidence; never search or invent an answer.
 
-    Passage order is retrieval order. Query coverage, then TextRank, select
-    passage groups; output keeps that order and each group's original sentence
-    order. A whole group may take the summary above its target. Lower-coverage
-    passages are not added just to fill space. Empty input produces no summary.
+    Keep retrieval order and within-passage sentence order in the output. The
+    first complete group may exceed the target to preserve its conditions;
+    subsequent groups must fit. Omitted candidates and unmatched query terms
+    are exposed, but are not a semantic completeness assessment.
     """
     if type(target_sentences) is not int or target_sentences < 1:
         raise ValueError("target_sentences must be a positive integer")
@@ -118,31 +140,25 @@ def summarize(passages, *, query="", target_sentences=3, tokenizer=None):
             (), (), target_sentences, 0, getattr(tokenizer, "mode", "custom")
         )
     ranks = _textrank(terms)
-    # Titles are ranking metadata, never text to be quoted. Prefer fuller
-    # coverage before centrality so a generic goods clause cannot displace a
-    # delivery-deadline clause merely because it shares more graph edges.
-    coverage = []
-    for passage, group in zip(passages, groups, strict=False):
-        words = set(tokenizer(passage.title))
-        words.update(term for _, j in group for term in terms[j])
-        coverage.append(
-            len(query_terms & words) / len(query_terms) if query_terms else 0.0
+    # Titles are relevance metadata, never output text. Selection is statistical;
+    # reference labels, passage IDs and topic inventories never select evidence.
+    candidates = [
+        Group(
+            i,
+            frozenset(j for _, j in group),
+            tuple(tokenizer(passage.title))
+            + tuple(term for _, j in group for term in terms[j]),
+            float(max((ranks[j] for _, j in group), default=0)),
         )
-    best_coverage = max(coverage)
-    order = sorted(
-        (i for i, group in enumerate(groups) if group and coverage[i] == best_coverage),
-        key=lambda i: (-coverage[i], -max(ranks[j] for _, j in groups[i]), i),
-    )
-    selected, seen = [], set()
-    for i in order:
-        identifiers = {j for _, j in groups[i]}
-        if identifiers - seen:
-            selected.append(i)
-            seen.update(identifiers)
-        if len(seen) >= target_sentences:
-            break
+        for i, (passage, group) in enumerate(zip(passages, groups, strict=True))
+    ]
+    selection = select_groups(candidates, query_terms, target_sentences)
+    coverage = [
+        len(query_terms & set(g.terms)) / len(query_terms) if query_terms else 0
+        for g in candidates
+    ]
     sentences, sources, emitted = [], [], set()
-    for i in sorted(selected):
+    for i in selection.indices:
         passage = passages[i]
         sources.append(passage)
         for span, j in groups[i]:
@@ -164,4 +180,7 @@ def summarize(passages, *, query="", target_sentences=3, tokenizer=None):
         target_sentences,
         len(terms),
         getattr(tokenizer, "mode", "custom"),
+        omitted_passage_ids=tuple(passages[i].id for i in selection.omitted_indices),
+        uncovered_query_terms=selection.uncovered_terms,
+        review_passage_ids=tuple(passages[i].id for i in selection.review_indices),
     )

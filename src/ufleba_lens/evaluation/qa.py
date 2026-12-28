@@ -5,6 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 
+from ufleba_lens.evaluation.metrics import precision_recall_f1
 from ufleba_lens.paths import CORPUS_PATH
 from ufleba_lens.qa.engine import Answerer
 from ufleba_lens.qa.facts import RELATIONS
@@ -14,6 +15,10 @@ from ufleba_lens.retrieval.passages import load_passages
 
 def load_checks(path, passage_ids):
     book = json.loads(Path(path).read_text(encoding="utf-8"))
+    return validate_checks(book, passage_ids)
+
+
+def validate_checks(book, passage_ids):
     if not isinstance(book, dict) or book.get("schema_version") != "1.0":
         raise ValueError("Expected version 1.0 QA checks")
     seen = set()
@@ -56,10 +61,18 @@ def load_checks(path, passage_ids):
     return book
 
 
-def evaluate(root, answerer):
+def _fact_pairs(facts):
+    """Preserve value types: a boolean fact is not a numeric count."""
+    return {(k, json.dumps(v, sort_keys=True)) for k, v in facts.items()}
+
+
+def evaluate(root, answerer, *, checks=None):
     root = Path(root).resolve()
-    book = load_checks(
-        root / "data/qa/checks.json", {p.id for p in answerer.retriever.passages}
+    passage_ids = {p.id for p in answerer.retriever.passages}
+    book = (
+        load_checks(root / "data/qa/checks.json", passage_ids)
+        if checks is None
+        else validate_checks(checks, passage_ids)
     )
     questions, statements, exact_quotes = [], [], []
     for case in book["questions"]:
@@ -71,7 +84,7 @@ def evaluate(root, answerer):
         }
         matched = (
             result["status"] == case["status"]
-            and actual == case["facts"]
+            and _fact_pairs(actual) == _fact_pairs(case["facts"])
             and set(result["evidence_passage_ids"]) == set(case["passage_ids"])
         )
         questions.append(
@@ -123,6 +136,18 @@ def evaluate(root, answerer):
         paths.extend((root / "data/fst").rglob("*.csv"))
         paths.append(root / "data/fst/lexical_reviews.json")
     multi = [r for r in questions if len(r["passage_ids"]) > 1]
+    fact_counts, evidence_counts = [0, 0, 0], [0, 0, 0]
+    for row in questions:
+        expected = _fact_pairs(row["facts"])
+        actual = _fact_pairs(row["actual_facts"])
+        for counts, gold, found in (
+            (fact_counts, expected, actual),
+            (evidence_counts, set(row["passage_ids"]), set(row["actual_passage_ids"])),
+        ):
+            for index, value in enumerate(
+                (len(gold & found), len(found - gold), len(gold - found))
+            ):
+                counts[index] += value
     abstentions = [
         r for r in questions if r["status"] in {"unsupported", "insufficient_evidence"}
     ]
@@ -149,6 +174,8 @@ def evaluate(root, answerer):
             "strict_statement_matches": sum(r["matched"] for r in statements),
             "cited_quotes": len(exact_quotes),
             "exact_cited_quotes": sum(exact_quotes),
+            "fact_slots": precision_recall_f1(*fact_counts),
+            "question_evidence": precision_recall_f1(*evidence_counts),
         },
         "questions": questions,
         "statements": statements,

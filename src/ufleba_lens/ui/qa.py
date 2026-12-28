@@ -128,6 +128,8 @@ def qa_view(load_answerer, version):
                     else part["request"]
                 )
                 st.write("Unresolved: " + label)
+                if part.get("reason"):
+                    st.caption(part["reason"])
         if result["composition"]:
             composition = result["composition"]
             st.write("Evidence combination · მტკიცებულებების გაერთიანება")

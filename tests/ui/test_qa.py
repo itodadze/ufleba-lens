@@ -89,6 +89,28 @@ def test_partial_answer_does_not_hide_the_unresolved_question(app):
     )
 
 
+def test_development_paraphrase_displays_a_source_linked_answer(app):
+    from tests.qa.test_paraphrases import DEVELOPMENT
+
+    submit(app, DEVELOPMENT["questions"][0]["text"])
+    assert not app.exception
+    result = app.session_state["qa_result"]
+    assert result["status"] == "answered"
+    assert result["parts"][0]["value"] == 14
+    assert result["evidence_passage_ids"] == ["P006"]
+    source = result["parts"][0]["evidence"][0]["passage"]["source"]["url"]
+    assert any(source in m.value for m in app.markdown)
+
+
+def test_new_word_family_file_invalidates_the_qa_cache(tmp_path):
+    path = tmp_path / "src/ufleba_lens/qa/phrasing.py"
+    path.parent.mkdir(parents=True)
+    path.write_text("# initial vocabulary")
+    before = demo.qa_version(tmp_path)
+    path.write_text("# changed vocabulary")
+    assert demo.qa_version(tmp_path) != before
+
+
 def test_blank_input_and_loading_error_clear_stale_results(app, monkeypatch):
     def broken():
         raise ValueError("Changed passage data")

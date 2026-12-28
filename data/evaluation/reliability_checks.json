@@ -1,0 +1,605 @@
+{
+  "schema_version": "1.0",
+  "protocol": "Separate development and prospective validation for the final reliability pass. Authored known-domain recombinations, not independent/source-held-out gold. Do not tune on validation predictions. Earlier checks are regressions; all prior outputs remain immutable.",
+  "qa": {
+    "development": {
+      "schema_version": "1.0",
+      "note": "Authored reliability-round checks over the frozen source snapshot. Independent review pending. Development is used for changes; validation predictions must not be used for tuning.",
+      "questions": [
+        {
+          "id": "Q01",
+          "text": "ინტერნეტით ნაყიდი საქონელი დავაბრუნე. ფული რამდენ დღეში ბრუნდება?",
+          "status": "answered",
+          "facts": {
+            "refund_days": 14
+          },
+          "passage_ids": [
+            "P007"
+          ]
+        },
+        {
+          "id": "Q02",
+          "text": "შეიძლება კანონისმიერი გარანტია კომერციულით შეიცვალოს?",
+          "status": "answered",
+          "facts": {
+            "guarantee_replaces": false
+          },
+          "passage_ids": [
+            "P001"
+          ]
+        },
+        {
+          "id": "Q03",
+          "text": "ონლაინ შეძენის გაუქმების შემდეგ ფულის დაბრუნების ვადა რამდენია?",
+          "status": "answered",
+          "facts": {
+            "refund_days": 14
+          },
+          "passage_ids": [
+            "P007"
+          ]
+        },
+        {
+          "id": "Q04",
+          "text": "ვებსაიტზე ნაყიდ ნივთს რამდენ დღეში დავაბრუნებ?",
+          "status": "answered",
+          "facts": {
+            "withdrawal_days": 14
+          },
+          "passage_ids": [
+            "P006"
+          ]
+        },
+        {
+          "id": "Q05",
+          "text": "კომერციული გარანტიით კანონისმიერი გარანტიის შეცვლა დასაშვებია?",
+          "status": "answered",
+          "facts": {
+            "guarantee_replaces": false
+          },
+          "passage_ids": [
+            "P001"
+          ]
+        },
+        {
+          "id": "Q06",
+          "text": "ონლაინ შეძენა გავაუქმე. ფულის დაბრუნების ათვლა როდიდან იწყება?",
+          "status": "insufficient_evidence",
+          "facts": {},
+          "passage_ids": []
+        },
+        {
+          "id": "Q07",
+          "text": "ონლაინ შეძენა გავაუქმე. დაბრუნების ვადა როდიდან ითვლება?",
+          "status": "unsupported",
+          "facts": {},
+          "passage_ids": []
+        },
+        {
+          "id": "Q08",
+          "text": "ონლაინ შეძენა გავაუქმე. რომელი დაბრუნების ვადა მოქმედებს?",
+          "status": "unsupported",
+          "facts": {},
+          "passage_ids": []
+        },
+        {
+          "id": "Q09",
+          "text": "ინტერნეტით დაზღვევა ვიყიდე. ფულის დაბრუნების ვადა რამდენია?",
+          "status": "unsupported",
+          "facts": {},
+          "passage_ids": []
+        },
+        {
+          "id": "Q10",
+          "text": "ონლაინ ნაყიდი ნივთის უკან დაბრუნების ვადა რამდენია და ფული რამდენ დღეში დამიბრუნდება?",
+          "status": "answered",
+          "facts": {
+            "withdrawal_days": 14,
+            "refund_days": 14
+          },
+          "passage_ids": [
+            "P006",
+            "P007"
+          ]
+        },
+        {
+          "id": "Q11",
+          "text": "ინტერნეტით ნაყიდი ნივთის დაბრუნების ვადა საიდან აითვლება?",
+          "status": "answered",
+          "facts": {
+            "withdrawal_start": "handover_or_service_contract"
+          },
+          "passage_ids": [
+            "P006"
+          ]
+        },
+        {
+          "id": "Q12",
+          "text": "გარანტიის პირობები რომ შეიცვალოს, მაღაზიას რა პროცედურა სჭირდება?",
+          "status": "unsupported",
+          "facts": {},
+          "passage_ids": []
+        },
+        {
+          "id": "Q13",
+          "text": "გადახდილი ფული დღეს უკვე დამიბრუნდა?",
+          "status": "unsupported",
+          "facts": {},
+          "passage_ids": []
+        },
+        {
+          "id": "Q14",
+          "text": "შეკვეთის გაუქმება ხვალ დამიდასტურდება?",
+          "status": "unsupported",
+          "facts": {},
+          "passage_ids": []
+        },
+        {
+          "id": "Q15",
+          "text": "კომერციული გარანტია კანონისმიერ გარანტიას ჩაანაცვლებს?",
+          "status": "answered",
+          "facts": {
+            "guarantee_replaces": false
+          },
+          "passage_ids": [
+            "P001"
+          ]
+        },
+        {
+          "id": "Q16",
+          "text": "სესხის თანხა როდის ბრუნდება?",
+          "status": "unsupported",
+          "facts": {},
+          "passage_ids": []
+        }
+      ],
+      "statements": [
+        {
+          "id": "S01",
+          "text": "კანონისმიერი გარანტიის ხანგრძლივობა 2 წელია.",
+          "truth": "supported",
+          "passage_ids": [
+            "P001"
+          ]
+        },
+        {
+          "id": "S02",
+          "text": "კანონისმიერი გარანტიის ხანგრძლივობა 8 წელია.",
+          "truth": "contradicted",
+          "passage_ids": [
+            "P001"
+          ]
+        }
+      ]
+    },
+    "validation": {
+      "schema_version": "1.0",
+      "note": "Authored reliability-round checks over the frozen source snapshot. Independent review pending. Development is used for changes; validation predictions must not be used for tuning.",
+      "questions": [
+        {
+          "id": "Q01",
+          "text": "ინტერნეტში შეძენილი ნივთის თანხა რამდენ დღეში უნდა დაბრუნდეს?",
+          "status": "answered",
+          "facts": {
+            "refund_days": 14
+          },
+          "passage_ids": [
+            "P007"
+          ]
+        },
+        {
+          "id": "Q02",
+          "text": "დისტანციურად ნაყიდი საქონელი უკან გავაგზავნე. როდის მებრუნება გადახდილი ფული?",
+          "status": "answered",
+          "facts": {
+            "refund_days": 14
+          },
+          "passage_ids": [
+            "P007"
+          ]
+        },
+        {
+          "id": "Q03",
+          "text": "კომერციულმა გარანტიამ შეიძლება კანონისმიერი შეცვალოს?",
+          "status": "answered",
+          "facts": {
+            "guarantee_replaces": false
+          },
+          "passage_ids": [
+            "P001"
+          ]
+        },
+        {
+          "id": "Q04",
+          "text": "კანონისმიერი გარანტიის კომერციულით ჩანაცვლება შეიძლება?",
+          "status": "answered",
+          "facts": {
+            "guarantee_replaces": false
+          },
+          "passage_ids": [
+            "P001"
+          ]
+        },
+        {
+          "id": "Q05",
+          "text": "ნივთი ინტერნეტით ვიყიდე; უკან დაბრუნებისთვის რა ვადა მაქვს?",
+          "status": "answered",
+          "facts": {
+            "withdrawal_days": 14
+          },
+          "passage_ids": [
+            "P006"
+          ]
+        },
+        {
+          "id": "Q06",
+          "text": "ონლაინ შეძენის გაუქმებისას თანხის დაბრუნების პერიოდის საწყისი რომელი მოვლენაა?",
+          "status": "insufficient_evidence",
+          "facts": {},
+          "passage_ids": []
+        },
+        {
+          "id": "Q07",
+          "text": "შეძენა ონლაინ გავაუქმე; დაბრუნების ვადა საიდან უნდა ავითვალო?",
+          "status": "unsupported",
+          "facts": {},
+          "passage_ids": []
+        },
+        {
+          "id": "Q08",
+          "text": "ონლაინ შეკვეთა გავაუქმე. დაბრუნების ვადა როდის იწყება?",
+          "status": "unsupported",
+          "facts": {},
+          "passage_ids": []
+        },
+        {
+          "id": "Q09",
+          "text": "ინტერნეტში სამედიცინო დაზღვევა შევიძინე; გადახდილი თანხა რა ვადაში ბრუნდება?",
+          "status": "unsupported",
+          "facts": {},
+          "passage_ids": []
+        },
+        {
+          "id": "Q10",
+          "text": "კომერციული გარანტიის პირობებს მოვაჭრე როდის შეცვლის?",
+          "status": "unsupported",
+          "facts": {},
+          "passage_ids": []
+        },
+        {
+          "id": "Q11",
+          "text": "მაღაზიამ უკვე დამიბრუნა გადახდილი ფული?",
+          "status": "unsupported",
+          "facts": {},
+          "passage_ids": []
+        },
+        {
+          "id": "Q12",
+          "text": "ინტერნეტით ნაყიდი ნივთის დაბრუნებას რამდენი დღე ეთმობა და თანხის ანაზღაურებას რამდენი?",
+          "status": "answered",
+          "facts": {
+            "withdrawal_days": 14,
+            "refund_days": 14
+          },
+          "passage_ids": [
+            "P006",
+            "P007"
+          ]
+        }
+      ],
+      "statements": [
+        {
+          "id": "S01",
+          "text": "კანონისმიერი გარანტიის ხანგრძლივობა 2 წელია.",
+          "truth": "supported",
+          "passage_ids": [
+            "P001"
+          ]
+        },
+        {
+          "id": "S02",
+          "text": "კანონისმიერი გარანტიის ხანგრძლივობა 8 წელია.",
+          "truth": "contradicted",
+          "passage_ids": [
+            "P001"
+          ]
+        }
+      ]
+    }
+  },
+  "retrieval": {
+    "development": {
+      "schema_version": "1.0",
+      "queries": [
+        {
+          "id": "R01",
+          "query": "რეკლამაში ჩემი სურათის გამოყენებას ჩემი ნებართვა უნდა?",
+          "relevant_passage_ids": [
+            "P035"
+          ]
+        },
+        {
+          "id": "R02",
+          "query": "შეუძლიათ რეკლამისთვის ჩემი სახელის აღება თანხმობის გარეშე?",
+          "relevant_passage_ids": [
+            "P035"
+          ]
+        },
+        {
+          "id": "R03",
+          "query": "ფოტოს გამოყენება რეკლამაში პირის ნებართვის გარეშე",
+          "relevant_passage_ids": [
+            "P035"
+          ]
+        },
+        {
+          "id": "R04",
+          "query": "ელექტრონული ხელშეკრულების შენახვა ჩემს კომპიუტერში",
+          "relevant_passage_ids": [
+            "P030"
+          ]
+        },
+        {
+          "id": "R05",
+          "query": "თაღლითურ შეტყობინებაში ბმული ნამდვილ საიტს ჰგავს",
+          "relevant_passage_ids": [
+            "P036"
+          ]
+        },
+        {
+          "id": "R06",
+          "query": "ონლაინ შეკვეთის დასტური მაშინვე უნდა მივიღო",
+          "relevant_passage_ids": [
+            "P013"
+          ]
+        },
+        {
+          "id": "R07",
+          "query": "კომერციული გარანტია დამატებითი უფლებების დაცვა",
+          "relevant_passage_ids": [
+            "P001",
+            "P042"
+          ]
+        },
+        {
+          "id": "R08",
+          "query": "თანხმობის გამოხმობისთვის ფულის გადახდის აკრძალვა",
+          "relevant_passage_ids": [
+            "P019"
+          ]
+        },
+        {
+          "id": "R09",
+          "query": "მომხმარებლისთვის ნივთის გადაცემა და გაფუჭების რისკი",
+          "relevant_passage_ids": [
+            "P026"
+          ]
+        },
+        {
+          "id": "R10",
+          "query": "ჯარიმის მიუხედავად სააგენტოს გადაწყვეტილების შესრულება",
+          "relevant_passage_ids": [
+            "P032"
+          ]
+        },
+        {
+          "id": "R11",
+          "query": "სააგენტოს გადაწყვეტილების გასაჩივრების ვადა",
+          "relevant_passage_ids": [
+            "P029"
+          ]
+        },
+        {
+          "id": "R12",
+          "query": "გაყიდული პროდუქტის უკან დაბრუნების გამო ტრანსპორტირების დანახარჯები",
+          "relevant_passage_ids": [
+            "P038"
+          ]
+        },
+        {
+          "id": "R13",
+          "query": "რამდენდღიანია თანამშრომლის ყოველწლიური ფასიანი შვებულება?",
+          "relevant_passage_ids": []
+        },
+        {
+          "id": "R14",
+          "query": "ანაზღაურებადი შვებულების დღეების რაოდენობა საქართველოში",
+          "relevant_passage_ids": []
+        },
+        {
+          "id": "R15",
+          "query": "ხელფასის გადახდის ვადა თანამშრომელსა და დამსაქმებელს შორის",
+          "relevant_passage_ids": []
+        },
+        {
+          "id": "R16",
+          "query": "საშემოსავლო გადასახადის დეკლარაციის წარდგენის ბოლო ვადა",
+          "relevant_passage_ids": []
+        },
+        {
+          "id": "R17",
+          "query": "განქორწინების შემდეგ ქონების განაწილების უფლება",
+          "relevant_passage_ids": []
+        },
+        {
+          "id": "R18",
+          "query": "იპოთეკური სესხის საპროცენტო განაკვეთი",
+          "relevant_passage_ids": []
+        },
+        {
+          "id": "R19",
+          "query": "ავტოსაგზაო ჯარიმის გასაჩივრებისთვის რამდენი დღე მაქვს?",
+          "relevant_passage_ids": []
+        },
+        {
+          "id": "R20",
+          "query": "მატჩის ბილეთების ფასი და თამაშის დაწყების დრო",
+          "relevant_passage_ids": []
+        },
+        {
+          "id": "R21",
+          "query": "სამედიცინო დაზღვევის ლიმიტის გაზრდა",
+          "relevant_passage_ids": []
+        },
+        {
+          "id": "R22",
+          "query": "თბილისის ხვალინდელი ამინდი",
+          "relevant_passage_ids": []
+        }
+      ]
+    },
+    "validation": {
+      "schema_version": "1.0",
+      "queries": [
+        {
+          "id": "R01",
+          "query": "შეიძლება სარეკლამო მასალაში ჩემი ფოტო ნებართვის გარეშე მოხვდეს?",
+          "relevant_passage_ids": [
+            "P035"
+          ]
+        },
+        {
+          "id": "R02",
+          "query": "რეკლამაში ადამიანის სახელს უნებართვოდ იყენებენ",
+          "relevant_passage_ids": [
+            "P035"
+          ]
+        },
+        {
+          "id": "R03",
+          "query": "ონლაინ ხელშეკრულების ელექტრონულად შენახვის შესაძლებლობა",
+          "relevant_passage_ids": [
+            "P030"
+          ]
+        },
+        {
+          "id": "R04",
+          "query": "თანხმობის გამოხმობა უფასოდ შეიძლება",
+          "relevant_passage_ids": [
+            "P019"
+          ]
+        },
+        {
+          "id": "R05",
+          "query": "საქონლის გადამზიდავისთვის ჩაბარებისას რისკი მომხმარებლის დავალებით",
+          "relevant_passage_ids": [
+            "P009"
+          ]
+        },
+        {
+          "id": "R06",
+          "query": "მიწოდების ჯაჭვში მაღალი დანახარჯები ონლაინ საქონლის დაბრუნებისას",
+          "relevant_passage_ids": [
+            "P038"
+          ]
+        },
+        {
+          "id": "R07",
+          "query": "დასაქმებულს წლიური ანაზღაურებადი შვებულება რამდენი დღე ეკუთვნის?",
+          "relevant_passage_ids": []
+        },
+        {
+          "id": "R08",
+          "query": "საქართველოს შრომის კოდექსით შვებულების ვადის ათვლა",
+          "relevant_passage_ids": []
+        },
+        {
+          "id": "R09",
+          "query": "საგადასახადო დეკლარაციის ელექტრონულად წარდგენის ვადა",
+          "relevant_passage_ids": []
+        },
+        {
+          "id": "R10",
+          "query": "ბინის გაქირავებისას დეპოზიტის დაბრუნებას რამდენი დღე სჭირდება?",
+          "relevant_passage_ids": []
+        },
+        {
+          "id": "R11",
+          "query": "პოლიციის ჯარიმის გასაჩივრების პერიოდი",
+          "relevant_passage_ids": []
+        },
+        {
+          "id": "R12",
+          "query": "დღეს საღამოს მატარებელი რომელ საათზე გადის?",
+          "relevant_passage_ids": []
+        }
+      ]
+    }
+  },
+  "summary": {
+    "development": [
+      {
+        "id": "SD1",
+        "query": "უფლების დაცვის პირველი ნაბიჯი, სააგენტოსთვის მიმართვის დრო და დავის ალტერნატიული გზები",
+        "passage_ids": [
+          "P027",
+          "P029",
+          "P011",
+          "P012",
+          "P028"
+        ],
+        "target_sentences": 5,
+        "expect_review": true
+      },
+      {
+        "id": "SD2",
+        "query": "მარკეტინგის თანხმობა, გამოხმობის დრო, ფორმა და საფასური",
+        "passage_ids": [
+          "P019",
+          "P017",
+          "P016",
+          "P018"
+        ],
+        "target_sentences": 1,
+        "expect_budget_warning": true
+      },
+      {
+        "id": "SD3",
+        "query": "საქონლის მიწოდების ვადა",
+        "passage_ids": [
+          "P008",
+          "P002",
+          "P009"
+        ],
+        "target_sentences": 4,
+        "expect_uncertainty": false
+      }
+    ],
+    "validation": [
+      {
+        "id": "SV1",
+        "query": "დარღვეული უფლების დაცვა: თავდაპირველი ნაბიჯი, სააგენტოსთვის მიმართვა და სასამართლოს სხვა გზები",
+        "passage_ids": [
+          "P027",
+          "P012",
+          "P011",
+          "P029",
+          "P028"
+        ],
+        "target_sentences": 5,
+        "expect_review": true
+      },
+      {
+        "id": "SV2",
+        "query": "თანხმობის მოთხოვნა, მისი გამოხმობის ფორმა და საფასურის აკრძალვა",
+        "passage_ids": [
+          "P016",
+          "P017",
+          "P018",
+          "P019"
+        ],
+        "target_sentences": 1,
+        "expect_budget_warning": true
+      },
+      {
+        "id": "SV3",
+        "query": "მიწოდების ვადა",
+        "passage_ids": [
+          "P008"
+        ],
+        "target_sentences": 4,
+        "expect_uncertainty": false
+      }
+    ]
+  }
+}

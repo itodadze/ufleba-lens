@@ -1,0 +1,254 @@
+{
+  "schema_version": "1.0",
+  "note": "Prospective assistant-authored validation questions and nearby controls, fixed before the paraphrase changes. Do not inspect predictions or tune runtime rules on this set before freezing the candidate. Known domain topics and word families overlap; this is not an independent/source-held-out benchmark. After inspection, retain as regression checks. No event occurrence or individual entitlement is established by generic source rules.",
+  "questions": [
+    {
+      "id": "P01",
+      "text": "ონლაინ მაღაზიის ვებგვერდით ნაყიდი საქონლის დაბრუნებისთვის რა ვადაა?",
+      "status": "answered",
+      "facts": {
+        "withdrawal_days": 14
+      },
+      "passage_ids": [
+        "P006"
+      ]
+    },
+    {
+      "id": "P02",
+      "text": "ინტერნეტით ნაყიდ ნივთს რამდენი დღის ვადაში ვაბრუნებ?",
+      "status": "answered",
+      "facts": {
+        "withdrawal_days": 14
+      },
+      "passage_ids": [
+        "P006"
+      ]
+    },
+    {
+      "id": "P03",
+      "text": "ვებგვერდზე შეძენილი ნივთის დაბრუნება რამდენ ხანში შეიძლება?",
+      "status": "answered",
+      "facts": {
+        "withdrawal_days": 14
+      },
+      "passage_ids": [
+        "P006"
+      ]
+    },
+    {
+      "id": "P04",
+      "text": "საქონელი დისტანციურად შევიძინე; მისი დაბრუნების პერიოდი როდიდან ითვლება?",
+      "status": "answered",
+      "facts": {
+        "withdrawal_start": "handover_or_service_contract"
+      },
+      "passage_ids": [
+        "P006"
+      ]
+    },
+    {
+      "id": "P05",
+      "text": "ინტერნეტით ნაყიდი ნივთის დაბრუნების ვადის საწყისი მომენტი რა არის?",
+      "status": "answered",
+      "facts": {
+        "withdrawal_start": "handover_or_service_contract"
+      },
+      "passage_ids": [
+        "P006"
+      ]
+    },
+    {
+      "id": "P06",
+      "text": "ელექტრონული შეკვეთის მიღებას მაშინვე უნდა დაგვიდასტურონ?",
+      "status": "answered",
+      "facts": {
+        "order_confirmation": "immediately"
+      },
+      "passage_ids": [
+        "P013"
+      ]
+    },
+    {
+      "id": "P07",
+      "text": "როდის ხდება ონლაინ შეკვეთის მიღების დადასტურება?",
+      "status": "answered",
+      "facts": {
+        "order_confirmation": "immediately"
+      },
+      "passage_ids": [
+        "P013"
+      ]
+    },
+    {
+      "id": "P08",
+      "text": "შეკვეთა ელექტრონულად გავაგზავნე. როდის მივიღებ მიღების დასტურს?",
+      "status": "answered",
+      "facts": {
+        "order_confirmation": "immediately"
+      },
+      "passage_ids": [
+        "P013"
+      ]
+    },
+    {
+      "id": "P09",
+      "text": "შეიძლება კომერციულმა გარანტიამ კანონისმიერი გარანტია შეცვალოს?",
+      "status": "answered",
+      "facts": {
+        "guarantee_replaces": false
+      },
+      "passage_ids": [
+        "P001"
+      ]
+    },
+    {
+      "id": "P10",
+      "text": "კანონისმიერი გარანტიის ნაცვლად კომერციული გარანტია მოქმედებს?",
+      "status": "answered",
+      "facts": {
+        "guarantee_replaces": false
+      },
+      "passage_ids": [
+        "P001"
+      ]
+    },
+    {
+      "id": "P11",
+      "text": "ონლაინ ნაყიდი საქონელი დავაბრუნე. გადახდილი ფული რამდენ დღეში ბრუნდება?",
+      "status": "answered",
+      "facts": {
+        "refund_days": 14
+      },
+      "passage_ids": [
+        "P007"
+      ]
+    },
+    {
+      "id": "P12",
+      "text": "ინტერნეტით ნაყიდი ნივთის დაბრუნებისთვის რა ვადაა და რამდენ დღეში უნდა დამიბრუნონ თანხა?",
+      "status": "answered",
+      "facts": {
+        "withdrawal_days": 14,
+        "refund_days": 14
+      },
+      "passage_ids": [
+        "P006",
+        "P007"
+      ]
+    },
+    {
+      "id": "P13",
+      "text": "ინტერნეტით შეძენილი საქონლის თანხის დაბრუნების ვადა რომელი მომენტიდან აითვლება?",
+      "status": "insufficient_evidence",
+      "facts": {},
+      "passage_ids": []
+    },
+    {
+      "id": "P14",
+      "text": "მაინტერესებს, გადახდილი თანხის დაბრუნების პერიოდის ათვლა საიდან იწყება?",
+      "status": "insufficient_evidence",
+      "facts": {},
+      "passage_ids": []
+    },
+    {
+      "id": "P15",
+      "text": "ონლაინ შეკვეთის გაუქმება დამიდასტურონ დაუყოვნებლივ?",
+      "status": "unsupported",
+      "facts": {},
+      "passage_ids": []
+    },
+    {
+      "id": "P16",
+      "text": "ელექტრონული შეკვეთის დასტურის მოსაპოვებლად რა საფასურია?",
+      "status": "unsupported",
+      "facts": {},
+      "passage_ids": []
+    },
+    {
+      "id": "P17",
+      "text": "კომერციულ გარანტიაში ნივთის შეცვლის პროცედურა როგორია?",
+      "status": "unsupported",
+      "facts": {},
+      "passage_ids": []
+    },
+    {
+      "id": "P18",
+      "text": "ონლაინ ნაყიდი დაზიანებული ნივთის დაბრუნებაზე ყველა შემთხვევაში ერთი წესი მოქმედებს?",
+      "status": "unsupported",
+      "facts": {},
+      "passage_ids": []
+    },
+    {
+      "id": "P19",
+      "text": "ვებგვერდზე ნაყიდი სამედიცინო დაზღვევის ფულის დაბრუნების ვადა მაინტერესებს.",
+      "status": "unsupported",
+      "facts": {},
+      "passage_ids": []
+    },
+    {
+      "id": "P20",
+      "text": "შეკვეთის მიღება ხვალ უნდა დამიდასტურონ?",
+      "status": "unsupported",
+      "facts": {},
+      "passage_ids": []
+    },
+    {
+      "id": "P21",
+      "text": "ინტერნეტით ნაყიდი საქონლის უკან გაგზავნა უფასოა?",
+      "status": "unsupported",
+      "facts": {},
+      "passage_ids": []
+    },
+    {
+      "id": "P22",
+      "text": "სასტუმროს ონლაინ ჯავშნის გაუქმების ვადა რამდენია?",
+      "status": "unsupported",
+      "facts": {},
+      "passage_ids": []
+    },
+    {
+      "id": "P23",
+      "text": "მომსახურების მიმწოდებელი ამბობს, რომ შეკვეთის მიღება უკვე დადასტურებულია. ასე მოხდა?",
+      "status": "unsupported",
+      "facts": {},
+      "passage_ids": []
+    },
+    {
+      "id": "P24",
+      "text": "ინტერნეტით შეძენილი ნივთის შეკეთების ვადა რა არის?",
+      "status": "unsupported",
+      "facts": {},
+      "passage_ids": []
+    }
+  ],
+  "statements": [
+    {
+      "id": "PV01",
+      "text": "კანონისმიერი გარანტიის ხანგრძლივობა 4 წელია.",
+      "truth": "contradicted",
+      "passage_ids": [
+        "P001"
+      ]
+    },
+    {
+      "id": "PV02",
+      "text": "პირდაპირი მარკეტინგისთვის თანხმობა საჭიროა.",
+      "truth": "supported",
+      "passage_ids": [
+        "P016"
+      ]
+    },
+    {
+      "id": "PV03",
+      "text": "გუშინ ელექტრონული შეკვეთის მიღება დაუყოვნებლივ დადასტურდა.",
+      "truth": "unknown",
+      "passage_ids": []
+    },
+    {
+      "id": "PV04",
+      "text": "კომერციული გარანტიის პირობები შეიცვალა.",
+      "truth": "unknown",
+      "passage_ids": []
+    }
+  ]
+}

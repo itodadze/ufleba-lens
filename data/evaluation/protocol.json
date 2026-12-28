@@ -1,0 +1,9 @@
+{
+  "schema_version": "1.0",
+  "stage": "references_frozen_before_first_prediction",
+  "references": {
+    "data/evaluation/checks.json": "350e0793930d003381008da0a47277d5da91279bc61c2dfe732329dead3404eb",
+    "data/summarization/checks.json": "a1f232eb1bac6b4a3164940d93dd572b9e3a4833ea940d8ff238167ea3221c98"
+  },
+  "protocol": "No Phase 5 tuning of runtime rules, parameters or references after predictions. Test corrections to evaluation bookkeeping must be documented. Prospective assistant-authored checks over known topics; independent review pending. Subsequent runs are regression measurements, not new unseen tests."
+}

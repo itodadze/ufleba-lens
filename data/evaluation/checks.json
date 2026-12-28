@@ -1,0 +1,719 @@
+{
+  "schema_version": "1.0",
+  "protocol": {
+    "purpose": "Prospective Phase 5 project checks, authored after implementation and fixed before their first evaluation. No runtime parameter or rule tuning on these labels.",
+    "review": "Assistant-authored Georgian references; independent linguistic and legal review pending. Inputs reuse known domain patterns and the existing passage collection; this is not a source-held-out or independent expert test. Exact duplicate overlap with development inputs is checked before scoring.",
+    "after_first_run": "Once predictions are inspected, these cases become versioned regression checks. Preserve the original labels and failures; obtain new cases for future tuning comparisons."
+  },
+  "spelling": [
+    {
+      "id": "G01",
+      "category": "grammar",
+      "text": "ჩვენ ამანათი მივიღე.",
+      "corrected": "ჩვენ ამანათი მივიღეთ.",
+      "edits": [
+        {
+          "start": 13,
+          "end": 19,
+          "original": "მივიღე",
+          "replacement": "მივიღეთ"
+        }
+      ]
+    },
+    {
+      "id": "C01",
+      "category": "clean_control",
+      "text": "ჩვენ ამანათი მივიღეთ.",
+      "corrected": "ჩვენ ამანათი მივიღეთ.",
+      "edits": []
+    },
+    {
+      "id": "G02",
+      "category": "grammar",
+      "text": "თქვენ წიგნი მივიღეთ.",
+      "corrected": "თქვენ წიგნი მიიღეთ.",
+      "edits": [
+        {
+          "start": 12,
+          "end": 19,
+          "original": "მივიღეთ",
+          "replacement": "მიიღეთ"
+        }
+      ]
+    },
+    {
+      "id": "C02",
+      "category": "clean_control",
+      "text": "თქვენ წიგნი მიიღეთ.",
+      "corrected": "თქვენ წიგნი მიიღეთ.",
+      "edits": []
+    },
+    {
+      "id": "G03",
+      "category": "grammar",
+      "text": "შენ წერილი მივიღე.",
+      "corrected": "შენ წერილი მიიღე.",
+      "edits": [
+        {
+          "start": 11,
+          "end": 17,
+          "original": "მივიღე",
+          "replacement": "მიიღე"
+        }
+      ]
+    },
+    {
+      "id": "C03",
+      "category": "clean_control",
+      "text": "შენ წერილი მიიღე.",
+      "corrected": "შენ წერილი მიიღე.",
+      "edits": []
+    },
+    {
+      "id": "G04",
+      "category": "grammar",
+      "text": "მე დავალება მიიღე.",
+      "corrected": "მე დავალება მივიღე.",
+      "edits": [
+        {
+          "start": 12,
+          "end": 17,
+          "original": "მიიღე",
+          "replacement": "მივიღე"
+        }
+      ]
+    },
+    {
+      "id": "C04",
+      "category": "clean_control",
+      "text": "მე დავალება მივიღე.",
+      "corrected": "მე დავალება მივიღე.",
+      "edits": []
+    },
+    {
+      "id": "G05",
+      "category": "grammar",
+      "text": "ხუთი წიგნები.",
+      "corrected": "ხუთი წიგნი.",
+      "edits": [
+        {
+          "start": 5,
+          "end": 12,
+          "original": "წიგნები",
+          "replacement": "წიგნი"
+        }
+      ]
+    },
+    {
+      "id": "C05",
+      "category": "clean_control",
+      "text": "ხუთი წიგნი.",
+      "corrected": "ხუთი წიგნი.",
+      "edits": []
+    },
+    {
+      "id": "G06",
+      "category": "grammar",
+      "text": "სამი წერილები.",
+      "corrected": "სამი წერილი.",
+      "edits": [
+        {
+          "start": 5,
+          "end": 13,
+          "original": "წერილები",
+          "replacement": "წერილი"
+        }
+      ]
+    },
+    {
+      "id": "C06",
+      "category": "clean_control",
+      "text": "სამი წერილი.",
+      "corrected": "სამი წერილი.",
+      "edits": []
+    },
+    {
+      "id": "G07",
+      "category": "grammar",
+      "text": "ექიმს მიერ.",
+      "corrected": "ექიმის მიერ.",
+      "edits": [
+        {
+          "start": 0,
+          "end": 5,
+          "original": "ექიმს",
+          "replacement": "ექიმის"
+        }
+      ]
+    },
+    {
+      "id": "C07",
+      "category": "clean_control",
+      "text": "ექიმის მიერ.",
+      "corrected": "ექიმის მიერ.",
+      "edits": []
+    },
+    {
+      "id": "G08",
+      "category": "grammar",
+      "text": "სტუდენტს შესახებ.",
+      "corrected": "სტუდენტის შესახებ.",
+      "edits": [
+        {
+          "start": 0,
+          "end": 8,
+          "original": "სტუდენტს",
+          "replacement": "სტუდენტის"
+        }
+      ]
+    },
+    {
+      "id": "C08",
+      "category": "clean_control",
+      "text": "სტუდენტის შესახებ.",
+      "corrected": "სტუდენტის შესახებ.",
+      "edits": []
+    },
+    {
+      "id": "G09",
+      "category": "grammar",
+      "text": "კარგმა წიგნი.",
+      "corrected": "კარგი წიგნი.",
+      "edits": [
+        {
+          "start": 0,
+          "end": 6,
+          "original": "კარგმა",
+          "replacement": "კარგი"
+        }
+      ]
+    },
+    {
+      "id": "C09",
+      "category": "clean_control",
+      "text": "კარგი წიგნი.",
+      "corrected": "კარგი წიგნი.",
+      "edits": []
+    },
+    {
+      "id": "G10",
+      "category": "grammar",
+      "text": "კარგი წერილმა.",
+      "corrected": "კარგმა წერილმა.",
+      "edits": [
+        {
+          "start": 0,
+          "end": 5,
+          "original": "კარგი",
+          "replacement": "კარგმა"
+        }
+      ]
+    },
+    {
+      "id": "C10",
+      "category": "clean_control",
+      "text": "კარგმა წერილმა.",
+      "corrected": "კარგმა წერილმა.",
+      "edits": []
+    },
+    {
+      "id": "G11",
+      "category": "grammar",
+      "text": "სტუდენტმა წიგნს მიიღო.",
+      "corrected": "სტუდენტმა წიგნი მიიღო.",
+      "edits": [
+        {
+          "start": 10,
+          "end": 15,
+          "original": "წიგნს",
+          "replacement": "წიგნი"
+        }
+      ]
+    },
+    {
+      "id": "C11",
+      "category": "clean_control",
+      "text": "სტუდენტმა წიგნი მიიღო.",
+      "corrected": "სტუდენტმა წიგნი მიიღო.",
+      "edits": []
+    },
+    {
+      "id": "G12",
+      "category": "grammar",
+      "text": "ექიმმა წერილს დააბრუნა.",
+      "corrected": "ექიმმა წერილი დააბრუნა.",
+      "edits": [
+        {
+          "start": 7,
+          "end": 13,
+          "original": "წერილს",
+          "replacement": "წერილი"
+        }
+      ]
+    },
+    {
+      "id": "C12",
+      "category": "clean_control",
+      "text": "ექიმმა წერილი დააბრუნა.",
+      "corrected": "ექიმმა წერილი დააბრუნა.",
+      "edits": []
+    },
+    {
+      "id": "G13",
+      "category": "grammar",
+      "text": "ჩვენ კარგი ამანათი მივიღე.",
+      "corrected": "ჩვენ კარგი ამანათი მივიღეთ.",
+      "edits": [
+        {
+          "start": 19,
+          "end": 25,
+          "original": "მივიღე",
+          "replacement": "მივიღეთ"
+        }
+      ]
+    },
+    {
+      "id": "C13",
+      "category": "clean_control",
+      "text": "ჩვენ კარგი ამანათი მივიღეთ.",
+      "corrected": "ჩვენ კარგი ამანათი მივიღეთ.",
+      "edits": []
+    },
+    {
+      "id": "G14",
+      "category": "spelling",
+      "text": "ხელშეკრულლებით გათვალისწინებული პირობა.",
+      "corrected": "ხელშეკრულებით გათვალისწინებული პირობა.",
+      "edits": [
+        {
+          "start": 0,
+          "end": 14,
+          "original": "ხელშეკრულლებით",
+          "replacement": "ხელშეკრულებით"
+        }
+      ]
+    },
+    {
+      "id": "C14",
+      "category": "clean_control",
+      "text": "ხელშეკრულებით გათვალისწინებული პირობა.",
+      "corrected": "ხელშეკრულებით გათვალისწინებული პირობა.",
+      "edits": []
+    },
+    {
+      "id": "G15",
+      "category": "grammar",
+      "text": "ინფორმაცია ჩემს შესახებ.",
+      "corrected": "ინფორმაცია ჩემ შესახებ.",
+      "edits": [
+        {
+          "start": 11,
+          "end": 15,
+          "original": "ჩემს",
+          "replacement": "ჩემ"
+        }
+      ]
+    },
+    {
+      "id": "C15",
+      "category": "clean_control",
+      "text": "ინფორმაცია ჩემ შესახებ.",
+      "corrected": "ინფორმაცია ჩემ შესახებ.",
+      "edits": []
+    },
+    {
+      "id": "G16",
+      "category": "combined_constraints",
+      "text": "მოვაჭრემ ორი კარგმა წიგნებს დააბრუნა.",
+      "corrected": "მოვაჭრემ ორი კარგი წიგნი დააბრუნა.",
+      "edits": [
+        {
+          "start": 13,
+          "end": 19,
+          "original": "კარგმა",
+          "replacement": "კარგი"
+        },
+        {
+          "start": 20,
+          "end": 27,
+          "original": "წიგნებს",
+          "replacement": "წიგნი"
+        }
+      ]
+    },
+    {
+      "id": "C16",
+      "category": "clean_control",
+      "text": "მოვაჭრემ ორი კარგი წიგნი დააბრუნა.",
+      "corrected": "მოვაჭრემ ორი კარგი წიგნი დააბრუნა.",
+      "edits": []
+    }
+  ],
+  "retrieval": [
+    {
+      "id": "R01",
+      "query": "რომელი გარანტიაა დამატებითი და არ ცვლის კანონით დაცვას?",
+      "relevant_passage_ids": [
+        "P001",
+        "P042"
+      ]
+    },
+    {
+      "id": "R02",
+      "query": "როდის ეკისრება თავად მყიდველს ნივთის თავდაპირველი ნაკლის დამტკიცება?",
+      "relevant_passage_ids": [
+        "P004"
+      ]
+    },
+    {
+      "id": "R03",
+      "query": "როგორ უნდა მივხვდე, როდის ჩაიბარა მიმღებმა ელექტრონული შეკვეთის დასტური?",
+      "relevant_passage_ids": [
+        "P014"
+      ]
+    },
+    {
+      "id": "R04",
+      "query": "რა შესაძლებლობა უნდა მქონდეს, რომ ონლაინ ხელშეკრულება ელექტრონულად შევინახო?",
+      "relevant_passage_ids": [
+        "P030"
+      ]
+    },
+    {
+      "id": "R05",
+      "query": "მომხმარებლის დაკვეთით გადამზიდავის ჩართვისას ვის ეკისრება დაზიანების რისკი?",
+      "relevant_passage_ids": [
+        "P009"
+      ]
+    },
+    {
+      "id": "R06",
+      "query": "კვლევაში ონლაინ ტანსაცმლის ყიდვას რატომ ანიჭებენ უპირატესობას?",
+      "relevant_passage_ids": [
+        "P037",
+        "P041"
+      ]
+    },
+    {
+      "id": "R07",
+      "query": "ქვეყნდება თუ არა რეკლამაში ჩემი ფოტო უნებართვოდ?",
+      "relevant_passage_ids": [
+        "P035"
+      ]
+    },
+    {
+      "id": "R08",
+      "query": "სააგენტოს მიერ ჯარიმის დაკისრება მოვაჭრეს გადაწყვეტილების შესრულებისგან ათავისუფლებს?",
+      "relevant_passage_ids": [
+        "P032"
+      ]
+    },
+    {
+      "id": "R09",
+      "query": "ნივთობრივად უნაკლო და უფლებრივად უნაკლო ნივთი რას ნიშნავს?",
+      "relevant_passage_ids": [
+        "P040"
+      ]
+    },
+    {
+      "id": "R10",
+      "query": "რამდენი დღეა საქართველოში დასაქმებულის ანაზღაურებადი შვებულება?",
+      "relevant_passage_ids": []
+    },
+    {
+      "id": "R11",
+      "query": "თბილისიდან ქუთაისამდე მატარებელი რომელ საათზე გადის?",
+      "relevant_passage_ids": []
+    },
+    {
+      "id": "R12",
+      "query": "მომავალი თვის ამინდის პროგნოზი მაინტერესებს.",
+      "relevant_passage_ids": []
+    }
+  ],
+  "qa": {
+    "schema_version": "1.0",
+    "note": "Fresh project checks, not independent expert gold. Answer and evidence expectations are based on the frozen corpus; failures remain visible.",
+    "questions": [
+      {
+        "id": "Q01",
+        "text": "კანონისმიერი გარანტია რამდენ წელს გრძელდება?",
+        "status": "answered",
+        "facts": {
+          "guarantee_years": 2
+        },
+        "passage_ids": [
+          "P001"
+        ]
+      },
+      {
+        "id": "Q02",
+        "text": "ინტერნეტით შეძენილი საქონლის დაბრუნებისთვის რამდენი დღე მაქვს?",
+        "status": "answered",
+        "facts": {
+          "withdrawal_days": 14
+        },
+        "passage_ids": [
+          "P006"
+        ]
+      },
+      {
+        "id": "Q03",
+        "text": "ელექტრონული შეკვეთის მიღება დაუყოვნებლივ დასადასტურებელია?",
+        "status": "answered",
+        "facts": {
+          "order_confirmation": "immediately"
+        },
+        "passage_ids": [
+          "P013"
+        ]
+      },
+      {
+        "id": "Q04",
+        "text": "მჭირდება პირდაპირი მარკეტინგის თანხმობა და მისი გამოხმობა ფასიანია?",
+        "status": "answered",
+        "facts": {
+          "marketing_consent": true,
+          "marketing_fee": false
+        },
+        "passage_ids": [
+          "P016",
+          "P019"
+        ]
+      },
+      {
+        "id": "Q05",
+        "text": "ონლაინ ნაყიდი ნივთის დაბრუნების ვადა რამდენია და თანხას რამდენ დღეში დამიბრუნებენ?",
+        "status": "answered",
+        "facts": {
+          "withdrawal_days": 14,
+          "refund_days": 14
+        },
+        "passage_ids": [
+          "P006",
+          "P007"
+        ]
+      },
+      {
+        "id": "Q06",
+        "text": "შეგიძლიათ ახსნათ, კომერციული გარანტია კანონისმიერს ცვლის თუ არა?",
+        "status": "answered",
+        "facts": {
+          "guarantee_replaces": false
+        },
+        "passage_ids": [
+          "P001"
+        ]
+      },
+      {
+        "id": "Q07",
+        "text": "მარსზე პროდუქტის გაგზავნის ღირებულება რამდენია?",
+        "status": "unsupported",
+        "facts": {},
+        "passage_ids": []
+      },
+      {
+        "id": "Q08",
+        "text": "რა დროიდან აითვლება გადახდილი თანხის დაბრუნების ვადა?",
+        "status": "insufficient_evidence",
+        "facts": {},
+        "passage_ids": []
+      }
+    ],
+    "statements": [
+      {
+        "id": "V01",
+        "text": "კანონისმიერი გარანტიის ხანგრძლივობა 2 წელია.",
+        "truth": "supported",
+        "passage_ids": [
+          "P001"
+        ]
+      },
+      {
+        "id": "V02",
+        "text": "კანონისმიერი გარანტიის ხანგრძლივობა 7 წელია.",
+        "truth": "contradicted",
+        "passage_ids": [
+          "P001"
+        ]
+      },
+      {
+        "id": "V03",
+        "text": "პირდაპირი მარკეტინგისთვის თანხმობა აუცილებელია და მისი გამოხმობა უფასოა.",
+        "truth": "supported",
+        "passage_ids": [
+          "P016",
+          "P019"
+        ]
+      },
+      {
+        "id": "V04",
+        "text": "კომერციული გარანტია კანონისმიერ გარანტიას ანაცვლებს.",
+        "truth": "contradicted",
+        "passage_ids": [
+          "P001"
+        ]
+      },
+      {
+        "id": "V05",
+        "text": "ონლაინ მაღაზიას მომხმარებლისთვის უფასო ინტერნეტი უნდა მიეწოდებინა.",
+        "truth": "unknown",
+        "passage_ids": []
+      },
+      {
+        "id": "V06",
+        "text": "თანხმობის გამოხმობა ფასიანია და პირდაპირი მარკეტინგისთვის თანხმობა საჭირო არ არის.",
+        "truth": "contradicted",
+        "passage_ids": [
+          "P019",
+          "P016"
+        ]
+      }
+    ]
+  },
+  "semantics": [
+    {
+      "id": "M01",
+      "text": "სტუდენტს უფლება აქვს თანხა მოითხოვოს.",
+      "expected": {
+        "status": "supported",
+        "rule": "simple_permission",
+        "predicate": "request",
+        "operator": "permission",
+        "scope": "permitted",
+        "polarity": "positive",
+        "roles": {
+          "agent": "სტუდენტი",
+          "patient": "თანხა"
+        }
+      }
+    },
+    {
+      "id": "M02",
+      "text": "ექიმს უფლება აქვს მოითხოვოს ანაზღაურება.",
+      "expected": {
+        "status": "supported",
+        "rule": "simple_permission",
+        "predicate": "request",
+        "operator": "permission",
+        "scope": "permitted",
+        "polarity": "positive",
+        "roles": {
+          "agent": "ექიმი",
+          "patient": "ანაზღაურება"
+        }
+      }
+    },
+    {
+      "id": "M03",
+      "text": "მყიდველს უფლება აქვს თანხა არ მოითხოვოს.",
+      "expected": {
+        "status": "supported",
+        "rule": "simple_permission",
+        "predicate": "request",
+        "operator": "permission",
+        "scope": "permitted",
+        "polarity": "negative",
+        "roles": {
+          "agent": "მყიდველი",
+          "patient": "თანხა"
+        }
+      }
+    },
+    {
+      "id": "M04",
+      "text": "ექიმი ვალდებულია წიგნი სტუდენტს მიაწოდოს.",
+      "expected": {
+        "status": "supported",
+        "rule": "simple_obligation",
+        "predicate": "deliver",
+        "operator": "obligation",
+        "scope": "required",
+        "polarity": "positive",
+        "roles": {
+          "agent": "ექიმი",
+          "patient": "წიგნი",
+          "recipient": "სტუდენტი"
+        }
+      }
+    },
+    {
+      "id": "M05",
+      "text": "სტუდენტს და ექიმს უფლება აქვთ თანხა მოითხოვონ.",
+      "expected": {
+        "status": "unresolved"
+      }
+    },
+    {
+      "id": "M06",
+      "text": "მოვაჭრე წიგნი ვალდებულია სტუდენტს მიაწოდოს.",
+      "expected": {
+        "status": "unresolved"
+      }
+    },
+    {
+      "id": "M07",
+      "text": "მყიდველი ვალდებულია მომხმარებელს წიგნი არ მიაწოდოს.",
+      "expected": {
+        "status": "unresolved"
+      }
+    },
+    {
+      "id": "M08",
+      "text": "მომხმარებელს თანხა მოსწონს.",
+      "expected": {
+        "status": "unresolved"
+      }
+    }
+  ],
+  "fol": [
+    {
+      "id": "F01",
+      "text": "ყველა არასრული ხელშეკრულება მცდარია.",
+      "expected_ascii": "forall x. ((Contract(x) & Incomplete(x)) -> Incorrect(x))",
+      "status": "supported"
+    },
+    {
+      "id": "F02",
+      "text": "არსებობს არაზუსტი მონაცემი.",
+      "expected_ascii": "exists x. (Datum(x) & Inaccurate(x))",
+      "status": "supported"
+    },
+    {
+      "id": "F03",
+      "text": "არცერთი ნაკლიანი საქონელი არ არის უნაკლო.",
+      "expected_ascii": "not (exists x. (Goods(x) & Defective(x) & DefectFree(x)))",
+      "status": "supported"
+    },
+    {
+      "id": "F04",
+      "text": "თუ საქონელი შეთანხმებული ხარისხისაა, მაშინ იგი ნივთობრივად უნაკლოა.",
+      "expected_ascii": "forall x. ((Goods(x) & AgreedQuality(x)) -> MateriallyDefectFree(x))",
+      "status": "supported"
+    },
+    {
+      "id": "F05",
+      "text": "ყველა მომხმარებელი ვალდებულია დაიცვას პერსონალური მონაცემები.",
+      "expected_ascii": "forall x. (Consumer(x) -> ObligedTo(x, protect_personal_data))",
+      "status": "supported"
+    },
+    {
+      "id": "F06",
+      "text": "ყველა მომხმარებელი არ არის მოვაჭრე.",
+      "expected_ascii": null,
+      "status": "ambiguous"
+    },
+    {
+      "id": "F07",
+      "text": "არსებობს ლურჯი ამანათი.",
+      "expected_ascii": null,
+      "status": "unsupported"
+    },
+    {
+      "id": "F08",
+      "text": "თუ ნივთი დაზიანებულია, მაშინ მომხმარებელი თანხას იღებს.",
+      "expected_ascii": null,
+      "status": "unsupported"
+    }
+  ]
+}

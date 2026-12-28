@@ -5,9 +5,9 @@ Conjoined clauses are checked separately so an unsupported second request does
 not disappear. Consent and purchase-withdrawal scopes are kept distinct.
 """
 
-import re
 from dataclasses import dataclass
 
+from ufleba_lens.qa import phrasing
 from ufleba_lens.qa.composition import composition_for
 from ufleba_lens.text import normalize, tokenize
 
@@ -16,6 +16,7 @@ from ufleba_lens.text import normalize, tokenize
 class Request:
     text: str
     relation: str | None
+    reason: str | None = None
 
 
 @dataclass(frozen=True)
@@ -40,7 +41,9 @@ def validate_text(text):
     return text.strip()
 
 
-def relations_for_clause(text, *, context=""):
+def relations_for_clause(
+    text, *, context="", question=False, lexical=None, prior_relation=None
+):
     local, whole = words(text), words(context or text)
     marketing = has(local, "მარკეტინგ", "სარეკლამ") or (
         has(whole, "მარკეტინგ", "სარეკლამ")
@@ -49,15 +52,45 @@ def relations_for_clause(text, *, context=""):
     consent = has(local, "თანხმობ") or (
         has(whole, "თანხმობ") and has(local, "მისი", "გამოხმ", "გამოვიხმ")
     )
-    distance = has(whole, "დისტანც", "ონლაინ")
-    start = has(local, "როდიდან", "ათვლ", "იწყებ", "დაწყ")
-    fee = has(local, "საფასურ", "ფასიან", "უფასო")
+    distance = has(whole, "დისტანც", "ონლაინ") or (
+        question and phrasing.distance_purchase(whole)
+    )
+    start = has(local, "როდიდან", "ათვლ", "იწყებ", "დაწყ") or (
+        question and phrasing.period_start(local, whole)
+    )
+    fee = has(local, "საფასურ", "ფასიან", "უფასო") or (
+        question and phrasing.cost_question(local)
+    )
     revoke = has(local, "გამოხმ", "გამოვიხმ", "გამოიხმ", "გაუქმ", "გამოვითხოვ")
     same = has(local, "იმავე") and has(local, "ფორმ")
     if has(local, "პენსი", "ბანკ", "სესხ", "სამედიცინო", "დაზღვევ"):
         return ()
     if has(local, "გუშინ", "ხვალ", "პარასკევ"):
         return ()  # Rules do not establish whether a particular event occurred.
+    if question:
+        active = words(phrasing.request_body(text))
+        money = has(active, "თანხ", "ფულ")
+        returning = phrasing.return_action(active, lexical) or has(active, "ანაზღაურ")
+        if money and returning:
+            if fee or has(active, "უკვე", "დღეს", "მოხდა"):
+                return ()
+            if start:
+                return ("refund_start",)
+            return ("refund_days",) if distance else ()
+        if money and distance and (start or has(active, "ვადა", "დღე", "პერიოდ")):
+            return ()  # Never use a goods-return clock for an unresolved money action.
+        if distance and start and prior_relation == "refund_days":
+            return ("refund_start",)
+        if (
+            distance
+            and (start or (has(active, "რომელი") and has(active, "ვადა", "პერიოდ")))
+            and not (
+                has(active, "ნივთ", "საქონ", "გასვლ", "უარ")
+                or (has(local, "ნივთ", "საქონ") and not has(local, "თანხ", "ფულ"))
+                or prior_relation == "withdrawal_days"
+            )
+        ):
+            return ()  # A bare return-start question may refer to two different clocks.
     if has(local, "მტკიც", "ამტკიც"):
         relations = []
         if has(local, "უარ", "გასვლ", "გამოვიყენ"):
@@ -119,6 +152,13 @@ def relations_for_clause(text, *, context=""):
             return ("guarantee_restriction_invalid",)
         if has(local, "კომერციულ") and has(local, "ანაცვლ", "ჩაანაცვლ"):
             return ("guarantee_replaces",)
+        if (
+            question
+            and has(local, "კომერციულ")
+            and has(local, "კანონისმიერ")
+            and phrasing.replacement(local, lexical)
+        ):
+            return ("guarantee_replaces",)
         if has(local, "კანონისმიერ") and not has(local, "კომერციულ"):
             return ("guarantee_years",)
         return ()
@@ -133,27 +173,44 @@ def relations_for_clause(text, *, context=""):
     if has(local, "სააგენტო") and has(local, "მიმართ"):
         return ("complaint_years",)
     if has(local, "შეკვეთ"):
-        if fee or has(local, "გაუქმ", "უარ"):
+        if fee or has(local, "გაუქმ", "უარ", "შეცვლ"):
             return ()  # Receipt acknowledgment is not cancellation acknowledgment.
+        if question and has(local, "უკვე", "მოხდა", "მოხდება"):
+            return ()  # Generic rules cannot establish an individual occurrence.
         if has(local, "შეცდომ", "გამოსწორ", "გასწორ"):
             return ("order_correction",)
-        if has(local, "დადასტურ", "დაადასტურ"):
+        if has(local, "დადასტურ", "დაადასტურ") or (
+            question and phrasing.confirmation(local)
+        ):
             return ("order_confirmation",)
         return ()
-    if has(local, "თანხ") and has(local, "დაბრუნ", "დაუბრუნ", "დამიბრუნ", "დაბრუნდ"):
+    money = not question and has(local, "თანხ")
+    refund = has(local, "დაბრუნ", "დაუბრუნ", "დამიბრუნ", "დაბრუნდ") or (
+        question and has(local, "ანაზღაურ")
+    )
+    if money and refund:
+        if fee:
+            return ()
         if not distance:
             return ()
         return ("refund_start" if start else "refund_days",)
+    if question and distance and fee:
+        return ()  # A charge is not a return-window length.
     if distance and has(local, "გასვლის") and has(local, "შემდეგ"):
         return ()  # An expired window may involve exceptions outside this excerpt.
     if distance and start:
         return ("withdrawal_start",)
-    if distance and has(local, "გასვლ", "უარ", "დაბრუნ", "დისტანც"):
+    if distance and (
+        has(local, "გასვლ", "უარ", "დაბრუნ", "დისტანც")
+        or (question and phrasing.return_action(local, lexical))
+    ):
         return ("withdrawal_days",)
     if has(local, "მიწოდებ") and has(local, "ვადა", "დღე", "რამდენ"):
+        from ufleba_lens.spelling.numerals import cardinal_cases
+
         if (
             has(local, "ხელშეკრულებ")
-            and any(w.isdecimal() for w in local)
+            and any(w.isdecimal() or cardinal_cases(w) for w in local)
             and "თუ ხელშეკრულებით სხვა რამ არ არის გათვალისწინებული" not in text
         ):
             return ()
@@ -161,16 +218,30 @@ def relations_for_clause(text, *, context=""):
     return ()
 
 
-def plan_question(text):
+def plan_question(text, *, lexical=None):
     text = validate_text(text)
-    clauses = [
-        s.strip() for s in re.split(r"\s+(?:და|ასევე|ხოლო)\s+|;", text) if s.strip()
-    ]
+    clauses = phrasing.clauses(text)
     requests = []
     for clause in clauses:
-        relations = relations_for_clause(clause, context=text)
+        prior = requests[-1].relation if requests else None
+        relations = relations_for_clause(
+            clause, context=text, question=True, lexical=lexical, prior_relation=prior
+        )
+        reason = None
+        active = words(phrasing.request_body(clause))
+        if (
+            not relations
+            and has(words(text), "დისტანც", "ონლაინ")
+            and (
+                has(active, "როდიდან", "იწყებ")
+                or phrasing.period_start(active, words(text))
+            )
+            and not has(words(clause), "ნივთ", "საქონ", "თანხ", "ფულ", "გასვლ", "უარ")
+            and prior not in {"withdrawal_days", "refund_days"}
+        ):
+            reason = "Specify whether you mean returning the goods or receiving a refund; their periods and starting events are separate."
         requests.extend(
-            Request(clause, relation) for relation in (relations or (None,))
+            Request(clause, relation, reason) for relation in (relations or (None,))
         )
     composition = composition_for(r.relation for r in requests)
     return Plan(tuple(requests or [Request(text, None)]), composition)

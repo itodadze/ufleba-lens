@@ -212,3 +212,64 @@ def test_summary_target_is_applied_and_new_search_replaces_the_summary(app):
     result = app.session_state["passage_search_result"]
     assert result["summary"]["sentences"][0]["passage_id"] == "P008"
     assert not app.exception
+
+
+def test_omitted_complement_is_explained_in_the_summary_ui(app, monkeypatch):
+    from dataclasses import replace
+
+    passages = load_passages(
+        PROJECT_ROOT / "data/retrieval/passages.json",
+        corpus_path=PROJECT_ROOT / "data/corpus/annotated.json",
+    )
+    sources = [
+        replace(passages[0], id=f"T{i}", title="", text=text)
+        for i, text in enumerate(
+            ("თანხმობა ფორმა წერილობითია.", "გამოხმობა ნებადართულია.")
+        )
+    ]
+    monkeypatch.setattr(demo, "get_search", lambda enabled, method: BM25Index(sources))
+    next(s for s in app.slider if s.label == "Summary target (sentences)").set_value(1)
+    submit(app, "თანხმობა ფორმა გამოხმობა")
+    assert not app.exception
+    summary = app.session_state["passage_search_result"]["summary"]
+    assert summary["omitted_passage_ids"] == ("T1",)
+    assert any("Increase the target" in item.value for item in app.info)
+
+
+def test_source_group_overrun_is_visible_in_the_summary_ui(app):
+    next(s for s in app.slider if s.label == "Summary target (sentences)").set_value(1)
+    submit(app, "კომერციული გარანტია არ ანაცვლებს კანონისმიერ გარანტიას")
+    assert app.session_state["passage_search_result"]["summary"]["budget_exceeded"]
+    assert any("first source passage was kept whole" in item.value for item in app.info)
+
+
+def test_weak_complement_warns_even_when_the_summary_has_spare_space(app, monkeypatch):
+    from dataclasses import replace
+
+    original = load_passages(
+        PROJECT_ROOT / "data/retrieval/passages.json",
+        corpus_path=PROJECT_ROOT / "data/corpus/annotated.json",
+    )[0]
+    sources = [
+        replace(original, id=f"T{i}", title="", text=text)
+        for i, text in enumerate(
+            ("თანხმობა ფორმა წერილობითია.", "გამოხმობა ნებადართულია.")
+        )
+    ]
+    monkeypatch.setattr(demo, "get_search", lambda enabled, method: BM25Index(sources))
+    next(s for s in app.slider if s.label == "Summary target (sentences)").set_value(5)
+    submit(app, "თანხმობა ფორმა წერილობითია გამოხმობა")
+    result = app.session_state["passage_search_result"]["summary"]
+    assert result["coverage_status"] == "uncertain_relevance"
+    assert not result["omitted_passage_ids"] and result["review_passage_ids"]
+    assert any("despite spare space" in item.value for item in app.info)
+    assert any("T1" in item.value for item in app.caption)
+
+
+def test_selection_helper_edits_invalidate_the_search_cache(tmp_path):
+    helper = tmp_path / "src/ufleba_lens/summarization/selection.py"
+    helper.parent.mkdir(parents=True)
+    helper.write_text("# first selection version")
+    before = demo.search_version(tmp_path)
+    helper.write_text("# changed selection version")
+    assert demo.search_version(tmp_path) != before

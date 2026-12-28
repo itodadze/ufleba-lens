@@ -63,12 +63,19 @@ ruff check src tests
 ruff format --check src tests
 python -m pytest
 python -m ufleba_lens.evaluation.<module> . --output <report.json>
+python -m ufleba_lens.evaluation.suite . --with-vectors --with-translation --output .cache/evaluation/current_suite.json
+python -m ufleba_lens.evaluation.qa_paraphrases . --with-vectors --output .cache/evaluation/current_qa.json
+python -m ufleba_lens.evaluation.summary_coverage . --with-morphology --output .cache/evaluation/current_summary.json
+python -m ufleba_lens.evaluation.reliability . --output .cache/evaluation/current_reliability.json
 ```
 
 Evaluation modules: `morphology`, `spelling`, `semantics`, `retrieval`,
-`retrieval_quality`, `qa`, `fol`, `translation_rules`, `translation_models`.
+`retrieval_quality`, `summarization`, `qa`, `fol`, `translation_rules`, `translation_models`.
 Use `--verify` for retrieval quality, `--with-vectors` for retrieval/QA with E5,
 and `--benchmark final_checks.json` for the final translation check.
+The Phase 5 suite shares one morphology engine and loads models offline. The QA
+round separates development paraphrases from frozen validation questions and
+preserves the original baseline. See [evaluation results](docs/evaluation.md).
 
 Grammars and meaning checks have bounded coverage. Neural translations still make
 meaning errors; see the [translation error analysis](data/translation/error_analysis.json).
