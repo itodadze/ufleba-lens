@@ -2,10 +2,20 @@
 
 from dataclasses import dataclass, replace
 
+from ufleba_lens.lexicon.grammar import default_lexicon
+from ufleba_lens.spelling.models import Diagnostic
 from ufleba_lens.text import normalize, quoted_token_indices
 
 NOMINAL_PARTS_OF_SPEECH = {"noun", "proper_noun", "pronoun", "numeral"}
 _WEAK = {"source_form_of", "source_spelling_variant"}
+
+
+@dataclass(frozen=True)
+class RequiredEdit:
+    token_index: int
+    reason: str
+    features: tuple[tuple[str, str], ...] = ()
+    replacement: str | None = None
 
 
 @dataclass(frozen=True)
@@ -16,6 +26,7 @@ class Match:
     replacements: tuple[str, ...]
     required_features: tuple[tuple[str, str], ...] = ()
     related_rules: tuple[str, ...] = ()
+    conditions: tuple[RequiredEdit, ...] = ()
 
 
 def nominal_cases(readings):
@@ -44,12 +55,49 @@ def is_bare_reading(reading):
 class RuleContext:
     """Original tokens/readings and shared form generation for one rule pass."""
 
-    def __init__(self, morphology, tokens, readings):
+    def __init__(
+        self,
+        morphology,
+        tokens,
+        readings,
+        *,
+        lexicon=None,
+        adjective_repairs=None,
+        diagnostics=None,
+    ):
         self.morphology = morphology
         self.tokens = tokens
         self.readings = readings
         self.words = [normalize(token.form) for token in tokens]
         self.quoted = quoted_token_indices(tokens)
+        self.lexicon = lexicon or default_lexicon()
+        self.adjective_repairs = adjective_repairs or {}
+        self.diagnostics = diagnostics if diagnostics is not None else []
+
+    def note(self, code, check, message, indices):
+        indices = tuple(indices)
+        if indices:
+            self.diagnostics.append(
+                Diagnostic(
+                    code,
+                    check,
+                    message,
+                    self.tokens[min(indices)].start,
+                    self.tokens[max(indices)].end,
+                )
+            )
+
+    def predicates(self, scope):
+        """All finite candidates count; a modal is not discarded by spelling."""
+        return tuple(
+            (i, self.verb_readings(self.words[i]))
+            for i in scope
+            if any(
+                a.feature("verb_form") == "finite"
+                or a.feature("copula_person") is not None
+                for a in self.readings[i]
+            )
+        )
 
     def verb_readings(self, word):
         values = tuple(

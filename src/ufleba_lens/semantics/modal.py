@@ -22,15 +22,6 @@ _REQUIRED = {
     "დაცვა": ("protect", False),
 }
 _BOUNDARIES = {"თუ", "რომ", "რადგან", "მაგრამ", "ვიდრე", "როცა", "და", "ან"}
-_ACTORS = {
-    "მოვაჭრე",
-    "მომხმარებელი",
-    "გამყიდველი",
-    "მყიდველი",
-    "კურიერი",
-    "პირი",
-    "მხარე",
-}
 
 
 def _single_clause(words):
@@ -113,24 +104,10 @@ def simple_permission(text, words):
 def simple_obligation(text, words):
     _single_clause(words)
     root = lemma(words, "ვალდებული")
-    # Intact noun phrases can move; semantic type and case license core roles.
-    actor_candidates = tuple(
-        w
-        for w in words
-        if (
-            w.pos == "noun"
-            and w.case == "nominative"
-            and w.lemma in _ACTORS
-            and not w.bound_postposition
-        )
-    )
-    # Preserve the original frame for an unknown holder type: one nominative
-    # phrase before the modal. Reordering is licensed only by recognized roles.
-    actor = (
-        one(actor_candidates, lambda w: True, "supported obligation holder")
-        if actor_candidates
-        else nominal(between(words, right=root.id), "nominative")
-    )
+    # This construction has one nominative holder before the modal. Within the
+    # complement, case permits argument reordering. Two nominatives before the
+    # modal are ambiguous: noun identity never chooses the holder.
+    actor = nominal(between(words, right=root.id), "nominative")
     action = _action(words, _REQUIRED)
     patient = nominal(tuple(w for w in words if w.id != actor.id), "nominative")
     copulas = [w for w in words if w.lemma == "ყოფნა"]

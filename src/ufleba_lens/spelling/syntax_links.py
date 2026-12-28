@@ -1,45 +1,24 @@
-"""Conservative local syntax links for automatic grammar checks.
+"""Infer local syntax from case/agreement constraints, independent of noun lemmas.
 
-Roles come from reviewed verb senses and animate/domain noun classes, never
-from first/nearest-noun position. Unknown words, extra heads, quotes, attached
-endings and competing grammatical roles block inference.
+A correction needs one uniquely licensed assignment with at most one case
+mismatch. Explicit pronouns or another case-marked argument provide anchors.
+Missing lexical frames, competing attachments/roles and coordination abstain.
 """
 
-from ufleba_lens.spelling.grammar_rules.context import is_bare_reading
-from ufleba_lens.spelling.models import ClauseLink, ModifierLink
-from ufleba_lens.spelling.rules import CLAUSE_BOUNDARIES, POSTPOSITIONS
+from itertools import permutations
 
-ACTORS = {"მოვაჭრე", "მომხმარებელი", "გამყიდველი", "მყიდველი", "კურიერი"}
-OBJECTS = {
-    "ნივთი",
-    "პროდუქტი",
-    "საქონელი",
-    "ამანათი",
-    "შეკვეთა",
-    "წიგნი",
-    "ტელეფონი",
-    "ავეჯი",
-    "თანხა",
-    "ხელშეკრულება",
-}
-TRANSITIVE_SENSES = {
-    "დაბრუნება": {"დააბრუნებს"},
-    "მიღება": {"მიიღებს"},
-    "გაგზავნა": {"გაგზავნის"},
-    "გამოგზავნა": {"გამოგზავნის"},
-    "შეცვლა": {"შეცვლის"},
-    "დადასტურება": {"დაადასტურებს"},
-    "შეძენა": {"შეიძენს"},
-    "ყიდვა": {"იყიდის", "ყიდულობს"},
-    "მოტანა": {"მოიტანს", "მომიტანს"},
-    "მიტანა": {"მიიტანს"},
-}
+from ufleba_lens.spelling.frames import resolve_frame
+from ufleba_lens.spelling.grammar_rules.context import is_bare_reading, nominal_cases
+from ufleba_lens.spelling.models import ClauseLink, ModifierLink
 
 
 def clause_scopes(context):
     begin = 0
     for end in range(len(context.tokens) + 1):
-        if end < len(context.tokens) and context.words[end] not in CLAUSE_BOUNDARIES:
+        if (
+            end < len(context.tokens)
+            and context.words[end] not in context.lexicon.clause_boundaries
+        ):
             continue
         scope = range(begin, end)
         begin = end + 1
@@ -47,78 +26,278 @@ def clause_scopes(context):
             yield scope
 
 
-def _noun_class(readings, lemmas):
-    nouns = [a for a in readings if a.part_of_speech == "noun"]
-    # A domain actor such as მოვაჭრე also has dictionary adjective readings.
-    # The reviewed actor/object frame licenses its nominal reading; unrelated
-    # noun senses or finite readings still block the inference.
-    return (
-        bool(nouns)
-        and all(
-            a.part_of_speech in {"noun", "adjective"} and a.lemma in lemmas
-            for a in readings
+def coordination_blocks(context, scope):
+    """Only treat conjunctions as clause boundaries when both sides have verbs."""
+    for boundary, direction in ((scope.start - 1, -1), (scope.stop, 1)):
+        if (
+            not 0 <= boundary < len(context.tokens)
+            or context.words[boundary] not in context.lexicon.coordinators
+        ):
+            continue
+        if direction < 0:
+            begin = boundary - 1
+            while (
+                begin >= 0
+                and context.words[begin] not in context.lexicon.clause_boundaries
+            ):
+                begin -= 1
+            other = range(begin + 1, boundary)
+        else:
+            end = boundary + 1
+            while (
+                end < len(context.tokens)
+                and context.words[end] not in context.lexicon.clause_boundaries
+            ):
+                end += 1
+            other = range(boundary + 1, end)
+        if (
+            any(i in context.quoted for i in other)
+            or not context.predicates(other)
+            or not context.predicates(scope)
+        ):
+            return True
+    return False
+
+
+def _noun_heads(context, scope):
+    heads = {}
+    for i in scope:
+        values = context.readings[i]
+        nouns = [a for a in values if a.part_of_speech in {"noun", "proper_noun"}]
+        if not nouns:
+            continue
+        # A noun/adjective alternative can also change the phrase structure.
+        if len(nouns) != len(values) or not all(is_bare_reading(a) for a in nouns):
+            context.note(
+                "ambiguous_nominal",
+                "Clause roles",
+                "This token may be a modifier or has attached grammatical components; a bare noun role is not established.",
+                (i,),
+            )
+            return None
+        cases = nominal_cases(nouns)
+        if not cases or not cases <= {"nominative", "ergative", "dative"}:
+            context.note(
+                "unresolved_nominal_case",
+                "Clause roles",
+                "The nominal case is unknown or outside the core argument cases supported here.",
+                (i,),
+            )
+            return None
+        if i + 1 < scope.stop and context.lexicon.adposition(context.words[i + 1]):
+            context.note(
+                "postpositional_phrase",
+                "Clause roles",
+                "A nominal governed by an adposition is not treated as a bare subject or direct object.",
+                (i, i + 1),
+            )
+            return None
+        heads[i] = cases
+    return heads
+
+
+def explicit_subject(context, scope, verbs):
+    """A matching I/II pronoun is an anchor only without competing object agreement."""
+    candidates = [(i, context.lexicon.pronoun(context.words[i])) for i in scope]
+    candidates = [(i, p) for i, p in candidates if p and context.words[i] == p.form]
+    if len(candidates) != 1:
+        return None
+    i, pronoun = candidates[0]
+    if not verbs or any(
+        (v.features.person, v.features.number) != (pronoun.person, pronoun.number)
+        or v.features.inverted
+        or (
+            v.features.object_person == pronoun.person
+            and v.features.object_number in {None, pronoun.number}
         )
-        and all(
-            a.part_of_speech == "noun"
-            and a.lemma in lemmas
-            and a.feature("case") in {"nominative", "ergative", "dative"}
-            and is_bare_reading(a)
-            for a in nouns
+        for v in verbs
+    ):
+        return None
+    return i
+
+
+def _nominal_roles(reading, frame):
+    """Keep each reading's correlated person/role information together."""
+    f = reading.features
+    if f.person is None or (
+        f.object_person in {1, 2} and f.object_role == "unspecified"
+    ):
+        return None
+    roles = {}
+    if f.person == 3:
+        roles["subject"] = frame.subject
+    if f.object_person in {None, 3} or f.object_role == "indirect_object":
+        roles["object"] = frame.object
+    if frame.indirect_object and (
+        f.object_person in {None, 3} or f.object_role in {"object", "direct_object"}
+    ):
+        roles["indirect_object"] = "dative"
+    return roles
+
+
+def _unique_assignment(verbs, frame, heads, *, expressed_subject, report=None):
+    candidates = set()
+    for reading in verbs:
+        roles = _nominal_roles(reading, frame)
+        if roles is None:
+            if report:
+                report(
+                    "unknown_agreement",
+                    "Some verb readings lack the person/role information required for a unique assignment.",
+                )
+            return None
+        if expressed_subject:
+            roles.pop("subject", None)
+        for assignment in permutations(roles, len(heads)):
+            cost = sum(
+                roles[role] not in cases
+                for role, cases in zip(assignment, heads.values(), strict=True)
+            )
+            if cost <= 1:
+                mapping = tuple(sorted(zip(assignment, heads, strict=True)))
+                candidates.add((cost, mapping))
+    if not candidates:
+        if report:
+            report(
+                "unsupported_roles",
+                "No role assignment fits the supported one-case-repair model.",
+            )
+        return None
+    minimum = min(cost for cost, _ in candidates)
+    best = [dict(mapping) for cost, mapping in candidates if cost == minimum]
+    if len(best) == 1:
+        return best[0]
+    if report:
+        report(
+            "ambiguous_roles",
+            "Multiple equally plausible grammatical role assignments remain; no correction is chosen.",
         )
-    )
+    return None
 
 
 def infer_clause_links(context, supplied_links=()):
-    # A conjunction may coordinate heads rather than independent clauses.
-    # Without a coordination parser, do not infer a one-actor frame here.
-    if any(word in {"და", "ან"} for word in context.words):
-        return
     supplied = {link.predicate for link in supplied_links}
     for scope in clause_scopes(context):
-        if any(not context.readings[i] and context.words[i].isalpha() for i in scope):
-            continue
-        predicates = [
-            i
-            for i in scope
-            if any(a.feature("verb_form") == "finite" for a in context.readings[i])
-        ]
-        if len(predicates) != 1 or predicates[0] in supplied:
-            continue
-        predicate = predicates[0]
-        verbs = context.verb_readings(context.words[predicate])
-        if not verbs or any(
-            a.source_citation not in TRANSITIVE_SENSES.get(a.lemma, ())
-            or a.features.person != 3
-            or a.features.inverted
-            or a.features.screeve not in {"present", "future", "aorist", "optative"}
-            or a.features.object_person not in {None, 3}
-            for a in verbs
-        ):
-            continue
-        heads = [
-            i
-            for i in scope
-            if any(
-                a.part_of_speech in {"noun", "proper_noun"} for a in context.readings[i]
+        # A conjunction may coordinate noun phrases rather than clauses.
+        if coordination_blocks(context, scope):
+            context.note(
+                "coordination",
+                "Clause roles",
+                "The conjunction may join participants rather than independent clauses; role inference abstains.",
+                scope,
             )
-        ]
-        actors = [i for i in heads if _noun_class(context.readings[i], ACTORS)]
-        objects = [i for i in heads if _noun_class(context.readings[i], OBJECTS)]
-        if len(heads) != 2 or len(actors) != 1 or len(objects) != 1:
+            continue
+        if any(not context.readings[i] and context.words[i].isalpha() for i in scope):
+            context.note(
+                "unknown_word",
+                "Clause roles",
+                "An unanalysed word prevents a complete role analysis.",
+                scope,
+            )
+            continue
+        predicates = context.predicates(scope)
+        if len(predicates) != 1:
+            if len(predicates) > 1:
+                context.note(
+                    "multiple_predicates",
+                    "Clause roles",
+                    "This segment contains multiple finite predicates; a single-clause frame is insufficient.",
+                    scope,
+                )
+            continue
+        predicate, verbs = predicates[0]
+        if predicate in supplied:
+            continue
+        frame = resolve_frame(
+            verbs,
+            context.lexicon,
+            report=lambda code, message, predicate=predicate: context.note(
+                code, "Clause roles", message, (predicate,)
+            ),
+        )
+        if frame is None:
+            continue
+        heads = _noun_heads(context, scope)
+        if heads is None or not heads or len(heads) > 2:
+            if heads and len(heads) > 2:
+                context.note(
+                    "extra_arguments",
+                    "Clause roles",
+                    "More nominal heads occur than this bounded role checker can assign.",
+                    scope,
+                )
             continue
         if any(
-            context.words[i] in POSTPOSITIONS
-            or any(a.part_of_speech == "pronoun" for a in context.readings[i])
+            context.lexicon.adposition(context.words[i])
+            or (
+                any(a.part_of_speech == "pronoun" for a in context.readings[i])
+                and not context.lexicon.pronoun(context.words[i])
+                and context.words[i] not in context.lexicon.possessives
+            )
             for i in scope
         ):
+            context.note(
+                "unresolved_argument",
+                "Clause roles",
+                "A pronoun or adposition phrase needs attachment information before core roles can be assigned.",
+                scope,
+            )
             continue
-        yield ClauseLink(predicate, actors[0], objects[0])
+        subject = explicit_subject(context, scope, verbs)
+        pronouns = [
+            i
+            for i in scope
+            if context.lexicon.pronoun(context.words[i])
+            and context.words[i] not in context.lexicon.possessives
+        ]
+        if pronouns and (subject is None or pronouns != [subject]):
+            context.note(
+                "unresolved_subject",
+                "Clause roles",
+                "Explicit pronouns do not establish one compatible subject reading; case checks are deferred.",
+                scope,
+            )
+            continue
+        if subject is not None:
+            mapping = _unique_assignment(
+                verbs,
+                frame,
+                heads,
+                expressed_subject=True,
+                report=lambda code, message, scope=scope: context.note(
+                    code, "Clause roles", message, scope
+                ),
+            )
+            if mapping and "object" in mapping:
+                yield ClauseLink(predicate, direct_object=mapping["object"])
+            continue
+        # A lone noun and an omitted subject do not justify choosing which word
+        # is wrong: a verb-person repair may compete with a noun-case repair.
+        if len(heads) != 2:
+            context.note(
+                "unanchored_argument",
+                "Clause roles",
+                "A lone noun with an omitted subject does not establish whether a noun-case or verb-agreement repair is intended.",
+                scope,
+            )
+            continue
+        mapping = _unique_assignment(
+            verbs,
+            frame,
+            heads,
+            expressed_subject=False,
+            report=lambda code, message, scope=scope: context.note(
+                code, "Clause roles", message, scope
+            ),
+        )
+        if mapping is None or set(mapping) != {"subject", "object"}:
+            continue
+        yield ClauseLink(predicate, mapping["subject"], mapping["object"])
 
 
 def infer_modifier_links(context, supplied_links=()):
     supplied = {link.modifier for link in supplied_links}
-    for head in range(len(context.tokens)):
-        readings = context.readings[head]
+    for head, readings in enumerate(context.readings):
         if (
             head in context.quoted
             or not readings
@@ -128,8 +307,9 @@ def infer_modifier_links(context, supplied_links=()):
             )
         ):
             continue
-        # A genitive modifier or postposition can change local phrase structure.
-        if head + 1 < len(context.tokens) and context.words[head + 1] in POSTPOSITIONS:
+        if head + 1 < len(context.tokens) and context.lexicon.adposition(
+            context.words[head + 1]
+        ):
             continue
         for modifier in range(head - 1, max(-1, head - 3), -1):
             values = context.readings[modifier]

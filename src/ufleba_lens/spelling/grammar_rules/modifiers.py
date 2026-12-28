@@ -3,6 +3,7 @@
 from ufleba_lens.spelling.grammar_rules.context import (
     NOMINAL_PARTS_OF_SPEECH,
     Match,
+    RequiredEdit,
     nominal_cases,
     validate_token_index,
 )
@@ -42,6 +43,13 @@ def check_modifier_cases(context, modifier_links, *, head_constraints=None):
             or not expected <= set(CASES)
             or len(expected) != 1
         ):
+            if not expected or not actual or len(expected) > 1:
+                context.note(
+                    "ambiguous_modifier_case",
+                    "Modifier agreement",
+                    "Case information does not establish one modifier–head agreement target.",
+                    (link.modifier, link.head),
+                )
             continue
         forms = context.nominal_forms(modifiers, expected, modifier=True)
         if forms:
@@ -63,6 +71,15 @@ def check_modifier_cases(context, modifier_links, *, head_constraints=None):
                             ("usage", "attributive"),
                         ),
                         tuple(match.rule_id for match in constraints),
+                        (
+                            RequiredEdit(
+                                link.head,
+                                "The adjective correction assumes this noun case correction.",
+                                (("case", case),),
+                            ),
+                        )
+                        if constraints
+                        else (),
                     )
                 )
     return tuple(matches)

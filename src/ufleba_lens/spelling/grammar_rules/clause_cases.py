@@ -1,7 +1,6 @@
-"""Case-frame rules for supplied class-1 links and inferred goods objects."""
+"""Case-frame rules for supplied or uniquely inferred class-1 argument links."""
 
-from dataclasses import replace
-
+from ufleba_lens.spelling.frames import class1_frame
 from ufleba_lens.spelling.grammar_rules.context import (
     NOMINAL_PARTS_OF_SPEECH,
     Match,
@@ -34,21 +33,11 @@ def _case_frame(context, link):
         for a in finite
     ):
         return None
-    series = {
-        "present_future"
-        if a.features.screeve in {"present", "future"}
-        else "aorist_optative"
-        for a in finite
-    }
-    if len(series) != 1:
+    frames = {class1_frame(a.features.screeve) for a in finite}
+    if len(frames) != 1:
         return None
-    series = series.pop()
-    frame = (
-        {"subject": "nominative", "object": "dative"}
-        if series == "present_future"
-        else {"subject": "ergative", "object": "nominative"}
-    )
-    return series, frame
+    frame = frames.pop()
+    return frame.series, {"subject": frame.subject, "object": frame.object}
 
 
 def check_clause_cases(context, links):
@@ -86,15 +75,3 @@ def check_clause_cases(context, links):
                         )
                     )
     return tuple(matches)
-
-
-def check_goods_object_cases(context, links):
-    """Apply the same case rule with the automatic goods-object explanation."""
-    return tuple(
-        replace(
-            match,
-            rule_id="goods_object.aorist_optative",
-            message="With this purchase/delivery verb and first/second-person subject, the goods object takes nominative case.",
-        )
-        for match in check_clause_cases(context, links)
-    )

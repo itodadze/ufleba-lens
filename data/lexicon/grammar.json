@@ -1,0 +1,493 @@
+{
+  "schema_version": "1.1",
+  "note": "Prototype lexical annotations with per-property provenance. Project reviews are not independent expert facts. Null valency means unknown and blocks automatic role inference; explicit morphological indirect-object evidence may establish a recipient. Entries never encode sentence-answer pairs or noun-role inventories.",
+  "references": {
+    "case_frames": "https://georgian.se/kartuli/LECT/Lect07/Lect07.html",
+    "pronoun_hosts": "https://abituri.ge/learn/kartuli/3-9-tandebuli",
+    "adposition_position": "https://say.ge/english/miukhedavad",
+    "project_verb_evidence": "data/fst/verbs/rules.csv; data/fst/verbs/expanded/forms.jsonl.gz"
+  },
+  "personal_pronouns": [
+    {
+      "form": "მე",
+      "person": 1,
+      "number": "singular",
+      "identifier": "first_singular",
+      "adposition_host": "ჩემ",
+      "nonstandard_host": "ჩემს"
+    },
+    {
+      "form": "შენ",
+      "person": 2,
+      "number": "singular",
+      "identifier": "second_singular",
+      "adposition_host": "შენ",
+      "nonstandard_host": "შენს"
+    },
+    {
+      "form": "ჩვენ",
+      "person": 1,
+      "number": "plural",
+      "identifier": "first_plural",
+      "adposition_host": "ჩვენ",
+      "nonstandard_host": "ჩვენს"
+    },
+    {
+      "form": "თქვენ",
+      "person": 2,
+      "number": "plural",
+      "identifier": "second_plural",
+      "adposition_host": "თქვენ",
+      "nonstandard_host": "თქვენს"
+    }
+  ],
+  "possessives": [
+    "ჩემი",
+    "შენი",
+    "მისი",
+    "ჩვენი",
+    "თქვენი",
+    "მათი"
+  ],
+  "adpositions": [
+    {
+      "form": "მიერ",
+      "case": "genitive",
+      "positions": [
+        "after"
+      ]
+    },
+    {
+      "form": "შესახებ",
+      "case": "genitive",
+      "positions": [
+        "after"
+      ]
+    },
+    {
+      "form": "მიხედვით",
+      "case": "genitive",
+      "positions": [
+        "after"
+      ]
+    },
+    {
+      "form": "გარეშე",
+      "case": "genitive",
+      "positions": [
+        "after"
+      ]
+    },
+    {
+      "form": "გამო",
+      "case": "genitive",
+      "positions": [
+        "after"
+      ]
+    },
+    {
+      "form": "წინაშე",
+      "case": "genitive",
+      "positions": [
+        "after"
+      ]
+    },
+    {
+      "form": "მიმართ",
+      "case": "genitive",
+      "positions": [
+        "after"
+      ]
+    },
+    {
+      "form": "მიუხედავად",
+      "case": "genitive",
+      "positions": [
+        "before",
+        "after"
+      ]
+    },
+    {
+      "form": "ნაცვლად",
+      "case": "genitive",
+      "positions": [
+        "after"
+      ]
+    },
+    {
+      "form": "თანახმად",
+      "case": "genitive",
+      "positions": [
+        "after"
+      ]
+    }
+  ],
+  "verb_frames": [
+    {
+      "lemma": "გაგზავნა",
+      "source_citation": "გაგზავნის",
+      "verb_class": "class_1_transitive",
+      "indirect_object": false,
+      "evidence": [
+        {
+          "supports": "verb_class",
+          "source": "data/fst/verbs/rules.csv",
+          "location": "lemma=გაგზავნა; source_citation=გაგზავნის",
+          "method": "project_review",
+          "note": "Project annotation of the active transitive citation and its screeve patterns; not independent expert validation."
+        },
+        {
+          "supports": "indirect_object",
+          "source": "data/fst/verbs/rules.csv",
+          "location": "lemma=გაგზავნა; source_citation=გაგზავნის",
+          "method": "project_review",
+          "note": "Project review of this citation-specific two-argument frame. This is not inferred from a transitive tag or a missing object marker, and does not classify other voices/versions of the masdar."
+        }
+      ]
+    },
+    {
+      "lemma": "გამოგზავნა",
+      "source_citation": "გამოგზავნის",
+      "verb_class": "class_1_transitive",
+      "indirect_object": false,
+      "evidence": [
+        {
+          "supports": "verb_class",
+          "source": "data/fst/verbs/rules.csv",
+          "location": "lemma=გამოგზავნა; source_citation=გამოგზავნის",
+          "method": "project_review",
+          "note": "Project annotation of the active transitive citation and its screeve patterns; not independent expert validation."
+        },
+        {
+          "supports": "indirect_object",
+          "source": "data/fst/verbs/rules.csv",
+          "location": "lemma=გამოგზავნა; source_citation=გამოგზავნის",
+          "method": "project_review",
+          "note": "Project review of this citation-specific two-argument frame. This is not inferred from a transitive tag or a missing object marker, and does not classify other voices/versions of the masdar."
+        }
+      ]
+    },
+    {
+      "lemma": "მიღება",
+      "source_citation": "მიიღებს",
+      "verb_class": "class_1_transitive",
+      "indirect_object": false,
+      "evidence": [
+        {
+          "supports": "verb_class",
+          "source": "data/fst/verbs/rules.csv",
+          "location": "lemma=მიღება; source_citation=მიიღებს",
+          "method": "project_review",
+          "note": "Project annotation of the active transitive citation and its screeve patterns; not independent expert validation."
+        },
+        {
+          "supports": "indirect_object",
+          "source": "data/fst/verbs/rules.csv",
+          "location": "lemma=მიღება; source_citation=მიიღებს",
+          "method": "project_review",
+          "note": "Project review of this citation-specific two-argument frame. This is not inferred from a transitive tag or a missing object marker, and does not classify other voices/versions of the masdar."
+        }
+      ]
+    },
+    {
+      "lemma": "დაბრუნება",
+      "source_citation": "დააბრუნებს",
+      "verb_class": "class_1_transitive",
+      "indirect_object": false,
+      "evidence": [
+        {
+          "supports": "verb_class",
+          "source": "data/fst/verbs/rules.csv",
+          "location": "lemma=დაბრუნება; source_citation=დააბრუნებს",
+          "method": "project_review",
+          "note": "Project annotation of the active transitive citation and its screeve patterns; not independent expert validation."
+        },
+        {
+          "supports": "indirect_object",
+          "source": "data/fst/verbs/rules.csv",
+          "location": "lemma=დაბრუნება; source_citation=დააბრუნებს",
+          "method": "project_review",
+          "note": "Project review of this citation-specific two-argument frame. This is not inferred from a transitive tag or a missing object marker, and does not classify other voices/versions of the masdar."
+        }
+      ]
+    },
+    {
+      "lemma": "გადახდა",
+      "source_citation": "გადაიხდის",
+      "verb_class": "class_1_transitive",
+      "indirect_object": false,
+      "evidence": [
+        {
+          "supports": "verb_class",
+          "source": "data/fst/verbs/rules.csv",
+          "location": "lemma=გადახდა; source_citation=გადაიხდის",
+          "method": "project_review",
+          "note": "Project annotation of the active transitive citation and its screeve patterns; not independent expert validation."
+        },
+        {
+          "supports": "indirect_object",
+          "source": "data/fst/verbs/rules.csv",
+          "location": "lemma=გადახდა; source_citation=გადაიხდის",
+          "method": "project_review",
+          "note": "Project review of this citation-specific two-argument frame. This is not inferred from a transitive tag or a missing object marker, and does not classify other voices/versions of the masdar."
+        }
+      ]
+    },
+    {
+      "lemma": "შეცვლა",
+      "source_citation": "შეცვლის",
+      "verb_class": "class_1_transitive",
+      "indirect_object": false,
+      "evidence": [
+        {
+          "supports": "verb_class",
+          "source": "data/fst/verbs/rules.csv",
+          "location": "lemma=შეცვლა; source_citation=შეცვლის",
+          "method": "project_review",
+          "note": "Project annotation of the active transitive citation and its screeve patterns; not independent expert validation."
+        },
+        {
+          "supports": "indirect_object",
+          "source": "data/fst/verbs/rules.csv",
+          "location": "lemma=შეცვლა; source_citation=შეცვლის",
+          "method": "project_review",
+          "note": "Project review of this citation-specific two-argument frame. This is not inferred from a transitive tag or a missing object marker, and does not classify other voices/versions of the masdar."
+        }
+      ]
+    },
+    {
+      "lemma": "დადასტურება",
+      "source_citation": "დაადასტურებს",
+      "verb_class": "class_1_transitive",
+      "indirect_object": false,
+      "evidence": [
+        {
+          "supports": "verb_class",
+          "source": "data/fst/verbs/rules.csv",
+          "location": "lemma=დადასტურება; source_citation=დაადასტურებს",
+          "method": "project_review",
+          "note": "Project annotation of the active transitive citation and its screeve patterns; not independent expert validation."
+        },
+        {
+          "supports": "indirect_object",
+          "source": "data/fst/verbs/rules.csv",
+          "location": "lemma=დადასტურება; source_citation=დაადასტურებს",
+          "method": "project_review",
+          "note": "Project review of this citation-specific two-argument frame. This is not inferred from a transitive tag or a missing object marker, and does not classify other voices/versions of the masdar."
+        }
+      ]
+    },
+    {
+      "lemma": "მიწოდება",
+      "source_citation": "მიაწვდის",
+      "verb_class": "class_1_transitive",
+      "indirect_object": true,
+      "evidence": [
+        {
+          "supports": "verb_class",
+          "source": "data/fst/verbs/rules.csv",
+          "location": "lemma=მიწოდება; source_citation=მიაწვდის",
+          "method": "project_review",
+          "note": "Project annotation of the active transitive citation and its screeve patterns; not independent expert validation."
+        },
+        {
+          "supports": "indirect_object",
+          "source": "data/fst/verbs/rules.csv",
+          "location": "lemma=მიწოდება; source_citation=მიაწვდის",
+          "method": "project_review",
+          "note": "Project review of the recipient-bearing citation; explicit finite indirect-object markers also establish recipient valency."
+        }
+      ]
+    },
+    {
+      "lemma": "შეკვეთა",
+      "source_citation": "შეუკვეთავს",
+      "verb_class": "class_1_transitive",
+      "indirect_object": null,
+      "evidence": [
+        {
+          "supports": "verb_class",
+          "source": "data/fst/verbs/rules.csv",
+          "location": "lemma=შეკვეთა; source_citation=შეუკვეთავს",
+          "method": "project_review",
+          "note": "Project annotation of the active transitive citation and its screeve patterns; not independent expert validation."
+        }
+      ]
+    },
+    {
+      "lemma": "დაწერა",
+      "source_citation": "დაწერს",
+      "verb_class": "class_1_transitive",
+      "indirect_object": false,
+      "evidence": [
+        {
+          "supports": "verb_class",
+          "source": "data/fst/verbs/rules.csv",
+          "location": "lemma=დაწერა; source_citation=დაწერს",
+          "method": "project_review",
+          "note": "Project annotation of the active transitive citation and its screeve patterns; not independent expert validation."
+        },
+        {
+          "supports": "indirect_object",
+          "source": "data/fst/verbs/rules.csv",
+          "location": "lemma=დაწერა; source_citation=დაწერს",
+          "method": "project_review",
+          "note": "Project review of this citation-specific two-argument frame. This is not inferred from a transitive tag or a missing object marker, and does not classify other voices/versions of the masdar."
+        }
+      ]
+    },
+    {
+      "lemma": "შეძენა",
+      "source_citation": "შეიძენს",
+      "verb_class": "class_1_transitive",
+      "indirect_object": false,
+      "evidence": [
+        {
+          "supports": "verb_class",
+          "source": "data/fst/verbs/expanded/forms.jsonl.gz",
+          "location": "lemma=შეძენა; source_citation=შეიძენს",
+          "method": "project_review",
+          "note": "Project annotation of the active transitive citation and its screeve patterns; not independent expert validation."
+        },
+        {
+          "supports": "indirect_object",
+          "source": "data/fst/verbs/expanded/forms.jsonl.gz",
+          "location": "lemma=შეძენა; source_citation=შეიძენს",
+          "method": "project_review",
+          "note": "Project review of this citation-specific two-argument frame. This is not inferred from a transitive tag or a missing object marker, and does not classify other voices/versions of the masdar."
+        }
+      ]
+    },
+    {
+      "lemma": "ყიდვა",
+      "source_citation": "იყიდის",
+      "verb_class": "class_1_transitive",
+      "indirect_object": false,
+      "evidence": [
+        {
+          "supports": "verb_class",
+          "source": "data/fst/verbs/expanded/rules.csv",
+          "location": "lemma=ყიდვა; source_citation=იყიდის",
+          "method": "project_review",
+          "note": "Project annotation of the active transitive citation and its screeve patterns; not independent expert validation."
+        },
+        {
+          "supports": "indirect_object",
+          "source": "data/fst/verbs/expanded/rules.csv",
+          "location": "lemma=ყიდვა; source_citation=იყიდის",
+          "method": "project_review",
+          "note": "Project review of this citation-specific two-argument frame. This is not inferred from a transitive tag or a missing object marker, and does not classify other voices/versions of the masdar."
+        }
+      ]
+    },
+    {
+      "lemma": "ყიდვა",
+      "source_citation": "ყიდულობს",
+      "verb_class": "class_1_transitive",
+      "indirect_object": false,
+      "evidence": [
+        {
+          "supports": "verb_class",
+          "source": "data/fst/verbs/expanded/rules.csv",
+          "location": "lemma=ყიდვა; source_citation=ყიდულობს",
+          "method": "project_review",
+          "note": "Project annotation of the active transitive citation and its screeve patterns; not independent expert validation."
+        },
+        {
+          "supports": "indirect_object",
+          "source": "data/fst/verbs/expanded/rules.csv",
+          "location": "lemma=ყიდვა; source_citation=ყიდულობს",
+          "method": "project_review",
+          "note": "Project review of this citation-specific two-argument frame. This is not inferred from a transitive tag or a missing object marker, and does not classify other voices/versions of the masdar."
+        }
+      ]
+    },
+    {
+      "lemma": "მოტანა",
+      "source_citation": "მოიტანს",
+      "verb_class": "class_1_transitive",
+      "indirect_object": false,
+      "evidence": [
+        {
+          "supports": "verb_class",
+          "source": "data/fst/verbs/expanded/rules.csv",
+          "location": "lemma=მოტანა; source_citation=მოიტანს",
+          "method": "project_review",
+          "note": "Project annotation of the active transitive citation and its screeve patterns; not independent expert validation."
+        },
+        {
+          "supports": "indirect_object",
+          "source": "data/fst/verbs/expanded/rules.csv",
+          "location": "lemma=მოტანა; source_citation=მოიტანს",
+          "method": "project_review",
+          "note": "Project review of this citation-specific two-argument frame. This is not inferred from a transitive tag or a missing object marker, and does not classify other voices/versions of the masdar."
+        }
+      ]
+    },
+    {
+      "lemma": "მოტანა",
+      "source_citation": "მომიტანს",
+      "verb_class": "class_1_transitive",
+      "indirect_object": true,
+      "evidence": [
+        {
+          "supports": "verb_class",
+          "source": "data/fst/verbs/rules.csv",
+          "location": "lemma=მოტანა; source_citation=მომიტანს",
+          "method": "project_review",
+          "note": "Project annotation of the active transitive citation and its screeve patterns; not independent expert validation."
+        },
+        {
+          "supports": "indirect_object",
+          "source": "data/fst/verbs/rules.csv",
+          "location": "lemma=მოტანა; source_citation=მომიტანს",
+          "method": "project_review",
+          "note": "Project review of the recipient-bearing citation; explicit finite indirect-object markers also establish recipient valency."
+        }
+      ]
+    },
+    {
+      "lemma": "მიტანა",
+      "source_citation": "მიიტანს",
+      "verb_class": "class_1_transitive",
+      "indirect_object": false,
+      "evidence": [
+        {
+          "supports": "verb_class",
+          "source": "data/fst/verbs/expanded/rules.csv",
+          "location": "lemma=მიტანა; source_citation=მიიტანს",
+          "method": "project_review",
+          "note": "Project annotation of the active transitive citation and its screeve patterns; not independent expert validation."
+        },
+        {
+          "supports": "indirect_object",
+          "source": "data/fst/verbs/expanded/rules.csv",
+          "location": "lemma=მიტანა; source_citation=მიიტანს",
+          "method": "project_review",
+          "note": "Project review of this citation-specific two-argument frame. This is not inferred from a transitive tag or a missing object marker, and does not classify other voices/versions of the masdar."
+        }
+      ]
+    }
+  ],
+  "coordinators": [
+    "და",
+    "ან"
+  ],
+  "clause_boundaries": [
+    ".",
+    "!",
+    "?",
+    ";",
+    ":",
+    ",",
+    "და",
+    "ან",
+    "რომ",
+    "თუ",
+    "მაგრამ",
+    "როცა",
+    "რადგან",
+    "როდესაც",
+    "ხოლო"
+  ]
+}

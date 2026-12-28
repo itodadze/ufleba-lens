@@ -5,14 +5,9 @@ human headcount. Automatically detected antecedents are candidates, not asserted
 identities: agreement alone cannot establish reference or discourse scope.
 """
 
+from ufleba_lens.lexicon.grammar import default_lexicon
 from ufleba_lens.text import Token, normalize, quoted_token_indices
 
-_SUBJECTS = {
-    "მე": (1, "singular"),
-    "შენ": (2, "singular"),
-    "ჩვენ": (1, "plural"),
-    "თქვენ": (2, "plural"),
-}
 _REFERENCES = {
     **dict.fromkeys(("მის", "მისი", "მისთვის", "მას"), "singular"),
     **dict.fromkeys(("მათი", "მათთვის", "მათ", "ისინი"), "plural"),
@@ -30,6 +25,9 @@ def _agreement(person, number):
 def inspect_context(tokens):
     """Consume analyzer JSON; retain uncertainty independently of graph support."""
     verbs, references, mentions = [], [], []
+    subjects = {
+        p.form: (p.person, p.number) for p in default_lexicon().personal_pronouns
+    }
     forms = [normalize(t["form"]) for t in tokens]
     quoted = quoted_token_indices(
         [Token(t["form"], t["start"], t["end"]) for t in tokens]
@@ -86,9 +84,9 @@ def inspect_context(tokens):
             len(tokens),
         )
         explicit = [
-            (i, _SUBJECTS[forms[i]])
+            (i, subjects[forms[i]])
             for i in range(left, right)
-            if forms[i] in _SUBJECTS and i not in quoted
+            if forms[i] in subjects and i not in quoted
         ]
         alternatives = []
         for reading in finite:

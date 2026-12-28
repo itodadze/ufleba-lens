@@ -121,7 +121,7 @@ def evaluate_cases(checker, cases, *, training_texts=()):
         "grammar_rules_exercised": sorted(exercised_rules),
         "by_category": dict(by_category),
         "errors": errors,
-        "note": "Authored development diagnostics, not independent expert gold or general-domain accuracy. Unknown words without proposals are counted separately. General clause/modifier checks receive explicit syntax; restricted goods-object links are inferred automatically.",
+        "note": "Authored development diagnostics, not independent expert gold or general-domain accuracy. Unknown words without proposals are counted separately. Supplied syntax links are honored; automatic roles require unique grammatical evidence. Original gold edits are retained even where removing noun-role shortcuts reduces automatic coverage.",
     }
 
 

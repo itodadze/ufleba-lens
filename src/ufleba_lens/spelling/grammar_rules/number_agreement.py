@@ -1,22 +1,17 @@
 """Singular counted nouns, preserving case and conditional adjective repairs."""
 
-from ufleba_lens.spelling.grammar_rules.context import Match
+from ufleba_lens.spelling.grammar_rules.context import Match, RequiredEdit
 from ufleba_lens.spelling.numerals import counted_nouns
 
 
-def check_counted_noun_number(
-    context, *, adjective_repairs=None, object_links=(), case_overrides=None
-):
+def check_counted_noun_number(context, *, adjective_repairs=None, case_overrides=None):
     tokens, readings = context.tokens, context.readings
     matches = []
     for index, heads, notes in counted_nouns(
         tokens,
         readings,
         adjective_repairs or {},
-        case_overrides={
-            **{link.direct_object: "nominative" for link in object_links},
-            **(case_overrides or {}),
-        },
+        case_overrides=case_overrides,
     ):
         forms = set()
         for head in heads:
@@ -42,6 +37,16 @@ def check_counted_noun_number(
                     message,
                     tuple(sorted(forms)),
                     (("number", "singular"),),
+                    conditions=tuple(
+                        RequiredEdit(
+                            j,
+                            "The counted-noun phrase assumes this adjective spelling repair.",
+                            replacement=repair,
+                        )
+                        for j, repair in (adjective_repairs or {}).items()
+                        if max(0, index - 3) <= j < index
+                        and (tokens[j].form, repair) in notes
+                    ),
                 )
             )
     return tuple(matches)

@@ -1,60 +1,83 @@
-"""Explicit-pronoun subject agreement, with conservative clause/role guards."""
+"""Explicit-pronoun agreement and evidence-dependent animate-plural agreement."""
 
-from ufleba_lens.spelling.grammar_rules.context import NOMINAL_PARTS_OF_SPEECH, Match
-from ufleba_lens.spelling.numerals import cardinal_cases
-from ufleba_lens.spelling.rules import (
-    CLAUSE_BOUNDARIES,
-    POSTPOSITIONS,
-    SUBJECT_IDS,
-    SUBJECTS,
+from dataclasses import replace
+
+from ufleba_lens.spelling.frames import resolve_frame
+from ufleba_lens.spelling.grammar_rules.context import (
+    Match,
+    RequiredEdit,
+    nominal_cases,
 )
+from ufleba_lens.spelling.numerals import cardinal_cases
+from ufleba_lens.spelling.syntax_links import clause_scopes, coordination_blocks
 
 
 def _subject_verb_pair(context, scope, end):
-    """Return one unambiguous explicit subject and finite verb, or abstain."""
-    words, readings = context.words, context.readings
     pronouns = [
         i
         for i in scope
-        if words[i] in SUBJECTS and not (i + 1 < end and words[i + 1] in POSTPOSITIONS)
+        if (entry := context.lexicon.pronoun(context.words[i])) is not None
+        and context.words[i] == entry.form
+        and not (i + 1 < end and context.lexicon.adposition(context.words[i + 1]))
     ]
-    verbs = [
-        (i, context.verb_readings(words[i]))
-        for i in scope
-        if any(a.feature("verb_form") == "finite" for a in readings[i])
-        and words[i] != "უნდა"
-    ]
-    verbs = [(i, values) for i, values in verbs if values]
-    competing = [
-        i
-        for i in scope
-        if i not in pronouns
-        and any(
-            a.part_of_speech == "pronoun"
-            or (
-                a.part_of_speech in NOMINAL_PARTS_OF_SPEECH
-                and a.lemma
-                in {
-                    "მომხმარებელი",
-                    "მოვაჭრე",
-                    "მყიდველი",
-                    "გამყიდველი",
-                    "კურიერი",
-                    "ოპერატორი",
-                }
-            )
-            for a in readings[i]
-        )
-    ]
-    if len(pronouns) != 1 or len(verbs) != 1 or competing:
+    predicates = context.predicates(scope)
+    if len(pronouns) != 1 or len(predicates) != 1:
         return None
-    return pronouns[0], *verbs[0]
+    predicate, verbs = predicates[0]
+    if not verbs or any(v.features.inverted for v in verbs):
+        context.note(
+            "inverted_agreement",
+            "Subject agreement",
+            "The available readings do not establish ordinary non-inverted subject agreement.",
+            (predicate,),
+        )
+        return None
+    frame = resolve_frame(
+        verbs,
+        context.lexicon,
+        require_valency=False,
+        report=lambda code, message: context.note(
+            code, "Subject agreement", message, (predicate,)
+        ),
+    )
+    if frame is None and any(v.features.inverted is not False for v in verbs):
+        return None  # An unclassified form may use inverted agreement.
+    for i in scope:
+        if i in pronouns or i == predicate:
+            continue
+        values = context.readings[i]
+        if (
+            not values
+            and context.words[i].isalpha()
+            and i not in context.adjective_repairs
+        ):
+            context.note(
+                "competing_subject",
+                "Subject agreement",
+                "Another nominal could be the subject; agreement is not corrected by choosing a noun identity.",
+                (i, pronouns[0]),
+            )
+            return None
+        if (
+            any(a.part_of_speech == "pronoun" for a in values)
+            and context.words[i] not in context.lexicon.possessives
+        ):
+            return None
+        nouns = [a for a in values if a.part_of_speech in {"noun", "proper_noun"}]
+        # Any noun can be a competing participant. Its spelling/category never
+        # decides the role; a supported frame must exclude the subject reading.
+        if nouns and (
+            frame is None
+            or not nominal_cases(nouns)
+            or frame.subject in nominal_cases(nouns)
+        ):
+            return None
+    return pronouns[0], predicate, verbs
 
 
 def _agreement_match(context, pronoun_index, verb_index, finite):
-    """Keep subject agreement separate from object/recipient agreement."""
-    words, tokens = context.words, context.tokens
-    person, number = SUBJECTS[words[pronoun_index]]
+    pronoun = context.lexicon.pronoun(context.words[pronoun_index])
+    person, number = pronoun.person, pronoun.number
     if any(a.features.person is None or a.features.number is None for a in finite):
         return None
     if any((a.features.person, a.features.number) == (person, number) for a in finite):
@@ -70,58 +93,112 @@ def _agreement_match(context, pronoun_index, verb_index, finite):
         return None
     return Match(
         verb_index,
-        "subject." + SUBJECT_IDS[words[pronoun_index]],
-        f"With explicit {tokens[pronoun_index].form}, the verb needs subject person {person}, {number}. Object agreement is kept separate.",
+        "subject." + pronoun.identifier,
+        f"With explicit {context.tokens[pronoun_index].form}, the verb needs subject person {person}, {number}. Object agreement is kept separate.",
         forms,
     )
 
 
 def check_subject_agreement(context):
     matches = []
-    words, tokens, quoted = context.words, context.tokens, context.quoted
-    # Hard boundaries and coordination block cross-clause agreement.
-    begin = 0
-    for end in range(len(tokens) + 1):
-        if end != len(tokens) and words[end] not in CLAUSE_BOUNDARIES:
+    for scope in clause_scopes(context):
+        if coordination_blocks(context, scope):
+            if any(context.lexicon.pronoun(context.words[i]) for i in scope):
+                context.note(
+                    "coordination",
+                    "Subject agreement",
+                    "Coordinated participants require a combined agreement analysis; this single-subject check abstains.",
+                    scope,
+                )
             continue
-        scope = range(begin, end)
-        begin = end + 1
-        if any(index in quoted for index in scope):
-            continue
-        pair = _subject_verb_pair(context, scope, end)
-        if pair is None:
-            continue
-        match = _agreement_match(context, *pair)
-        if match is not None:
+        pair = _subject_verb_pair(context, scope, scope.stop)
+        if pair is not None and (match := _agreement_match(context, *pair)) is not None:
+            repairs = [
+                f"{context.tokens[i].form} → {context.adjective_repairs[i]}"
+                for i in scope
+                if i in context.adjective_repairs
+            ]
+            if repairs:
+                match = replace(
+                    match,
+                    message=match.message
+                    + " Assuming adjective correction: "
+                    + "; ".join(repairs)
+                    + ".",
+                    conditions=tuple(
+                        RequiredEdit(
+                            i,
+                            "The agreement check assumes this unknown word is repaired as an adjective.",
+                            replacement=context.adjective_repairs[i],
+                        )
+                        for i in scope
+                        if i in context.adjective_repairs
+                    ),
+                )
             matches.append(match)
     return tuple(matches)
 
 
-def check_domain_subject_agreement(context, links):
-    """Only animate domain subjects with an inferred class-1 role qualify."""
+def _counted_subject(context, head):
+    for index in range(head - 1, max(-1, head - 4), -1):
+        if cardinal_cases(context.words[index]):
+            context.note(
+                "counted_subject",
+                "Subject number",
+                "A counted subject requires a dedicated agreement analysis.",
+                (index, head),
+            )
+            return True
+        values = context.readings[index]
+        if not values or not all(a.part_of_speech == "adjective" for a in values):
+            break
+    return False
+
+
+def check_subject_number_agreement(context, links):
+    """Animacy must be supplied by morphology, never guessed from noun identity.
+
+    Current default noun resources lack animacy, so this conditional check does
+    not activate there. Singular honorific/plural agreement is not corrected.
+    """
     matches = []
-    if any(cardinal_cases(word) for word in context.words):
-        return ()  # Counted animate subjects need their own agreement treatment.
     for link in links:
-        heads = [
-            a for a in context.readings[link.subject] if a.part_of_speech == "noun"
-        ]
-        numbers = {a.feature("number") for a in heads}
-        if len(numbers) != 1 or None in numbers:
+        if link.subject is None:
             continue
-        number = next(iter(numbers))
+        if _counted_subject(context, link.subject):
+            continue
+        heads = [
+            a
+            for a in context.readings[link.subject]
+            if a.part_of_speech in {"noun", "proper_noun"}
+        ]
+        if not heads or any(a.feature("number") != "plural" for a in heads):
+            continue
         finite = context.verb_readings(context.words[link.predicate])
-        if any(a.features.number is None for a in finite) or any(
-            a.features.number == number for a in finite
+        if not finite or any(
+            a.features.person != 3
+            or a.features.inverted
+            or a.features.number in {None, "plural"}
+            for a in finite
         ):
             continue
-        forms = context.verb_forms(finite, 3, number)
+        if any(a.feature("animacy") is None for a in heads):
+            context.note(
+                "missing_animacy",
+                "Subject number",
+                "Plural-noun agreement needs explicit animacy evidence; the default lexicon does not supply it.",
+                (link.subject, link.predicate),
+            )
+            continue
+        if any(a.feature("animacy") != "animate" for a in heads):
+            continue
+        forms = context.verb_forms(finite, 3, "plural")
         if forms:
             matches.append(
                 Match(
                     link.predicate,
-                    "subject.third_person_domain",
-                    f"The unambiguous animate subject {context.tokens[link.subject].form} requires third-person {number} agreement.",
+                    "subject.animate_plural",
+                    "The uniquely linked plural subject has explicit animate morphology and requires plural agreement.",
                     forms,
                 )
             )

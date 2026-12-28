@@ -3,25 +3,24 @@
   "diagnostics": {
     "cases": 142,
     "gold_edits": 82,
-    "true_positives": 82,
+    "true_positives": 70,
     "false_positives": 0,
-    "false_negatives": 0,
+    "false_negatives": 12,
     "clean_controls": 68,
     "clean_controls_with_false_alarm": 0,
-    "correction_top1": 81,
-    "correction_top3": 82,
+    "correction_top1": 69,
+    "correction_top3": 70,
     "precision": 1.0,
-    "recall": 1.0,
-    "f1": 1.0,
-    "correction_top1_rate": 0.9878,
-    "correction_top3_rate": 1.0,
+    "recall": 0.8537,
+    "f1": 0.9211,
+    "correction_top1_rate": 0.8415,
+    "correction_top3_rate": 0.8537,
     "training_sentence_overlap_ids": [],
     "grammar_rules_exercised": [
       "class1.object.aorist_optative",
       "class1.object.present_future",
       "class1.subject.aorist_optative",
       "class1.subject.present_future",
-      "goods_object.aorist_optative",
       "modifier.dative",
       "modifier.ergative",
       "modifier.genitive",
@@ -221,13 +220,13 @@
       "automatic_goods_object_case": {
         "cases": 13,
         "gold_edits": 13,
-        "true_positives": 13,
+        "true_positives": 1,
         "false_positives": 0,
-        "false_negatives": 0,
+        "false_negatives": 12,
         "clean_controls": 0,
         "clean_controls_with_false_alarm": 0,
-        "correction_top1": 13,
-        "correction_top3": 13
+        "correction_top1": 1,
+        "correction_top3": 1
       },
       "clean_automatic_goods_object_case": {
         "cases": 12,
@@ -251,11 +250,89 @@
           "მომხმარებელს",
           "მომხმარებლები"
         ]
+      },
+      {
+        "id": "O01",
+        "original": "ნივთმა",
+        "expected": "ნივთი",
+        "suggestions": []
+      },
+      {
+        "id": "O02",
+        "original": "პროდუქტმა",
+        "expected": "პროდუქტი",
+        "suggestions": []
+      },
+      {
+        "id": "O03",
+        "original": "ნივთმა",
+        "expected": "ნივთი",
+        "suggestions": []
+      },
+      {
+        "id": "O04",
+        "original": "პროდუქტმა",
+        "expected": "პროდუქტი",
+        "suggestions": []
+      },
+      {
+        "id": "O05",
+        "original": "პროდუქტებმა",
+        "expected": "პროდუქტები",
+        "suggestions": []
+      },
+      {
+        "id": "O06",
+        "original": "ნივთს",
+        "expected": "ნივთი",
+        "suggestions": []
+      },
+      {
+        "id": "O07",
+        "original": "ნივთებმა",
+        "expected": "ნივთი",
+        "suggestions": []
+      },
+      {
+        "id": "O08",
+        "original": "პროდუქტებს",
+        "expected": "პროდუქტი",
+        "suggestions": []
+      },
+      {
+        "id": "O10",
+        "original": "წიგნმა",
+        "expected": "წიგნი",
+        "suggestions": []
+      },
+      {
+        "id": "O11",
+        "original": "წიგნმა",
+        "expected": "წიგნი",
+        "suggestions": []
+      },
+      {
+        "id": "O12",
+        "original": "ამანათმა",
+        "expected": "ამანათი",
+        "suggestions": []
+      },
+      {
+        "id": "O13",
+        "original": "ამანათმა",
+        "expected": "ამანათი",
+        "suggestions": []
       }
     ],
-    "note": "Authored development diagnostics, not independent expert gold or general-domain accuracy. Unknown words without proposals are counted separately. General clause/modifier checks receive explicit syntax; restricted goods-object links are inferred automatically."
+    "note": "Authored development diagnostics, not independent expert gold or general-domain accuracy. Unknown words without proposals are counted separately. Supplied syntax links are honored; automatic roles require unique grammatical evidence. Original gold edits are retained even where removing noun-role shortcuts reduces automatic coverage."
   },
   "model": {
+    "grammar_inventory": {
+      "frames": 16,
+      "attested_lexemes": 16,
+      "unknown_valency": 1,
+      "note": "Lexeme attestation is distinct from independent validation of lexical properties."
+    },
     "training_sentences": 140,
     "context_vocabulary": 1066,
     "candidate_words": 126228,
@@ -266,10 +343,12 @@
       "data/lexicon/forms.jsonl.gz": "472f7a0da5695b0653c5e1172776ecc65305c3e167ff1598fa6d7bf0421a2ba6",
       "data/fst/expanded/nouns.csv": "828cbc47a1628d44de752d573bf6c70447baaff754305fee5f404ea38711c72c",
       "data/fst/verbs/expanded/rules.csv": "57cc568e58f2b475b13adeffed143343311e5f57cc1604d89bc943c6652fc15a",
-      "src/ufleba_lens/spelling/checker.py": "fcde519abc9389d9738912d0f091e0ff3353128aefe2cd56ac4f0c85b5295967",
+      "src/ufleba_lens/spelling/checker.py": "698713a6ab1f4ac075c19cafef03399c229b564fccf4d874f5a68709bd77c1ab",
       "src/ufleba_lens/spelling/distance.py": "228328a56d80c3f05343a54b080ca6877b8335b4d861aab47146c2fbf9ead5dc",
       "src/ufleba_lens/spelling/lexical_reviews.py": "12ecc03aa44ee5668df803203f11bc24c783517111d71e082367a11152b5fc3d",
       "data/spelling/lexical_reviews.json": "fe0b5cb4c6d8c9771c04998649d99cf5d7c985d3b56879f07060e538e59064c1",
+      "data/lexicon/grammar.json": "dcc3011943ea30b5cefd60d990c09891e1b1af679a131a5500571b2b56983b76",
+      "src/ufleba_lens/lexicon/grammar.py": "cf41fd9e90ee9639424768d0177f62675f4d2603aac219a26ece145ddcb4bb17",
       "src/ufleba_lens/morphology/models.py": "4590279a5d5edebc1a80129d1a13d5622a39498650ce2323fef135852acd0661",
       "src/ufleba_lens/morphology/analyzer.py": "4aff45b01102af42d0cabfe13208ee3e3ea7ed1dd6cb02902b607a6b0791f704",
       "src/ufleba_lens/morphology/__init__.py": "b1543f2a212083d91fd7dae7c55142ca4ba29b680c6f4b98dbc0abddf489833d",
@@ -293,36 +372,30 @@
     "note": "Small domain-corpus n-gram baseline; source text may contain preserved spelling noise. Dictionary forms and FST domain paradigms supply candidates. No evaluation correction pairs are loaded.",
     "ranking": "Spelling: edit distance first, n-gram context breaks ties. Grammar: constrained inflections ranked by context and edit cost.",
     "implementation_inputs": {
-      "src/ufleba_lens/spelling/catalog.py": "52e63ac42a03950a07271a2d2a71879cda3fb5fb5393750104b87695b84a93c2",
+      "src/ufleba_lens/spelling/catalog.py": "55ce652580e9f4e61f45761bb5e7244dab922e38cf6412da65d0d8804e4413d3",
       "src/ufleba_lens/spelling/language_model.py": "99597db6558a0c983f51da36e9c722c157c50467bab8b3342e912006e8627726",
-      "src/ufleba_lens/spelling/models.py": "21f1507087517637d4621c62424e9859513379476e495e7c8dbeb407d516f08f",
-      "src/ufleba_lens/spelling/syntax_links.py": "81c6a3a24a0132b4cf05f993613614faf41887e431f2939e23b9e39e4bf87ca4",
+      "src/ufleba_lens/spelling/models.py": "3516a362a6b51e1a317b6c4cde4b5e40d03535907be31e1eef725a0ff5e2e422",
+      "src/ufleba_lens/spelling/syntax_links.py": "e4b8d4f9b336d99b9be235045591e5ff46a2263522d34f0cd8ccd5ca9a3167db",
       "src/ufleba_lens/spelling/__init__.py": "48077337fba432a5443b0018165c211c2b0d6dc9ba7caf2323650895ac44a8f6",
-      "src/ufleba_lens/spelling/rules.py": "742142f3f66dbe84fd046eee2e1109d76e2bb106a992e77e3c13abda56834bfe",
+      "src/ufleba_lens/spelling/rules.py": "b4f1de4f07dcb54c40217531aa031f919ed419ca543e3fc66f4db4312dba2e43",
       "src/ufleba_lens/spelling/distance.py": "228328a56d80c3f05343a54b080ca6877b8335b4d861aab47146c2fbf9ead5dc",
-      "src/ufleba_lens/spelling/grammar.py": "196c76922e92d6a3cdc36058074bf2aa7428bae32f014aa1069218e30a9cc945",
+      "src/ufleba_lens/spelling/grammar.py": "736a9e2bdc7e4aa07bba26f8edeae4c17e4dc703603a87aa99c63223c17f0f98",
       "src/ufleba_lens/spelling/lexical_reviews.py": "12ecc03aa44ee5668df803203f11bc24c783517111d71e082367a11152b5fc3d",
+      "src/ufleba_lens/spelling/frames.py": "a014c482af7ce42d712f3d104ec92d19fd38a95ce3ff3f034d411bfe991d1818",
       "src/ufleba_lens/spelling/numerals.py": "bb132b3dc77d470a3a87818caf83af914e913b4f3890943f13159a00761a3396",
-      "src/ufleba_lens/spelling/object_cases.py": "ddf99382b42cc8305b18b5693b60e79eed18c05414912fdcd271b1cc1fd80a83",
-      "src/ufleba_lens/spelling/checker.py": "fcde519abc9389d9738912d0f091e0ff3353128aefe2cd56ac4f0c85b5295967",
-      "src/ufleba_lens/spelling/grammar_rules/postpositions.py": "a08f4b5daaa4cd08c047877a1f4fa8afde92c98e293ef67505c8d46d0215e516",
+      "src/ufleba_lens/spelling/checker.py": "698713a6ab1f4ac075c19cafef03399c229b564fccf4d874f5a68709bd77c1ab",
+      "src/ufleba_lens/spelling/dependencies.py": "3296462fb046dd85043ff19a7a2a6de07be7ee30e30887808a6da6620c8afa2e",
+      "src/ufleba_lens/spelling/grammar_rules/postpositions.py": "0d74b11f30c94597ad1e4d382b867c421e452acf9e4d829977143f0f51d4645a",
       "src/ufleba_lens/spelling/grammar_rules/__init__.py": "a5092902d682f02cef976b632c5ec54c87356506d3d05d25600e294730a030ef",
-      "src/ufleba_lens/spelling/grammar_rules/context.py": "f5f998a61eaf3c40be5a775fc45aa153c935c0964542cdb269b939f83f0c020b",
-      "src/ufleba_lens/spelling/grammar_rules/number_agreement.py": "b39c631ad7ae3ba7954ecdfeeb9a0405bd1a2d289cafbc6cd5016ae006b5435e",
-      "src/ufleba_lens/spelling/grammar_rules/subject_agreement.py": "b637fff4db23bfb05fc85bc6e9f4bf7b0c4e41acdb2c6fa2c90e1ef457edba3d",
-      "src/ufleba_lens/spelling/grammar_rules/clause_cases.py": "6f446d5848355b138f0a9948f501d91075221768f5990a4ecd491a0baa3440e7",
-      "src/ufleba_lens/spelling/grammar_rules/modifiers.py": "c2735d4179a37c268a154be6eecd822a451286b83612dc5ff948008e7bb91ce0"
+      "src/ufleba_lens/spelling/grammar_rules/context.py": "b98b4d59962807105decdf9e3e4ade6173244a92eec6a1f7d8f306f62284abb7",
+      "src/ufleba_lens/spelling/grammar_rules/number_agreement.py": "bbb2e5f43c40da98f513f57ef6870c904d5a1fa58720140f7d827795a2880651",
+      "src/ufleba_lens/spelling/grammar_rules/subject_agreement.py": "edb3dfbe2204782a310e5cd6ba77ec385eb8cd58b97a830b6ca2a9e0397f2518",
+      "src/ufleba_lens/spelling/grammar_rules/clause_cases.py": "688462c893e4bf7d771cfca269907fa285599d63d6535b2de2fd1d1c72d0099b",
+      "src/ufleba_lens/spelling/grammar_rules/modifiers.py": "76744da8ac16c518dd134b40124362790b927195a5cd158ad47fbffb6090cf25"
     }
   },
   "case_file_sha256": "238ce3dd2a8bfab920a641dee3f643ba386adc06c1d25fc25d67b819bb39d7b9",
   "rule_catalog": [
-    {
-      "id": "goods_object.aorist_optative",
-      "family": "goods_object_case",
-      "description": "A single goods noun is the nominative object of a reviewed purchase/delivery verb with first/second-person subject agreement in aorist/optative. Ambiguous clauses are skipped.",
-      "reference": "https://georgian.se/kartuli/GeoGrammar/05Verb/Conjugation/ConjGen/01Screeves.html",
-      "uses_syntax_links": false
-    },
     {
       "id": "numeral.noun_number",
       "family": "numeral_number",
@@ -359,9 +432,9 @@
       "uses_syntax_links": false
     },
     {
-      "id": "subject.third_person_domain",
+      "id": "subject.animate_plural",
       "family": "subject_agreement",
-      "description": "An unambiguous animate domain subject requires third-person number agreement in a reviewed transitive clause; inanimate heads never trigger this rule.",
+      "description": "Plural-subject number agreement requires explicit animacy=animate morphological evidence and a unique role. The default noun resource does not currently supply animacy; noun spelling never determines it.",
       "reference": "https://universaldependencies.org/ka/index.html",
       "uses_syntax_links": false
     },
@@ -466,28 +539,28 @@
     {
       "id": "class1.subject.present_future",
       "family": "clause_case",
-      "description": "Class-1 subject case in present_future; uses a reviewed automatic frame or a supplied syntactic role link.",
+      "description": "Class-1 subject case in present_future; automatic only when grammatical constraints license a unique role, or with supplied syntax links. Two plausible assignments remain unresolved.",
       "reference": "https://georgian.se/kartuli/GeoGrammar/05Verb/Conjugation/ConjGen/01Screeves.html",
       "uses_syntax_links": true
     },
     {
       "id": "class1.subject.aorist_optative",
       "family": "clause_case",
-      "description": "Class-1 subject case in aorist_optative; uses a reviewed automatic frame or a supplied syntactic role link.",
+      "description": "Class-1 subject case in aorist_optative; automatic only when grammatical constraints license a unique role, or with supplied syntax links. Two plausible assignments remain unresolved.",
       "reference": "https://georgian.se/kartuli/GeoGrammar/05Verb/Conjugation/ConjGen/01Screeves.html",
       "uses_syntax_links": true
     },
     {
       "id": "class1.object.present_future",
       "family": "clause_case",
-      "description": "Class-1 object case in present_future; uses a reviewed automatic frame or a supplied syntactic role link.",
+      "description": "Class-1 object case in present_future; automatic only when grammatical constraints license a unique role, or with supplied syntax links. Two plausible assignments remain unresolved.",
       "reference": "https://georgian.se/kartuli/GeoGrammar/05Verb/Conjugation/ConjGen/01Screeves.html",
       "uses_syntax_links": true
     },
     {
       "id": "class1.object.aorist_optative",
       "family": "clause_case",
-      "description": "Class-1 object case in aorist_optative; uses a reviewed automatic frame or a supplied syntactic role link.",
+      "description": "Class-1 object case in aorist_optative; automatic only when grammatical constraints license a unique role, or with supplied syntax links. Two plausible assignments remain unresolved.",
       "reference": "https://georgian.se/kartuli/GeoGrammar/05Verb/Conjugation/ConjGen/01Screeves.html",
       "uses_syntax_links": true
     },

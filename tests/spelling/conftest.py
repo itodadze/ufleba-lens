@@ -48,6 +48,12 @@ def checker():
             ("თანხა", "თანხ", "vowel_a_truncating"),
             ("ხელშეკრულება", "ხელშეკრულებ", "vowel_a_truncating"),
             ("ფოტო", "ფოტო", "vowel_o_stable"),
+            ("ექიმი", "ექიმ", "consonant_stable"),
+            ("სტუდენტი", "სტუდენტ", "consonant_stable"),
+            ("წერილი", "წერილ", "consonant_stable"),
+            ("დავალება", "დავალებ", "vowel_a_truncating"),
+            ("ქვა", "ქვ", "vowel_a_truncating"),
+            ("აზრი", "აზრ", "consonant_stable"),
         ]
     ]
     directory = PROJECT_ROOT / "data/fst/verbs"

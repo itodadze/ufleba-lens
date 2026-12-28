@@ -3,10 +3,8 @@
 from collections import defaultdict
 from dataclasses import replace
 
-from ufleba_lens.spelling.grammar_rules.clause_cases import (
-    check_clause_cases,
-    check_goods_object_cases,
-)
+from ufleba_lens.lexicon.grammar import default_lexicon
+from ufleba_lens.spelling.grammar_rules.clause_cases import check_clause_cases
 from ufleba_lens.spelling.grammar_rules.context import (
     NOMINAL_PARTS_OF_SPEECH,
     Match,
@@ -19,20 +17,20 @@ from ufleba_lens.spelling.grammar_rules.number_agreement import (
 )
 from ufleba_lens.spelling.grammar_rules.postpositions import check_postpositions
 from ufleba_lens.spelling.grammar_rules.subject_agreement import (
-    check_domain_subject_agreement,
     check_subject_agreement,
+    check_subject_number_agreement,
 )
-from ufleba_lens.spelling.object_cases import infer_object_links
 from ufleba_lens.spelling.syntax_links import infer_clause_links, infer_modifier_links
 
 __all__ = ["GrammarChecker", "Match"]
 
 
 class GrammarChecker:
-    def __init__(self, morphology):
+    def __init__(self, morphology, *, lexicon=None):
         self.morphology = morphology
+        self.lexicon = lexicon or default_lexicon()
 
-    def automatic(
+    def check(
         self,
         tokens,
         readings,
@@ -40,20 +38,20 @@ class GrammarChecker:
         adjective_repairs=None,
         supplied_links=(),
         supplied_modifiers=(),
+        diagnostics=None,
     ):
-        context = RuleContext(self.morphology, tokens, readings)
-        clauses = tuple(infer_clause_links(context, supplied_links))
-        inferred = tuple(
-            infer_object_links(
-                tokens, readings, context.verb_readings, supplied_links=supplied_links
-            )
+        context = RuleContext(
+            self.morphology,
+            tokens,
+            readings,
+            lexicon=self.lexicon,
+            adjective_repairs=adjective_repairs,
+            diagnostics=diagnostics,
         )
+        clauses = (*supplied_links, *infer_clause_links(context, supplied_links))
         # Object case informs the following counted-noun correction. Keep rule
         # order stable: the first match supplies a combined proposal's rule ID.
-        case_matches = (
-            *check_goods_object_cases(context, inferred),
-            *check_clause_cases(context, clauses),
-        )
+        case_matches = (*check_clause_cases(context, clauses),)
         case_overrides = {
             m.token_index: dict(m.required_features)["case"] for m in case_matches
         }
@@ -62,7 +60,6 @@ class GrammarChecker:
             *check_counted_noun_number(
                 context,
                 adjective_repairs=adjective_repairs,
-                object_links=inferred,
                 case_overrides=case_overrides,
             ),
             *check_postpositions(context),
@@ -75,18 +72,14 @@ class GrammarChecker:
             *nominal_matches,
             *check_modifier_cases(
                 context,
-                infer_modifier_links(context, supplied_modifiers),
+                (
+                    *supplied_modifiers,
+                    *infer_modifier_links(context, supplied_modifiers),
+                ),
                 head_constraints=constraints,
             ),
             *check_subject_agreement(context),
-            *check_domain_subject_agreement(context, clauses),
-        )
-
-    def linked(self, tokens, readings, clause_links=(), modifier_links=()):
-        context = RuleContext(self.morphology, tokens, readings)
-        return (
-            *check_clause_cases(context, clause_links),
-            *check_modifier_cases(context, modifier_links),
+            *check_subject_number_agreement(context, clauses),
         )
 
     def combine(self, matches, readings):
@@ -127,5 +120,15 @@ class GrammarChecker:
                     replacements=tuple(sorted(forms)),
                     message=" ".join(dict.fromkeys(m.message for m in group)),
                     required_features=tuple(sorted(constraints.items())),
-                    related_rules=tuple(dict.fromkeys(m.rule_id for m in group[1:])),
+                    related_rules=tuple(
+                        dict.fromkeys(
+                            r
+                            for m in group
+                            for r in (m.rule_id, *m.related_rules)
+                            if r != group[0].rule_id
+                        )
+                    ),
+                    conditions=tuple(
+                        dict.fromkeys(c for m in group for c in m.conditions)
+                    ),
                 )

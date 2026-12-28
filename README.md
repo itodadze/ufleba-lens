@@ -51,6 +51,8 @@ source dictionaries, while `data/lexicon/` and `data/fst/` hold built resources.
 The other domain folders contain reference cases, settings and evaluation reports.
 
 The checker lists its named rules and examples in **Supported grammar rules**.
+Runtime lexical properties live in [grammar.json](data/lexicon/grammar.json); catalog sentences are display examples.
+The checker explains abstentions and requires compatible prerequisite edits in correction previews.
 Search uses 42 passages from 52 corpus sentences, including scoped research findings.
 The [Georgian difficulties](docs/georgian_difficulties.md) distinguish implemented behavior from remaining limits.
 

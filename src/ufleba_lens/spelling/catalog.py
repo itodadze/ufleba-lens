@@ -7,7 +7,6 @@ _FAMILIES = {
     "postposition_case": "Postposition case · თანდებულთან ბრუნვა",
     "personal_postposition": "Pronoun before a postposition · ნაცვალსახელის ფორმა",
     "numeral_number": "Counted noun · რიცხვითი სახელი და არსებითი სახელი",
-    "goods_object_case": "Purchase/delivery object · ობიექტის ბრუნვა",
     "clause_case": "Transitive clause case · ქვემდებარისა და ობიექტის ბრუნვა",
     "modifier_case": "Adjective–noun agreement · მსაზღვრელ-საზღვრულის შეთანხმება",
 }
@@ -21,9 +20,9 @@ _CASES = {
 
 def _example(rule):
     identifier = rule.id
-    if identifier == "subject.third_person_domain":
+    if identifier == "subject.animate_plural":
         return (
-            "Animate third-person subject",
+            "Animate plural subject (requires explicit animacy evidence)",
             "მოვაჭრეებმა ნივთი დააბრუნა.",
             "მოვაჭრეებმა ნივთი დააბრუნეს.",
         )
@@ -79,11 +78,7 @@ def _example(rule):
         return f"Class-1 {role}: {series.replace('_', ' ')}", *examples[role, series]
     if identifier == "numeral.noun_number":
         return "Singular noun after a cardinal", "სამი ნივთები", "სამი ნივთი"
-    return (
-        "Goods object in aorist/optative",
-        "ხუთი ნივთმა შევიძინე.",
-        "ხუთი ნივთი შევიძინე.",
-    )
+    raise ValueError(f"Missing display example for grammar rule: {identifier}")
 
 
 def rule_catalog():
@@ -98,7 +93,9 @@ def rule_catalog():
                 "Incorrect": incorrect,
                 "Correct": correct,
                 "Coverage": (
-                    "Automatic for supported local structures; supplied links otherwise"
+                    "Requires explicit animacy=animate morphology; absent from the default noun resource"
+                    if rule.id == "subject.animate_plural"
+                    else "Automatic only with a unique grammatical role; supplied links otherwise"
                     if rule.uses_syntax_links
                     else "Automatic within documented restrictions"
                 ),

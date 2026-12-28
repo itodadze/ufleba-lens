@@ -63,6 +63,8 @@ def checker_version(root):
         root / CORPUS_PATH,
         root / "data/lexicon/forms.jsonl.gz",
         root / "data/spelling/lexical_reviews.json",
+        root / "data/lexicon/grammar.json",
+        root / "src/ufleba_lens/lexicon/grammar.py",
     ]
     paths.extend((root / "src/ufleba_lens/spelling").rglob("*.py"))
     return morphology_version(root) + _file_versions(paths)

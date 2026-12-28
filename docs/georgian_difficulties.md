@@ -23,16 +23,16 @@ The original Phase 1 prototypes are retained as small teaching examples. The imp
 - **Problem:** A subject is not always nominative. Case patterns depend on verb class and screeve.
 - **Example:** C06: **გამყიდველმა თეთრი დინამიკი გამომიგზავნა**. **გამყიდველმა** is the ergative subject; **დინამიკი** is the nominative direct object.
 - **Prototype:** [`analyze_clause()`](../src/ufleba_lens/prototypes/syntax.py) assigns roles using declared class-1 transitive case frames: nominative/dative in present/future, ergative/nominative in aorist/optative. Competing phrases remain alternatives.
-- **Implemented:** [Case-frame checks](../src/ufleba_lens/spelling/grammar_rules/clause_cases.py) now accept automatically detected reviewed animate-actor/domain-object clauses as well as supplied links. Selected semantic constructions also use ergative roles.
-- **Still limited / expansion:** Automatic frames require reviewed verb senses and unambiguous domain participants. Inverted verbs, coordination and additional heads are excluded; more classes require reviewed frames.
+- **Implemented:** [Case-frame checks](../src/ufleba_lens/spelling/grammar_rules/clause_cases.py) use [reviewed lexical classes/valency](../data/lexicon/grammar.json) and unique case/agreement assignments, or supplied links. No noun-role allowlists are used. Selected semantic constructions also use ergative roles.
+- **Still limited / expansion:** Unreviewed verb senses, inversion, coordination and competing role assignments abstain. The same masdar does not establish the same voice/valency. More verb classes need lexical evidence.
 
 ## 4. თავისუფალი სიტყვათწყობა
 
 - **Problem:** Position alone cannot reliably identify grammatical roles. Reordering can preserve roles while changing emphasis.
 - **Example:** C06-based variations: **გამყიდველმა თეთრი დინამიკი გამომიგზავნა** / **თეთრი დინამიკი გამყიდველმა გამომიგზავნა**.
 - **Prototype:** [`analyze_ordered_clause()`](../src/ufleba_lens/prototypes/syntax.py) accepts intact noun phrases and a predicate in different positions. All six controlled subject/object/verb orders produce the same dependency links.
-- **Implemented:** [Automatic grammar links](../src/ufleba_lens/spelling/syntax_links.py) identify domain roles independently of noun position. [Simple obligations](../src/ufleba_lens/semantics/modal.py) preserve roles across intact participant-phrase reorderings. Both paths have reordering tests.
-- **Still limited / expansion:** Complex construction rules retain ordering constraints. This does not cover arbitrary word shuffling, discontinuous phrases or information structure.
+- **Implemented:** [Automatic grammar links](../src/ufleba_lens/spelling/syntax_links.py) use case/agreement constraints independently of noun position. [Simple obligations](../src/ufleba_lens/semantics/modal.py) require a unique nominative holder before the modal; the complement's case-marked arguments can reorder. Both paths have reordering tests.
+- **Still limited / expansion:** Two nominative nouns do not identify their roles by vocabulary. Ambiguous reorderings abstain; construction rules still restrict clause structure. Arbitrary shuffling, discontinuous phrases and information structure remain unsupported.
 
 ## 5. მიბმული თანდებულები და მეშველი ზმნის მოკლე ფორმები
 
@@ -73,3 +73,16 @@ The original Phase 1 prototypes are retained as small teaching examples. The imp
 - **Prototype:** [`interpret_address()`](../src/ufleba_lens/prototypes/participants.py) separates grammatical agreement from possible addressee counts and honorific register. Politeness alone still allows one or multiple addressees.
 - **Implemented:** [Agreement checks](../src/ufleba_lens/spelling/grammar_rules/subject_agreement.py) keep grammatical plural. [Context diagnostics](../src/ufleba_lens/semantics/context.py) display one-person-polite and multiple-person possibilities for supported second-person plural roles.
 - **Still limited / expansion:** Neither a plural marker nor agreement alone fixes headcount or register. Dialogue context would be needed to select a pragmatic interpretation.
+
+## Grammar coverage after removing noun-role lists
+
+The shared [grammatical lexicon](../data/lexicon/grammar.json) records pronoun forms, adposition case/position and reviewed verb classes/valency. Each verb property carries its source, location, review method and qualification; current entries are project reviews, not independent expert verification. Unknown recipient valency remains `null`. Startup checks match each lemma **and citation** against the morphology inventory; existence alone does not validate valency. Display examples remain separate in the rule catalog.
+
+- **Supported:** `მე ექიმმა მივიღე → მე ექიმი მივიღე` uses explicit subject agreement; `ექიმმა სტუდენტს მიიღო → ექიმმა სტუდენტი მიიღო` uses an ergative subject anchor. Noun identity does not choose either role.
+- **Ambiguous:** `ექიმი სტუდენტი მიიღო` has two nominative candidates. `ნივთმა შევიძინე` lacks an expressed subject anchor and can admit competing repair interpretations. Automatic case correction abstains; supplied syntax links remain available.
+- **Unavailable by default:** plural-noun number correction requires explicit `animacy=animate` morphology. The default noun resource does not supply it; a short list of human nouns no longer substitutes for evidence.
+- **Meaning:** verb-to-sense mappings remain a controlled lexical vocabulary. Simple-obligation roles are selected by construction structure, never by a list of actor nouns. This is bounded parsing, not unrestricted semantic understanding.
+- **Visible abstentions:** the checker report and app explain ambiguous roles/attachments, unknown frames or valency, coordination and missing animacy. These diagnostics are separate from detected errors; absence of a diagnostic still does not certify unrestricted grammar coverage. Independent complete clauses joined by a conjunction remain checkable.
+- **Dependent edits:** `მოვაჭრემ კარგმა ნივთს დააბრუნა` proposes `კარგი` conditional on `ნივთი`. The preview requires both selections; it also enforces specific spelling repairs assumed by grammar checks. Automatic and supplied links share final case/number constraints, so combined noun corrections stay compatible with adjective proposals.
+
+The original spelling benchmark is retained so lost automatic coverage remains visible in evaluation.

@@ -1,43 +1,36 @@
-"""Clear goods-object errors work automatically; ambiguous clauses stay untouched."""
+"""Case corrections need grammatical anchors, independent of a noun's identity."""
 
 from dataclasses import replace
+from itertools import permutations
 
 import pytest
 
+from ufleba_lens.spelling.grammar_rules.context import RuleContext
 from ufleba_lens.spelling.models import ClauseLink, apply_edits
-from ufleba_lens.spelling.object_cases import infer_object_links
+from ufleba_lens.spelling.syntax_links import infer_clause_links
 from ufleba_lens.text import tokenize
 
 
 @pytest.mark.parametrize(
     "text,corrected",
     [
-        (
-            "გუშინ ხუთი ნივთმა შევიძინე და ჯერ არ მოსულა.",
-            "გუშინ ხუთი ნივთი შევიძინე და ჯერ არ მოსულა.",
-        ),
-        ("რატომ არ მოიტანეთ ჩემი პროდუქტმა?", "რატომ არ მოიტანეთ ჩემი პროდუქტი?"),
-        ("ნივთმა შევიძინე.", "ნივთი შევიძინე."),
-        ("შევიძინე ნივთმა.", "შევიძინე ნივთი."),
-        ("რატომ ჩემი პროდუქტმა არ მოიტანეთ?", "რატომ ჩემი პროდუქტი არ მოიტანეთ?"),
-        ("რატომ არ მოიტანეთ ჩემი პროდუქტებმა?", "რატომ არ მოიტანეთ ჩემი პროდუქტები?"),
-        ("გუშინ ნივთს შევიძინე.", "გუშინ ნივთი შევიძინე."),
-        ("ხუთი ნივთებმა შევიძინე.", "ხუთი ნივთი შევიძინე."),
-        ("სამი პროდუქტებს მოვიტანე.", "სამი პროდუქტი მოვიტანე."),
-        ("შენ ამანათმა მოიტანე.", "შენ ამანათი მოიტანე."),
-        ("წიგნმა ვიყიდე.", "წიგნი ვიყიდე."),
-        ("იყიდე წიგნმა.", "იყიდე წიგნი."),
-        ("მიიტანეთ ამანათმა.", "მიიტანეთ ამანათი."),
-        ("ამანათმა მოვიტანო?", "ამანათი მოვიტანო?"),
+        ("მე ნივთმა შევიძინე.", "მე ნივთი შევიძინე."),
+        ("მე ხუთი ნივთებმა შევიძინე.", "მე ხუთი ნივთი შევიძინე."),
+        ("მე ექიმმა მივიღე.", "მე ექიმი მივიღე."),
+        ("მე ქვამ შევიძინე.", "მე ქვა შევიძინე."),
+        ("თქვენ სტუდენტმა მიიღეთ.", "თქვენ სტუდენტი მიიღეთ."),
+        ("ჩვენ წერილმა დავწერეთ.", "ჩვენ წერილი დავწერეთ."),
+        ("მე ექიმი მივიღებ.", "მე ექიმს მივიღებ."),
     ],
 )
-def test_automatic_object_case_in_known_purchase_and_delivery_clauses(
+def test_explicit_subject_licenses_generic_object_case_corrections(
     checker, text, corrected
 ):
     result = checker.check(text)
-    assert result.text == text
-    (issue,) = result.issues
-    assert issue.rule_id == "goods_object.aorist_optative"
+    grammar = [i for i in result.issues if i.kind == "grammar"]
+    assert len(grammar) == 1
+    issue = grammar[0]
+    assert issue.rule_id.startswith("class1.object.")
     assert (
         apply_edits(
             text,
@@ -52,63 +45,97 @@ def test_automatic_object_case_in_known_purchase_and_delivery_clauses(
         )
         == corrected
     )
-    assert not checker.check(corrected).issues
-    if issue.original in {"ნივთებმა", "პროდუქტებს"}:
-        assert "numeral.noun_number" in issue.related_rules
+    assert not [i for i in checker.check(corrected).issues if i.kind == "grammar"]
 
 
 @pytest.mark.parametrize(
     "text",
     [
-        "ნივთები ვიყიდე.",
-        "ხუთი ნივთი შევიძინე.",
-        "რატომ არ მოიტანეთ ჩემი პროდუქტი?",
-        "მოვაჭრემ ნივთი იყიდა.",  # Human actor, third-person subject.
-        "მყიდველმა შევიძინე.",  # Human noun may be a mistyped subject.
-        "მოვაჭრემ ნივთმა შევიძინე.",  # Multiple possible nominal heads.
-        "ნივთმა პროდუქტმა შევიძინე.",
-        "მე თქვენ ნივთმა მოიტანეთ.",  # Competing pronouns.
-        "ნივთებში ვიყიდე.",  # Bound postposition cannot disappear.
-        "ნივთიც ვიყიდე.",  # Clitic cannot disappear.
-        "ნივთის შესახებ ვიყიდე.",  # This noun belongs to a postpositional phrase.
-        "ნივთმა მივიღე.",  # Unreviewed verb frame: use explicit links.
-        "ნივთმა მოიტანს.",  # Third-person subject is not inferred.
-        "ნივთმა მოიტანთ.",  # Series I: this automatic rule only handles II.
-        "ნივთმა მიმიღია.",  # Inversion is outside this rule.
-        "ნივთმა მოვიტანე მოიტანეთ.",  # Two predicates in one scope.
-        "ნივთმა ჰჰჰჰჰჰ მოვიტანე.",  # Unknown material: do not infer a role.
-        "„ნივთმა შევიძინე.“",
+        "ნივთმა შევიძინე.",
+        "მყიდველმა შევიძინე.",
+        "მოვაჭრე ნივთი დააბრუნა.",
+        "ექიმი სტუდენტი მიიღო.",
+        "მოვაჭრეებმა ნივთი დააბრუნა.",
+        "რატომ არ მოიტანეთ ჩემი პროდუქტმა?",
+        "გუშინ ხუთი ნივთმა შევიძინე და ჯერ არ მოსულა.",
+        "მოვაჭრემ ნივთმა შევიძინე.",
+        "მე თქვენ ნივთმა მოიტანეთ.",
+        "ნივთებში ვიყიდე.",
+        "ნივთებიც ვიყიდე.",
+        "„მე ნივთმა შევიძინე“.",
     ],
 )
-def test_does_not_generalize_to_ambiguous_roles_other_frames_or_quoted_text(
-    checker, text
-):
-    assert not [
-        i
-        for i in checker.check(text).issues
-        if i.rule_id == "goods_object.aorist_optative"
-    ]
+def test_unanchored_or_ambiguous_constructions_abstain(checker, text):
+    assert not [i for i in checker.check(text).issues if i.kind == "grammar"]
 
 
-def test_explicit_links_take_precedence_over_automatic_role_inference(checker):
+@pytest.mark.parametrize("order", list(permutations(("ექიმმა", "სტუდენტს", "მიიღო"))))
+def test_case_evidence_identifies_roles_for_unlisted_nouns_in_any_order(checker, order):
+    (issue,) = [i for i in checker.check(" ".join(order)).issues if i.kind == "grammar"]
+    assert (
+        issue.original == "სტუდენტს" and issue.suggestions[0].replacement == "სტუდენტი"
+    )
+
+
+def test_supplied_roles_override_automatic_inference(checker):
     result = checker.check(
-        "ნივთმა შევიძინე",
-        clause_links=(link for link in [ClauseLink(1, direct_object=0)]),
+        "ნივთმა შევიძინე", clause_links=[ClauseLink(1, direct_object=0)]
     )
     (issue,) = [i for i in result.issues if i.kind == "grammar"]
     assert issue.rule_id == "class1.object.aorist_optative"
 
 
-def test_scope_stops_at_coordination_and_does_not_rewrite_the_second_clause(checker):
-    result = checker.check("ნივთმა მოვიტანე და პროდუქტმა მოიტანს.")
-    (issue,) = [i for i in result.issues if i.kind == "grammar"]
-    assert issue.original == "ნივთმა"
-
-
-def test_a_shared_lemma_does_not_make_a_different_voice_a_transitive_frame(checker):
-    tokens = tokenize("ნივთმა შევიძინე")
+def test_a_shared_lemma_does_not_make_an_unreviewed_voice_a_transitive_frame(checker):
+    tokens = tokenize("მე ნივთმა შევიძინე")
     readings = [checker.readings(t.form) for t in tokens]
-    values = checker.morphology.verbs.analyze("შევიძინე")
-    assert values
-    other_voice = [replace(a, source_citation="შეეძინება") for a in values]
-    assert not list(infer_object_links(tokens, readings, lambda word: other_voice))
+    context = RuleContext(checker.morphology, tokens, readings)
+    values = context.verb_readings("შევიძინე")
+    context.verb_readings = lambda word: tuple(
+        replace(a, source_citation="შეეძინება") for a in values
+    )
+    assert not list(infer_clause_links(context))
+
+
+def test_dative_recipient_is_not_relabelled_as_direct_object(checker):
+    assert not [
+        i
+        for i in checker.check("მოვაჭრემ მომხმარებელს მიაწოდა").issues
+        if i.kind == "grammar"
+    ]
+
+
+def test_case_constraints_can_disambiguate_person_readings_without_word_lists(checker):
+    tokens = tokenize("ექიმმა სტუდენტს მიიღო")
+    ctx = RuleContext(
+        checker.morphology, tokens, [checker.readings(t.form) for t in tokens]
+    )
+    readings = ctx.verb_readings("მიიღო")
+    alternate = replace(
+        readings[0],
+        features=replace(readings[0].features, person=2, screeve="optative"),
+    )
+    ctx.verb_readings = lambda word: (*readings, alternate)
+    (link,) = infer_clause_links(ctx)
+    assert (link.subject, link.direct_object) == (0, 1)
+
+
+def test_subject_and_object_features_from_different_readings_are_not_combined(checker):
+    tokens = tokenize("ექიმმა სტუდენტს მიიღო")
+    ctx = RuleContext(
+        checker.morphology, tokens, [checker.readings(t.form) for t in tokens]
+    )
+    base = ctx.verb_readings("მიიღო")[0]
+    first = replace(
+        base,
+        features=replace(
+            base.features, person=3, object_person=1, object_role="direct_object"
+        ),
+    )
+    second = replace(
+        base,
+        features=replace(
+            base.features, person=2, object_person=3, object_role="direct_object"
+        ),
+    )
+    ctx.verb_readings = lambda word: (first, second)
+    assert not tuple(infer_clause_links(ctx))

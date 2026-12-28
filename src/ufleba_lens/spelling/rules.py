@@ -1,14 +1,15 @@
 """Rule catalog, references and constants; executable checks live in grammar_rules/.
 
-Automatic families use explicit I/II-person pronouns, adjacent postpositions and
-bounded cardinal–noun phrases.
-Clear purchase/delivery objects have a bounded automatic case check. Reviewed
-animate-actor/goods clauses and local adjective phrases also supply safe links.
-Other structures require supplied links; first/nearest noun is never a subject
-heuristic. The catalog contains check variants, not independent parsers.
+Automatic families use explicit pronoun agreement, lexical adposition properties,
+bounded cardinal–noun phrases and unique case-frame assignments. Noun identities
+never select grammatical roles. Unresolved structures need supplied links;
+animate-plural agreement requires explicit animacy evidence. The catalog counts
+check variants, not independent parsers. Lexical facts live in data/lexicon/grammar.json.
 """
 
 from dataclasses import dataclass
+
+from ufleba_lens.lexicon.grammar import default_lexicon
 
 AGREEMENT_REFERENCE = "https://universaldependencies.org/ka/index.html"
 POSTPOSITION_REFERENCE = "https://abituri.ge/learn/kartuli/3-9-tandebuli?mode=full"
@@ -30,62 +31,18 @@ class Rule:
     uses_syntax_links: bool = False
 
 
-SUBJECTS = {
-    "მე": (1, "singular"),
-    "შენ": (2, "singular"),
-    "ჩვენ": (1, "plural"),
-    "თქვენ": (2, "plural"),
-}
-SUBJECT_IDS = {
-    "მე": "first_singular",
-    "შენ": "second_singular",
-    "ჩვენ": "first_plural",
-    "თქვენ": "second_plural",
-}
-POSTPOSITIONS = {
-    "მიერ": "genitive",
-    "შესახებ": "genitive",
-    "მიხედვით": "genitive",
-    "გარეშე": "genitive",
-    "გამო": "genitive",
-    "წინაშე": "genitive",
-    "მიმართ": "genitive",
-    "მიუხედავად": "genitive",
-    "ნაცვლად": "genitive",
-    "თანახმად": "genitive",
-}
+_LEXICON = default_lexicon()
+SUBJECTS = {p.form: (p.person, p.number) for p in _LEXICON.personal_pronouns}
+SUBJECT_IDS = {p.form: p.identifier for p in _LEXICON.personal_pronouns}
+POSTPOSITIONS = {p.form: p.case for p in _LEXICON.adpositions}
 PERSONAL_HOSTS = {
-    "ჩემს": ("ჩემ", "first_singular"),
-    "შენს": ("შენ", "second_singular"),
-    "ჩვენს": ("ჩვენ", "first_plural"),
-    "თქვენს": ("თქვენ", "second_plural"),
+    p.nonstandard_host: (p.adposition_host, p.identifier)
+    for p in _LEXICON.personal_pronouns
 }
 CASES = ("nominative", "ergative", "dative", "genitive")
-CLAUSE_BOUNDARIES = {
-    ".",
-    "!",
-    "?",
-    ";",
-    ":",
-    ",",
-    "და",
-    "ან",
-    "რომ",
-    "თუ",
-    "მაგრამ",
-    "როცა",
-    "რადგან",
-    "როდესაც",
-    "ხოლო",
-}
+CLAUSE_BOUNDARIES = _LEXICON.clause_boundaries
 
 RULES = (
-    Rule(
-        "goods_object.aorist_optative",
-        "goods_object_case",
-        "A single goods noun is the nominative object of a reviewed purchase/delivery verb with first/second-person subject agreement in aorist/optative. Ambiguous clauses are skipped.",
-        CASE_REFERENCE,
-    ),
     Rule(
         "numeral.noun_number",
         "numeral_number",
@@ -102,9 +59,9 @@ RULES = (
         for word in SUBJECTS
     ),
     Rule(
-        "subject.third_person_domain",
+        "subject.animate_plural",
         "subject_agreement",
-        "An unambiguous animate domain subject requires third-person number agreement in a reviewed transitive clause; inanimate heads never trigger this rule.",
+        "Plural-subject number agreement requires explicit animacy=animate morphological evidence and a unique role. The default noun resource does not currently supply animacy; noun spelling never determines it.",
         AGREEMENT_REFERENCE,
     ),
     *(
@@ -129,7 +86,7 @@ RULES = (
         Rule(
             f"class1.{role}.{series}",
             "clause_case",
-            f"Class-1 {role} case in {series}; uses a reviewed automatic frame or a supplied syntactic role link.",
+            f"Class-1 {role} case in {series}; automatic only when grammatical constraints license a unique role, or with supplied syntax links. Two plausible assignments remain unresolved.",
             CASE_REFERENCE,
             True,
         )

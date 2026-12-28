@@ -14,10 +14,12 @@ from functools import lru_cache
 from pathlib import Path
 
 from ufleba_lens.corpus import load_corpus
+from ufleba_lens.lexicon.grammar import LEXICON_PATH, load_lexicon, validate_inventory
 from ufleba_lens.morphology.analyzer import MorphologyAnalyzer
 from ufleba_lens.morphology.nouns.fst import CASES, NUMBERS, realizations
 from ufleba_lens.morphology.verbs.fst import rule_forms
 from ufleba_lens.paths import CORPUS_PATH
+from ufleba_lens.spelling.dependencies import resolve_dependencies
 from ufleba_lens.spelling.distance import CandidateIndex, levenshtein
 from ufleba_lens.spelling.grammar import GrammarChecker
 from ufleba_lens.spelling.language_model import NgramModel
@@ -49,6 +51,7 @@ class SpellChecker:
         max_suggestions=5,
         accepted_forms=(),
         rejected_forms=(),
+        grammar_lexicon=None,
     ):
         if max_distance not in (1, 2) or type(max_distance) is not int:
             raise ValueError("max_distance must be 1 or 2")
@@ -64,14 +67,16 @@ class SpellChecker:
         self.rejected_forms = frozenset(normalize(w) for w in rejected_forms)
         if self.accepted_forms & self.rejected_forms:
             raise ValueError("A spelling cannot be both accepted and rejected")
-        self.grammar = GrammarChecker(morphology)
+        self.grammar = GrammarChecker(morphology, lexicon=grammar_lexicon)
         self._lookup = lru_cache(maxsize=20000)(morphology.analyze_word)
         self.metadata = {}
 
     @classmethod
     def from_project(cls, root, *, morphology=None, cache_index=True):
         root = Path(root)
+        grammar_lexicon = load_lexicon(root / LEXICON_PATH)
         morphology = morphology or MorphologyAnalyzer.from_project(root)
+        frame_audit = validate_inventory(grammar_lexicon, morphology.verbs)
         corpus = load_corpus(root / CORPUS_PATH)
         review_file = root / "data/spelling/lexical_reviews.json"
         accepted, rejected = load_reviews(review_file)
@@ -87,6 +92,8 @@ class SpellChecker:
             Path(__file__).with_name("distance.py"),
             Path(__file__).with_name("lexical_reviews.py"),
             review_file,
+            root / LEXICON_PATH,
+            root / "src/ufleba_lens/lexicon/grammar.py",
         ]
         inputs.extend((root / "src/ufleba_lens/morphology").rglob("*.py"))
         inputs.append(root / "src/ufleba_lens/text.py")
@@ -150,9 +157,15 @@ class SpellChecker:
             if cache_index:
                 index.save(cache)
         checker = cls(
-            morphology, index, model, accepted_forms=accepted, rejected_forms=rejected
+            morphology,
+            index,
+            model,
+            accepted_forms=accepted,
+            rejected_forms=rejected,
+            grammar_lexicon=grammar_lexicon,
         )
         checker.metadata = {
+            "grammar_inventory": frame_audit,
             "training_sentences": model.sentences,
             "context_vocabulary": len(model.vocabulary),
             "candidate_words": len(index.words),
@@ -228,6 +241,8 @@ class SpellChecker:
         modifier_links = tuple(modifier_links)
         readings = [self.readings(t.form) for t in tokens]
         issues = []
+        diagnostics = []
+        conditions = {}
         adjective_repairs = {}
         for index, token in enumerate(tokens):
             word = normalize(token.form)
@@ -281,20 +296,20 @@ class SpellChecker:
                     suggestions,
                 )
             )
-        matches = (
-            *self.grammar.automatic(
-                tokens,
-                readings,
-                adjective_repairs=adjective_repairs,
-                supplied_links=clause_links,
-                supplied_modifiers=modifier_links,
-            ),
-            *self.grammar.linked(tokens, readings, clause_links, modifier_links),
+        matches = self.grammar.check(
+            tokens,
+            readings,
+            adjective_repairs=adjective_repairs,
+            supplied_links=clause_links,
+            supplied_modifiers=modifier_links,
+            diagnostics=diagnostics,
         )
         for match in self.grammar.combine(matches, readings):
             token = tokens[match.token_index]
             suggestions = self.rank(tokens, match.token_index, match.replacements)
             if suggestions:
+                key = (token.start, token.end, match.rule_id)
+                conditions[key] = (*conditions.get(key, ()), *match.conditions)
                 issues.append(
                     Issue(
                         match.rule_id,
@@ -308,7 +323,19 @@ class SpellChecker:
                     )
                 )
         unique = {(issue.start, issue.end, issue.rule_id): issue for issue in issues}
+        resolved = resolve_dependencies(
+            tuple(sorted(unique.values(), key=lambda i: (i.start, i.end, i.rule_id))),
+            conditions,
+            tokens,
+            self.readings,
+            diagnostics,
+        )
         return CheckResult(
             text,
-            tuple(sorted(unique.values(), key=lambda i: (i.start, i.end, i.rule_id))),
+            resolved,
+            tuple(
+                sorted(
+                    set(diagnostics), key=lambda d: (d.start, d.end, d.check, d.code)
+                )
+            ),
         )

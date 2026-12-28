@@ -15,12 +15,12 @@ def morphology():
 
 
 @pytest.mark.parametrize(
-    "order", list(permutations(("მოვაჭრე", "მომხმარებელს", "საქონელი")))
+    "order", list(permutations(("მომხმარებელს", "საქონელი", "მიაწოდოს")))
 )
 def test_obligation_roles_and_readable_output_survive_phrase_reordering(
     morphology, order
 ):
-    text = " ".join((*order, "ვალდებულია", "მიაწოდოს."))
+    text = "მოვაჭრე ვალდებულია " + " ".join(order) + "."
     result = analyze_text(text, morphology).to_dict()
     assert result["status"] == "supported"
     (row,) = explain_graph(result)["actions"]
@@ -29,6 +29,18 @@ def test_obligation_roles_and_readable_output_survive_phrase_reordering(
     assert "მომხმარებელს" in row["Recipient · მიმღები"]
     assert row["Status · სტატუსი"] == "Required · სავალდებულო"
     assert explain_graph(result)["qualifications"]
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "საქონელი მოვაჭრე მომხმარებელს ვალდებულია მიაწოდოს.",
+        "მოვაჭრე საქონელი ვალდებულია მომხმარებელს მიაწოდოს.",
+    ],
+)
+def test_two_potential_holders_are_not_resolved_by_noun_vocabulary(morphology, text):
+    result = analyze_text(text, morphology).to_dict()
+    assert result["status"] != "supported" and not result["nodes"]
 
 
 def test_unrecognized_sentence_does_not_receive_an_invented_explanation(morphology):
