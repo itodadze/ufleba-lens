@@ -67,6 +67,7 @@ python -m ufleba_lens.evaluation.suite . --with-vectors --with-translation --out
 python -m ufleba_lens.evaluation.qa_paraphrases . --with-vectors --output .cache/evaluation/current_qa.json
 python -m ufleba_lens.evaluation.summary_coverage . --with-morphology --output .cache/evaluation/current_summary.json
 python -m ufleba_lens.evaluation.reliability . --output .cache/evaluation/current_reliability.json
+python -m ufleba_lens.evaluation.qa_broadening . --with-vectors --output .cache/evaluation/current_broad_qa.json
 ```
 
 Evaluation modules: `morphology`, `spelling`, `semantics`, `retrieval`,

@@ -111,6 +111,57 @@ def test_new_word_family_file_invalidates_the_qa_cache(tmp_path):
     assert demo.qa_version(tmp_path) != before
 
 
+def test_explanatory_answer_is_labelled_as_a_quotation_and_keeps_provenance(app):
+    submit(app, "რა არის კომერციული გარანტია?")
+    result = app.session_state["qa_result"]
+    assert result["status"] == "answered"
+    assert result["answer_kind"] == "extractive"
+    assert any("Source-based response" in w.value for w in app.success)
+    assert any("Quoted source response" in w.value for w in app.caption)
+    assert any(w.label == "Question interpretation" for w in app.expander)
+    url = result["parts"][0]["evidence"][0]["passage"]["source"]["url"]
+    assert any(url in w.value for w in app.markdown)
+    assert not app.exception
+
+
+def test_research_quotation_displays_its_scope_with_the_answer(app):
+    submit(app, "რატომ უჯდებათ ონლაინ გამყიდველებს საქონლის ტრანსპორტირება უფრო ძვირი?")
+    assert app.session_state["qa_result"]["evidence_passage_ids"] == ["P038"]
+    assert any("Research scope" in w.value for w in app.caption)
+    assert not app.exception
+
+
+def test_vocabulary_edits_invalidate_the_cached_answerer(tmp_path):
+    path = tmp_path / "data/qa/vocabulary.json"
+    path.parent.mkdir(parents=True)
+    path.write_text('{"concepts": {}}')
+    before = demo.qa_version(tmp_path)
+    path.write_text('{"concepts": {"guarantee": ["გარანტ"]}}')
+    assert demo.qa_version(tmp_path) != before
+
+
+def test_answerer_resources_are_reused_until_the_qa_version_changes(monkeypatch):
+    passages = load_passages(
+        PROJECT_ROOT / "data/retrieval/passages.json",
+        corpus_path=PROJECT_ROOT / "data/corpus/annotated.json",
+    )
+    calls = []
+
+    def search(root, version, use_morphology, method):
+        calls.append(version)
+        return BM25Index(passages)
+
+    monkeypatch.setattr(demo, "load_checked_search", search)
+    demo.load_answerer.clear()
+    try:
+        first = demo.load_answerer(PROJECT_ROOT, "initial")
+        assert demo.load_answerer(PROJECT_ROOT, "initial") is first
+        assert demo.load_answerer(PROJECT_ROOT, "edited") is not first
+        assert len(calls) == 2
+    finally:
+        demo.load_answerer.clear()
+
+
 def test_blank_input_and_loading_error_clear_stale_results(app, monkeypatch):
     def broken():
         raise ValueError("Changed passage data")

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "stage": "references_frozen_before_predictions",
+  "references": {
+    "data/qa/broad_development.json": "ba8e554cff55d66a5c637d3105602a3c93f9d7f7dd184c96d7719412e3c82a64",
+    "data/qa/broad_validation.json": "4d4f43f07ffe2798e497af7f5c2281ac5c2deb0cce1794cf6b2e274db98c1407"
+  },
+  "protected_reports": {
+    "data/evaluation/results.json": "4a576d151213a3dbd4c2b8ed7d349657dab0508c080a0c079523424947089e4b",
+    "data/evaluation/qa_paraphrase_evaluation.json": "4b7a455e3939bfdf641ce0315b015a70ee6d490832aedc85b1cc838626dacf12",
+    "data/evaluation/summary_coverage_evaluation.json": "36ba03cf8c6912db642b28801b70b65d2f10f104c72c71d1ae996b60cc882bda",
+    "data/evaluation/reliability_evaluation.json": "99ecf0edfb1f5ee68a42923bc7fb78756b55f27cf0bf6a7790b7b9e6ad8d5b18",
+    "data/evaluation/reliability_regression_evaluation.json": "de830fc1fd668d5ea26d5e56c183d67a3aeef7a58d49780041c44863a475caf0"
+  },
+  "baseline_sources": {
+    "src/ufleba_lens/qa/facts.py": "6730f7157571f5417b54ca9973b71e6e2de80a623ca16d0bb8a08048b89b9252",
+    "src/ufleba_lens/qa/phrasing.py": "fda06640be035e8ffcdf15880ed0b1a22315d3e7213a6ce9c99150d290a5f6b3",
+    "src/ufleba_lens/qa/claims.py": "825de20e9a5c41a3c1b67af8a03d4c07017ed1e9e1c4f2ad7257a1f817b46f10",
+    "src/ufleba_lens/qa/__init__.py": "5e77a7c2d367c2dbf39a58cee2ad66a0843f06229c274e4e85e27a556e02fabd",
+    "src/ufleba_lens/qa/logic.py": "a106f0b914ce0c7794d5ea49e9009e32fc80419304664ae14a711db935658ff2",
+    "src/ufleba_lens/qa/engine.py": "c9aa4726706012ba85ec9bc0d28bf603f00e8aeb5d7889ff5865cb24d5087c6d",
+    "src/ufleba_lens/qa/language.py": "080f9b2da47d59f7946cc73b35ca26a9e86432759e3c0895e857becdfb77564a",
+    "src/ufleba_lens/qa/lexical.py": "e9aec5f5f87f5a5bb3762933a3e2f0fae777d1e9958d997d3248ac8a85a11872",
+    "src/ufleba_lens/qa/composition.py": "152c0f050e5ce5eeb0fd8d531417034d2a9e1de5401d49c674aec8653082a763"
+  },
+  "limits": "Small authored known-topic sets; validation uses new wording but familiar source topics. Not independent human or source-held-out gold. Previously inspected evaluation sets are regression material."
+}

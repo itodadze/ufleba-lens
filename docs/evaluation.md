@@ -181,6 +181,43 @@ OMP_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false HF_HUB_OFFLINE=1 \
 
 Reruns reproduce known checks and are regression measurements. Add `--development-only` to inspect development diagnostics and a policy proposal without applying it. The command protects stored project data/reports from overwrites.
 
+## Broader source-based question answering
+
+QA now has two response paths. Precise quantities and known propositions retain checked fact extraction and named multi-hop inference. Definitions, procedures, comparisons and research explanations can instead retrieve and quote relevant source passages without first mapping the whole question to a predefined fact. The interface labels these as **source-based responses**, displays research scope, and exposes the requested answer field and matching concepts. Missing evidence for a supported comparison remains visible as a partial response.
+
+The implementation separates [word-family normalization](../src/ufleba_lens/qa/concepts.py), [question fields and scope constraints](../src/ufleba_lens/qa/question.py), and [retrieved-evidence selection](../src/ufleba_lens/qa/evidence.py). The [task vocabulary](../data/qa/vocabulary.json) contains word families and a few phrase features; it contains no complete questions, passage IDs, answer values or reference lookups. FST readings supplement surface forms. Source-derived aliases expand retrieval; IDF-weighted concept coverage, quoted-text coverage, title relevance and retrieval rank select complementary passages. Only returned hits can supply quotations. Existing BM25/E5 resources are reused, with no new models, dependencies or external inference calls.
+
+The [protocol](../data/qa/broad_protocol.json) freezes 44 development and 32 validation questions and protects five earlier reports. Baseline predictions for validation were withheld until the candidate was frozen. Development also included informal defect descriptions, missing-source checks, changed source wording, renamed passage IDs and misleading nearby questions. References are assistant-authored recombinations over the same collection, not independent human or source-held-out gold.
+
+| Measure | Before | Frozen candidate |
+| --- | --- | --- |
+| Development: deployed QA, required/allowed sources and fact values | 11/44 | 44/44 |
+| Validation: deployed QA, same strict reference criteria | 7/32 | 29/32 |
+| Validation: precise fact questions | 0/6 | 6/6 |
+| Validation: explanatory/comparison source responses | 1/20 | 17/20 |
+| Validation: expected abstentions | 6/6 | 6/6 |
+| Validation: plain BM25 QA, all cases | 7/32 | 30/32 |
+
+The live Streamlit app was restarted and checked with a conversational broken-telephone question. It returned the repair/replacement quotation from P003, labelled it as a source-based response, and displayed the original source link and the feasibility/proportional-cost qualification in its evidence context.
+
+All 25 quotations emitted by deployed QA on validation reproduce their source spans exactly. Source matching and quote fidelity do not establish complete semantic answers or independent legal correctness. Extractive responses preserve full passages and their conditions; they are not newly generated explanations or additional logical deductions. Hybrid search does not outperform plain BM25 on this small set.
+
+Remaining deployed validation mismatches, retained without post-validation tuning:
+
+- **V08:** the commercial-guarantee explanation cites P042, which is an allowed relevant source, but omits the additionally required P001. This is a strict source-coverage mismatch; the reference is not relaxed after inspection.
+- **V10:** the receipt/accessibility question is incorrectly classified as a period-start request and rejected. The appropriate source is P014.
+- **V18:** an additional-delivery-time situation retrieves P042 (additional guarantee protection) instead of P024. Shared wording is insufficient to establish the correct topic. This is an irrelevant-source error.
+
+All earlier question suites pass: original 31/31, development paraphrases 32/32, earlier paraphrase validation 24/24, original Phase 5 8/8, and the two reliability sets 16/16 and 12/12. They are regression checks, not fresh generalization evidence. The [baseline](../data/evaluation/qa_broadening_baseline_evaluation.json) and [candidate](../data/evaluation/qa_broadening_evaluation.json) preserve complete per-case responses, retrieval traces, source/data fingerprints and model environments. No runtime changes were fitted to the new validation failures; this set is now regression material.
+
+```sh
+OMP_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false HF_HUB_OFFLINE=1 \
+  python -m ufleba_lens.evaluation.qa_broadening . --with-vectors \
+  --output .cache/evaluation/current_broad_qa.json
+```
+
+Omit `--with-vectors` for the plain BM25 path; add `--development-only` to restrict predictions to development questions. Reruns protect stored project data/reports and are measurements on known inputs.
+
 ## Cultural and research significance
 
 [META-NET’s *Europe’s Languages in the Digital Age*](https://european-language-equality.eu/meta-net-white-paper-series/) connects language resources and text/translation technologies with multilingual digital participation. Ufleba Lens applies that motivation to a small Georgian task: reading consumer-rights information, finding evidence and examining answers in Georgian. This is a domain prototype, not evidence of comprehensive language support; the original series does not itself provide a Georgian-language assessment.

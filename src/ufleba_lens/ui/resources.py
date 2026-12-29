@@ -152,13 +152,20 @@ def get_search(use_morphology, method="bm25"):
 
 
 def qa_version(root):
-    return search_version(root) + _file_versions(
-        (root / "src/ufleba_lens/qa").glob("*.py")
+    return (
+        search_version(root)
+        + _file_versions([root / "data/qa/vocabulary.json"])
+        + _file_versions((root / "src/ufleba_lens/qa").glob("*.py"))
     )
 
 
+@st.cache_resource(show_spinner="Preparing question interpretation…")
+def load_answerer(root, version):
+    return Answerer(load_checked_search(root, search_version(root), True, "hybrid"))
+
+
 def get_answerer():
-    return Answerer(get_search(True, "hybrid"))
+    return load_answerer(PROJECT_ROOT, qa_version(PROJECT_ROOT))
 
 
 def fol_version(root):

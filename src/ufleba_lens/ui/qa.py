@@ -11,6 +11,10 @@ _QUESTION = "სჭირდება თუ არა მაღაზიას 
 _STATEMENT = "პირდაპირი მარკეტინგისთვის თანხმობა აუცილებელია და მარკეტინგის თანხმობის გამოხმობა ფასიანია."
 _EXAMPLES = {
     "Marketing consent": _QUESTION,
+    "Defective goods: what can I request?": "რა შემიძლია მოვთხოვო მოვაჭრეს ნაკლიანი ნივთის მიღებისას?",
+    "Explain a commercial guarantee": "რა არის კომერციული გარანტია?",
+    "Compare material and legal defects": "რას ნიშნავს უფლებრივი ნაკლი და რით განსხვავდება ნივთობრივისგან?",
+    "Research: online shipping costs": "რატომ უჯდებათ ონლაინ გამყიდველებს საქონლის ტრანსპორტირება უფრო ძვირი?",
     "Four-premise consent inference": "პირდაპირი მარკეტინგისთვის თანხმობა აუცილებელია და შემიძლია მისი იმავე ფორმით უფასოდ გამოხმობა?",
     "Commercial guarantee inference": "არის კომერციული გარანტია დამატებითი დაცვა; ანაცვლებს კომერციული გარანტია კანონისმიერს; რამდენია კანონისმიერი გარანტიის ხანგრძლივობა?",
     "Two different proof burdens": "ვინ ამტკიცებს ხელშეკრულებაზე უარის თქმის უფლების განხორციელებას და ვინ ამტკიცებს ინფორმაციის მიწოდების მოთხოვნების შესრულებას?",
@@ -26,7 +30,7 @@ def _select_example():
 def _evidence_view(result):
     grouped = {}
     for hop in result["hops"]:
-        if hop["status"] != "resolved":
+        if hop["status"] not in {"resolved", "partial_evidence"}:
             continue
         for fact in hop["facts"]:
             identifier = fact["passage"]["id"]
@@ -55,7 +59,7 @@ def _evidence_view(result):
 def qa_view(load_answerer, version):
     st.subheader("Questions & statement verification")
     st.caption(
-        "Uses the stored source snapshot and a small supported grammar. Each requested fact is retrieved separately; missing evidence stays unresolved."
+        "Uses the stored source snapshot. Precise fact questions use checked extraction; broader explanations and comparisons use cited source quotations. Missing details stay unresolved."
     )
     mode = st.radio(
         "QA mode", ("Ask a question", "Verify a statement"), horizontal=True
@@ -105,7 +109,11 @@ def qa_view(load_answerer, version):
     if question_mode:
         status = result["status"]
         if status == "answered":
-            st.success("Answered from stored evidence.")
+            st.success(
+                "Source-based response from retrieved quotations."
+                if result.get("answer_kind") == "extractive"
+                else "Answered from stored evidence."
+            )
         elif status == "partial":
             st.warning("Partial answer: some requested information remains unresolved.")
         elif status == "unsupported":
@@ -113,7 +121,9 @@ def qa_view(load_answerer, version):
         else:
             st.info("The retrieved quotations do not establish the requested answer.")
         for part in result["parts"]:
-            if part["status"] == "resolved":
+            if part["status"] in {"resolved", "partial_evidence"}:
+                if part.get("answer_kind") == "extractive":
+                    st.caption("Quoted source response · წყაროს უცვლელი ამონარიდი")
                 st.write(part["answer"])
                 st.caption(
                     "Evidence: "
@@ -121,6 +131,14 @@ def qa_view(load_answerer, version):
                         dict.fromkeys(e["passage"]["id"] for e in part["evidence"])
                     )
                 )
+                if part.get("answer_kind") == "extractive":
+                    for e in part["evidence"]:
+                        if e["passage"]["source"]["kind"] == "research":
+                            st.caption(
+                                "Research scope · კვლევის ფარგლები: "
+                                + e["passage"]["context"]
+                            )
+                    st.caption(part["reason"])
             else:
                 label = (
                     RELATIONS[part["relation"]].label
@@ -156,6 +174,15 @@ def qa_view(load_answerer, version):
         if result.get("reason"):
             st.caption(result["reason"])
     _evidence_view(result)
+    if question_mode and result.get("question_analysis"):
+        with st.expander("Question interpretation"):
+            st.caption("Requested answer type: " + result["question_analysis"]["field"])
+            st.write(
+                "Matching concepts: "
+                + ", ".join(
+                    c.replace("_", " ") for c in result["question_analysis"]["concepts"]
+                )
+            )
     with st.expander("QA evidence steps"):
         st.json(
             [

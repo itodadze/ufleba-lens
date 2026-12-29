@@ -1,0 +1,363 @@
+{
+  "schema_version": "1.0",
+  "split": "validation",
+  "note": "Authored known-domain recombinations. Exact source requirements measure evidence selection, not independent legal correctness. Validation predictions must remain uninspected until the candidate is frozen. No runtime module loads this reference book.",
+  "questions": [
+    {
+      "text": "ვებგვერდზე შეძენილი საქონლის უკან ჩაბარებისთვის რა დრო მეძლევა?",
+      "kind": "fact",
+      "facts": {
+        "withdrawal_days": 14
+      },
+      "required_passage_ids": [
+        "P006"
+      ],
+      "allowed_passage_ids": [
+        "P006"
+      ],
+      "id": "V01"
+    },
+    {
+      "text": "ონლაინ შეკვეთიდან გავედი. გადახდილის ანაზღაურებას რამდენი დღე შეიძლება დასჭირდეს?",
+      "kind": "fact",
+      "facts": {
+        "refund_days": 14
+      },
+      "required_passage_ids": [
+        "P007"
+      ],
+      "allowed_passage_ids": [
+        "P007"
+      ],
+      "id": "V02"
+    },
+    {
+      "text": "კანონით განსაზღვრული გარანტია რა ხანგრძლივობისაა?",
+      "kind": "fact",
+      "facts": {
+        "guarantee_years": 2
+      },
+      "required_passage_ids": [
+        "P001"
+      ],
+      "allowed_passage_ids": [
+        "P001"
+      ],
+      "id": "V03"
+    },
+    {
+      "text": "ინტერნეტით შეკვეთილი პროდუქტი როდის უნდა მომაწოდონ წესით?",
+      "kind": "fact",
+      "facts": {
+        "delivery_days": 30
+      },
+      "required_passage_ids": [
+        "P008"
+      ],
+      "allowed_passage_ids": [
+        "P008"
+      ],
+      "id": "V04"
+    },
+    {
+      "text": "პირდაპირ მარკეტინგზე გაცემული თანხმობის უკან წაღება ფასიანია?",
+      "kind": "fact",
+      "facts": {
+        "marketing_fee": false
+      },
+      "required_passage_ids": [
+        "P019"
+      ],
+      "allowed_passage_ids": [
+        "P019"
+      ],
+      "id": "V05"
+    },
+    {
+      "text": "რამდენ ხანში უნდა გამოეხმაუროს გამყიდველი ელექტრონული შეკვეთის მიღებას?",
+      "kind": "fact",
+      "facts": {
+        "order_confirmation": "immediately"
+      },
+      "required_passage_ids": [
+        "P013"
+      ],
+      "allowed_passage_ids": [
+        "P013"
+      ],
+      "id": "V06"
+    },
+    {
+      "text": "ნივთი გაფუჭებული მომივიდა. შეკეთება ან გამოცვლა შემიძლია მოვითხოვო?",
+      "kind": "extractive",
+      "required_passage_ids": [
+        "P003"
+      ],
+      "allowed_passage_ids": [
+        "P003",
+        "P002",
+        "P004",
+        "P005"
+      ],
+      "id": "V07"
+    },
+    {
+      "text": "განმიმარტე დამატებითი კომერციული გარანტიის არსი.",
+      "kind": "extractive",
+      "required_passage_ids": [
+        "P001"
+      ],
+      "allowed_passage_ids": [
+        "P001",
+        "P042"
+      ],
+      "id": "V08"
+    },
+    {
+      "text": "მომხმარებლის უფლებების დარღვევისას პირველი ნაბიჯი რომელი უნდა იყოს?",
+      "kind": "extractive",
+      "required_passage_ids": [
+        "P011"
+      ],
+      "allowed_passage_ids": [
+        "P011",
+        "P012",
+        "P027"
+      ],
+      "id": "V09"
+    },
+    {
+      "text": "როდის ჩაითვლება ელექტრონული დასტური მიმღებისთვის ჩაბარებულად?",
+      "kind": "extractive",
+      "required_passage_ids": [
+        "P014"
+      ],
+      "allowed_passage_ids": [
+        "P014",
+        "P013"
+      ],
+      "id": "V10"
+    },
+    {
+      "text": "საბოლოო ონლაინ შეკვეთამდე შეცდომის აღმოჩენისა და გასწორების საშუალებები უნდა მქონდეს?",
+      "kind": "extractive",
+      "required_passage_ids": [
+        "P015"
+      ],
+      "allowed_passage_ids": [
+        "P015"
+      ],
+      "id": "V11"
+    },
+    {
+      "text": "ონლაინ ხელშეკრულება ელექტრონულად რომ შევინახო, ამის უფლება მაქვს?",
+      "kind": "extractive",
+      "required_passage_ids": [
+        "P030"
+      ],
+      "allowed_passage_ids": [
+        "P030"
+      ],
+      "id": "V12"
+    },
+    {
+      "text": "განმიმარტე ნივთობრივი და უფლებრივი უნაკლობის განსხვავება.",
+      "kind": "extractive",
+      "required_passage_ids": [
+        "P040"
+      ],
+      "allowed_passage_ids": [
+        "P040"
+      ],
+      "id": "V13"
+    },
+    {
+      "text": "რას გულისხმობს მომხმარებლის ეკონომიკურ ქცევაზე მოქმედი უსამართლო ვაჭრობა?",
+      "kind": "extractive",
+      "required_passage_ids": [
+        "P034"
+      ],
+      "allowed_passage_ids": [
+        "P034"
+      ],
+      "id": "V14"
+    },
+    {
+      "text": "ჩემი სახელის გამოყენება რეკლამაში უნებართვოდ დასაშვებია?",
+      "kind": "extractive",
+      "required_passage_ids": [
+        "P035"
+      ],
+      "allowed_passage_ids": [
+        "P035"
+      ],
+      "id": "V15"
+    },
+    {
+      "text": "ყალბ ვებგვერდზე გადასაყვანი თაღლითური შეტყობინება რით ჰგავს ნამდვილს?",
+      "kind": "extractive",
+      "required_passage_ids": [
+        "P036"
+      ],
+      "allowed_passage_ids": [
+        "P036"
+      ],
+      "id": "V16"
+    },
+    {
+      "text": "საგადახდო ინსტრუმენტის გამოყენებისთვის რამდენად დიდი საფასურის მოთხოვნაა დასაშვები?",
+      "kind": "extractive",
+      "required_passage_ids": [
+        "P020"
+      ],
+      "allowed_passage_ids": [
+        "P020"
+      ],
+      "id": "V17"
+    },
+    {
+      "text": "მოვაჭრეს დამატებითი დროც მივეცი, მაგრამ საქონელი მაინც არ გადმომცა. რა შემიძლია?",
+      "kind": "extractive",
+      "required_passage_ids": [
+        "P024"
+      ],
+      "allowed_passage_ids": [
+        "P024"
+      ],
+      "id": "V18"
+    },
+    {
+      "text": "თუ შეთანხმებულზე მცირე ოდენობის საქონელი მივიღე, მიღებაზე უარი შემიძლია?",
+      "kind": "extractive",
+      "required_passage_ids": [
+        "P025"
+      ],
+      "allowed_passage_ids": [
+        "P025"
+      ],
+      "id": "V19"
+    },
+    {
+      "text": "კომერციის მონაწილე მხარეს რა მოვალეობა აქვს პირადი მონაცემების მიმართ?",
+      "kind": "extractive",
+      "required_passage_ids": [
+        "P031"
+      ],
+      "allowed_passage_ids": [
+        "P031"
+      ],
+      "id": "V20"
+    },
+    {
+      "text": "კვლევაში რა სახელდება ტანსაცმლის ინტერნეტით შეძენის მთავარ მოტივად?",
+      "kind": "extractive",
+      "required_passage_ids": [
+        "P041"
+      ],
+      "allowed_passage_ids": [
+        "P041",
+        "P037"
+      ],
+      "id": "V21"
+    },
+    {
+      "text": "ონლაინ ვაჭრობაში დაბრუნებები რატომ ზრდის მიწოდების ჯაჭვის დანახარჯებს?",
+      "kind": "extractive",
+      "required_passage_ids": [
+        "P038"
+      ],
+      "allowed_passage_ids": [
+        "P038"
+      ],
+      "id": "V22"
+    },
+    {
+      "text": "კვლევა რას გვეუბნება ტრადიციული საცალო მაღაზიების მომავალზე?",
+      "kind": "extractive",
+      "required_passage_ids": [
+        "P039"
+      ],
+      "allowed_passage_ids": [
+        "P039"
+      ],
+      "id": "V23"
+    },
+    {
+      "text": "რის გამო ირჩევენ კვლევის მონაწილეები ჩვეულებრივ მაღაზიას ონლაინ შოპინგის ნაცვლად?",
+      "kind": "extractive",
+      "required_passage_ids": [
+        "P041"
+      ],
+      "allowed_passage_ids": [
+        "P041",
+        "P037",
+        "P039"
+      ],
+      "id": "V24"
+    },
+    {
+      "text": "პირად ხელმოწერასთან მიმართებით კვალიფიციურ ელექტრონულ ხელმოწერას რა იურიდიული ძალა აქვს?",
+      "kind": "extractive",
+      "required_passage_ids": [
+        "P033"
+      ],
+      "allowed_passage_ids": [
+        "P033"
+      ],
+      "id": "V25"
+    },
+    {
+      "text": "შეიძლება გასაყიდი და ერთეულის ფასი ერთი იყოს და ცალ-ცალკე არ ეწეროს?",
+      "kind": "extractive",
+      "required_passage_ids": [
+        "P010"
+      ],
+      "allowed_passage_ids": [
+        "P010"
+      ],
+      "id": "V26"
+    },
+    {
+      "text": "საგადასახადო ჯარიმის გასაჩივრებისთვის რამდენი დრო მრჩება?",
+      "kind": "abstain",
+      "required_passage_ids": [],
+      "allowed_passage_ids": [],
+      "id": "V27"
+    },
+    {
+      "text": "მარკეტინგის ნებართვის უკან გამოთხოვის მოთხოვნა რომელ ელფოსტაზე გავაგზავნო?",
+      "kind": "abstain",
+      "required_passage_ids": [],
+      "allowed_passage_ids": [],
+      "id": "V28"
+    },
+    {
+      "text": "ჩემ მიერ დაბრუნებული ნივთის თანხა უკვე ჩამერიცხა?",
+      "kind": "abstain",
+      "required_passage_ids": [],
+      "allowed_passage_ids": [],
+      "id": "V29"
+    },
+    {
+      "text": "საქართველოში რამდენი ონლაინ მომხმარებელია სულ?",
+      "kind": "abstain",
+      "required_passage_ids": [],
+      "allowed_passage_ids": [],
+      "id": "V30"
+    },
+    {
+      "text": "მომსახურების ხელშეკრულება 20 ლარი ღირს; აუცილებლად მაქვს გაუქმების 14 დღე?",
+      "kind": "abstain",
+      "required_passage_ids": [],
+      "allowed_passage_ids": [],
+      "id": "V31"
+    },
+    {
+      "text": "გთხოვ მითხრა, ჩემი შეკვეთის ტრეკინგის ნომერი რა არის?",
+      "kind": "abstain",
+      "required_passage_ids": [],
+      "allowed_passage_ids": [],
+      "id": "V32"
+    }
+  ]
+}

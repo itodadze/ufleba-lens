@@ -7,10 +7,13 @@ trace records deterministic lookups and logical operations, not model thoughts.
 
 from ufleba_lens.qa.claims import parse_claim
 from ufleba_lens.qa.composition import compose
+from ufleba_lens.qa.concepts import ConceptNormalizer
+from ufleba_lens.qa.evidence import EvidenceResponder
 from ufleba_lens.qa.facts import RELATIONS, extract_facts, render_fact
-from ufleba_lens.qa.language import plan_question, validate_text
+from ufleba_lens.qa.language import Plan, Request, plan_question, validate_text
 from ufleba_lens.qa.lexical import QuestionLexicon
 from ufleba_lens.qa.logic import combine, parse_expression
+from ufleba_lens.qa.question import BROAD_FIELDS, infer_relation, interpret
 
 
 def canonical_query(rule):
@@ -27,6 +30,8 @@ class Answerer:
         self.lexical = QuestionLexicon(
             morphology or getattr(tokenizer, "morphology", None)
         )
+        self.concepts = ConceptNormalizer(self.lexical.morphology)
+        self.evidence = EvidenceResponder(retriever, self.concepts)
 
     def _resolve(self, relation):
         rule = RELATIONS[relation]
@@ -55,10 +60,50 @@ class Answerer:
         return {**hop, "facts": [f.to_dict() for f in hop["facts"]]}
 
     def answer(self, text):
-        plan = plan_question(text, lexical=self.lexical)
-        hops, parts = {}, []
+        text = validate_text(text)
+        whole = interpret(text, self.concepts)
+        if whole.field in BROAD_FIELDS:
+            plan = Plan((Request(text, None, whole.blocked_reason),))
+        else:
+            plan = plan_question(text, lexical=self.lexical)
+        hops, parts, extracted_hops = {}, [], []
         for request in plan.requests:
-            if request.relation is None:
+            frame = interpret(request.text, self.concepts, context=text)
+            inferred = infer_relation(frame)
+            relation = request.relation or inferred
+            if relation == "marketing_consent" and inferred in {
+                "marketing_fee",
+                "consent_anytime",
+            }:
+                relation = inferred
+            if frame.blocked_reason or frame.field in BROAD_FIELDS | {
+                "amount",
+                "sanction",
+            }:
+                relation = None
+            if relation is None:
+                extracted = self.evidence.respond(frame)
+                if extracted is not None:
+                    parts.append(extracted)
+                    extracted_hops.append(
+                        {
+                            "relation": None,
+                            "label": "Source-based extractive response",
+                            "query": request.text,
+                            "status": extracted["status"],
+                            "method": "concept_weighted_extractive",
+                            "retrieved_ids": sorted(
+                                {
+                                    i
+                                    for trace in extracted["retrieval_trace"]
+                                    for i in trace["retrieved_ids"]
+                                }
+                            ),
+                            "retrieval_trace": extracted["retrieval_trace"],
+                            "facts": extracted["evidence"],
+                        }
+                    )
+                    continue
                 parts.append(
                     {
                         "request": request.text,
@@ -67,11 +112,12 @@ class Answerer:
                         "answer": None,
                         "value": None,
                         "evidence": [],
-                        "reason": request.reason,
+                        "reason": frame.blocked_reason
+                        or request.reason
+                        or "მოთხოვნილი პასუხი ამ წყაროებითა და მხარდაჭერილი ინტერპრეტაციით ვერ დგინდება.",
                     }
                 )
                 continue
-            relation = request.relation
             if relation not in hops:
                 hops[relation] = self._resolve(relation)
             hop = hops[relation]
@@ -81,6 +127,7 @@ class Answerer:
                     "request": request.text,
                     "relation": relation,
                     "status": hop["status"],
+                    "answer_kind": "fact",
                     "answer": render_fact(hop["facts"][0]) if resolved else None,
                     "value": hop["facts"][0].value if resolved else None,
                     "unit": RELATIONS[relation].unit,
@@ -92,7 +139,7 @@ class Answerer:
             "answered"
             if count == len(parts)
             else "partial"
-            if count
+            if count or any(p["status"] == "partial_evidence" for p in parts)
             else "insufficient_evidence"
             if hops
             else "unsupported"
@@ -100,9 +147,18 @@ class Answerer:
         composition = compose(plan.composition, parts) if status == "answered" else None
         return {
             "text": validate_text(text),
+            "question_analysis": {
+                "field": whole.field,
+                "concepts": sorted(whole.concepts),
+            },
             "status": status,
             "parts": parts,
-            "hops": [self._public_hop(h) for h in hops.values()],
+            "hops": [*[self._public_hop(h) for h in hops.values()], *extracted_hops],
+            "answer_kind": "mixed"
+            if hops and extracted_hops
+            else "extractive"
+            if extracted_hops
+            else "facts",
             "composition": composition,
             "evidence_passage_ids": sorted(
                 {e["passage"]["id"] for p in parts for e in p["evidence"]}

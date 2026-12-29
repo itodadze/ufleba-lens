@@ -85,9 +85,22 @@ def context_statement(clause, *, has_question):
 
 def clauses(text):
     """Split coordinated requests; keep preceding sentence qualifiers attached."""
-    parts = [
-        s.strip() for s in re.split(r"\s+(?:და|ასევე|ხოლო)\s+|;", text) if s.strip()
-    ]
+    pieces = re.split(r"(\s+(?:და|ასევე|ხოლო)\s+|;)", text)
+    parts = [pieces[0].strip()] if pieces[0].strip() else []
+    for separator, piece in zip(pieces[1::2], pieces[2::2], strict=True):
+        piece = piece.strip()
+        if not piece:
+            continue
+        # A noun list or a coordinated condition stays in the same request.
+        # A second explicit request is preserved even when it is unsupported.
+        new_request = re.search(
+            r"რამდენ|როდის|როდიდან|საიდან|რომელ|რა |ვინ|ვის |შემიძლია|შეიძლება|აუცილებ|საჭირო|ბათილ|ანაცვლ|ხანგრძლივ|დასტურ|დადასტურ|უფასო|ფასიან|გამოხმ",
+            piece,
+        )
+        if parts and separator != ";" and not new_request:
+            parts[-1] += separator + piece
+        else:
+            parts.append(piece)
     result, context = [], []
     for part in parts:
         if context_statement(part, has_question="?" in text):
